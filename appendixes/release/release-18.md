@@ -130,7 +130,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-SERVER"></a>
 
-#### E.6.3.1. 伺服器 [#](#RELEASE-18-SERVER)
+#### E.6.3.1. 伺服器 [#](#e.6.3.1.-si-fu-qi) <a href="#e.6.3.1.-si-fu-qi" id="e.6.3.1.-si-fu-qi"></a>
 
 <a id="RELEASE-18-OPTIMIZER"></a>
 
@@ -524,7 +524,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-UTILITY"></a>
 
-#### E.6.3.2. 公用程式命令 [#](#RELEASE-18-UTILITY)
+#### E.6.3.2. 公用程式命令 [#](#e.6.3.2.-gong-yong-cheng-shi-ming-ling) <a href="#e.6.3.2.-gong-yong-cheng-shi-ming-ling" id="e.6.3.2.-gong-yong-cheng-shi-ming-ling"></a>
 
 * 允許[產生欄位](../../reference/sql-commands/sql-createtable.md#SQL-CREATETABLE-PARMS-GENERATED-STORED)為虛擬欄位，並將其設為預設 (Peter
   Eisentraut, Jian He, Richard Guo, Dean Rasheed)
@@ -693,7 +693,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-DATATYPES"></a>
 
-#### E.6.3.3. 資料型別 [#](#RELEASE-18-DATATYPES)
+#### E.6.3.3. 資料型別 [#](#e.6.3.3.-zi-liao-xing-bie) <a href="#e.6.3.3.-zi-liao-xing-bie" id="e.6.3.3.-zi-liao-xing-bie"></a>
 
 * 改進 [Unicode](../../server-administration/charset/collation.md#COLLATION-MANAGING-STANDARD)
   完整大小寫對應與轉換 (Jeff Davis)
@@ -738,7 +738,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
   這些錯誤會透過 [`SQLSTATE`](../errcodes-appendix/README.md) 回報。
 
 <a id="RELEASE-18-FUNCTIONS"></a>
-#### E.6.3.4. 函式 [#](#RELEASE-18-FUNCTIONS)
+#### E.6.3.4. 函式 [#](#e.6.3.4.-han-shi) <a href="#e.6.3.4.-han-shi" id="e.6.3.4.-han-shi"></a>
 
 * 新增函式 [`casefold()`](../../the-sql-language/functions/functions-string.md#functions-string-other)，
   以支援更精細的不區分大小寫比對 (Jeff Davis)
@@ -785,7 +785,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-LIBPQ"></a>
 
-#### E.6.3.5. [libpq](../../client-interfaces/libpq/README.md) [#](#RELEASE-18-LIBPQ)
+#### E.6.3.5. [libpq](../../client-interfaces/libpq/README.md) [#](#e.6.3.5.-libpq) <a href="#e.6.3.5.-libpq" id="e.6.3.5.-libpq"></a>
 
 * 新增函式 [`PQfullProtocolVersion()`](../../client-interfaces/libpq/libpq-status.md#libpq-pqfullprotocolversion)，
   用於回報包含次要版本號的完整協定版本號 (Jacob
@@ -820,7 +820,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-PSQL"></a>
 
-#### E.6.3.6. [psql](../../reference/reference-client/app-psql.md) [#](#RELEASE-18-PSQL)
+#### E.6.3.6. [psql](../../reference/reference-client/app-psql.md) [#](#e.6.3.6.-psql) <a href="#e.6.3.6.-psql" id="e.6.3.6.-psql"></a>
 
 * 允許 psql 剖析、繫結與關閉具名預備陳述式 (Anthonin Bonnefoy, Michael Paquier)
   [§](https://postgr.es/c/d55322b0d)
@@ -870,7 +870,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-SERVER-APPS"></a>
 
-#### E.6.3.7. 伺服器應用程式 [#](#RELEASE-18-SERVER-APPS)
+#### E.6.3.7. 伺服器應用程式 [#](#e.6.3.7.-si-fu-qi-ying-yong-cheng-shi) <a href="#e.6.3.7.-si-fu-qi-ying-yong-cheng-shi" id="e.6.3.7.-si-fu-qi-ying-yong-cheng-shi"></a>
 
 * 將 [initdb](../../reference/reference-server/app-initdb.md) 改為預設啟用檢查碼
   (Greg Sabino Mullane)
@@ -1001,7 +1001,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
 
 <a id="RELEASE-18-SOURCE-CODE"></a>
 
-#### E.6.3.8. 原始碼 [#](#RELEASE-18-SOURCE-CODE)
+#### E.6.3.8. 原始碼 [#](#e.6.3.8.-yuan-shi-ma) <a href="#e.6.3.8.-yuan-shi-ma" id="e.6.3.8.-yuan-shi-ma"></a>
 
 * 將[注入點](../../server-programming/extend/xfunc-c.md#xfunc-addin-injection-points)的載入與執行分開
   (Michael Paquier, Heikki Linnakangas)
@@ -1100,7 +1100,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
   [§](https://postgr.es/c/edadeb071)
 
 <a id="RELEASE-18-MODULES"></a>
-#### E.6.3.9. 附加模組 [#](#RELEASE-18-MODULES)
+#### E.6.3.9. 附加模組 [#](#e.6.3.9.-fu-jia-mo-zu) <a href="#e.6.3.9.-fu-jia-mo-zu" id="e.6.3.9.-fu-jia-mo-zu"></a>
 
 * 新增擴充功能 [pg_logicalinspect](../contrib/pglogicalinspect.md)，用於檢視邏輯快照 (Bertrand Drouvot)
   [§](https://postgr.es/c/7cdfeee32)
