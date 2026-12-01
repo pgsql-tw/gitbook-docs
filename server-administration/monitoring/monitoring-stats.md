@@ -74,9 +74,9 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
 
 [track_functions](../runtime-config/runtime-config-statistics.md#GUC-TRACK-FUNCTIONS) 參數可啟用對使用者自訂函式使用情形的追蹤。
 
-[track_io_timing](../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING) 參數可啟用對區塊讀取、寫入、延伸及 fsync 時間的監控。
+[track_io_timing](../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing) 參數可啟用對區塊讀取、寫入、延伸及 fsync 時間的監控。
 
-[track_wal_io_timing](../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING) 參數可啟用對 WAL 讀取、寫入及 fsync 時間的監控。
+[track_wal_io_timing](../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing) 參數可啟用對 WAL 讀取、寫入及 fsync 時間的監控。
 
 通常這些參數會設定於 `postgresql.conf` 中，以便套用至所有伺服器程序，但也可以使用 [SET](../../reference/sql-commands/sql-set.md) 命令在個別工作階段中開啟或關閉它們。（為防止一般使用者對管理者隱藏其活動，只有超級使用者才被允許使用 `SET` 變更這些參數。）
 
@@ -749,9 +749,9 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 </p>
 <p>
         花費在等待讀取作業上的時間，以毫秒為單位（若啟用了
-        <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a> 且
+        <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a> 且
         <code class="varname">object</code> 不是 <code class="literal">wal</code>，
-        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a>
+        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing">track_wal_io_timing</a>
         且 <code class="varname">object</code> 為 <code class="literal">wal</code>；
         否則為零）
        </p>
@@ -775,9 +775,9 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 </p>
 <p>
         花費在等待寫入作業上的時間，以毫秒為單位（若啟用了
-        <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a> 且
+        <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a> 且
         <code class="varname">object</code> 不是 <code class="literal">wal</code>，
-        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a>
+        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing">track_wal_io_timing</a>
         且 <code class="varname">object</code> 為 <code class="literal">wal</code>；
         否則為零）
        </p>
@@ -795,7 +795,7 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 </p>
 <p>
         花費在等待回寫（writeback）作業上的時間，以毫秒為單位（若啟用了
-        <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>，否則為零）。這
+        <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>，否則為零）。這
         包含了排入寫出要求佇列所花費的時間，並可能也包含了
         寫出髒資料所花費的時間。
        </p>
@@ -819,9 +819,9 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 </p>
 <p>
         花費在等待延伸作業上的時間，以毫秒為單位。（若啟用了
-        <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a> 且
+        <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a> 且
         <code class="varname">object</code> 不是 <code class="literal">wal</code>，
-        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a>
+        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing">track_wal_io_timing</a>
         且 <code class="varname">object</code> 為 <code class="literal">wal</code>；
         否則為零）
        </p>
@@ -873,9 +873,9 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 </p>
 <p>
         花費在等待 fsync 作業上的時間，以毫秒為單位（若啟用了
-        <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a> 且
+        <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a> 且
         <code class="varname">object</code> 不是 <code class="literal">wal</code>，
-        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a>
+        或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing">track_wal_io_timing</a>
         且 <code class="varname">object</code> 為 <code class="literal">wal</code>；
         否則為零）
        </p>
@@ -930,7 +930,7 @@ writer` 的資料列中，`reads` 將
 ### 注意
 
 追蹤 I/O 等待時間的欄位，只有在啟用
-[track_io_timing](../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING) 時才會為非零值。若自上次
+[track_io_timing](../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing) 時才會為非零值。若自上次
 統計資訊重設以來，`track_io_timing` 並非整段時間都是啟用的，使用者在
 將這些欄位與其對應 I/O 作業一併參考時應特別小心。
 

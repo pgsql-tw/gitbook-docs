@@ -271,7 +271,7 @@ WAL 區段檔案。重新啟動點的執行頻率，
 
 有兩個將 WAL 資料寫入磁碟的內部函式：
 `XLogWrite` 與 `issue_xlog_fsync`。
-啟用 [track_wal_io_timing](../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING) 時，
+啟用 [track_wal_io_timing](../runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing) 時，
 `XLogWrite` 寫入與 `issue_xlog_fsync`
 同步 WAL 資料至磁碟所耗費的總時間，
 會分別以 `write_time` 與 `fsync_time`，

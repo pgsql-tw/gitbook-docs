@@ -88,6 +88,7 @@
 
 - [19.9. 執行時期統計資訊](runtime-config-statistics.md)
   - [19.9.1. 累計查詢與索引統計資訊](runtime-config-statistics.md#runtime-config-cumulative-statistics)
+    - [I/O 計時參數](runtime-config-statistics-io-timing.md)
 
   - [19.9.2. 統計資訊監控](runtime-config-statistics.md#runtime-config-statistics-monitor)
 

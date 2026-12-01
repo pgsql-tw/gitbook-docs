@@ -133,14 +133,14 @@
 </p>
 <p>
        此資料庫中後端讀取資料檔案區塊所花費的時間，
-       以毫秒為單位（若啟用了 <a class="xref" href="../../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>，
+       以毫秒為單位（若啟用了 <a class="xref" href="../../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>，
        否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">blk_write_time</code> <code class="type">double precision</code>
 </p>
 <p>
        此資料庫中後端寫入資料檔案區塊所花費的時間，
-       以毫秒為單位（若啟用了 <a class="xref" href="../../runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>，
+       以毫秒為單位（若啟用了 <a class="xref" href="../../runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>，
        否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">session_time</code> <code class="type">double precision</code>

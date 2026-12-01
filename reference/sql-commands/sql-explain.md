@@ -85,7 +85,7 @@ ROLLBACK;
 
 `BUFFERS`
 :   包含緩衝區使用情況的資訊。具體而言，包括共享區塊的命中、讀取、弄髒與寫入數量，本地區塊的命中、讀取、弄髒與寫入數量，暫存區塊的讀取與寫入數量，以及若已啟用
-    [track_io_timing](../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING)，讀取與寫入資料檔案區塊、本地區塊及暫存檔案區塊所花費的時間（以毫秒為單位）。
+    [track_io_timing](../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing)，讀取與寫入資料檔案區塊、本地區塊及暫存檔案區塊所花費的時間（以毫秒為單位）。
     *命中*（hit）表示因為需要時該區塊已在快取中，所以避免了一次讀取。
     共享區塊包含來自一般資料表與索引的資料；
     本地區塊包含來自暫存資料表與索引的資料；

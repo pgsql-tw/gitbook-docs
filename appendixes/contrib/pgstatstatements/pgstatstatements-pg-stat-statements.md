@@ -161,32 +161,32 @@
 <code class="structfield">shared_blk_read_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式讀取共享區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式讀取共享區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">shared_blk_write_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式寫入共享區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式寫入共享區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">local_blk_read_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式讀取本地區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式讀取本地區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">local_blk_write_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式寫入本地區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式寫入本地區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">temp_blk_read_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式讀取暫存檔區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式讀取暫存檔區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">temp_blk_write_time</code> <code class="type">double precision</code>
 </p>
 <p>
-       該陳述式寫入暫存檔區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-IO-TIMING">track_io_timing</a>；否則為零）
+       該陳述式寫入暫存檔區塊所花費的總時間，以毫秒為單位（若已啟用 <a class="xref" href="../../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-io-timing">track_io_timing</a>；否則為零）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">wal_records</code> <code class="type">bigint</code>
 </p>

@@ -349,7 +349,7 @@ PostgreSQL 18 包含許多新功能與改進，包括：
   [§](https://postgr.es/c/7f7f324eb)
 
   這包括 WAL 接收程序的活動，以及這類寫入的等待事件。
-* 變更伺服器變數 [track_wal_io_timing](../../server-administration/runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING)，
+* 變更伺服器變數 [track_wal_io_timing](../../server-administration/runtime-config/runtime-config-statistics-io-timing.md#guc-track-wal-io-timing)，
   改為控制在 `pg_stat_io` 中追蹤 WAL 時間，而不是在 [`pg_stat_wal`](../../server-administration/monitoring/monitoring-stats/monitoring-pg-stat-wal-view.md#pg-stat-wal-view) 中
   (Bertrand Drouvot)
   [§](https://postgr.es/c/6c349d83b)
