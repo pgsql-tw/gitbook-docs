@@ -4,41 +4,9 @@
 
 **目錄**
 
-- [E.1. 18.6 版](release-18-6.md)
-  - [E.1.1. 遷移至 18.6 版](release-18-6.md#release-18-6-migration)
+- [E.1. Release 19](release-19.md)
 
-  - [E.1.2. 變更內容](release-18-6.md#release-18-6-changes)
-
-- [E.2. 18.4 版](release-18-4.md)
-  - [E.2.1. 遷移至 18.4 版](release-18-4.md#release-18-4-migration)
-
-  - [E.2.2. 變更內容](release-18-4.md#release-18-4-changes)
-
-- [E.3. 18.3 版](release-18-3.md)
-  - [E.3.1. 遷移至 18.3 版](release-18-3.md#release-18-3-migration)
-
-  - [E.3.2. 變更內容](release-18-3.md#release-18-3-changes)
-
-- [E.4. 18.2 版](release-18-2.md)
-  - [E.4.1. 遷移至 18.2 版](release-18-2.md#release-18-2-migration)
-
-  - [E.4.2. 變更內容](release-18-2.md#release-18-2-changes)
-
-- [E.5. 18.1 版](release-18-1.md)
-  - [E.5.1. 遷移至 18.1 版](release-18-1.md#release-18-1-migration)
-
-  - [E.5.2. 變更內容](release-18-1.md#release-18-1-changes)
-
-- [E.6. 18 版](release-18.md)
-  - [E.6.1. 概覽](release-18.md#release-18-highlights)
-
-  - [E.6.2. 遷移至 18 版](release-18.md#release-18-migration)
-
-  - [E.6.3. 變更內容](release-18.md#release-18-changes)
-
-  - [E.6.4. 致謝](release-18.md#release-18-acknowledgements)
-
-- [E.7. 先前的版本](release-prior.md)
+- [E.2. 先前的版本](release-prior.md)
 
 版本說明列出每個 PostgreSQL 版本的重要變更，主要功能與遷移問題列在最前面。版本說明不包含只影響少數使用者的變更，也不包含屬於內部、因此使用者看不到的變更。例如，最佳化器幾乎在每個版本都有改進，但使用者通常只會感受到查詢變快了。
 

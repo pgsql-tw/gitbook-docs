@@ -1,1182 +1,1348 @@
-# PostgreSQL 18 待翻譯頁面清單
+# PostgreSQL 19 待翻譯頁面清單
 
-來源：PostgreSQL 18.6 官方手冊；依目前 `SUMMARY.md` 產生。
+以 PostgreSQL 19.0 官方手冊為基準，2026-12-01 建立。依 GitBook 目錄順序排列。
+「待核對」為沿用的譯文，需對照 19 版逐頁修訂。「待翻譯」為本次新增的 19 版英文原文。
 
-待譯頁面：0 頁。
+待譯頁面：1311 頁。
 
-## 根目錄
 
-- [x] `README.md` — PostgreSQL 18.6 Documentation
-- [x] `bibliography.md` — Bibliography
+## 前言
 
-## appendixes
+- [ ] `preface/README.md` — 前言（待核對）
+- [ ] `preface/intro-whatis.md` — 1. 什麼是 PostgreSQL？ #（待核對）
+- [ ] `preface/history.md` — 2. PostgreSQL 簡史 #（待核對）
+- [ ] `preface/notation.md` — 3. 慣例（待核對）
+- [ ] `preface/resources.md` — 4. 更多資訊 #（待核對）
+- [ ] `preface/bug-reporting.md` — 5. 錯誤回報指引 #（待核對）
 
-- [x] `appendixes/README.md` — 第八部分：附錄
-- [x] `appendixes/acronyms/README.md` — 附錄 L：縮寫
-- [x] `appendixes/appendix-obsolete/README.md` — Appendix O. Obsolete or Renamed Features
-- [x] `appendixes/appendix-obsolete/app-pgreceivexlog.md` — O.5. pg_receivexlog renamed to pg_receivewal #
-- [x] `appendixes/appendix-obsolete/app-pgresetxlog.md` — O.4. pg_resetxlog renamed to pg_resetwal #
-- [x] `appendixes/appendix-obsolete/default-roles.md` — O.2. Default Roles Renamed to Predefined Roles #
-- [x] `appendixes/appendix-obsolete/pgxlogdump.md` — O.3. pg_xlogdump renamed to pg_waldump #
-- [x] `appendixes/appendix-obsolete/recovery-config.md` — O.1. recovery.conf file merged into postgresql.conf #
-- [x] `appendixes/color/README.md` — Appendix N. Color Support
-- [x] `appendixes/color/color-when.md` — N.1. When Color is Used #
-- [x] `appendixes/color/color-which.md` — N.2. Configuring the Colors #
-- [x] `appendixes/contrib-prog/README.md` — 附錄 G. 額外提供的程式
-- [x] `appendixes/contrib-prog/contrib-prog-client.md` — G.1. 用戶端應用程式
-- [x] `appendixes/contrib-prog/contrib-prog-server.md` — G.2. 伺服器應用程式
-- [x] `appendixes/contrib-prog/oid2name.md` — oid2name
-- [x] `appendixes/contrib-prog/vacuumlo.md` — vacuumlo
-- [x] `appendixes/contrib/README.md` — 附錄 F：額外提供的模組與擴充功能
-- [x] `appendixes/contrib/amcheck.md` — F.1. amcheck — 驗證資料表與索引一致性的工具
-- [x] `appendixes/contrib/auth-delay.md` — F.2. auth_delay — pause on authentication failure #
-- [x] `appendixes/contrib/auto-explain.md` — F.3. auto_explain — 記錄慢速查詢的執行計畫
-- [x] `appendixes/contrib/basebackup-to-shell.md` — F.4. basebackup_to_shell — example "shell" pg_basebackup module #
-- [x] `appendixes/contrib/basic-archive.md` — F.5. basic_archive — an example WAL archive module #
-- [x] `appendixes/contrib/bloom.md` — F.6. bloom — Bloom 篩選器索引存取方法
-- [x] `appendixes/contrib/btree-gin.md` — F.7. btree_gin — 具有 B-tree 行為的 GIN 運算子類別
-- [x] `appendixes/contrib/btree-gist.md` — F.8. btree_gist — 具有 B-tree 行為的 GiST 運算子類別
-- [x] `appendixes/contrib/citext.md` — F.9. citext — 不區分大小寫的字元字串型別
-- [x] `appendixes/contrib/contrib-dblink-build-sql-delete.md` — dblink_build_sql_delete
-- [x] `appendixes/contrib/contrib-dblink-build-sql-insert.md` — dblink_build_sql_insert
-- [x] `appendixes/contrib/contrib-dblink-build-sql-update.md` — dblink_build_sql_update
-- [x] `appendixes/contrib/contrib-dblink-cancel-query.md` — dblink_cancel_query
-- [x] `appendixes/contrib/contrib-dblink-close.md` — dblink_close
-- [x] `appendixes/contrib/contrib-dblink-connect-u.md` — dblink_connect_u
-- [x] `appendixes/contrib/contrib-dblink-connect.md` — dblink_connect
-- [x] `appendixes/contrib/contrib-dblink-disconnect.md` — dblink_disconnect
-- [x] `appendixes/contrib/contrib-dblink-error-message.md` — dblink_error_message — 取得具名連線上的最新錯誤訊息
-- [x] `appendixes/contrib/contrib-dblink-exec.md` — dblink_exec
-- [x] `appendixes/contrib/contrib-dblink-fetch.md` — dblink_fetch
-- [x] `appendixes/contrib/contrib-dblink-function.md` — dblink
-- [x] `appendixes/contrib/contrib-dblink-get-connections.md` — dblink_get_connections
-- [x] `appendixes/contrib/contrib-dblink-get-notify.md` — dblink_get_notify
-- [x] `appendixes/contrib/contrib-dblink-get-pkey.md` — dblink_get_pkey
-- [x] `appendixes/contrib/contrib-dblink-get-result.md` — dblink_get_result
-- [x] `appendixes/contrib/contrib-dblink-is-busy.md` — dblink_is_busy
-- [x] `appendixes/contrib/contrib-dblink-open.md` — dblink_open
-- [x] `appendixes/contrib/contrib-dblink-send-query.md` — dblink_send_query — 將非同步查詢傳送至遠端資料庫
-- [x] `appendixes/contrib/contrib-spi.md` — F.41. spi — Server Programming Interface 功能與範例 #
-- [x] `appendixes/contrib/cube.md` — F.10. cube — 多維 cube 資料型別 #
-- [x] `appendixes/contrib/dblink.md` — F.11. dblink — 連線至其他 PostgreSQL 資料庫 #
-- [x] `appendixes/contrib/dict-int.md` — F.12. dict_int — example full-text search dictionary for integers #
-- [x] `appendixes/contrib/dict-xsyn.md` — F.13. dict_xsyn — example synonym full-text search dictionary #
-- [x] `appendixes/contrib/earthdistance.md` — F.14. earthdistance — 計算大圓距離 #
-- [x] `appendixes/contrib/file-fdw.md` — F.15. file_fdw — 存取伺服器檔案系統中的資料檔案 #
-- [x] `appendixes/contrib/fuzzystrmatch.md` — F.16. fuzzystrmatch — 判定字串相似性與距離 #
-- [x] `appendixes/contrib/hstore.md` — F.17. hstore — hstore 鍵／值資料型別 #
-- [x] `appendixes/contrib/intagg.md` — F.18. intagg — 整數聚合器與列舉器 #
-- [x] `appendixes/contrib/intarray.md` — F.19. intarray — 操作整數陣列 #
-- [x] `appendixes/contrib/isn.md` — F.20. isn — 國際標準號碼的資料型別（ISBN、EAN、UPC 等） #
-- [x] `appendixes/contrib/lo.md` — F.21. lo — 管理大型物件 #
-- [x] `appendixes/contrib/ltree.md` — F.22. ltree — 階層式樹狀資料型別
-- [x] `appendixes/contrib/pageinspect.md` — F.23. pageinspect — 資料庫頁面的低階檢查 #
-- [x] `appendixes/contrib/passwordcheck.md` — F.24. passwordcheck — 驗證密碼強度 #
-- [x] `appendixes/contrib/pgbuffercache.md` — F.25. pg_buffercache — 檢查 PostgreSQL 緩衝區快取狀態 #
-- [x] `appendixes/contrib/pgcrypto.md` — F.26. pgcrypto — 密碼學函式 #
-- [x] `appendixes/contrib/pgfreespacemap.md` — F.27. pg_freespacemap — 檢視可用空間對應表 #
-- [x] `appendixes/contrib/pglogicalinspect.md` — F.28. pg_logicalinspect — 邏輯解碼元件檢查 #
-- [x] `appendixes/contrib/pgoverexplain.md` — F.29. pg_overexplain — 允許 EXPLAIN 傾印更多細節 #
-- [x] `appendixes/contrib/pgprewarm.md` — F.30. pg_prewarm — 將關聯資料預先載入緩衝區快取 #
-- [x] `appendixes/contrib/pgrowlocks.md` — F.31. pgrowlocks — 顯示資料表的資料列鎖定資訊 #
-- [x] `appendixes/contrib/pgstatstatements.md` — F.32. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊 #
-- [x] `appendixes/contrib/pgstattuple.md` — F.33. pgstattuple — 取得元組層級的統計資訊 #
-- [x] `appendixes/contrib/pgsurgery.md` — F.34. pg_surgery — perform low-level surgery on relation data #
-- [x] `appendixes/contrib/pgtrgm.md` — F.35. pg_trgm — 支援以三元組比對文字相似度 #
-- [x] `appendixes/contrib/pgvisibility.md` — F.36. pg_visibility — 可見性對應表資訊與工具 #
-- [x] `appendixes/contrib/pgwalinspect.md` — F.37. pg_walinspect — 低階 WAL 檢視 #
-- [x] `appendixes/contrib/postgres-fdw.md` — F.38. postgres_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #
-- [x] `appendixes/contrib/seg.md` — F.39. seg — 線段或浮點數區間的資料型別 #
-- [x] `appendixes/contrib/sepgsql.md` — F.40. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 #
-- [x] `appendixes/contrib/sslinfo.md` — F.42. sslinfo — 取得用戶端 SSL 資訊 #
-- [x] `appendixes/contrib/tablefunc.md` — F.43. tablefunc — 傳回資料表的函式（`crosstab` 等） #
-- [x] `appendixes/contrib/tcn.md` — F.44. tcn — 通知監聽者資料表內容變更的觸發程序函式 #
-- [x] `appendixes/contrib/test-decoding.md` — F.45. test_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #
-- [x] `appendixes/contrib/tsm-system-rows.md` — F.46. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法 #
-- [x] `appendixes/contrib/tsm-system-time.md` — F.47. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 #
-- [x] `appendixes/contrib/unaccent.md` — F.48. unaccent — 移除變音符號的文字搜尋字典 #
-- [x] `appendixes/contrib/uuid-ossp.md` — F.49. uuid-ossp — UUID 產生器 #
-- [x] `appendixes/contrib/xml2.md` — F.50. xml2 — XPath 查詢與 XSLT 功能 #
-- [x] `appendixes/datetime-appendix/README.md` — 附錄 B. 日期／時間支援
-- [x] `appendixes/datetime-appendix/datetime-config-files.md` — B.4. 日期／時間設定檔 #
-- [x] `appendixes/datetime-appendix/datetime-input-rules.md` — B.1. 日期／時間輸入解讀 #
-- [x] `appendixes/datetime-appendix/datetime-invalid-input.md` — B.2. 處理無效或模稜兩可的時間戳記 #
-- [x] `appendixes/datetime-appendix/datetime-julian-dates.md` — B.7. 儒略日期 #
-- [x] `appendixes/datetime-appendix/datetime-keywords.md` — B.3. 日期／時間關鍵字 #
-- [x] `appendixes/datetime-appendix/datetime-posix-timezone-specs.md` — B.5. POSIX 時區規格 #
-- [x] `appendixes/datetime-appendix/datetime-units-history.md` — B.6. 單位的歷史 #
-- [x] `appendixes/docguide/README.md` — 附錄 J. 文件
-- [x] `appendixes/docguide/docguide-authoring.md` — J.5. 文件撰寫
-- [x] `appendixes/docguide/docguide-build-meson.md` — J.4. 使用 Meson 建置文件
-- [x] `appendixes/docguide/docguide-build.md` — J.3. 使用 Make 建置文件 #
-- [x] `appendixes/docguide/docguide-docbook.md` — J.1. DocBook
-- [x] `appendixes/docguide/docguide-style.md` — J.6. 風格指南 #
-- [x] `appendixes/docguide/docguide-toolsets.md` — J.2. 工具組 #
-- [x] `appendixes/errcodes-appendix/README.md` — 附錄 A. PostgreSQL 錯誤碼
-- [x] `appendixes/external-projects/README.md` — 附錄 H. 外部專案
-- [x] `appendixes/external-projects/external-admin-tools.md` — H.2. 管理工具
-- [x] `appendixes/external-projects/external-extensions.md` — H.4. 擴充套件
-- [x] `appendixes/external-projects/external-interfaces.md` — H.1. 用戶端介面
-- [x] `appendixes/external-projects/external-pl.md` — H.3. 程序語言
-- [x] `appendixes/features/README.md` — 附錄 D. SQL 符合性
-- [x] `appendixes/features/features-sql-standard.md` — D.1. 支援的特性 #
-- [x] `appendixes/features/unsupported-features-sql-standard.md` — D.2. 不支援的特性 #
-- [x] `appendixes/features/xml-limits-conformance.md` — D.3. XML 限制與 SQL/XML 符合性 #
-- [x] `appendixes/glossary/README.md` — 附錄 M. 詞彙表
-- [x] `appendixes/limits/README.md` — 附錄 K. PostgreSQL 限制
-- [x] `appendixes/release/README.md` — 附錄 E. 版本說明
-- [x] `appendixes/release/release-18-1.md` — E.5. 18.1 版 #
-- [x] `appendixes/release/release-18-2.md` — E.4. 18.2 版 #
-- [x] `appendixes/release/release-18-3.md` — E.3. 18.3 版 #
-- [x] `appendixes/release/release-18-4.md` — E.2. 18.4 版 #
-- [x] `appendixes/release/release-18-6.md` — E.1. 18.6 版 #
-- [x] `appendixes/release/release-18.md` — E.6. 18 版 #
-- [x] `appendixes/release/release-prior.md` — E.7. 舊版本
-- [x] `appendixes/sourcerepo/README.md` — 附錄 I. 原始碼儲存庫
-- [x] `appendixes/sourcerepo/git.md` — I.1. 透過 Git 取得原始碼
-- [x] `appendixes/sql-keywords-appendix/README.md` — 附錄 C. SQL 關鍵字
+## 第一部分：教學
 
-## client-interfaces
+- [ ] `tutorial/README.md` — 第一部分：教學（待核對）
+- [ ] `tutorial/tutorial-start/README.md` — 第 1 章 入門（待核對）
+- [ ] `tutorial/tutorial-start/tutorial-install.md` — 1.1. 安裝 #（待核對）
+- [ ] `tutorial/tutorial-start/tutorial-arch.md` — 1.2. 架構基礎 #（待核對）
+- [ ] `tutorial/tutorial-start/tutorial-createdb.md` — 1.3. 建立資料庫 #（待核對）
+- [ ] `tutorial/tutorial-start/tutorial-accessdb.md` — 1.4. 存取資料庫 #（待核對）
+- [ ] `tutorial/tutorial-sql/README.md` — 第 2 章 SQL 語言（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-sql-intro.md` — 2.1. 簡介 #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-concepts.md` — 2.2. 概念（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-table.md` — 2.3. 建立新資料表 #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-populate.md` — 2.4. 將資料列加入資料表 #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-select.md` — 2.5. 查詢資料表 #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-join.md` — 2.6. 資料表之間的聯結（JOIN） #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-agg.md` — 2.7. 彙總函式 #（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-update.md` — 2.8. 更新（待核對）
+- [ ] `tutorial/tutorial-sql/tutorial-delete.md` — 2.9. 刪除（待核對）
+- [ ] `tutorial/tutorial-advanced/README.md` — 第 3 章 進階功能（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-advanced-intro.md` — 3.1. 簡介（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-views.md` — 3.2. 檢視表（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-fk.md` — 3.3. 外部索引鍵 #（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-transactions.md` — 3.4. 交易 #（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-window.md` — 3.5. Window 函式 #（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-inheritance.md` — 3.6. 繼承 #（待核對）
+- [ ] `tutorial/tutorial-advanced/tutorial-conclusion.md` — 3.7. 結語（待核對）
 
-- [x] `client-interfaces/README.md` — 第四部分：用戶端介面
-- [x] `client-interfaces/ecpg/README.md` — 第 34 章 ECPG — C 語言中的嵌入式 SQL
-- [x] `client-interfaces/ecpg/ecpg-commands.md` — 34.3. 執行 SQL 命令 #
-- [x] `client-interfaces/ecpg/ecpg-concept.md` — 34.1. 概念 #
-- [x] `client-interfaces/ecpg/ecpg-connect.md` — 34.2. 管理資料庫連線 #
-- [x] `client-interfaces/ecpg/ecpg-cpp.md` — 34.13. C++ 應用程式 #
-- [x] `client-interfaces/ecpg/ecpg-descriptors.md` — 34.7. 使用描述區 #
-- [x] `client-interfaces/ecpg/ecpg-develop.md` — 34.17. 內部運作 #
-- [x] `client-interfaces/ecpg/ecpg-dynamic.md` — 34.5. 動態 SQL #
-- [x] `client-interfaces/ecpg/ecpg-errors.md` — 34.8. 錯誤處理 #
-- [x] `client-interfaces/ecpg/ecpg-informix-compat.md` — 34.15. Informix 相容模式 #
-- [x] `client-interfaces/ecpg/ecpg-library.md` — 34.11. 函式庫函式 #
-- [x] `client-interfaces/ecpg/ecpg-lo.md` — 34.12. 大型物件 #
-- [x] `client-interfaces/ecpg/ecpg-oracle-compat.md` — 34.16. Oracle 相容模式
-- [x] `client-interfaces/ecpg/ecpg-pgtypes.md` — 34.6. pgtypes 函式庫 #
-- [x] `client-interfaces/ecpg/ecpg-preproc.md` — 34.9. 前置處理器指令 #
-- [x] `client-interfaces/ecpg/ecpg-process.md` — 34.10. 處理嵌入式 SQL 程式 #
-- [x] `client-interfaces/ecpg/ecpg-sql-allocate-descriptor.md` — ALLOCATE DESCRIPTOR — 配置 SQL 描述區
-- [x] `client-interfaces/ecpg/ecpg-sql-commands.md` — 34.14. 嵌入式 SQL 命令 #
-- [x] `client-interfaces/ecpg/ecpg-sql-connect.md` — CONNECT
-- [x] `client-interfaces/ecpg/ecpg-sql-deallocate-descriptor.md` — DEALLOCATE DESCRIPTOR — 釋放 SQL 描述區
-- [x] `client-interfaces/ecpg/ecpg-sql-declare-statement.md` — DECLARE STATEMENT
-- [x] `client-interfaces/ecpg/ecpg-sql-declare.md` — DECLARE
-- [x] `client-interfaces/ecpg/ecpg-sql-describe.md` — DESCRIBE
-- [x] `client-interfaces/ecpg/ecpg-sql-disconnect.md` — DISCONNECT
-- [x] `client-interfaces/ecpg/ecpg-sql-execute-immediate.md` — EXECUTE IMMEDIATE
-- [x] `client-interfaces/ecpg/ecpg-sql-get-descriptor.md` — GET DESCRIPTOR
-- [x] `client-interfaces/ecpg/ecpg-sql-open.md` — OPEN
-- [x] `client-interfaces/ecpg/ecpg-sql-prepare.md` — PREPARE
-- [x] `client-interfaces/ecpg/ecpg-sql-set-autocommit.md` — SET AUTOCOMMIT
-- [x] `client-interfaces/ecpg/ecpg-sql-set-connection.md` — SET CONNECTION — 選取資料庫連線
-- [x] `client-interfaces/ecpg/ecpg-sql-set-descriptor.md` — SET DESCRIPTOR
-- [x] `client-interfaces/ecpg/ecpg-sql-type.md` — TYPE
-- [x] `client-interfaces/ecpg/ecpg-sql-var.md` — VAR — 定義變數
-- [x] `client-interfaces/ecpg/ecpg-sql-whenever.md` — WHENEVER
-- [x] `client-interfaces/ecpg/ecpg-variables.md` — 34.4. 使用主機變數 #
-- [x] `client-interfaces/information-schema/README.md` — 第 35 章 資訊綱要
-- [x] `client-interfaces/information-schema/infoschema-administrable-role-authorizations.md` — 35.4. `administrable_role_authorizations`
-- [x] `client-interfaces/information-schema/infoschema-applicable-roles.md` — 35.5. `applicable_roles` #
-- [x] `client-interfaces/information-schema/infoschema-attributes.md` — 35.6. `attributes` #
-- [x] `client-interfaces/information-schema/infoschema-character-sets.md` — 35.7. `character_sets` #
-- [x] `client-interfaces/information-schema/infoschema-check-constraint-routine-usage.md` — 35.8. `check_constraint_routine_usage` #
-- [x] `client-interfaces/information-schema/infoschema-check-constraints.md` — 35.9. `check_constraints` #
-- [x] `client-interfaces/information-schema/infoschema-collation-character-set-applicab.md` — 35.11. `collation_character_set_​applicability` #
-- [x] `client-interfaces/information-schema/infoschema-collations.md` — 35.10. `collations` #
-- [x] `client-interfaces/information-schema/infoschema-column-column-usage.md` — 35.12. `column_column_usage` #
-- [x] `client-interfaces/information-schema/infoschema-column-domain-usage.md` — 35.13. `column_domain_usage` #
-- [x] `client-interfaces/information-schema/infoschema-column-options.md` — 35.14. `column_options` #
-- [x] `client-interfaces/information-schema/infoschema-column-privileges.md` — 35.15. `column_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-column-udt-usage.md` — 35.16. `column_udt_usage` #
-- [x] `client-interfaces/information-schema/infoschema-columns.md` — 35.17. `columns` #
-- [x] `client-interfaces/information-schema/infoschema-constraint-column-usage.md` — 35.18. `constraint_column_usage` #
-- [x] `client-interfaces/information-schema/infoschema-constraint-table-usage.md` — 35.19. `constraint_table_usage` #
-- [x] `client-interfaces/information-schema/infoschema-data-type-privileges.md` — 35.20. `data_type_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-datatypes.md` — 35.2. 資料型別
-- [x] `client-interfaces/information-schema/infoschema-domain-constraints.md` — 35.21. `domain_constraints` #
-- [x] `client-interfaces/information-schema/infoschema-domain-udt-usage.md` — 35.22. `domain_udt_usage` #
-- [x] `client-interfaces/information-schema/infoschema-domains.md` — 35.23. `domains` #
-- [x] `client-interfaces/information-schema/infoschema-element-types.md` — 35.24. `element_types` #
-- [x] `client-interfaces/information-schema/infoschema-enabled-roles.md` — 35.25. `enabled_roles`
-- [x] `client-interfaces/information-schema/infoschema-foreign-data-wrapper-options.md` — 35.26. `foreign_data_wrapper_options` #
-- [x] `client-interfaces/information-schema/infoschema-foreign-data-wrappers.md` — 35.27. `foreign_data_wrappers` #
-- [x] `client-interfaces/information-schema/infoschema-foreign-server-options.md` — 35.28. `foreign_server_options` #
-- [x] `client-interfaces/information-schema/infoschema-foreign-servers.md` — 35.29. `foreign_servers` #
-- [x] `client-interfaces/information-schema/infoschema-foreign-table-options.md` — 35.30. `foreign_table_options` #
-- [x] `client-interfaces/information-schema/infoschema-foreign-tables.md` — 35.31. `foreign_tables` #
-- [x] `client-interfaces/information-schema/infoschema-information-schema-catalog-name.md` — 35.3. `information_schema_catalog_name`
-- [x] `client-interfaces/information-schema/infoschema-key-column-usage.md` — 35.32. `key_column_usage` #
-- [x] `client-interfaces/information-schema/infoschema-parameters.md` — 35.33. `parameters` #
-- [x] `client-interfaces/information-schema/infoschema-referential-constraints.md` — 35.34. `referential_constraints` #
-- [x] `client-interfaces/information-schema/infoschema-role-column-grants.md` — 35.35. `role_column_grants` #
-- [x] `client-interfaces/information-schema/infoschema-role-routine-grants.md` — 35.36. `role_routine_grants` #
-- [x] `client-interfaces/information-schema/infoschema-role-table-grants.md` — 35.37. `role_table_grants` #
-- [x] `client-interfaces/information-schema/infoschema-role-udt-grants.md` — 35.38. `role_udt_grants` #
-- [x] `client-interfaces/information-schema/infoschema-role-usage-grants.md` — 35.39. `role_usage_grants` #
-- [x] `client-interfaces/information-schema/infoschema-routine-column-usage.md` — 35.40. `routine_column_usage` #
-- [x] `client-interfaces/information-schema/infoschema-routine-privileges.md` — 35.41. `routine_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-routine-routine-usage.md` — 35.42. `routine_routine_usage` #
-- [x] `client-interfaces/information-schema/infoschema-routine-sequence-usage.md` — 35.43. `routine_sequence_usage` #
-- [x] `client-interfaces/information-schema/infoschema-routine-table-usage.md` — 35.44. `routine_table_usage` #
-- [x] `client-interfaces/information-schema/infoschema-routines.md` — 35.45. `routines` #
-- [x] `client-interfaces/information-schema/infoschema-schema.md` — 35.1. 資訊結構描述
-- [x] `client-interfaces/information-schema/infoschema-schemata.md` — 35.46. `schemata` #
-- [x] `client-interfaces/information-schema/infoschema-sequences.md` — 35.47. `sequences` #
-- [x] `client-interfaces/information-schema/infoschema-sql-features.md` — 35.48. `sql_features` #
-- [x] `client-interfaces/information-schema/infoschema-sql-implementation-info.md` — 35.49. `sql_implementation_info` #
-- [x] `client-interfaces/information-schema/infoschema-sql-parts.md` — 35.50. `sql_parts` #
-- [x] `client-interfaces/information-schema/infoschema-sql-sizing.md` — 35.51. `sql_sizing` #
-- [x] `client-interfaces/information-schema/infoschema-table-constraints.md` — 35.52. `table_constraints` #
-- [x] `client-interfaces/information-schema/infoschema-table-privileges.md` — 35.53. `table_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-tables.md` — 35.54. `tables` #
-- [x] `client-interfaces/information-schema/infoschema-transforms.md` — 35.55. `transforms` #
-- [x] `client-interfaces/information-schema/infoschema-triggered-update-columns.md` — 35.56. `triggered_update_columns` #
-- [x] `client-interfaces/information-schema/infoschema-triggers.md` — 35.57. `triggers` #
-- [x] `client-interfaces/information-schema/infoschema-udt-privileges.md` — 35.58. `udt_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-usage-privileges.md` — 35.59. `usage_privileges` #
-- [x] `client-interfaces/information-schema/infoschema-user-defined-types.md` — 35.60. `user_defined_types` #
-- [x] `client-interfaces/information-schema/infoschema-user-mapping-options.md` — 35.61. `user_mapping_options` #
-- [x] `client-interfaces/information-schema/infoschema-user-mappings.md` — 35.62. `user_mappings` #
-- [x] `client-interfaces/information-schema/infoschema-view-column-usage.md` — 35.63. `view_column_usage` #
-- [x] `client-interfaces/information-schema/infoschema-view-routine-usage.md` — 35.64. `view_routine_usage` #
-- [x] `client-interfaces/information-schema/infoschema-view-table-usage.md` — 35.65. `view_table_usage` #
-- [x] `client-interfaces/information-schema/infoschema-views.md` — 35.66. `views` #
-- [x] `client-interfaces/largeobjects/README.md` — 第 33 章 大型物件
-- [x] `client-interfaces/largeobjects/lo-examplesect.md` — 33.5. 範例程式 #
-- [x] `client-interfaces/largeobjects/lo-funcs.md` — 33.4. 伺服器端函式 #
-- [x] `client-interfaces/largeobjects/lo-implementation.md` — 33.2. 實作特性 #
-- [x] `client-interfaces/largeobjects/lo-interfaces.md` — 33.3. 用戶端介面 #
-- [x] `client-interfaces/largeobjects/lo-intro.md` — 33.1. 簡介
-- [x] `client-interfaces/libpq/README.md` — 第 32 章 libpq — C 函式庫
-- [x] `client-interfaces/libpq/libpq-async.md` — 32.4. 非同步命令處理 #
-- [x] `client-interfaces/libpq/libpq-build.md` — 32.22. 建置 libpq 程式 #
-- [x] `client-interfaces/libpq/libpq-cancel.md` — 32.7. 取消進行中的查詢 #
-- [x] `client-interfaces/libpq/libpq-connect.md` — 32.1. 資料庫連線控制函式 #
-- [x] `client-interfaces/libpq/libpq-control.md` — 32.11. 控制函式 #
-- [x] `client-interfaces/libpq/libpq-copy.md` — 32.10. 與 `COPY` 命令相關的函式 #
-- [x] `client-interfaces/libpq/libpq-envars.md` — 32.15. 環境變數 #
-- [x] `client-interfaces/libpq/libpq-events.md` — 32.14. 事件系統 #
-- [x] `client-interfaces/libpq/libpq-example.md` — 32.23. 範例程式 #
-- [x] `client-interfaces/libpq/libpq-exec.md` — 32.3. 命令執行函式 #
-- [x] `client-interfaces/libpq/libpq-fastpath.md` — 32.8. 快速路徑介面 #
-- [x] `client-interfaces/libpq/libpq-ldap.md` — 32.18. 以 LDAP 查詢連線參數 #
-- [x] `client-interfaces/libpq/libpq-misc.md` — 32.12. 其他函式 #
-- [x] `client-interfaces/libpq/libpq-notice-processing.md` — 32.13. 通知訊息處理 #
-- [x] `client-interfaces/libpq/libpq-notify.md` — 32.9. 非同步通知 #
-- [x] `client-interfaces/libpq/libpq-oauth.md` — 32.20. OAuth 支援 #
-- [x] `client-interfaces/libpq/libpq-pgpass.md` — 32.16. 密碼檔 #
-- [x] `client-interfaces/libpq/libpq-pgservice.md` — 32.17. 連線服務檔 #
-- [x] `client-interfaces/libpq/libpq-pipeline-mode.md` — 32.5. 管線模式 #
-- [x] `client-interfaces/libpq/libpq-single-row-mode.md` — 32.6. 分塊取得查詢結果 #
-- [x] `client-interfaces/libpq/libpq-ssl.md` — 32.19. SSL 支援 #
-- [x] `client-interfaces/libpq/libpq-status.md` — 32.2. 連線狀態函式 #
-- [x] `client-interfaces/libpq/libpq-threading.md` — 32.21. 多執行緒程式中的行為 #
+## 第二部分：SQL 語言
 
-## internals
+- [ ] `the-sql-language/README.md` — 第二部分：SQL 語言（待核對）
+- [ ] `the-sql-language/sql-syntax/README.md` — 第 4 章 SQL 語法（待核對）
+- [ ] `the-sql-language/sql-syntax/sql-syntax-lexical.md` — 4.1. 詞彙結構 #（待核對）
+- [ ] `the-sql-language/sql-syntax/sql-syntax-lexical/sql-syntax-constants.md` — 4.1.2. 常數（待核對）
+- [ ] `the-sql-language/sql-syntax/sql-syntax-lexical/sql-precedence.md` — 4.1.6. 運算子優先順序（待核對）
+- [ ] `the-sql-language/sql-syntax/sql-expressions.md` — 4.2. 值運算式 #（待核對）
+- [ ] `the-sql-language/sql-syntax/sql-syntax-calling-funcs.md` — 4.3. 呼叫函式 #（待核對）
+- [ ] `the-sql-language/ddl/README.md` — 第 5 章 資料定義（待核對）
+- [ ] `the-sql-language/ddl/ddl-basics.md` — 5.1. 資料表基礎 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-default.md` — 5.2. 預設值 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-identity-columns.md` — 5.3. 識別欄位 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-generated-columns.md` — 5.4. 產生欄位 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-constraints.md` — 5.5. 限制條件 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-system-columns.md` — 5.6. 系統欄位 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-temporal-tables.md` — 5.7. Temporal Tables（待翻譯）
+- [ ] `the-sql-language/ddl/ddl-alter.md` — 5.8. 修改資料表 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-priv.md` — 5.9. 權限 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-rowsecurity.md` — 5.10. 資料列安全政策 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-schemas.md` — 5.11. 綱要 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-inherit.md` — 5.12. 繼承 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-partitioning.md` — 5.13. 資料表分割 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-foreign-data.md` — 5.14. 外部資料 #（待核對）
+- [ ] `the-sql-language/ddl/ddl-others.md` — 5.15. 其他資料庫物件（待核對）
+- [ ] `the-sql-language/ddl/ddl-depend.md` — 5.16. 相依性追蹤 #（待核對）
+- [ ] `the-sql-language/dml/README.md` — 第 6 章：資料操作（待核對）
+- [ ] `the-sql-language/dml/dml-insert.md` — 6.1. 插入資料 #（待核對）
+- [ ] `the-sql-language/dml/dml-update.md` — 6.2. 更新資料 #（待核對）
+- [ ] `the-sql-language/dml/dml-delete.md` — 6.3. 刪除資料（待核對）
+- [ ] `the-sql-language/dml/dml-returning.md` — 6.4. 從修改的資料列回傳資料 #（待核對）
+- [ ] `the-sql-language/queries/README.md` — 第 7 章 查詢（待核對）
+- [ ] `the-sql-language/queries/queries-overview.md` — 7.1. 概觀 #（待核對）
+- [ ] `the-sql-language/queries/queries-table-expressions.md` — 7.2. 資料表運算式 #（待核對）
+- [ ] `the-sql-language/queries/queries-select-lists.md` — 7.3. 選取清單 #（待核對）
+- [ ] `the-sql-language/queries/queries-union.md` — 7.4. 組合查詢（UNION、INTERSECT、EXCEPT） #（待核對）
+- [ ] `the-sql-language/queries/queries-order.md` — 7.5. 排序資料列（ORDER BY） #（待核對）
+- [ ] `the-sql-language/queries/queries-limit.md` — 7.6. LIMIT 與 OFFSET #（待核對）
+- [ ] `the-sql-language/queries/queries-values.md` — 7.7. VALUES 清單 #（待核對）
+- [ ] `the-sql-language/queries/queries-with.md` — 7.8. WITH 查詢（通用資料表運算式） #（待核對）
+- [ ] `the-sql-language/datatype/README.md` — 第 8 章 資料型別（待核對）
+- [ ] `the-sql-language/datatype/datatype-numeric.md` — 8.1. 數值型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-money.md` — 8.2. 貨幣型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-character.md` — 8.3. 字元型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-binary.md` — 8.4. 二進位資料型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-binary/datatype-binary-bytea-escape-format.md` — 8.4.2. bytea 跳脫格式（待核對）
+- [ ] `the-sql-language/datatype/datatype-datetime.md` — 8.5. 日期／時間型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-datetime/datatype-datetime-input.md` — 8.5.1. 日期／時間輸入（待核對）
+- [ ] `the-sql-language/datatype/datatype-datetime/datatype-datetime-output.md` — 8.5.2. 日期／時間輸出（待核對）
+- [ ] `the-sql-language/datatype/datatype-datetime/datatype-interval-input.md` — 8.5.4. 時間區間輸入（待核對）
+- [ ] `the-sql-language/datatype/datatype-datetime/datatype-interval-output.md` — 8.5.5. 時間區間輸出（待核對）
+- [ ] `the-sql-language/datatype/datatype-boolean.md` — 8.6. 布林型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-enum.md` — 8.7. 列舉型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-geometric.md` — 8.8. 幾何型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-net-types.md` — 8.9. 網路位址型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-net-types/datatype-cidr.md` — 8.9.2. cidr（待核對）
+- [ ] `the-sql-language/datatype/datatype-bit.md` — 8.10. 位元字串型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-textsearch.md` — 8.11. 全文檢索型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-uuid.md` — 8.12. UUID 型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-xml.md` — 8.13. XML 型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-json.md` — 8.14. JSON 型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-json/datatype-jsonpath.md` — 8.14.7. jsonpath 型別（待核對）
+- [ ] `the-sql-language/datatype/arrays.md` — 8.15. 陣列 #（待核對）
+- [ ] `the-sql-language/datatype/rowtypes.md` — 8.16. 複合型別 #（待核對）
+- [ ] `the-sql-language/datatype/rangetypes.md` — 8.17. 範圍型別 #（待核對）
+- [ ] `the-sql-language/datatype/domains.md` — 8.18. 網域型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-oid.md` — 8.19. 物件識別碼型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-pg-lsn.md` — 8.20. pg\_lsn 型別 #（待核對）
+- [ ] `the-sql-language/datatype/datatype-pseudo.md` — 8.21. 虛擬型別 #（待核對）
+- [ ] `the-sql-language/functions/README.md` — 第 9 章 函式與運算子（待核對）
+- [ ] `the-sql-language/functions/functions-logical.md` — 9.1. 邏輯運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-comparison.md` — 9.2. 比較函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-math.md` — 9.3. 數學函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-string.md` — 9.4. 字串函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-binarystring.md` — 9.5. 二進位字串函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-bitstring.md` — 9.6. 位元字串函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-matching.md` — 9.7. 模式比對 #（待核對）
+- [ ] `the-sql-language/functions/functions-matching/functions-posix-regexp.md` — 9.7.3. POSIX 正規表示式（待核對）
+- [ ] `the-sql-language/functions/functions-formatting.md` — 9.8. 資料型別格式化函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-datetime.md` — 9.9. 日期／時間函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-datetime/functions-datetime-zoneconvert.md` — 9.9.4. AT TIME ZONE 與 AT LOCAL（待核對）
+- [ ] `the-sql-language/functions/functions-enum.md` — 9.10. 列舉支援函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-geometry.md` — 9.11. 幾何函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-net.md` — 9.12. 網路位址函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-textsearch.md` — 9.13. 文字搜尋函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-tid.md` — 9.14. TID Functions（待翻譯）
+- [ ] `the-sql-language/functions/functions-uuid.md` — 9.15. UUID 函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-xml.md` — 9.16. XML 函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-json.md` — 9.17. JSON 函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-json/functions-json-processing.md` — 9.17.1. 處理與建立 JSON 資料（待核對）
+- [ ] `the-sql-language/functions/functions-json/functions-sqljson-path.md` — 9.17.2. SQL/JSON 路徑語言（待核對）
+- [ ] `the-sql-language/functions/functions-json/sqljson-query-functions.md` — 9.17.3. SQL/JSON 查詢函式（待核對）
+- [ ] `the-sql-language/functions/functions-sequence.md` — 9.18. 序列操作函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-conditional.md` — 9.19. 條件運算式 #（待核對）
+- [ ] `the-sql-language/functions/functions-array.md` — 9.20. 陣列函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-range.md` — 9.21. 範圍／多重範圍函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-aggregate.md` — 9.22. 彙總函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-window.md` — 9.23. Window 函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-merge-support.md` — 9.24. 合併支援函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-subquery.md` — 9.25. 子查詢運算式 #（待核對）
+- [ ] `the-sql-language/functions/functions-comparisons.md` — 9.26. 資料列與陣列比較 #（待核對）
+- [ ] `the-sql-language/functions/functions-srf.md` — 9.27. 集合回傳函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-info.md` — 9.28. 系統資訊函式與運算子 #（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-session.md` — 9.28.1. 工作階段資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-access.md` — 9.28.2. 存取權限查詢函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-schema.md` — 9.28.3. 綱要可見性查詢函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-catalog.md` — 9.28.4. 系統目錄資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-object.md` — 9.28.5. 物件資訊與定址函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-comment.md` — 9.28.6. 註解資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-validity.md` — 9.28.7. 資料有效性檢查函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-snapshot.md` — 9.28.8. 交易 ID 與快照資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-commit-timestamp.md` — 9.28.9. 已提交交易資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-controldata.md` — 9.28.10. 控制資料函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-version.md` — 9.28.11. 版本資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-info/functions-info-wal-summary.md` — 9.28.12. WAL 摘要資訊函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin.md` — 9.29. 系統管理函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-set.md` — 9.29.1. 組態設定函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-signal.md` — 9.29.2. 伺服器訊號函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-backup.md` — 9.29.3. 備份控制函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-recovery-control.md` — 9.29.4. 復原控制函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-snapshot-synchronization.md` — 9.29.5. 快照同步函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-replication.md` — 9.29.6. 複寫管理函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-dbobject.md` — 9.29.7. 資料庫物件管理函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-index.md` — 9.29.8. 索引維護函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-admin-genfile.md` — 9.29.9. 通用檔案存取函式（待核對）
+- [ ] `the-sql-language/functions/functions-admin/functions-advisory-locks.md` — 9.29.10. 諮詢鎖函式（待核對）
+- [ ] `the-sql-language/functions/functions-trigger.md` — 9.30. 觸發程序函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-event-triggers.md` — 9.31. 事件觸發程序函式 #（待核對）
+- [ ] `the-sql-language/functions/functions-event-triggers/pg-event-trigger-table-rewrite-functions.md` — 9.31.3. 處理資料表改寫事件（待核對）
+- [ ] `the-sql-language/functions/functions-statistics.md` — 9.32. 統計資訊函式 #（待核對）
+- [ ] `the-sql-language/typeconv/README.md` — 第 10 章 型別轉換（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-overview.md` — 10.1. 概觀 #（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-oper.md` — 10.2. 運算子 #（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-func.md` — 10.3. 函式 #（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-query.md` — 10.4. 值的儲存 #（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-union-case.md` — 10.5. UNION、CASE 與相關結構 #（待核對）
+- [ ] `the-sql-language/typeconv/typeconv-select.md` — 10.6. SELECT 輸出欄位（待核對）
+- [ ] `the-sql-language/indexes/README.md` — 第 11 章 索引（待核對）
+- [ ] `the-sql-language/indexes/indexes-intro.md` — 11.1. 簡介 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-types.md` — 11.2. 索引類型 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-multicolumn.md` — 11.3. 多欄位索引 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-ordering.md` — 11.4. 索引與 ORDER BY #（待核對）
+- [ ] `the-sql-language/indexes/indexes-bitmap-scans.md` — 11.5. 組合多個索引 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-unique.md` — 11.6. 唯一值索引（待核對）
+- [ ] `the-sql-language/indexes/indexes-expressional.md` — 11.7. 運算式索引 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-partial.md` — 11.8. 部分索引 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-index-only-scans.md` — 11.9. 僅索引掃描與涵蓋索引 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-opclass.md` — 11.10. 運算子類別與運算子族系 #（待核對）
+- [ ] `the-sql-language/indexes/indexes-collations.md` — 11.11. 索引與定序（待核對）
+- [ ] `the-sql-language/indexes/indexes-examine.md` — 11.12. 檢查索引的使用情形 #（待核對）
+- [ ] `the-sql-language/textsearch/README.md` — 第 12 章 全文檢索（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-intro.md` — 12.1. 簡介 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-tables.md` — 12.2. 資料表與索引 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-controls.md` — 12.3. 控制文字搜尋 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-features.md` — 12.4. 其他功能 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-parsers.md` — 12.5. 剖析器 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-dictionaries.md` — 12.6. 字典 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-configuration.md` — 12.7. 設定範例 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-debugging.md` — 12.8. 測試與除錯文字搜尋 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-indexes.md` — 12.9. 文字搜尋的建議索引型別 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-psql.md` — 12.10. psql 支援 #（待核對）
+- [ ] `the-sql-language/textsearch/textsearch-limitations.md` — 12.11. 限制（待核對）
+- [ ] `the-sql-language/mvcc/README.md` — 第 13 章 並行控制（待核對）
+- [ ] `the-sql-language/mvcc/mvcc-intro.md` — 13.1. 簡介 #（待核對）
+- [ ] `the-sql-language/mvcc/transaction-iso.md` — 13.2. 交易隔離 #（待核對）
+- [ ] `the-sql-language/mvcc/explicit-locking.md` — 13.3. 明確鎖定 #（待核對）
+- [ ] `the-sql-language/mvcc/explicit-locking/locking-tables.md` — 13.3.1. 資料表層級鎖定（待核對）
+- [ ] `the-sql-language/mvcc/explicit-locking/locking-rows.md` — 13.3.2. 資料列層級鎖定（待核對）
+- [ ] `the-sql-language/mvcc/applevel-consistency.md` — 13.4. 應用程式層級的資料一致性檢查 #（待核對）
+- [ ] `the-sql-language/mvcc/mvcc-serialization-failure-handling.md` — 13.5. 序列化失敗的處理 #（待核對）
+- [ ] `the-sql-language/mvcc/mvcc-caveats.md` — 13.6. 注意事項 #（待核對）
+- [ ] `the-sql-language/mvcc/locking-indexes.md` — 13.7. 鎖定與索引 #（待核對）
+- [ ] `the-sql-language/performance-tips/README.md` — 第 14 章 效能提示（待核對）
+- [ ] `the-sql-language/performance-tips/using-explain.md` — 14.1. 使用 EXPLAIN #（待核對）
+- [ ] `the-sql-language/performance-tips/planner-stats.md` — 14.2. 規劃器使用的統計資訊 #（待核對）
+- [ ] `the-sql-language/performance-tips/explicit-joins.md` — 14.3. 以明確的 JOIN 子句控制規劃器 #（待核對）
+- [ ] `the-sql-language/performance-tips/populate.md` — 14.4. 填入資料庫 #（待核對）
+- [ ] `the-sql-language/performance-tips/non-durability.md` — 14.5. 非持久性設定 #（待核對）
+- [ ] `the-sql-language/parallel-query/README.md` — 第 15 章 平行查詢（待核對）
+- [ ] `the-sql-language/parallel-query/how-parallel-query-works.md` — 15.1. 平行查詢的運作方式 #（待核對）
+- [ ] `the-sql-language/parallel-query/when-can-parallel-query-be-used.md` — 15.2. 何時可以使用平行查詢？ #（待核對）
+- [ ] `the-sql-language/parallel-query/parallel-plans.md` — 15.3. 平行計畫 #（待核對）
+- [ ] `the-sql-language/parallel-query/parallel-safety.md` — 15.4. 平行安全性 #（待核對）
 
-- [x] `internals/README.md` — 第七部分：內部機制
-- [x] `internals/backup-manifest-format/README.md` — 第 70 章 備份清單格式
-- [x] `internals/backup-manifest-format/backup-manifest-files.md` — 70.2. 備份清單檔案物件 #
-- [x] `internals/backup-manifest-format/backup-manifest-toplevel.md` — 70.1. 備份清單頂層物件 #
-- [x] `internals/backup-manifest-format/backup-manifest-wal-ranges.md` — 70.3. 備份清單的 WAL 範圍物件
-- [x] `internals/bki/README.md` — 第 68 章 系統目錄宣告與初始內容
-- [x] `internals/bki/bki-commands.md` — 68.4. BKI 命令 #
-- [x] `internals/bki/bki-example.md` — 68.6. BKI 範例
-- [x] `internals/bki/bki-format.md` — 68.3. BKI 檔案格式
-- [x] `internals/bki/bki-structure.md` — 68.5. 啟動初始化 BKI 檔案的結構
-- [x] `internals/bki/system-catalog-declarations.md` — 68.1. 系統目錄宣告規則 #
-- [x] `internals/bki/system-catalog-initial-data.md` — 68.2. 系統目錄初始資料 #
-- [x] `internals/catalogs/README.md` — 第 52 章 系統目錄
-- [x] `internals/catalogs/catalog-pg-aggregate.md` — 52.2. `pg_aggregate` #
-- [x] `internals/catalogs/catalog-pg-am.md` — 52.3. `pg_am` #
-- [x] `internals/catalogs/catalog-pg-amop.md` — 52.4. `pg_amop` #
-- [x] `internals/catalogs/catalog-pg-amproc.md` — 52.5. `pg_amproc` #
-- [x] `internals/catalogs/catalog-pg-attrdef.md` — 52.6. `pg_attrdef` #
-- [x] `internals/catalogs/catalog-pg-attribute.md` — 52.7. `pg_attribute` #
-- [x] `internals/catalogs/catalog-pg-auth-members.md` — 52.9. `pg_auth_members` #
-- [x] `internals/catalogs/catalog-pg-authid.md` — 52.8. `pg_authid` #
-- [x] `internals/catalogs/catalog-pg-cast.md` — 52.10. `pg_cast` #
-- [x] `internals/catalogs/catalog-pg-class.md` — 52.11. `pg_class` #
-- [x] `internals/catalogs/catalog-pg-collation.md` — 52.12. `pg_collation` #
-- [x] `internals/catalogs/catalog-pg-constraint.md` — 52.13. `pg_constraint` #
-- [x] `internals/catalogs/catalog-pg-conversion.md` — 52.14. `pg_conversion` #
-- [x] `internals/catalogs/catalog-pg-database.md` — 52.15. `pg_database` #
-- [x] `internals/catalogs/catalog-pg-db-role-setting.md` — 52.16. `pg_db_role_setting` #
-- [x] `internals/catalogs/catalog-pg-default-acl.md` — 52.17. `pg_default_acl` #
-- [x] `internals/catalogs/catalog-pg-depend.md` — 52.18. `pg_depend` #
-- [x] `internals/catalogs/catalog-pg-description.md` — 52.19. `pg_description` #
-- [x] `internals/catalogs/catalog-pg-enum.md` — 52.20. `pg_enum` #
-- [x] `internals/catalogs/catalog-pg-event-trigger.md` — 52.21. `pg_event_trigger` #
-- [x] `internals/catalogs/catalog-pg-extension.md` — 52.22. `pg_extension` #
-- [x] `internals/catalogs/catalog-pg-foreign-data-wrapper.md` — 52.23. `pg_foreign_data_wrapper` #
-- [x] `internals/catalogs/catalog-pg-foreign-server.md` — 52.24. `pg_foreign_server` #
-- [x] `internals/catalogs/catalog-pg-foreign-table.md` — 52.25. `pg_foreign_table` #
-- [x] `internals/catalogs/catalog-pg-index.md` — 52.26. `pg_index` #
-- [x] `internals/catalogs/catalog-pg-inherits.md` — 52.27. `pg_inherits` #
-- [x] `internals/catalogs/catalog-pg-init-privs.md` — 52.28. `pg_init_privs` #
-- [x] `internals/catalogs/catalog-pg-language.md` — 52.29. `pg_language` #
-- [x] `internals/catalogs/catalog-pg-largeobject-metadata.md` — 52.31. `pg_largeobject_metadata` #
-- [x] `internals/catalogs/catalog-pg-largeobject.md` — 52.30. `pg_largeobject` #
-- [x] `internals/catalogs/catalog-pg-namespace.md` — 52.32. `pg_namespace` #
-- [x] `internals/catalogs/catalog-pg-opclass.md` — 52.33. `pg_opclass` #
-- [x] `internals/catalogs/catalog-pg-operator.md` — 52.34. `pg_operator` #
-- [x] `internals/catalogs/catalog-pg-opfamily.md` — 52.35. `pg_opfamily` #
-- [x] `internals/catalogs/catalog-pg-parameter-acl.md` — 52.36. `pg_parameter_acl` #
-- [x] `internals/catalogs/catalog-pg-partitioned-table.md` — 52.37. `pg_partitioned_table` #
-- [x] `internals/catalogs/catalog-pg-policy.md` — 52.38. `pg_policy` #
-- [x] `internals/catalogs/catalog-pg-proc.md` — 52.39. `pg_proc` #
-- [x] `internals/catalogs/catalog-pg-publication-namespace.md` — 52.41. `pg_publication_namespace` #
-- [x] `internals/catalogs/catalog-pg-publication-rel.md` — 52.42. `pg_publication_rel` #
-- [x] `internals/catalogs/catalog-pg-publication.md` — 52.40. `pg_publication` #
-- [x] `internals/catalogs/catalog-pg-range.md` — 52.43. `pg_range` #
-- [x] `internals/catalogs/catalog-pg-replication-origin.md` — 52.44. `pg_replication_origin` #
-- [x] `internals/catalogs/catalog-pg-rewrite.md` — 52.45. `pg_rewrite` #
-- [x] `internals/catalogs/catalog-pg-seclabel.md` — 52.46. `pg_seclabel` #
-- [x] `internals/catalogs/catalog-pg-sequence.md` — 52.47. pg_sequence #
-- [x] `internals/catalogs/catalog-pg-shdepend.md` — 52.48. `pg_shdepend` #
-- [x] `internals/catalogs/catalog-pg-shdescription.md` — 52.49. `pg_shdescription` #
-- [x] `internals/catalogs/catalog-pg-shseclabel.md` — 52.50. `pg_shseclabel` #
-- [x] `internals/catalogs/catalog-pg-statistic-ext-data.md` — 52.53. `pg_statistic_ext_data` #
-- [x] `internals/catalogs/catalog-pg-statistic-ext.md` — 52.52. `pg_statistic_ext` #
-- [x] `internals/catalogs/catalog-pg-statistic.md` — 52.51. `pg_statistic` #
-- [x] `internals/catalogs/catalog-pg-subscription-rel.md` — 52.55. `pg_subscription_rel` #
-- [x] `internals/catalogs/catalog-pg-subscription.md` — 52.54. `pg_subscription` #
-- [x] `internals/catalogs/catalog-pg-tablespace.md` — 52.56. `pg_tablespace` #
-- [x] `internals/catalogs/catalog-pg-transform.md` — 52.57. `pg_transform` #
-- [x] `internals/catalogs/catalog-pg-trigger.md` — 52.58. `pg_trigger` #
-- [x] `internals/catalogs/catalog-pg-ts-config-map.md` — 52.60. `pg_ts_config_map` #
-- [x] `internals/catalogs/catalog-pg-ts-config.md` — 52.59. `pg_ts_config` #
-- [x] `internals/catalogs/catalog-pg-ts-dict.md` — 52.61. `pg_ts_dict` #
-- [x] `internals/catalogs/catalog-pg-ts-parser.md` — 52.62. `pg_ts_parser` #
-- [x] `internals/catalogs/catalog-pg-ts-template.md` — 52.63. `pg_ts_template` #
-- [x] `internals/catalogs/catalog-pg-type.md` — 52.64. `pg_type` #
-- [x] `internals/catalogs/catalog-pg-user-mapping.md` — 52.65. `pg_user_mapping` #
-- [x] `internals/catalogs/catalogs-overview.md` — 52.1. 概觀 #
-- [x] `internals/custom-scan/README.md` — 第 60 章 撰寫自訂掃描提供者
-- [x] `internals/custom-scan/custom-scan-execution.md` — 60.3. 執行自訂掃描 #
-- [x] `internals/custom-scan/custom-scan-path.md` — 60.1. 建立自訂掃描路徑 #
-- [x] `internals/custom-scan/custom-scan-plan.md` — 60.2. 建立自訂掃描計畫 #
-- [x] `internals/fdwhandler/README.md` — 第 58 章 撰寫外部資料包裝器
-- [x] `internals/fdwhandler/fdw-callbacks.md` — 58.2. 外部資料包裝器回呼函式 #
-- [x] `internals/fdwhandler/fdw-functions.md` — 58.1. 外部資料包裝器函式 #
-- [x] `internals/fdwhandler/fdw-helpers.md` — 58.3. 外部資料包裝器輔助函式 #
-- [x] `internals/fdwhandler/fdw-planning.md` — 58.4. 外部資料包裝器查詢規劃 #
-- [x] `internals/fdwhandler/fdw-row-locking.md` — 58.5. 外部資料包裝器中的資料列鎖定 #
-- [x] `internals/geqo/README.md` — Chapter 61. Genetic Query Optimizer
-- [x] `internals/geqo/geqo-biblio.md` — 61.4. 延伸閱讀
-- [x] `internals/geqo/geqo-intro.md` — 61.1. 將查詢處理視為複雜最佳化問題 #
-- [x] `internals/geqo/geqo-intro2.md` — 61.2. 遺傳演算法
-- [x] `internals/geqo/geqo-pg-intro.md` — 61.3. PostgreSQL 中的遺傳式查詢最佳化（GEQO） #
-- [x] `internals/indexam/README.md` — 第 63 章：索引存取方法介面定義
-- [x] `internals/indexam/index-api.md` — 63.1. 索引的基本 API 結構 #
-- [x] `internals/indexam/index-cost-estimation.md` — 63.6. 索引成本估算函式 #
-- [x] `internals/indexam/index-functions.md` — 63.2. 索引存取方法函式 #
-- [x] `internals/indexam/index-locking.md` — 63.4. 索引鎖定的考量 #
-- [x] `internals/indexam/index-scanning.md` — 63.3. 索引掃描 #
-- [x] `internals/indexam/index-unique-checks.md` — 63.5. 索引唯一性檢查 #
-- [x] `internals/indextypes/README.md` — 第 65 章 內建索引存取方法
-- [x] `internals/indextypes/brin.md` — 65.5. BRIN 索引 #
-- [x] `internals/indextypes/btree.md` — 65.1. B-Tree 索引 #
-- [x] `internals/indextypes/gin.md` — 65.4. GIN 索引 #
-- [x] `internals/indextypes/gist.md` — 65.2. GiST 索引 #
-- [x] `internals/indextypes/hash-index.md` — 65.6. 雜湊索引 #
-- [x] `internals/indextypes/spgist.md` — 65.3. SP-GiST 索引 #
-- [x] `internals/nls/README.md` — 第 56 章 母語支援
-- [x] `internals/nls/nls-programmer.md` — 56.2. 給程式設計者 #
-- [x] `internals/nls/nls-translator.md` — 56.1. 給翻譯者 #
-- [x] `internals/overview/README.md` — 第 51 章 PostgreSQL 內部機制概觀
-- [x] `internals/overview/connect-estab.md` — 51.2. 如何建立連線 #
-- [x] `internals/overview/executor.md` — 51.6. 執行器 #
-- [x] `internals/overview/parser-stage.md` — 51.3. 剖析器階段 #
-- [x] `internals/overview/planner-optimizer.md` — 51.5. 規劃器／最佳化器 #
-- [x] `internals/overview/query-path.md` — 51.1. 查詢的路徑 #
-- [x] `internals/overview/rule-system.md` — 51.4. PostgreSQL 規則系統
-- [x] `internals/planner-stats-details/README.md` — 第 69 章 規劃器如何使用統計資訊
-- [x] `internals/planner-stats-details/multivariate-statistics-examples.md` — 69.2. 多變量統計資訊範例 #
-- [x] `internals/planner-stats-details/planner-stats-security.md` — 69.3. 規劃器統計資訊與安全性 #
-- [x] `internals/planner-stats-details/row-estimation-examples.md` — 69.1. 資料列估計範例 #
-- [x] `internals/plhandler/README.md` — 第 57 章 撰寫程序語言處理常式
-- [x] `internals/protocol/README.md` — 第 54 章 前端／後端協定
-- [x] `internals/protocol/protocol-changes.md` — 54.10. 自協定 2.0 以來的變更摘要 #
-- [x] `internals/protocol/protocol-error-fields.md` — 54.8. 錯誤與通知訊息欄位 #
-- [x] `internals/protocol/protocol-flow.md` — 54.2. 訊息流程 #
-- [x] `internals/protocol/protocol-logical-replication.md` — 54.5. 邏輯串流複寫協定 #
-- [x] `internals/protocol/protocol-logicalrep-message-formats.md` — 54.9. 邏輯複寫訊息格式 #
-- [x] `internals/protocol/protocol-message-formats.md` — 54.7. 訊息格式 #
-- [x] `internals/protocol/protocol-message-types.md` — 54.6. 訊息資料型別 #
-- [x] `internals/protocol/protocol-overview.md` — 54.1. 概觀 #
-- [x] `internals/protocol/protocol-replication.md` — 54.4. 串流複寫協定 #
-- [x] `internals/protocol/sasl-authentication.md` — 54.3. SASL 身分驗證 #
-- [x] `internals/source/README.md` — 第 55 章 PostgreSQL 程式碼撰寫慣例
-- [x] `internals/source/error-message-reporting.md` — 55.2. 在伺服器內回報錯誤 #
-- [x] `internals/source/error-style-guide.md` — 55.3. 錯誤訊息風格指南 #
-- [x] `internals/source/source-conventions.md` — 55.4. 其他程式碼撰寫慣例 #
-- [x] `internals/source/source-format.md` — 55.1. 格式 #
-- [x] `internals/storage/README.md` — 第 66 章 資料庫實體儲存
-- [x] `internals/storage/storage-file-layout.md` — 66.1. 資料庫檔案配置 #
-- [x] `internals/storage/storage-fsm.md` — 66.3. 可用空間對應表
-- [x] `internals/storage/storage-hot.md` — 66.7. 僅堆積元組（HOT） #
-- [x] `internals/storage/storage-init.md` — 66.5. 初始化分支檔案
-- [x] `internals/storage/storage-page-layout.md` — 66.6. 資料庫頁面配置 #
-- [x] `internals/storage/storage-toast.md` — 66.2. TOAST #
-- [x] `internals/storage/storage-vm.md` — 66.4. 可見性對應表 #
-- [x] `internals/tableam/README.md` — 第 62 章 資料表存取方法介面定義
-- [x] `internals/tablesample-method/README.md` — 第 59 章 撰寫資料表取樣方法
-- [x] `internals/tablesample-method/tablesample-support-functions.md` — 59.1. 取樣方法支援函式 #
-- [x] `internals/transactions/README.md` — 第 67 章 交易處理
-- [x] `internals/transactions/subxacts.md` — 67.3. 子交易 #
-- [x] `internals/transactions/transaction-id.md` — 67.1. 交易與識別碼 #
-- [x] `internals/transactions/two-phase.md` — 67.4. 兩階段交易
-- [x] `internals/transactions/xact-locking.md` — 67.2. Transactions and Locking #
-- [x] `internals/views/README.md` — 第 53 章 系統檢視表
-- [x] `internals/views/view-pg-aios.md` — 53.2. `pg_aios` #
-- [x] `internals/views/view-pg-available-extension-versions.md` — 53.4. `pg_available_extension_versions` #
-- [x] `internals/views/view-pg-available-extensions.md` — 53.3. `pg_available_extensions` #
-- [x] `internals/views/view-pg-backend-memory-contexts.md` — 53.5. `pg_backend_memory_contexts` #
-- [x] `internals/views/view-pg-config.md` — 53.6. `pg_config`
-- [x] `internals/views/view-pg-cursors.md` — 53.7. `pg_cursors` #
-- [x] `internals/views/view-pg-file-settings.md` — 53.8. `pg_file_settings` #
-- [x] `internals/views/view-pg-group.md` — 53.9. pg_group #
-- [x] `internals/views/view-pg-hba-file-rules.md` — 53.10. `pg_hba_file_rules` #
-- [x] `internals/views/view-pg-ident-file-mappings.md` — 53.11. `pg_ident_file_mappings` #
-- [x] `internals/views/view-pg-indexes.md` — 53.12. `pg_indexes` #
-- [x] `internals/views/view-pg-locks.md` — 53.13. `pg_locks` #
-- [x] `internals/views/view-pg-matviews.md` — 53.14. `pg_matviews` #
-- [x] `internals/views/view-pg-policies.md` — 53.15. `pg_policies` #
-- [x] `internals/views/view-pg-prepared-statements.md` — 53.16. `pg_prepared_statements` #
-- [x] `internals/views/view-pg-prepared-xacts.md` — 53.17. `pg_prepared_xacts` #
-- [x] `internals/views/view-pg-publication-tables.md` — 53.18. `pg_publication_tables` #
-- [x] `internals/views/view-pg-replication-origin-status.md` — 53.19. `pg_replication_origin_status` #
-- [x] `internals/views/view-pg-replication-slots.md` — 53.20. `pg_replication_slots` #
-- [x] `internals/views/view-pg-roles.md` — 53.21. `pg_roles` #
-- [x] `internals/views/view-pg-rules.md` — 53.22. `pg_rules` #
-- [x] `internals/views/view-pg-seclabels.md` — 53.23. `pg_seclabels` #
-- [x] `internals/views/view-pg-sequences.md` — 53.24. `pg_sequences` #
-- [x] `internals/views/view-pg-settings.md` — 53.25. `pg_settings` #
-- [x] `internals/views/view-pg-shadow.md` — 53.26. `pg_shadow` #
-- [x] `internals/views/view-pg-shmem-allocations-numa.md` — 53.28. `pg_shmem_allocations_numa` #
-- [x] `internals/views/view-pg-shmem-allocations.md` — 53.27. `pg_shmem_allocations` #
-- [x] `internals/views/view-pg-stats-ext-exprs.md` — 53.31. `pg_stats_ext_exprs` #
-- [x] `internals/views/view-pg-stats-ext.md` — 53.30. `pg_stats_ext` #
-- [x] `internals/views/view-pg-stats.md` — 53.29. `pg_stats` #
-- [x] `internals/views/view-pg-tables.md` — 53.32. `pg_tables` #
-- [x] `internals/views/view-pg-timezone-abbrevs.md` — 53.33. `pg_timezone_abbrevs` #
-- [x] `internals/views/view-pg-timezone-names.md` — 53.34. pg_timezone_names #
-- [x] `internals/views/view-pg-user-mappings.md` — 53.36. `pg_user_mappings` #
-- [x] `internals/views/view-pg-user.md` — 53.35. `pg_user` #
-- [x] `internals/views/view-pg-views.md` — 53.37. `pg_views` #
-- [x] `internals/views/view-pg-wait-events.md` — 53.38. `pg_wait_events`
-- [x] `internals/views/views-overview.md` — 53.1. 概觀 #
-- [x] `internals/wal-for-extensions/README.md` — 第 64 章 擴充套件的預寫式日誌
-- [x] `internals/wal-for-extensions/custom-rmgr.md` — 64.2. 自訂 WAL 資源管理器 #
-- [x] `internals/wal-for-extensions/generic-wal.md` — 64.1. 通用 WAL 記錄 #
+## 第 III 部：伺服器管理
 
-## preface
+- [ ] `server-administration/README.md` — 第 III 部：伺服器管理（待核對）
+- [ ] `server-administration/install-binaries/README.md` — 第 16 章 從二進位套件安裝（待核對）
+- [ ] `server-administration/installation/README.md` — 第 17 章 從原始碼安裝（待核對）
+- [ ] `server-administration/installation/install-requirements.md` — 17.1. 需求 #（待核對）
+- [ ] `server-administration/installation/install-getsource.md` — 17.2. 取得原始碼（待核對）
+- [ ] `server-administration/installation/install-make.md` — 17.3. 以 Autoconf 與 Make 建置與安裝 #（待核對）
+- [ ] `server-administration/installation/install-meson.md` — 17.4. 使用 Meson 建置與安裝 #（待核對）
+- [ ] `server-administration/installation/install-post.md` — 17.5. 安裝後設定 #（待核對）
+- [ ] `server-administration/installation/supported-platforms.md` — 17.6. 受支援的平台 #（待核對）
+- [ ] `server-administration/installation/installation-platform-notes.md` — 17.7. 特定平台注意事項 #（待核對）
+- [ ] `server-administration/runtime/README.md` — 第 18 章 伺服器設定與操作（待核對）
+- [ ] `server-administration/runtime/postgres-user.md` — 18.1. PostgreSQL 使用者帳號（待核對）
+- [ ] `server-administration/runtime/creating-cluster.md` — 18.2. 建立資料庫叢集 #（待核對）
+- [ ] `server-administration/runtime/server-start.md` — 18.3. 啟動資料庫伺服器 #（待核對）
+- [ ] `server-administration/runtime/kernel-resources.md` — 18.4. 管理核心資源 #（待核對）
+- [ ] `server-administration/runtime/kernel-resources/sysvipc.md` — 18.4.1. 共享記憶體與號誌（Semaphore）（待核對）
+- [ ] `server-administration/runtime/server-shutdown.md` — 18.5. 關閉伺服器 #（待核對）
+- [ ] `server-administration/runtime/upgrading.md` — 18.6. 升級 PostgreSQL 叢集 #（待核對）
+- [ ] `server-administration/runtime/preventing-server-spoofing.md` — 18.7. 防止伺服器被偽造（Spoofing） #（待核對）
+- [ ] `server-administration/runtime/encryption-options.md` — 18.8. 加密選項 #（待核對）
+- [ ] `server-administration/runtime/ssl-tcp.md` — 18.9. 使用 SSL 的安全 TCP/IP 連線 #（待核對）
+- [ ] `server-administration/runtime/ssl-tcp/ssl-server-files.md` — 18.9.4. SSL 伺服器檔案的使用（待核對）
+- [ ] `server-administration/runtime/gssapi-enc.md` — 18.10. 使用 GSSAPI 加密的安全 TCP/IP 連線 #（待核對）
+- [ ] `server-administration/runtime/ssh-tunnels.md` — 18.11. 使用 SSH 通道的安全 TCP/IP 連線 #（待核對）
+- [ ] `server-administration/runtime/event-log-registration.md` — 18.12. 在 Windows 註冊事件日誌（待核對）
+- [ ] `server-administration/runtime-config/README.md` — 第 19 章、伺服器組態設定（待核對）
+- [ ] `server-administration/runtime-config/config-setting.md` — 19.1. 設定參數 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-file-locations.md` — 19.2. 檔案位置 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-connection.md` — 19.3. 連線與驗證 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-connection-ssl-ciphers.md` — SSL 密碼套件預設值（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-resource.md` — 19.4. 資源消耗 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-wal.md` — 19.5. 預寫式日誌 (WAL) #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-wal/synchronous-commit.md` — synchronous_commit (enum)（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-replication.md` — 19.6. 複寫 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-query.md` — 19.7. 查詢規劃 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-logging.md` — 19.8. 錯誤回報與日誌記錄 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-logging/runtime-config-logging-jsonlog.md` — 19.8.5. 使用 JSON 格式日誌輸出（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-statistics.md` — 19.9. 執行時期統計資訊 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-vacuum.md` — 19.10. Vacuum 處理 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-client.md` — 19.11. 用戶端連線預設值 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-locks.md` — 19.12. 鎖定管理 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-compatible.md` — 19.13. 版本與平台相容性 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-error-handling.md` — 19.14. 錯誤處理 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-preset.md` — 19.15. 預設選項 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-custom.md` — 19.16. 自訂選項（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-developer.md` — 19.17. 開發人員選項 #（待核對）
+- [ ] `server-administration/runtime-config/runtime-config-short.md` — 19.18. 簡短選項 #（待核對）
+- [ ] `server-administration/client-authentication/README.md` — 第 20 章 用戶端認證（待核對）
+- [ ] `server-administration/client-authentication/auth-pg-hba-conf.md` — 20.1. pg\_hba.conf 檔案 #（待核對）
+- [ ] `server-administration/client-authentication/auth-username-maps.md` — 20.2. 使用者名稱對應 #（待核對）
+- [ ] `server-administration/client-authentication/auth-methods.md` — 20.3. 認證方法 #（待核對）
+- [ ] `server-administration/client-authentication/auth-trust.md` — 20.4. 信任驗證 #（待核對）
+- [ ] `server-administration/client-authentication/auth-password.md` — 20.5. 密碼驗證 #（待核對）
+- [ ] `server-administration/client-authentication/gssapi-auth.md` — 20.6. GSSAPI 驗證 #（待核對）
+- [ ] `server-administration/client-authentication/sspi-auth.md` — 20.7. SSPI 驗證 #（待核對）
+- [ ] `server-administration/client-authentication/auth-ident.md` — 20.8. Ident 認證 #（待核對）
+- [ ] `server-administration/client-authentication/auth-peer.md` — 20.9. Peer 驗證（待核對）
+- [ ] `server-administration/client-authentication/auth-ldap.md` — 20.10. LDAP 認證 #（待核對）
+- [ ] `server-administration/client-authentication/auth-cert.md` — 20.11. 憑證驗證（待核對）
+- [ ] `server-administration/client-authentication/auth-pam.md` — 20.12. PAM 驗證 #（待核對）
+- [ ] `server-administration/client-authentication/auth-bsd.md` — 20.13. BSD 驗證（待核對）
+- [ ] `server-administration/client-authentication/auth-oauth.md` — 20.14. OAuth 授權／認證 #（待核對）
+- [ ] `server-administration/client-authentication/client-authentication-problems.md` — 20.15. 驗證問題 #（待核對）
+- [ ] `server-administration/user-manag/README.md` — 第 21 章 資料庫角色（待核對）
+- [ ] `server-administration/user-manag/database-roles.md` — 21.1. 資料庫角色 #（待核對）
+- [ ] `server-administration/user-manag/role-attributes.md` — 21.2. 角色屬性 #（待核對）
+- [ ] `server-administration/user-manag/role-membership.md` — 21.3. 角色成員資格 #（待核對）
+- [ ] `server-administration/user-manag/role-removal.md` — 21.4. 移除角色 #（待核對）
+- [ ] `server-administration/user-manag/predefined-roles.md` — 21.5. 預先定義的角色 #（待核對）
+- [ ] `server-administration/user-manag/perm-functions.md` — 21.6. 函式安全性（待核對）
+- [ ] `server-administration/managing-databases/README.md` — 第 22 章 管理資料庫（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-overview.md` — 22.1. 概觀 #（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-createdb.md` — 22.2. 建立資料庫 #（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-templatedbs.md` — 22.3. 範本資料庫 #（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-config.md` — 22.4. 資料庫設定（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-dropdb.md` — 22.5. 刪除資料庫（待核對）
+- [ ] `server-administration/managing-databases/manage-ag-tablespaces.md` — 22.6. 資料表空間 #（待核對）
+- [ ] `server-administration/charset/README.md` — 第 23 章 在地化（待核對）
+- [ ] `server-administration/charset/locale.md` — 23.1. 區域設定支援 #（待核對）
+- [ ] `server-administration/charset/collation.md` — 23.2. 定序支援 #（待核對）
+- [ ] `server-administration/charset/multibyte.md` — 23.3. 字元集支援 #（待核對）
+- [ ] `server-administration/charset/multibyte/multibyte-charset-supported.md` — 23.3.1. 支援的字元集（待核對）
+- [ ] `server-administration/charset/multibyte/multibyte-conversions-supported.md` — 23.3.4. 可用的字元集轉換（待核對）
+- [ ] `server-administration/maintenance/README.md` — 第 24 章、常規資料庫維護工作（待核對）
+- [ ] `server-administration/maintenance/routine-vacuuming.md` — 24.1. 例行性資料庫清理 #（待核對）
+- [ ] `server-administration/maintenance/routine-reindex.md` — 24.2. 例行重新建立索引 #（待核對）
+- [ ] `server-administration/maintenance/logfile-maintenance.md` — 24.3. 日誌檔案維護 #（待核對）
+- [ ] `server-administration/backup/README.md` — 第 25 章：備份與還原（待核對）
+- [ ] `server-administration/backup/backup-dump.md` — 25.1. SQL 傾印 #（待核對）
+- [ ] `server-administration/backup/backup-file.md` — 25.2. 檔案系統層級備份 #（待核對）
+- [ ] `server-administration/backup/continuous-archiving.md` — 25.3. 連續歸檔與時間點恢復（PITR） #（待核對）
+- [ ] `server-administration/high-availability/README.md` — 第 26 章 高可用性、負載平衡與複寫（待核對）
+- [ ] `server-administration/high-availability/different-replication-solutions.md` — 26.1. 各種解決方案比較 #（待核對）
+- [ ] `server-administration/high-availability/warm-standby.md` — 26.2. 日誌傳送待命伺服器 #（待核對）
+- [ ] `server-administration/high-availability/warm-standby-failover.md` — 26.3. 失效切換 #（待核對）
+- [ ] `server-administration/high-availability/hot-standby.md` — 26.4. 熱備援 #（待核對）
+- [ ] `server-administration/monitoring/README.md` — 第 27 章 監控資料庫活動（待核對）
+- [ ] `server-administration/monitoring/monitoring-ps.md` — 27.1. 標準 Unix 工具 #（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats.md` — 27.2. 累計統計系統 #（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-stats-views.md` — 27.2.2. 檢視統計資訊（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-replication-slots-view.md` — 27.2.5. pg_stat_replication_slots（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-wal-receiver-view.md` — 27.2.6. pg_stat_wal_receiver（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-recovery-prefetch.md` — 27.2.8. pg_stat_recovery_prefetch（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-subscription.md` — 27.2.9. pg_stat_subscription（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-subscription-stats.md` — 27.2.10. pg_stat_subscription_stats（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-ssl-view.md` — 27.2.11. pg_stat_ssl（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-gssapi-view.md` — 27.2.12. pg_stat_gssapi（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-archiver-view.md` — 27.2.13. pg_stat_archiver（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-bgwriter-view.md` — 27.2.16. pg_stat_bgwriter（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-checkpointer-view.md` — 27.2.17. pg_stat_checkpointer（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-wal-view.md` — 27.2.18. pg_stat_wal（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-database-view.md` — 27.2.19. pg_stat_database（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-database-conflicts-view.md` — 27.2.20. pg_stat_database_conflicts（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-all-tables-view.md` — 27.2.21. pg_stat_all_tables（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-statio-all-tables-view.md` — 27.2.24. pg_statio_all_tables（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-statio-all-indexes-view.md` — 27.2.25. pg_statio_all_indexes（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-statio-all-sequences-view.md` — 27.2.26. pg_statio_all_sequences（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-user-functions-view.md` — 27.2.27. pg_stat_user_functions（待核對）
+- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-slru-view.md` — 27.2.28. pg_stat_slru（待核對）
+- [ ] `server-administration/monitoring/monitoring-locks.md` — 27.3. 檢視鎖定（待核對）
+- [ ] `server-administration/monitoring/progress-reporting.md` — 27.4. 進度回報 #（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/analyze-progress-reporting.md` — 27.4.1. ANALYZE 進度回報（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/cluster-progress-reporting.md` — 27.4.2. CLUSTER 進度回報（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/copy-progress-reporting.md` — 27.4.3. COPY 進度回報（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/create-index-progress-reporting.md` — 27.4.4. CREATE INDEX 進度回報（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md` — 27.4.6. VACUUM 進度回報（待核對）
+- [ ] `server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md` — 27.4.7. 基礎備份進度回報（待核對）
+- [ ] `server-administration/monitoring/dynamic-trace.md` — 27.5. 動態追蹤 #（待核對）
+- [ ] `server-administration/monitoring/dynamic-trace/trace-points.md` — 27.5.2. 內建探針（待核對）
+- [ ] `server-administration/monitoring/diskusage.md` — 27.6. 監控磁碟用量 #（待核對）
+- [ ] `server-administration/wal/README.md` — 第 28 章 可靠性與預寫式日誌（待核對）
+- [ ] `server-administration/wal/wal-reliability.md` — 28.1. 可靠性 #（待核對）
+- [ ] `server-administration/wal/checksums.md` — 28.2. 資料校驗和 #（待核對）
+- [ ] `server-administration/wal/wal-intro.md` — 28.3. 預寫式日誌（Write-Ahead Logging, WAL） #（待核對）
+- [ ] `server-administration/wal/wal-async-commit.md` — 28.4. 非同步確認 #（待核對）
+- [ ] `server-administration/wal/wal-configuration.md` — 28.5. WAL 組態設定 #（待核對）
+- [ ] `server-administration/wal/wal-internals.md` — 28.6. WAL 內部運作 #（待核對）
+- [ ] `server-administration/logical-replication/README.md` — 第 29 章 邏輯複寫（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-publication.md` — 29.1. 發佈 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-subscription.md` — 29.2. 訂閱（Subscription） #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-failover.md` — 29.3. 邏輯複寫失效切換 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-row-filter.md` — 29.4. 資料列篩選器 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-row-filter/logical-replication-row-filter-transformations.md` — 29.4.3. UPDATE 轉換（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-col-lists.md` — 29.5. 欄位清單 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-gencols.md` — 29.6. 產生欄位的複寫 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-sequences.md` — 29.7. Replicating Sequences（待翻譯）
+- [ ] `server-administration/logical-replication/logical-replication-conflicts.md` — 29.8. 衝突 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-restrictions.md` — 29.9. 限制 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-architecture.md` — 29.10. 架構 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-monitoring.md` — 29.11. 監控（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-security.md` — 29.12. 安全性 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-config.md` — 29.13. 組態設定 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-upgrade.md` — 29.14. 升級 #（待核對）
+- [ ] `server-administration/logical-replication/logical-replication-quick-setup.md` — 29.15. 快速設定（待核對）
+- [ ] `server-administration/jit/README.md` — 第 30 章 即時編譯（JIT）（待核對）
+- [ ] `server-administration/jit/jit-reason.md` — 30.1. 什麼是 JIT 編譯？ #（待核對）
+- [ ] `server-administration/jit/jit-decision.md` — 30.2. 何時該使用 JIT？ #（待核對）
+- [ ] `server-administration/jit/jit-configuration.md` — 30.3. 設定（待核對）
+- [ ] `server-administration/jit/jit-extensibility.md` — 30.4. 可擴充性 #（待核對）
+- [ ] `server-administration/regress/README.md` — 第 31 章 迴歸測試（待核對）
+- [ ] `server-administration/regress/regress-run.md` — 31.1. 執行測試 #（待核對）
+- [ ] `server-administration/regress/regress-evaluation.md` — 31.2. 測試評估 #（待核對）
+- [ ] `server-administration/regress/regress-variant.md` — 31.3. 變體比對檔案 #（待核對）
+- [ ] `server-administration/regress/regress-tap.md` — 31.4. TAP 測試 #（待核對）
+- [ ] `server-administration/regress/regress-coverage.md` — 31.5. 測試涵蓋率檢驗 #（待核對）
 
-- [x] `preface/README.md` — 前言
-- [x] `preface/bug-reporting.md` — 5. 錯誤回報指引 #
-- [x] `preface/history.md` — 2. PostgreSQL 簡史 #
-- [x] `preface/intro-whatis.md` — 1. 什麼是 PostgreSQL？ #
-- [x] `preface/notation.md` — 3. 慣例
-- [x] `preface/resources.md` — 4. 更多資訊 #
+## 第四部分：用戶端介面
 
-## reference
+- [ ] `client-interfaces/README.md` — 第四部分：用戶端介面（待核對）
+- [ ] `client-interfaces/libpq/README.md` — 第 32 章 libpq — C 函式庫（待核對）
+- [ ] `client-interfaces/libpq/libpq-connect.md` — 32.1. 資料庫連線控制函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-connstring.md` — 32.1.1. 連線字串（待核對）
+- [ ] `client-interfaces/libpq/libpq-paramkeywords.md` — 32.1.2. 參數關鍵字（待核對）
+- [ ] `client-interfaces/libpq/libpq-status.md` — 32.2. 連線狀態函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-exec.md` — 32.3. 命令執行函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-exec-main.md` — 32.3.1. 主要函式（待核對）
+- [ ] `client-interfaces/libpq/libpq-exec-select-info.md` — 32.3.2. 取得查詢結果資訊（待核對）
+- [ ] `client-interfaces/libpq/libpq-exec-nonselect.md` — 32.3.3. 取得其他結果資訊（待核對）
+- [ ] `client-interfaces/libpq/libpq-exec-escape-string.md` — 32.3.4. 跳脫要放入 SQL 命令的字串（待核對）
+- [ ] `client-interfaces/libpq/libpq-async.md` — 32.4. 非同步命令處理 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-pipeline-mode.md` — 32.5. 管線模式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-single-row-mode.md` — 32.6. 分塊取得查詢結果 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-cancel.md` — 32.7. 取消進行中的查詢 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-fastpath.md` — 32.8. 快速路徑介面 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-notify.md` — 32.9. 非同步通知 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-copy.md` — 32.10. 與 COPY 命令相關的函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-control.md` — 32.11. 控制函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-misc.md` — 32.12. 其他函式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-notice-processing.md` — 32.13. 通知訊息處理 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-events.md` — 32.14. 事件系統 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-envars.md` — 32.15. 環境變數 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-pgpass.md` — 32.16. 密碼檔 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-pgservice.md` — 32.17. 連線服務檔 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-ldap.md` — 32.18. 以 LDAP 查詢連線參數 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-ssl.md` — 32.19. SSL 支援 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-ssl/libpq-ssl-protection.md` — 32.19.3. 不同模式所提供的保護（待核對）
+- [ ] `client-interfaces/libpq/libpq-ssl/libpq-ssl-fileusage.md` — 32.19.4. SSL 用戶端檔案用途（待核對）
+- [ ] `client-interfaces/libpq/libpq-oauth.md` — 32.20. OAuth 支援 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-threading.md` — 32.21. 多執行緒程式中的行為 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-build.md` — 32.22. 建置 libpq 程式 #（待核對）
+- [ ] `client-interfaces/libpq/libpq-example.md` — 32.23. 範例程式 #（待核對）
+- [ ] `client-interfaces/largeobjects/README.md` — 第 33 章 大型物件（待核對）
+- [ ] `client-interfaces/largeobjects/lo-intro.md` — 33.1. 簡介（待核對）
+- [ ] `client-interfaces/largeobjects/lo-implementation.md` — 33.2. 實作特性 #（待核對）
+- [ ] `client-interfaces/largeobjects/lo-interfaces.md` — 33.3. 用戶端介面 #（待核對）
+- [ ] `client-interfaces/largeobjects/lo-funcs.md` — 33.4. 伺服器端函式 #（待核對）
+- [ ] `client-interfaces/largeobjects/lo-examplesect.md` — 33.5. 範例程式 #（待核對）
+- [ ] `client-interfaces/ecpg/README.md` — 第 34 章 ECPG — C 語言中的嵌入式 SQL（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-concept.md` — 34.1. 概念 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-connect.md` — 34.2. 管理資料庫連線 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-commands.md` — 34.3. 執行 SQL 命令 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-transactions.md` — 34.3.3. 管理交易（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-variables.md` — 34.4. 使用主機變數 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-variables-type-mapping.md` — 34.4.4. 型別對應（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-variables-special-types.md` — 34.4.4.2. 存取特殊資料型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-variables-nonprimitive-c.md` — 34.4.4.3. 非基本型別的主機變數（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-variables-nonprimitive-sql.md` — 34.4.5. 處理非基本 SQL 資料型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-dynamic.md` — 34.5. 動態 SQL #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes.md` — 34.6. pgtypes 函式庫 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-numeric.md` — 34.6.2. numeric 型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-date.md` — 34.6.3. date 型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-timestamp.md` — 34.6.4. timestamp 型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-interval.md` — 34.6.5. interval 型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-decimal.md` — 34.6.6. decimal 型別（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-errno.md` — 34.6.7. pgtypeslib 的 errno 值（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-pgtypes-constants.md` — 34.6.8. pgtypeslib 的特殊常數（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-descriptors.md` — 34.7. 使用描述區 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-named-descriptors.md` — 34.7.1. 具名 SQL 描述區（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-descriptors.md` — 34.7.2. SQLDA 描述區（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-data-structures.md` — 34.7.2.1. SQLDA 資料結構（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-sqlda.md` — 34.7.2.1.1. sqlda_t 結構（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-sqlvar.md` — 34.7.2.1.2. sqlvar_t 結構（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-sqlname.md` — 34.7.2.1.3. struct sqlname 結構（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlda-example.md` — 34.7.2.4. 使用 SQLDA 的範例應用程式（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-errors.md` — 34.8. 錯誤處理 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-whenever.md` — 34.8.1. 設定回呼（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sqlstate-sqlcode.md` — 34.8.3. `SQLSTATE` 與 `SQLCODE` 的比較（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-preproc.md` — 34.9. 前置處理器指令 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-ifdef.md` — 34.9.3. ifdef、ifndef、elif、else 與 endif 指令（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-process.md` — 34.10. 處理嵌入式 SQL 程式 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-library.md` — 34.11. 函式庫函式 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-lo.md` — 34.12. 大型物件 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-cpp.md` — 34.13. C++ 應用程式 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-cpp-and-c.md` — 34.13.2. 搭配外部 C 模組開發 C++ 應用程式（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-commands.md` — 34.14. 嵌入式 SQL 命令 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-allocate-descriptor.md` — ALLOCATE DESCRIPTOR（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-connect.md` — CONNECT（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-connect-target.md` — CONNECT：connection_target（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-deallocate-descriptor.md` — DEALLOCATE DESCRIPTOR（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-declare.md` — DECLARE（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-declare-statement.md` — DECLARE STATEMENT（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-describe.md` — DESCRIBE（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-disconnect.md` — DISCONNECT（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-execute-immediate.md` — EXECUTE IMMEDIATE（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-get-descriptor.md` — GET DESCRIPTOR（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-open.md` — OPEN（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-prepare.md` — PREPARE（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-set-autocommit.md` — SET AUTOCOMMIT（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-set-connection.md` — SET CONNECTION（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-set-descriptor.md` — SET DESCRIPTOR（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-type.md` — TYPE（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-var.md` — VAR（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-sql-whenever.md` — WHENEVER（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-informix-compat.md` — 34.15. Informix 相容模式 #（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-informix-statements.md` — 34.15.2. 額外／缺少的嵌入式 SQL 陳述式（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-informix-sqlda.md` — 34.15.3. 與 Informix 相容的 SQLDA 描述區（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-informix-functions.md` — 34.15.4. 額外的函式（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-informix-constants.md` — 34.15.5. 額外的常數（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-oracle-compat.md` — 34.16. Oracle 相容模式（待核對）
+- [ ] `client-interfaces/ecpg/ecpg-develop.md` — 34.17. 內部運作 #（待核對）
+- [ ] `client-interfaces/information-schema/README.md` — 第 35 章 資訊綱要（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-schema.md` — 35.1. 資訊結構描述 #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-datatypes.md` — 35.2. 資料型別 #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-information-schema-catalog-name.md` — 35.3. information\_schema\_catalog\_name #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-administrable-role-authorizations.md` — 35.4. administrable\_role\_authorizations（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-applicable-roles.md` — 35.5. applicable\_roles #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-attributes.md` — 35.6. attributes #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-character-sets.md` — 35.7. character\_sets #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-check-constraint-routine-usage.md` — 35.8. check\_constraint\_routine\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-check-constraints.md` — 35.9. check\_constraints #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-collations.md` — 35.10. collations #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-collation-character-set-applicab.md` — 35.11. collation\_character\_set\_​applicability #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-column-column-usage.md` — 35.12. column\_column\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-column-domain-usage.md` — 35.13. column\_domain\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-column-options.md` — 35.14. column\_options #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-column-privileges.md` — 35.15. column\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-column-udt-usage.md` — 35.16. column\_udt\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-columns.md` — 35.17. columns #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-constraint-column-usage.md` — 35.18. constraint\_column\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-constraint-table-usage.md` — 35.19. constraint\_table\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-data-type-privileges.md` — 35.20. data\_type\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-domain-constraints.md` — 35.21. domain\_constraints #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-domain-udt-usage.md` — 35.22. domain\_udt\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-domains.md` — 35.23. domains #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-element-types.md` — 35.24. element\_types #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-enabled-roles.md` — 35.25. enabled\_roles（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-data-wrapper-options.md` — 35.26. foreign\_data\_wrapper\_options #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-data-wrappers.md` — 35.27. foreign\_data\_wrappers #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-server-options.md` — 35.28. foreign\_server\_options #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-servers.md` — 35.29. foreign\_servers #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-table-options.md` — 35.30. foreign\_table\_options #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-foreign-tables.md` — 35.31. foreign\_tables #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-key-column-usage.md` — 35.32. key\_column\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-parameters.md` — 35.33. parameters #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-referential-constraints.md` — 35.34. referential\_constraints #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-role-column-grants.md` — 35.35. role\_column\_grants #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-role-routine-grants.md` — 35.36. role\_routine\_grants #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-role-table-grants.md` — 35.37. role\_table\_grants #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-role-udt-grants.md` — 35.38. role\_udt\_grants #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-role-usage-grants.md` — 35.39. role\_usage\_grants #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routine-column-usage.md` — 35.40. routine\_column\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routine-privileges.md` — 35.41. routine\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routine-routine-usage.md` — 35.42. routine\_routine\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routine-sequence-usage.md` — 35.43. routine\_sequence\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routine-table-usage.md` — 35.44. routine\_table\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-routines.md` — 35.45. routines #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-schemata.md` — 35.46. schemata #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-sequences.md` — 35.47. sequences #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-sql-features.md` — 35.48. sql\_features #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-sql-implementation-info.md` — 35.49. sql\_implementation\_info #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-sql-parts.md` — 35.50. sql\_parts #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-sql-sizing.md` — 35.51. sql\_sizing #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-table-constraints.md` — 35.52. table\_constraints #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-table-privileges.md` — 35.53. table\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-tables.md` — 35.54. tables #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-transforms.md` — 35.55. transforms #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-triggered-update-columns.md` — 35.56. triggered\_update\_columns #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-triggers.md` — 35.57. triggers #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-udt-privileges.md` — 35.58. udt\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-usage-privileges.md` — 35.59. usage\_privileges #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-user-defined-types.md` — 35.60. user\_defined\_types #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-user-mapping-options.md` — 35.61. user\_mapping\_options #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-user-mappings.md` — 35.62. user\_mappings #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-view-column-usage.md` — 35.63. view\_column\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-view-routine-usage.md` — 35.64. view\_routine\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-view-table-usage.md` — 35.65. view\_table\_usage #（待核對）
+- [ ] `client-interfaces/information-schema/infoschema-views.md` — 35.66. views #（待核對）
 
-- [x] `reference/README.md` — 第六部分：參考
-- [x] `reference/reference-client/README.md` — PostgreSQL 用戶端應用程式
-- [x] `reference/reference-client/app-clusterdb.md` — clusterdb
-- [x] `reference/reference-client/app-createdb.md` — createdb
-- [x] `reference/reference-client/app-createuser.md` — createuser
-- [x] `reference/reference-client/app-dropdb.md` — dropdb
-- [x] `reference/reference-client/app-dropuser.md` — dropuser
-- [x] `reference/reference-client/app-ecpg.md` — ecpg
-- [x] `reference/reference-client/app-pg-dumpall.md` — pg_dumpall
-- [x] `reference/reference-client/app-pg-isready.md` — pg_isready
-- [x] `reference/reference-client/app-pgamcheck.md` — pg_amcheck
-- [x] `reference/reference-client/app-pgbasebackup.md` — pg_basebackup
-- [x] `reference/reference-client/app-pgcombinebackup.md` — pg_combinebackup
-- [x] `reference/reference-client/app-pgconfig.md` — pg_config
-- [x] `reference/reference-client/app-pgdump.md` — pg_dump
-- [x] `reference/reference-client/app-pgreceivewal.md` — pg_receivewal
-- [x] `reference/reference-client/app-pgrecvlogical.md` — pg_recvlogical
-- [x] `reference/reference-client/app-pgrestore.md` — pg_restore
-- [x] `reference/reference-client/app-pgverifybackup.md` — pg_verifybackup
-- [x] `reference/reference-client/app-psql.md` — psql
-- [x] `reference/reference-client/app-reindexdb.md` — reindexdb
-- [x] `reference/reference-client/app-vacuumdb.md` — vacuumdb
-- [x] `reference/reference-client/pgbench.md` — pgbench
-- [x] `reference/reference-server/README.md` — PostgreSQL 伺服器應用程式
-- [x] `reference/reference-server/app-initdb.md` — initdb
-- [x] `reference/reference-server/app-pg-ctl.md` — pg_ctl
-- [x] `reference/reference-server/app-pgchecksums.md` — pg_checksums
-- [x] `reference/reference-server/app-pgcontroldata.md` — pg_controldata — 顯示 PostgreSQL 資料庫叢集的控制資訊
-- [x] `reference/reference-server/app-pgcreatesubscriber.md` — pg_createsubscriber
-- [x] `reference/reference-server/app-pgresetwal.md` — pg_resetwal
-- [x] `reference/reference-server/app-pgrewind.md` — pg_rewind
-- [x] `reference/reference-server/app-pgwalsummary.md` — pg_walsummary
-- [x] `reference/reference-server/app-postgres.md` — postgres
-- [x] `reference/reference-server/pgarchivecleanup.md` — pg_archivecleanup
-- [x] `reference/reference-server/pgtestfsync.md` — pg_test_fsync
-- [x] `reference/reference-server/pgtesttiming.md` — pg_test_timing
-- [x] `reference/reference-server/pgupgrade.md` — pg_upgrade
-- [x] `reference/reference-server/pgwaldump.md` — pg_waldump
-- [x] `reference/sql-commands/README.md` — SQL 命令
-- [x] `reference/sql-commands/sql-abort.md` — ABORT
-- [x] `reference/sql-commands/sql-alteraggregate.md` — ALTER AGGREGATE
-- [x] `reference/sql-commands/sql-altercollation.md` — ALTER COLLATION
-- [x] `reference/sql-commands/sql-alterconversion.md` — ALTER CONVERSION
-- [x] `reference/sql-commands/sql-alterdatabase.md` — ALTER DATABASE
-- [x] `reference/sql-commands/sql-alterdefaultprivileges.md` — ALTER DEFAULT PRIVILEGES
-- [x] `reference/sql-commands/sql-alterdomain.md` — ALTER DOMAIN
-- [x] `reference/sql-commands/sql-altereventtrigger.md` — ALTER EVENT TRIGGER
-- [x] `reference/sql-commands/sql-alterextension.md` — ALTER EXTENSION
-- [x] `reference/sql-commands/sql-alterforeigndatawrapper.md` — ALTER FOREIGN DATA WRAPPER
-- [x] `reference/sql-commands/sql-alterforeigntable.md` — ALTER FOREIGN TABLE
-- [x] `reference/sql-commands/sql-alterfunction.md` — ALTER FUNCTION
-- [x] `reference/sql-commands/sql-altergroup.md` — ALTER GROUP
-- [x] `reference/sql-commands/sql-alterindex.md` — ALTER INDEX
-- [x] `reference/sql-commands/sql-alterlanguage.md` — ALTER LANGUAGE
-- [x] `reference/sql-commands/sql-alterlargeobject.md` — ALTER LARGE OBJECT
-- [x] `reference/sql-commands/sql-altermaterializedview.md` — ALTER MATERIALIZED VIEW
-- [x] `reference/sql-commands/sql-alteropclass.md` — ALTER OPERATOR CLASS
-- [x] `reference/sql-commands/sql-alteroperator.md` — ALTER OPERATOR
-- [x] `reference/sql-commands/sql-alteropfamily.md` — ALTER OPERATOR FAMILY
-- [x] `reference/sql-commands/sql-alterpolicy.md` — ALTER POLICY
-- [x] `reference/sql-commands/sql-alterprocedure.md` — ALTER PROCEDURE
-- [x] `reference/sql-commands/sql-alterpublication.md` — ALTER PUBLICATION
-- [x] `reference/sql-commands/sql-alterrole.md` — ALTER ROLE
-- [x] `reference/sql-commands/sql-alterroutine.md` — ALTER ROUTINE
-- [x] `reference/sql-commands/sql-alterrule.md` — ALTER RULE
-- [x] `reference/sql-commands/sql-alterschema.md` — ALTER SCHEMA — 變更 schema 的定義
-- [x] `reference/sql-commands/sql-altersequence.md` — ALTER SEQUENCE
-- [x] `reference/sql-commands/sql-alterserver.md` — ALTER SERVER
-- [x] `reference/sql-commands/sql-alterstatistics.md` — ALTER STATISTICS
-- [x] `reference/sql-commands/sql-altersubscription.md` — ALTER SUBSCRIPTION
-- [x] `reference/sql-commands/sql-altersystem.md` — ALTER SYSTEM
-- [x] `reference/sql-commands/sql-altertable.md` — ALTER TABLE
-- [x] `reference/sql-commands/sql-altertablespace.md` — ALTER TABLESPACE
-- [x] `reference/sql-commands/sql-altertrigger.md` — ALTER TRIGGER
-- [x] `reference/sql-commands/sql-altertsconfig.md` — ALTER TEXT SEARCH CONFIGURATION
-- [x] `reference/sql-commands/sql-altertsdictionary.md` — ALTER TEXT SEARCH DICTIONARY
-- [x] `reference/sql-commands/sql-altertsparser.md` — ALTER TEXT SEARCH PARSER
-- [x] `reference/sql-commands/sql-altertstemplate.md` — ALTER TEXT SEARCH TEMPLATE — 變更文本搜尋模板的定義
-- [x] `reference/sql-commands/sql-altertype.md` — ALTER TYPE
-- [x] `reference/sql-commands/sql-alteruser.md` — ALTER USER
-- [x] `reference/sql-commands/sql-alterusermapping.md` — ALTER USER MAPPING
-- [x] `reference/sql-commands/sql-alterview.md` — ALTER VIEW
-- [x] `reference/sql-commands/sql-analyze.md` — ANALYZE
-- [x] `reference/sql-commands/sql-begin.md` — BEGIN
-- [x] `reference/sql-commands/sql-call.md` — CALL
-- [x] `reference/sql-commands/sql-checkpoint.md` — CHECKPOINT
-- [x] `reference/sql-commands/sql-close.md` — CLOSE
-- [x] `reference/sql-commands/sql-cluster.md` — CLUSTER
-- [x] `reference/sql-commands/sql-comment.md` — COMMENT
-- [x] `reference/sql-commands/sql-commit-prepared.md` — COMMIT PREPARED
-- [x] `reference/sql-commands/sql-commit.md` — COMMIT
-- [x] `reference/sql-commands/sql-copy.md` — COPY
-- [x] `reference/sql-commands/sql-create-access-method.md` — CREATE ACCESS METHOD
-- [x] `reference/sql-commands/sql-createaggregate.md` — CREATE AGGREGATE
-- [x] `reference/sql-commands/sql-createcast.md` — CREATE CAST
-- [x] `reference/sql-commands/sql-createcollation.md` — CREATE COLLATION
-- [x] `reference/sql-commands/sql-createconversion.md` — CREATE CONVERSION
-- [x] `reference/sql-commands/sql-createdatabase.md` — CREATE DATABASE
-- [x] `reference/sql-commands/sql-createdomain.md` — CREATE DOMAIN
-- [x] `reference/sql-commands/sql-createeventtrigger.md` — CREATE EVENT TRIGGER
-- [x] `reference/sql-commands/sql-createextension.md` — CREATE EXTENSION
-- [x] `reference/sql-commands/sql-createforeigndatawrapper.md` — CREATE FOREIGN DATA WRAPPER
-- [x] `reference/sql-commands/sql-createforeigntable.md` — CREATE FOREIGN TABLE
-- [x] `reference/sql-commands/sql-createfunction.md` — CREATE FUNCTION
-- [x] `reference/sql-commands/sql-creategroup.md` — CREATE GROUP
-- [x] `reference/sql-commands/sql-createindex.md` — CREATE INDEX
-- [x] `reference/sql-commands/sql-createlanguage.md` — CREATE LANGUAGE
-- [x] `reference/sql-commands/sql-creatematerializedview.md` — CREATE MATERIALIZED VIEW
-- [x] `reference/sql-commands/sql-createopclass.md` — CREATE OPERATOR CLASS
-- [x] `reference/sql-commands/sql-createoperator.md` — CREATE OPERATOR
-- [x] `reference/sql-commands/sql-createopfamily.md` — CREATE OPERATOR FAMILY
-- [x] `reference/sql-commands/sql-createpolicy.md` — CREATE POLICY
-- [x] `reference/sql-commands/sql-createprocedure.md` — CREATE PROCEDURE
-- [x] `reference/sql-commands/sql-createpublication.md` — CREATE PUBLICATION
-- [x] `reference/sql-commands/sql-createrole.md` — CREATE ROLE
-- [x] `reference/sql-commands/sql-createrule.md` — CREATE RULE
-- [x] `reference/sql-commands/sql-createschema.md` — CREATE SCHEMA
-- [x] `reference/sql-commands/sql-createsequence.md` — CREATE SEQUENCE
-- [x] `reference/sql-commands/sql-createserver.md` — CREATE SERVER
-- [x] `reference/sql-commands/sql-createstatistics.md` — CREATE STATISTICS
-- [x] `reference/sql-commands/sql-createsubscription.md` — CREATE SUBSCRIPTION
-- [x] `reference/sql-commands/sql-createtable.md` — CREATE TABLE
-- [x] `reference/sql-commands/sql-createtableas.md` — CREATE TABLE AS
-- [x] `reference/sql-commands/sql-createtablespace.md` — CREATE TABLESPACE
-- [x] `reference/sql-commands/sql-createtransform.md` — CREATE TRANSFORM
-- [x] `reference/sql-commands/sql-createtrigger.md` — CREATE TRIGGER
-- [x] `reference/sql-commands/sql-createtsconfig.md` — CREATE TEXT SEARCH CONFIGURATION
-- [x] `reference/sql-commands/sql-createtsdictionary.md` — CREATE TEXT SEARCH DICTIONARY
-- [x] `reference/sql-commands/sql-createtsparser.md` — CREATE TEXT SEARCH PARSER
-- [x] `reference/sql-commands/sql-createtstemplate.md` — CREATE TEXT SEARCH TEMPLATE
-- [x] `reference/sql-commands/sql-createtype.md` — CREATE TYPE
-- [x] `reference/sql-commands/sql-createuser.md` — CREATE USER — 定義新的資料庫角色
-- [x] `reference/sql-commands/sql-createusermapping.md` — CREATE USER MAPPING
-- [x] `reference/sql-commands/sql-createview.md` — CREATE VIEW
-- [x] `reference/sql-commands/sql-deallocate.md` — DEALLOCATE
-- [x] `reference/sql-commands/sql-declare.md` — DECLARE
-- [x] `reference/sql-commands/sql-delete.md` — DELETE
-- [x] `reference/sql-commands/sql-discard.md` — DISCARD
-- [x] `reference/sql-commands/sql-do.md` — DO
-- [x] `reference/sql-commands/sql-drop-access-method.md` — DROP ACCESS METHOD
-- [x] `reference/sql-commands/sql-drop-owned.md` — DROP OWNED
-- [x] `reference/sql-commands/sql-dropaggregate.md` — DROP AGGREGATE
-- [x] `reference/sql-commands/sql-dropcast.md` — DROP CAST — 移除型別轉換
-- [x] `reference/sql-commands/sql-dropcollation.md` — DROP COLLATION
-- [x] `reference/sql-commands/sql-dropconversion.md` — DROP CONVERSION — 移除轉換
-- [x] `reference/sql-commands/sql-dropdatabase.md` — DROP DATABASE
-- [x] `reference/sql-commands/sql-dropdomain.md` — DROP DOMAIN — 移除 domain
-- [x] `reference/sql-commands/sql-dropeventtrigger.md` — DROP EVENT TRIGGER — 移除事件觸發器
-- [x] `reference/sql-commands/sql-dropextension.md` — DROP EXTENSION
-- [x] `reference/sql-commands/sql-dropforeigndatawrapper.md` — DROP FOREIGN DATA WRAPPER
-- [x] `reference/sql-commands/sql-dropforeigntable.md` — DROP FOREIGN TABLE
-- [x] `reference/sql-commands/sql-dropfunction.md` — DROP FUNCTION
-- [x] `reference/sql-commands/sql-dropgroup.md` — DROP GROUP
-- [x] `reference/sql-commands/sql-dropindex.md` — DROP INDEX
-- [x] `reference/sql-commands/sql-droplanguage.md` — DROP LANGUAGE
-- [x] `reference/sql-commands/sql-dropmaterializedview.md` — DROP MATERIALIZED VIEW
-- [x] `reference/sql-commands/sql-dropopclass.md` — DROP OPERATOR CLASS
-- [x] `reference/sql-commands/sql-dropoperator.md` — DROP OPERATOR
-- [x] `reference/sql-commands/sql-dropopfamily.md` — DROP OPERATOR FAMILY
-- [x] `reference/sql-commands/sql-droppolicy.md` — DROP POLICY
-- [x] `reference/sql-commands/sql-dropprocedure.md` — DROP PROCEDURE
-- [x] `reference/sql-commands/sql-droppublication.md` — DROP PUBLICATION
-- [x] `reference/sql-commands/sql-droprole.md` — DROP ROLE
-- [x] `reference/sql-commands/sql-droproutine.md` — DROP ROUTINE
-- [x] `reference/sql-commands/sql-droprule.md` — DROP RULE — 移除重寫規則
-- [x] `reference/sql-commands/sql-dropschema.md` — DROP SCHEMA
-- [x] `reference/sql-commands/sql-dropsequence.md` — DROP SEQUENCE
-- [x] `reference/sql-commands/sql-dropserver.md` — DROP SERVER — 移除外部伺服器描述器
-- [x] `reference/sql-commands/sql-dropstatistics.md` — DROP STATISTICS — 移除擴充統計資訊
-- [x] `reference/sql-commands/sql-dropsubscription.md` — DROP SUBSCRIPTION
-- [x] `reference/sql-commands/sql-droptable.md` — DROP TABLE
-- [x] `reference/sql-commands/sql-droptablespace.md` — DROP TABLESPACE
-- [x] `reference/sql-commands/sql-droptransform.md` — DROP TRANSFORM
-- [x] `reference/sql-commands/sql-droptrigger.md` — DROP TRIGGER
-- [x] `reference/sql-commands/sql-droptsconfig.md` — DROP TEXT SEARCH CONFIGURATION
-- [x] `reference/sql-commands/sql-droptsdictionary.md` — DROP TEXT SEARCH DICTIONARY
-- [x] `reference/sql-commands/sql-droptsparser.md` — DROP TEXT SEARCH PARSER
-- [x] `reference/sql-commands/sql-droptstemplate.md` — DROP TEXT SEARCH TEMPLATE
-- [x] `reference/sql-commands/sql-droptype.md` — DROP TYPE
-- [x] `reference/sql-commands/sql-dropuser.md` — DROP USER
-- [x] `reference/sql-commands/sql-dropusermapping.md` — DROP USER MAPPING
-- [x] `reference/sql-commands/sql-dropview.md` — DROP VIEW
-- [x] `reference/sql-commands/sql-end.md` — END
-- [x] `reference/sql-commands/sql-execute.md` — EXECUTE
-- [x] `reference/sql-commands/sql-explain.md` — EXPLAIN
-- [x] `reference/sql-commands/sql-fetch.md` — FETCH
-- [x] `reference/sql-commands/sql-grant.md` — GRANT
-- [x] `reference/sql-commands/sql-importforeignschema.md` — IMPORT FOREIGN SCHEMA
-- [x] `reference/sql-commands/sql-insert.md` — INSERT
-- [x] `reference/sql-commands/sql-listen.md` — LISTEN
-- [x] `reference/sql-commands/sql-load.md` — LOAD
-- [x] `reference/sql-commands/sql-lock.md` — LOCK
-- [x] `reference/sql-commands/sql-merge.md` — MERGE
-- [x] `reference/sql-commands/sql-move.md` — MOVE
-- [x] `reference/sql-commands/sql-notify.md` — NOTIFY
-- [x] `reference/sql-commands/sql-prepare-transaction.md` — PREPARE TRANSACTION
-- [x] `reference/sql-commands/sql-prepare.md` — PREPARE
-- [x] `reference/sql-commands/sql-reassign-owned.md` — REASSIGN OWNED
-- [x] `reference/sql-commands/sql-refreshmaterializedview.md` — REFRESH MATERIALIZED VIEW
-- [x] `reference/sql-commands/sql-reindex.md` — REINDEX
-- [x] `reference/sql-commands/sql-release-savepoint.md` — RELEASE SAVEPOINT
-- [x] `reference/sql-commands/sql-reset.md` — RESET
-- [x] `reference/sql-commands/sql-revoke.md` — REVOKE
-- [x] `reference/sql-commands/sql-rollback-prepared.md` — ROLLBACK PREPARED
-- [x] `reference/sql-commands/sql-rollback-to.md` — ROLLBACK TO SAVEPOINT
-- [x] `reference/sql-commands/sql-rollback.md` — ROLLBACK
-- [x] `reference/sql-commands/sql-savepoint.md` — SAVEPOINT
-- [x] `reference/sql-commands/sql-security-label.md` — SECURITY LABEL
-- [x] `reference/sql-commands/sql-select.md` — SELECT
-- [x] `reference/sql-commands/sql-selectinto.md` — SELECT INTO
-- [x] `reference/sql-commands/sql-set-constraints.md` — SET CONSTRAINTS
-- [x] `reference/sql-commands/sql-set-role.md` — SET ROLE
-- [x] `reference/sql-commands/sql-set-session-authorization.md` — SET SESSION AUTHORIZATION
-- [x] `reference/sql-commands/sql-set-transaction.md` — SET TRANSACTION
-- [x] `reference/sql-commands/sql-set.md` — SET
-- [x] `reference/sql-commands/sql-show.md` — SHOW
-- [x] `reference/sql-commands/sql-start-transaction.md` — START TRANSACTION
-- [x] `reference/sql-commands/sql-truncate.md` — TRUNCATE
-- [x] `reference/sql-commands/sql-unlisten.md` — UNLISTEN
-- [x] `reference/sql-commands/sql-update.md` — UPDATE
-- [x] `reference/sql-commands/sql-vacuum.md` — VACUUM
-- [x] `reference/sql-commands/sql-values.md` — VALUES
+## 第五部分：伺服器程式設計
 
-## server-administration
+- [ ] `server-programming/README.md` — 第五部分：伺服器程式設計（待核對）
+- [ ] `server-programming/extend/README.md` — 第 36 章 擴充 SQL（待核對）
+- [ ] `server-programming/extend/extend-how.md` — 36.1. 擴充性的運作方式 #（待核對）
+- [ ] `server-programming/extend/extend-type-system.md` — 36.2. PostgreSQL 型別系統 #（待核對）
+- [ ] `server-programming/extend/extend-type-system/extend-types-polymorphic.md` — 36.2.5. 多型型別（待核對）
+- [ ] `server-programming/extend/xfunc.md` — 36.3. 使用者自訂函式 #（待核對）
+- [ ] `server-programming/extend/xproc.md` — 36.4. 使用者自訂程序 #（待核對）
+- [ ] `server-programming/extend/xfunc-sql.md` — 36.5. 查詢語言（SQL）函式 #（待核對）
+- [ ] `server-programming/extend/xfunc-overload.md` — 36.6. 函式多載 #（待核對）
+- [ ] `server-programming/extend/xfunc-volatility.md` — 36.7. 函式揮發性類別 #（待核對）
+- [ ] `server-programming/extend/xfunc-pl.md` — 36.8. 程序語言函式（待核對）
+- [ ] `server-programming/extend/xfunc-internal.md` — 36.9. 內部函式（待核對）
+- [ ] `server-programming/extend/xfunc-c.md` — 36.10. C 語言函式 #（待核對）
+- [ ] `server-programming/extend/xfunc-c/xfunc-c-basetype.md` — 36.10.2. C 語言函式中的基礎型別（待核對）
+- [ ] `server-programming/extend/xfunc-optimization.md` — 36.11. 函式最佳化資訊 #（待核對）
+- [ ] `server-programming/extend/xaggr.md` — 36.12. 使用者自訂聚合 #（待核對）
+- [ ] `server-programming/extend/xtypes.md` — 36.13. 使用者自訂型別 #（待核對）
+- [ ] `server-programming/extend/xoper.md` — 36.14. 使用者自訂運算子 #（待核對）
+- [ ] `server-programming/extend/xoper-optimization.md` — 36.15. 運算子最佳化資訊 #（待核對）
+- [ ] `server-programming/extend/xindex.md` — 36.16. 將擴充功能與索引介接 #（待核對）
+- [ ] `server-programming/extend/xindex/xindex-strategies.md` — 36.16.2. 索引方法策略（待核對）
+- [ ] `server-programming/extend/xindex/xindex-support.md` — 36.16.3. 索引方法支援常式（待核對）
+- [ ] `server-programming/extend/extend-extensions.md` — 36.17. 將相關物件封裝成擴充功能 #（待核對）
+- [ ] `server-programming/extend/extend-pgxs.md` — 36.18. 擴充功能建置基礎架構 #（待核對）
+- [ ] `server-programming/triggers/README.md` — 第 37 章 觸發器（待核對）
+- [ ] `server-programming/triggers/trigger-definition.md` — 37.1. 觸發程序行為總覽 #（待核對）
+- [ ] `server-programming/triggers/trigger-datachanges.md` — 37.2. 資料變更的可見性 #（待核對）
+- [ ] `server-programming/triggers/trigger-interface.md` — 37.3. 以 C 撰寫觸發程序函式 #（待核對）
+- [ ] `server-programming/triggers/trigger-example.md` — 37.4. 完整的觸發程序範例 #（待核對）
+- [ ] `server-programming/event-triggers/README.md` — 第 38 章 事件觸發程序（待核對）
+- [ ] `server-programming/event-triggers/event-trigger-definition.md` — 38.1. 事件觸發程序行為概觀 #（待核對）
+- [ ] `server-programming/event-triggers/event-trigger-interface.md` — 38.2. 以 C 撰寫事件觸發程序函式 #（待核對）
+- [ ] `server-programming/event-triggers/event-trigger-example.md` — 38.3. 完整的事件觸發程序範例 #（待核對）
+- [ ] `server-programming/event-triggers/event-trigger-table-rewrite-example.md` — 38.4. 資料表重寫事件觸發程序範例 #（待核對）
+- [ ] `server-programming/event-triggers/event-trigger-database-login-example.md` — 38.5. 資料庫登入事件觸發程序範例 #（待核對）
+- [ ] `server-programming/rules/README.md` — 第 39 章 規則系統（待核對）
+- [ ] `server-programming/rules/querytree.md` — 39.1. 查詢樹 #（待核對）
+- [ ] `server-programming/rules/rules-views.md` — 39.2. 檢視表與規則系統 #（待核對）
+- [ ] `server-programming/rules/rules-materializedviews.md` — 39.3. 具體化檢視表 #（待核對）
+- [ ] `server-programming/rules/rules-update.md` — 39.4. INSERT、UPDATE 與 DELETE 上的規則 #（待核對）
+- [ ] `server-programming/rules/rules-privileges.md` — 39.5. 規則與權限 #（待核對）
+- [ ] `server-programming/rules/rules-status.md` — 39.6. 規則與指令狀態 #（待核對）
+- [ ] `server-programming/rules/rules-triggers.md` — 39.7. 規則與觸發程序的比較 #（待核對）
+- [ ] `server-programming/xplang/README.md` — 第 40 章 程序語言（待核對）
+- [ ] `server-programming/xplang/xplang-install.md` — 40.1. 安裝程序語言 #（待核對）
+- [ ] `server-programming/plpgsql/README.md` — 第 41 章 PL/pgSQL — SQL 程序語言（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-overview.md` — 41.1. 概觀 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-structure.md` — 41.2. PL/pgSQL 的結構 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-declarations.md` — 41.3. 宣告 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-expressions.md` — 41.4. 運算式 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-statements.md` — 41.5. 基本陳述式 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-statements/plpgsql-statements-diagnostics.md` — 41.5.5. 取得結果狀態（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-control-structures.md` — 41.6. 控制結構 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-control-structures/plpgsql-error-trapping.md` — 41.6.8. 捕捉錯誤（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-cursors.md` — 41.7. 游標 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-transactions.md` — 41.8. 交易管理 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-errors-and-messages.md` — 41.9. 錯誤與訊息 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-trigger.md` — 41.10. 觸發程序函式 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-implementation.md` — 41.11. PL/pgSQL 內部運作原理 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-development-tips.md` — 41.12. PL/pgSQL 開發技巧 #（待核對）
+- [ ] `server-programming/plpgsql/plpgsql-porting.md` — 41.13. 從 Oracle PL/SQL 移植 #（待核對）
+- [ ] `server-programming/pltcl/README.md` — 第 42 章 PL/Tcl — Tcl 程序語言（待核對）
+- [ ] `server-programming/pltcl/pltcl-overview.md` — 42.1. 概觀 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-functions.md` — 42.2. PL/Tcl 函式與引數 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-data.md` — 42.3. PL/Tcl 中的資料值（待核對）
+- [ ] `server-programming/pltcl/pltcl-global.md` — 42.4. PL/Tcl 中的全域資料 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-dbaccess.md` — 42.5. 從 PL/Tcl 存取資料庫 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-trigger.md` — 42.6. PL/Tcl 中的觸發程序函式 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-event-trigger.md` — 42.7. PL/Tcl 中的事件觸發器函式（待核對）
+- [ ] `server-programming/pltcl/pltcl-error-handling.md` — 42.8. PL/Tcl 中的錯誤處理 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-subtransactions.md` — 42.9. PL/Tcl 中的明確子交易 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-transactions.md` — 42.10. 交易管理（待核對）
+- [ ] `server-programming/pltcl/pltcl-config.md` — 42.11. PL/Tcl 組態設定 #（待核對）
+- [ ] `server-programming/pltcl/pltcl-procnames.md` — 42.12. Tcl 程序名稱（待核對）
+- [ ] `server-programming/plperl/README.md` — 第 43 章 PL/Perl — Perl 程序語言（待核對）
+- [ ] `server-programming/plperl/plperl-funcs.md` — 43.1. PL/Perl 函式與引數 #（待核對）
+- [ ] `server-programming/plperl/plperl-data.md` — 43.2. PL/Perl 中的資料值（待核對）
+- [ ] `server-programming/plperl/plperl-builtins.md` — 43.3. 內建函式 #（待核對）
+- [ ] `server-programming/plperl/plperl-global.md` — 43.4. PL/Perl 中的全域值 #（待核對）
+- [ ] `server-programming/plperl/plperl-trusted.md` — 43.5. 受信任與不受信任的 PL/Perl #（待核對）
+- [ ] `server-programming/plperl/plperl-triggers.md` — 43.6. PL/Perl 觸發程序 #（待核對）
+- [ ] `server-programming/plperl/plperl-event-triggers.md` — 43.7. PL/Perl 事件觸發器（待核對）
+- [ ] `server-programming/plperl/plperl-under-the-hood.md` — 43.8. PL/Perl 內部運作原理 #（待核對）
+- [ ] `server-programming/plpython/README.md` — 第 44 章 PL/Python — Python 程序語言（待核對）
+- [ ] `server-programming/plpython/plpython-funcs.md` — 44.1. PL/Python 函式 #（待核對）
+- [ ] `server-programming/plpython/plpython-data.md` — 44.2. 資料值 #（待核對）
+- [ ] `server-programming/plpython/plpython-sharing.md` — 44.3. 共用資料（待核對）
+- [ ] `server-programming/plpython/plpython-do.md` — 44.4. 匿名程式碼區塊（待核對）
+- [ ] `server-programming/plpython/plpython-trigger.md` — 44.5. 觸發程序函式 #（待核對）
+- [ ] `server-programming/plpython/plpython-event-trigger.md` — 44.6. Event Trigger Functions（待翻譯）
+- [ ] `server-programming/plpython/plpython-database.md` — 44.7. 資料庫存取 #（待核對）
+- [ ] `server-programming/plpython/plpython-subtransaction.md` — 44.8. 明確的子交易 #（待核對）
+- [ ] `server-programming/plpython/plpython-transactions.md` — 44.9. 交易管理（待核對）
+- [ ] `server-programming/plpython/plpython-util.md` — 44.10. 公用函式 #（待核對）
+- [ ] `server-programming/plpython/plpython-python23.md` — 44.11. Python 2 與 Python 3（待核對）
+- [ ] `server-programming/plpython/plpython-envar.md` — 44.12. 環境變數（待核對）
+- [ ] `server-programming/spi/README.md` — 第 45 章 伺服器程式設計介面（待核對）
+- [ ] `server-programming/spi/spi-interface.md` — 45.1. 介面函式 #（待核對）
+- [ ] `server-programming/spi/spi-spi-connect.md` — SPI\_connect（待核對）
+- [ ] `server-programming/spi/spi-spi-finish.md` — SPI\_finish（待核對）
+- [ ] `server-programming/spi/spi-spi-execute.md` — SPI\_execute（待核對）
+- [ ] `server-programming/spi/spi-spi-exec.md` — SPI\_exec（待核對）
+- [ ] `server-programming/spi/spi-spi-execute-extended.md` — SPI\_execute\_extended（待核對）
+- [ ] `server-programming/spi/spi-spi-execute-with-args.md` — SPI\_execute\_with\_args（待核對）
+- [ ] `server-programming/spi/spi-spi-prepare.md` — SPI\_prepare（待核對）
+- [ ] `server-programming/spi/spi-spi-prepare-cursor.md` — SPI\_prepare\_cursor（待核對）
+- [ ] `server-programming/spi/spi-spi-prepare-extended.md` — SPI\_prepare\_extended（待核對）
+- [ ] `server-programming/spi/spi-spi-prepare-params.md` — SPI\_prepare\_params（待核對）
+- [ ] `server-programming/spi/spi-spi-getargcount.md` — SPI\_getargcount（待核對）
+- [ ] `server-programming/spi/spi-spi-getargtypeid.md` — SPI\_getargtypeid（待核對）
+- [ ] `server-programming/spi/spi-spi-is-cursor-plan.md` — SPI\_is\_cursor\_plan（待核對）
+- [ ] `server-programming/spi/spi-spi-execute-plan.md` — SPI\_execute\_plan（待核對）
+- [ ] `server-programming/spi/spi-spi-execute-plan-extended.md` — SPI\_execute\_plan\_extended（待核對）
+- [ ] `server-programming/spi/spi-spi-execute-plan-with-paramlist.md` — SPI\_execute\_plan\_with\_paramlist（待核對）
+- [ ] `server-programming/spi/spi-spi-execp.md` — SPI\_execp（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-open.md` — SPI\_cursor\_open（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-open-with-args.md` — SPI\_cursor\_open\_with\_args（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-open-with-paramlist.md` — SPI\_cursor\_open\_with\_paramlist（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-parse-open.md` — SPI\_cursor\_parse\_open（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-find.md` — SPI\_cursor\_find（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-fetch.md` — SPI\_cursor\_fetch（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-move.md` — SPI\_cursor\_move（待核對）
+- [ ] `server-programming/spi/spi-spi-scroll-cursor-fetch.md` — SPI\_scroll\_cursor\_fetch（待核對）
+- [ ] `server-programming/spi/spi-spi-scroll-cursor-move.md` — SPI\_scroll\_cursor\_move（待核對）
+- [ ] `server-programming/spi/spi-spi-cursor-close.md` — SPI\_cursor\_close（待核對）
+- [ ] `server-programming/spi/spi-spi-keepplan.md` — SPI\_keepplan（待核對）
+- [ ] `server-programming/spi/spi-spi-saveplan.md` — SPI\_saveplan（待核對）
+- [ ] `server-programming/spi/spi-spi-register-relation.md` — SPI\_register\_relation（待核對）
+- [ ] `server-programming/spi/spi-spi-unregister-relation.md` — SPI\_unregister\_relation（待核對）
+- [ ] `server-programming/spi/spi-spi-register-trigger-data.md` — SPI\_register\_trigger\_data（待核對）
+- [ ] `server-programming/spi/spi-interface-support.md` — 45.2. 介面支援函式（待核對）
+- [ ] `server-programming/spi/spi-spi-fname.md` — SPI\_fname（待核對）
+- [ ] `server-programming/spi/spi-spi-fnumber.md` — SPI\_fnumber（待核對）
+- [ ] `server-programming/spi/spi-spi-getvalue.md` — SPI\_getvalue（待核對）
+- [ ] `server-programming/spi/spi-spi-getbinval.md` — SPI\_getbinval（待核對）
+- [ ] `server-programming/spi/spi-spi-gettype.md` — SPI\_gettype（待核對）
+- [ ] `server-programming/spi/spi-spi-gettypeid.md` — SPI\_gettypeid（待核對）
+- [ ] `server-programming/spi/spi-spi-getrelname.md` — SPI\_getrelname（待核對）
+- [ ] `server-programming/spi/spi-spi-getnspname.md` — SPI\_getnspname（待核對）
+- [ ] `server-programming/spi/spi-spi-result-code-string.md` — SPI\_result\_code\_string（待核對）
+- [ ] `server-programming/spi/spi-memory.md` — 45.3. 記憶體管理 #（待核對）
+- [ ] `server-programming/spi/spi-spi-palloc.md` — SPI\_palloc（待核對）
+- [ ] `server-programming/spi/spi-realloc.md` — SPI\_repalloc（待核對）
+- [ ] `server-programming/spi/spi-spi-pfree.md` — SPI\_pfree（待核對）
+- [ ] `server-programming/spi/spi-spi-copytuple.md` — SPI\_copytuple（待核對）
+- [ ] `server-programming/spi/spi-spi-returntuple.md` — SPI\_returntuple（待核對）
+- [ ] `server-programming/spi/spi-spi-modifytuple.md` — SPI\_modifytuple（待核對）
+- [ ] `server-programming/spi/spi-spi-freetuple.md` — SPI\_freetuple（待核對）
+- [ ] `server-programming/spi/spi-spi-freetupletable.md` — SPI\_freetuptable（待核對）
+- [ ] `server-programming/spi/spi-spi-freeplan.md` — SPI\_freeplan（待核對）
+- [ ] `server-programming/spi/spi-transaction.md` — 45.4. 交易管理（待核對）
+- [ ] `server-programming/spi/spi-spi-commit.md` — SPI\_commit（待核對）
+- [ ] `server-programming/spi/spi-spi-rollback.md` — SPI\_rollback（待核對）
+- [ ] `server-programming/spi/spi-spi-start-transaction.md` — SPI\_start\_transaction（待核對）
+- [ ] `server-programming/spi/spi-visibility.md` — 45.5. 資料變更的可見性 #（待核對）
+- [ ] `server-programming/spi/spi-examples.md` — 45.6. 範例 #（待核對）
+- [ ] `server-programming/bgworker/README.md` — 第 46 章 背景工作程序（待核對）
+- [ ] `server-programming/logicaldecoding/README.md` — 第 47 章 邏輯解碼（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-example.md` — 47.1. 邏輯解碼範例 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-explanation.md` — 47.2. 邏輯解碼概念 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-walsender.md` — 47.3. 串流複寫協定介面 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-sql.md` — 47.4. 邏輯解碼 SQL 介面 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-catalogs.md` — 47.5. 與邏輯解碼相關的系統目錄（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-output-plugin.md` — 47.6. 邏輯解碼輸出外掛程式 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-output-plugin-writing.md` — 47.7. Writing Logical Decoding Output Plugins（待翻譯）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-writer.md` — 47.8. 邏輯解碼輸出寫入器 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-synchronous.md` — 47.9. 邏輯解碼的同步複寫支援 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-streaming.md` — 47.10. 邏輯解碼的大型交易串流 #（待核對）
+- [ ] `server-programming/logicaldecoding/logicaldecoding-two-phase-commits.md` — 47.11. 邏輯解碼的兩階段提交支援 #（待核對）
+- [ ] `server-programming/replication-origins/README.md` — 第 48 章 複寫進度追蹤（待核對）
+- [ ] `server-programming/archive-modules/README.md` — 第 49 章 封存模組（待核對）
+- [ ] `server-programming/archive-modules/archive-module-init.md` — 49.1. 初始化函式（待核對）
+- [ ] `server-programming/archive-modules/archive-module-callbacks.md` — 49.2. 封存模組回呼函式 #（待核對）
+- [ ] `server-programming/oauth-validators/README.md` — 第 50 章 OAuth 驗證器模組（待核對）
+- [ ] `server-programming/oauth-validators/oauth-validator-design.md` — 50.1. 安全地設計驗證器模組 #（待核對）
+- [ ] `server-programming/oauth-validators/oauth-validator-init.md` — 50.2. 初始化函式 #（待核對）
+- [ ] `server-programming/oauth-validators/oauth-validator-callbacks.md` — 50.3. OAuth 驗證器回呼函式 #（待核對）
+- [ ] `server-programming/oauth-validators/oauth-validator-hba.md` — 50.4. Custom HBA Options（待翻譯）
 
-- [x] `server-administration/README.md` — 第 III 部：伺服器管理
-- [x] `server-administration/backup/README.md` — 第 25 章：備份與還原
-- [x] `server-administration/backup/backup-dump.md` — 25.1. SQL 傾印 #
-- [x] `server-administration/backup/backup-file.md` — 25.2. 檔案系統層級備份 #
-- [x] `server-administration/backup/continuous-archiving.md` — 25.3. 連續歸檔與時間點恢復（PITR） #
-- [x] `server-administration/charset/README.md` — 第 23 章 在地化
-- [x] `server-administration/charset/collation.md` — 23.2. 定序支援 #
-- [x] `server-administration/charset/locale.md` — 23.1. 區域設定支援 #
-- [x] `server-administration/charset/multibyte.md` — 23.3. 字元集支援 #
-- [x] `server-administration/client-authentication/README.md` — 第 20 章 用戶端認證
-- [x] `server-administration/client-authentication/auth-bsd.md` — 20.14. BSD 驗證
-- [x] `server-administration/client-authentication/auth-cert.md` — 20.12. 憑證驗證
-- [x] `server-administration/client-authentication/auth-ident.md` — 20.8. Ident 認證 #
-- [x] `server-administration/client-authentication/auth-ldap.md` — 20.10. LDAP 認證 #
-- [x] `server-administration/client-authentication/auth-methods.md` — 20.3. 認證方法 #
-- [x] `server-administration/client-authentication/auth-oauth.md` — 20.15. OAuth 授權／認證 #
-- [x] `server-administration/client-authentication/auth-pam.md` — 20.13. PAM 驗證 #
-- [x] `server-administration/client-authentication/auth-password.md` — 20.5. 密碼驗證 #
-- [x] `server-administration/client-authentication/auth-peer.md` — 20.9. Peer 驗證
-- [x] `server-administration/client-authentication/auth-pg-hba-conf.md` — 20.1. `pg_hba.conf` 檔案 #
-- [x] `server-administration/client-authentication/auth-radius.md` — 20.11. RADIUS 驗證 #
-- [x] `server-administration/client-authentication/auth-trust.md` — 20.4. 信任驗證 #
-- [x] `server-administration/client-authentication/auth-username-maps.md` — 20.2. 使用者名稱對應 #
-- [x] `server-administration/client-authentication/client-authentication-problems.md` — 20.16. 驗證問題 #
-- [x] `server-administration/client-authentication/gssapi-auth.md` — 20.6. GSSAPI 驗證 #
-- [x] `server-administration/client-authentication/sspi-auth.md` — 20.7. SSPI 驗證 #
-- [x] `server-administration/high-availability/README.md` — 第 26 章 高可用性、負載平衡與複寫
-- [x] `server-administration/high-availability/different-replication-solutions.md` — 26.1. 各種解決方案比較 #
-- [x] `server-administration/high-availability/hot-standby.md` — 26.4. 熱備援 #
-- [x] `server-administration/high-availability/warm-standby-failover.md` — 26.3. 失效切換 #
-- [x] `server-administration/high-availability/warm-standby.md` — 26.2. 日誌傳送待命伺服器 #
-- [x] `server-administration/install-binaries/README.md` — 第 16 章 從二進位套件安裝
-- [x] `server-administration/installation/README.md` — 第 17 章 從原始碼安裝
-- [x] `server-administration/installation/install-getsource.md` — 17.2. 取得原始碼
-- [x] `server-administration/installation/install-make.md` — 17.3. 以 Autoconf 與 Make 建置與安裝 #
-- [x] `server-administration/installation/install-meson.md` — 17.4. 使用 Meson 建置與安裝 #
-- [x] `server-administration/installation/install-post.md` — 17.5. 安裝後設定 #
-- [x] `server-administration/installation/install-requirements.md` — 17.1. 需求 #
-- [x] `server-administration/installation/installation-platform-notes.md` — 17.7. 特定平台注意事項 #
-- [x] `server-administration/installation/supported-platforms.md` — 17.6. 受支援的平台 #
-- [x] `server-administration/jit/README.md` — 第 30 章 即時編譯（JIT）
-- [x] `server-administration/jit/jit-configuration.md` — 30.3. 設定
-- [x] `server-administration/jit/jit-decision.md` — 30.2. 何時該使用 JIT？ #
-- [x] `server-administration/jit/jit-extensibility.md` — 30.4. 可擴充性 #
-- [x] `server-administration/jit/jit-reason.md` — 30.1. 什麼是 JIT 編譯？ #
-- [x] `server-administration/logical-replication/README.md` — 第 29 章 邏輯複寫
-- [x] `server-administration/logical-replication/logical-replication-architecture.md` — 29.9. 架構 #
-- [x] `server-administration/logical-replication/logical-replication-col-lists.md` — 29.5. 欄位清單 #
-- [x] `server-administration/logical-replication/logical-replication-config.md` — 29.12. 組態設定 #
-- [x] `server-administration/logical-replication/logical-replication-conflicts.md` — 29.7. 衝突 #
-- [x] `server-administration/logical-replication/logical-replication-failover.md` — 29.3. 邏輯複寫失效切換 #
-- [x] `server-administration/logical-replication/logical-replication-gencols.md` — 29.6. 產生欄位的複寫 #
-- [x] `server-administration/logical-replication/logical-replication-monitoring.md` — 29.10. 監控
-- [x] `server-administration/logical-replication/logical-replication-publication.md` — 29.1. 發佈 #
-- [x] `server-administration/logical-replication/logical-replication-quick-setup.md` — 29.14. 快速設定
-- [x] `server-administration/logical-replication/logical-replication-restrictions.md` — 29.8. 限制 #
-- [x] `server-administration/logical-replication/logical-replication-row-filter.md` — 29.4. 資料列篩選器 #
-- [x] `server-administration/logical-replication/logical-replication-security.md` — 29.11. 安全性 #
-- [x] `server-administration/logical-replication/logical-replication-subscription.md` — 29.2. 訂閱（Subscription） #
-- [x] `server-administration/logical-replication/logical-replication-upgrade.md` — 29.13. 升級 #
-- [x] `server-administration/maintenance/README.md` — 第 24 章、常規資料庫維護工作
-- [x] `server-administration/maintenance/logfile-maintenance.md` — 24.3. 日誌檔案維護 #
-- [x] `server-administration/maintenance/routine-reindex.md` — 24.2. 例行重新建立索引 #
-- [x] `server-administration/maintenance/routine-vacuuming.md` — 24.1. 例行性資料庫清理 #
-- [x] `server-administration/managing-databases/README.md` — 第 22 章 管理資料庫
-- [x] `server-administration/managing-databases/manage-ag-config.md` — 22.4. 資料庫設定
-- [x] `server-administration/managing-databases/manage-ag-createdb.md` — 22.2. 建立資料庫 #
-- [x] `server-administration/managing-databases/manage-ag-dropdb.md` — 22.5. 刪除資料庫
-- [x] `server-administration/managing-databases/manage-ag-overview.md` — 22.1. 概觀 #
-- [x] `server-administration/managing-databases/manage-ag-tablespaces.md` — 22.6. 資料表空間 #
-- [x] `server-administration/managing-databases/manage-ag-templatedbs.md` — 22.3. 範本資料庫 #
-- [x] `server-administration/monitoring/README.md` — 第 27 章 監控資料庫活動
-- [x] `server-administration/monitoring/diskusage.md` — 27.6. 監控磁碟用量 #
-- [x] `server-administration/monitoring/dynamic-trace.md` — 27.5. 動態追蹤 #
-- [x] `server-administration/monitoring/monitoring-locks.md` — 27.3. 檢視鎖定
-- [x] `server-administration/monitoring/monitoring-ps.md` — 27.1. 標準 Unix 工具 #
-- [x] `server-administration/monitoring/monitoring-stats.md` — 27.2. 累計統計系統 #
-- [x] `server-administration/monitoring/progress-reporting.md` — 27.4. 進度回報 #
-- [x] `server-administration/regress/README.md` — 第 31 章 迴歸測試
-- [x] `server-administration/regress/regress-coverage.md` — 31.5. 測試涵蓋率檢驗 #
-- [x] `server-administration/regress/regress-evaluation.md` — 31.2. 測試評估 #
-- [x] `server-administration/regress/regress-run.md` — 31.1. 執行測試 #
-- [x] `server-administration/regress/regress-tap.md` — 31.4. TAP 測試 #
-- [x] `server-administration/regress/regress-variant.md` — 31.3. 變體比對檔案 #
-- [x] `server-administration/runtime-config/README.md` — 第 19 章、伺服器組態設定
-- [x] `server-administration/runtime-config/config-setting.md` — 19.1. 設定參數 #
-- [x] `server-administration/runtime-config/runtime-config-client.md` — 19.11. 用戶端連線預設值 #
-- [x] `server-administration/runtime-config/runtime-config-compatible.md` — 19.13. 版本與平台相容性 #
-- [x] `server-administration/runtime-config/runtime-config-connection.md` — 19.3. 連線與驗證 #
-- [x] `server-administration/runtime-config/runtime-config-custom.md` — 19.16. 自訂選項
-- [x] `server-administration/runtime-config/runtime-config-developer.md` — 19.17. 開發人員選項 #
-- [x] `server-administration/runtime-config/runtime-config-error-handling.md` — 19.14. 錯誤處理 #
-- [x] `server-administration/runtime-config/runtime-config-file-locations.md` — 19.2. 檔案位置 #
-- [x] `server-administration/runtime-config/runtime-config-locks.md` — 19.12. 鎖定管理 #
-- [x] `server-administration/runtime-config/runtime-config-logging.md` — 19.8. 錯誤回報與日誌記錄 #
-- [x] `server-administration/runtime-config/runtime-config-preset.md` — 19.15. 預設選項 #
-- [x] `server-administration/runtime-config/runtime-config-query.md` — 19.7. 查詢規劃 #
-- [x] `server-administration/runtime-config/runtime-config-replication.md` — 19.6. 複寫 #
-- [x] `server-administration/runtime-config/runtime-config-resource.md` — 19.4. 資源消耗 #
-- [x] `server-administration/runtime-config/runtime-config-short.md` — 19.18. 簡短選項 #
-- [x] `server-administration/runtime-config/runtime-config-statistics.md` — 19.9. 執行時期統計資訊 #
-- [x] `server-administration/runtime-config/runtime-config-vacuum.md` — 19.10. Vacuum 處理 #
-- [x] `server-administration/runtime-config/runtime-config-wal.md` — 19.5. 預寫式日誌 (WAL) #
-- [x] `server-administration/runtime/README.md` — 第 18 章 伺服器設定與操作
-- [x] `server-administration/runtime/creating-cluster.md` — 18.2. 建立資料庫叢集 #
-- [x] `server-administration/runtime/encryption-options.md` — 18.8. 加密選項 #
-- [x] `server-administration/runtime/event-log-registration.md` — 18.12. 在 Windows 註冊事件日誌
-- [x] `server-administration/runtime/gssapi-enc.md` — 18.10. 使用 GSSAPI 加密的安全 TCP/IP 連線 #
-- [x] `server-administration/runtime/kernel-resources.md` — 18.4. 管理核心資源 #
-- [x] `server-administration/runtime/postgres-user.md` — 18.1. PostgreSQL 使用者帳號
-- [x] `server-administration/runtime/preventing-server-spoofing.md` — 18.7. 防止伺服器被偽造（Spoofing） #
-- [x] `server-administration/runtime/server-shutdown.md` — 18.5. 關閉伺服器 #
-- [x] `server-administration/runtime/server-start.md` — 18.3. 啟動資料庫伺服器 #
-- [x] `server-administration/runtime/ssh-tunnels.md` — 18.11. 使用 SSH 通道的安全 TCP/IP 連線 #
-- [x] `server-administration/runtime/ssl-tcp.md` — 18.9. 使用 SSL 的安全 TCP/IP 連線 #
-- [x] `server-administration/runtime/upgrading.md` — 18.6. 升級 PostgreSQL 叢集 #
-- [x] `server-administration/user-manag/README.md` — 第 21 章 資料庫角色
-- [x] `server-administration/user-manag/database-roles.md` — 21.1. 資料庫角色 #
-- [x] `server-administration/user-manag/perm-functions.md` — 21.6. 函式安全性
-- [x] `server-administration/user-manag/predefined-roles.md` — 21.5. 預先定義的角色 #
-- [x] `server-administration/user-manag/role-attributes.md` — 21.2. 角色屬性 #
-- [x] `server-administration/user-manag/role-membership.md` — 21.3. 角色成員資格 #
-- [x] `server-administration/user-manag/role-removal.md` — 21.4. 移除角色 #
-- [x] `server-administration/wal/README.md` — 第 28 章 可靠性與預寫式日誌
-- [x] `server-administration/wal/checksums.md` — 28.2. 資料校驗和 #
-- [x] `server-administration/wal/wal-async-commit.md` — 28.4. 非同步確認 #
-- [x] `server-administration/wal/wal-configuration.md` — 28.5. WAL 組態設定 #
-- [x] `server-administration/wal/wal-internals.md` — 28.6. WAL 內部運作 #
-- [x] `server-administration/wal/wal-intro.md` — 28.3. 預寫式日誌（Write-Ahead Logging, WAL） #
-- [x] `server-administration/wal/wal-reliability.md` — 28.1. 可靠性 #
+## 第六部分：參考
 
-## server-programming
+- [ ] `reference/README.md` — 第六部分：參考（待核對）
+- [ ] `reference/sql-commands/README.md` — SQL 命令（待核對）
+- [ ] `reference/sql-commands/sql-abort.md` — ABORT（待核對）
+- [ ] `reference/sql-commands/sql-alteraggregate.md` — ALTER AGGREGATE（待核對）
+- [ ] `reference/sql-commands/sql-altercollation.md` — ALTER COLLATION（待核對）
+- [ ] `reference/sql-commands/sql-alterconversion.md` — ALTER CONVERSION（待核對）
+- [ ] `reference/sql-commands/sql-alterdatabase.md` — ALTER DATABASE（待核對）
+- [ ] `reference/sql-commands/sql-alterdefaultprivileges.md` — ALTER DEFAULT PRIVILEGES（待核對）
+- [ ] `reference/sql-commands/sql-alterdomain.md` — ALTER DOMAIN（待核對）
+- [ ] `reference/sql-commands/sql-altereventtrigger.md` — ALTER EVENT TRIGGER（待核對）
+- [ ] `reference/sql-commands/sql-alterextension.md` — ALTER EXTENSION（待核對）
+- [ ] `reference/sql-commands/sql-alterforeigndatawrapper.md` — ALTER FOREIGN DATA WRAPPER（待核對）
+- [ ] `reference/sql-commands/sql-alterforeigntable.md` — ALTER FOREIGN TABLE（待核對）
+- [ ] `reference/sql-commands/sql-alterfunction.md` — ALTER FUNCTION（待核對）
+- [ ] `reference/sql-commands/sql-altergroup.md` — ALTER GROUP（待核對）
+- [ ] `reference/sql-commands/sql-alterindex.md` — ALTER INDEX（待核對）
+- [ ] `reference/sql-commands/sql-alterlanguage.md` — ALTER LANGUAGE（待核對）
+- [ ] `reference/sql-commands/sql-alterlargeobject.md` — ALTER LARGE OBJECT（待核對）
+- [ ] `reference/sql-commands/sql-altermaterializedview.md` — ALTER MATERIALIZED VIEW（待核對）
+- [ ] `reference/sql-commands/sql-alteroperator.md` — ALTER OPERATOR（待核對）
+- [ ] `reference/sql-commands/sql-alteropclass.md` — ALTER OPERATOR CLASS（待核對）
+- [ ] `reference/sql-commands/sql-alteropfamily.md` — ALTER OPERATOR FAMILY（待核對）
+- [ ] `reference/sql-commands/sql-alterpolicy.md` — ALTER POLICY（待核對）
+- [ ] `reference/sql-commands/sql-alterprocedure.md` — ALTER PROCEDURE（待核對）
+- [ ] `reference/sql-commands/sql-alterpublication.md` — ALTER PUBLICATION（待核對）
+- [ ] `reference/sql-commands/sql-alterrole.md` — ALTER ROLE（待核對）
+- [ ] `reference/sql-commands/sql-alterroutine.md` — ALTER ROUTINE（待核對）
+- [ ] `reference/sql-commands/sql-alterrule.md` — ALTER RULE（待核對）
+- [ ] `reference/sql-commands/sql-alterschema.md` — ALTER SCHEMA（待核對）
+- [ ] `reference/sql-commands/sql-altersequence.md` — ALTER SEQUENCE（待核對）
+- [ ] `reference/sql-commands/sql-alterserver.md` — ALTER SERVER（待核對）
+- [ ] `reference/sql-commands/sql-alterstatistics.md` — ALTER STATISTICS（待核對）
+- [ ] `reference/sql-commands/sql-altersubscription.md` — ALTER SUBSCRIPTION（待核對）
+- [ ] `reference/sql-commands/sql-altersystem.md` — ALTER SYSTEM（待核對）
+- [ ] `reference/sql-commands/sql-altertable.md` — ALTER TABLE（待核對）
+- [ ] `reference/sql-commands/sql-altertable-replica-identity.md` — 複寫識別模式（待核對）
+- [ ] `reference/sql-commands/sql-altertablespace.md` — ALTER TABLESPACE（待核對）
+- [ ] `reference/sql-commands/sql-altertsconfig.md` — ALTER TEXT SEARCH CONFIGURATION（待核對）
+- [ ] `reference/sql-commands/sql-altertsdictionary.md` — ALTER TEXT SEARCH DICTIONARY（待核對）
+- [ ] `reference/sql-commands/sql-altertsparser.md` — ALTER TEXT SEARCH PARSER（待核對）
+- [ ] `reference/sql-commands/sql-altertstemplate.md` — ALTER TEXT SEARCH TEMPLATE — 變更文本搜尋模板的定義（待核對）
+- [ ] `reference/sql-commands/sql-altertrigger.md` — ALTER TRIGGER（待核對）
+- [ ] `reference/sql-commands/sql-altertype.md` — ALTER TYPE（待核對）
+- [ ] `reference/sql-commands/sql-alteruser.md` — ALTER USER（待核對）
+- [ ] `reference/sql-commands/sql-alterusermapping.md` — ALTER USER MAPPING（待核對）
+- [ ] `reference/sql-commands/sql-alterview.md` — ALTER VIEW（待核對）
+- [ ] `reference/sql-commands/sql-analyze.md` — ANALYZE（待核對）
+- [ ] `reference/sql-commands/sql-begin.md` — BEGIN（待核對）
+- [ ] `reference/sql-commands/sql-call.md` — CALL（待核對）
+- [ ] `reference/sql-commands/sql-checkpoint.md` — CHECKPOINT（待核對）
+- [ ] `reference/sql-commands/sql-close.md` — CLOSE（待核對）
+- [ ] `reference/sql-commands/sql-cluster.md` — CLUSTER（待核對）
+- [ ] `reference/sql-commands/sql-comment.md` — COMMENT（待核對）
+- [ ] `reference/sql-commands/sql-commit.md` — COMMIT（待核對）
+- [ ] `reference/sql-commands/sql-commit-prepared.md` — COMMIT PREPARED（待核對）
+- [ ] `reference/sql-commands/sql-copy.md` — COPY（待核對）
+- [ ] `reference/sql-commands/sql-create-access-method.md` — CREATE ACCESS METHOD（待核對）
+- [ ] `reference/sql-commands/sql-createaggregate.md` — CREATE AGGREGATE（待核對）
+- [ ] `reference/sql-commands/sql-createcast.md` — CREATE CAST（待核對）
+- [ ] `reference/sql-commands/sql-createcollation.md` — CREATE COLLATION（待核對）
+- [ ] `reference/sql-commands/sql-createconversion.md` — CREATE CONVERSION（待核對）
+- [ ] `reference/sql-commands/sql-createdatabase.md` — CREATE DATABASE（待核對）
+- [ ] `reference/sql-commands/sql-createdomain.md` — CREATE DOMAIN（待核對）
+- [ ] `reference/sql-commands/sql-createeventtrigger.md` — CREATE EVENT TRIGGER（待核對）
+- [ ] `reference/sql-commands/sql-createextension.md` — CREATE EXTENSION（待核對）
+- [ ] `reference/sql-commands/sql-createforeigndatawrapper.md` — CREATE FOREIGN DATA WRAPPER（待核對）
+- [ ] `reference/sql-commands/sql-createforeigntable.md` — CREATE FOREIGN TABLE（待核對）
+- [ ] `reference/sql-commands/sql-createfunction.md` — CREATE FUNCTION（待核對）
+- [ ] `reference/sql-commands/sql-creategroup.md` — CREATE GROUP（待核對）
+- [ ] `reference/sql-commands/sql-createindex.md` — CREATE INDEX（待核對）
+- [ ] `reference/sql-commands/sql-createlanguage.md` — CREATE LANGUAGE（待核對）
+- [ ] `reference/sql-commands/sql-creatematerializedview.md` — CREATE MATERIALIZED VIEW（待核對）
+- [ ] `reference/sql-commands/sql-createoperator.md` — CREATE OPERATOR（待核對）
+- [ ] `reference/sql-commands/sql-createopclass.md` — CREATE OPERATOR CLASS（待核對）
+- [ ] `reference/sql-commands/sql-createopfamily.md` — CREATE OPERATOR FAMILY（待核對）
+- [ ] `reference/sql-commands/sql-createpolicy.md` — CREATE POLICY（待核對）
+- [ ] `reference/sql-commands/sql-createpolicy/policy-by-command.md` — 各命令的政策（待核對）
+- [ ] `reference/sql-commands/sql-createprocedure.md` — CREATE PROCEDURE（待核對）
+- [ ] `reference/sql-commands/sql-createpublication.md` — CREATE PUBLICATION（待核對）
+- [ ] `reference/sql-commands/sql-createpublication-parameters.md` — CREATE PUBLICATION 發佈參數（待核對）
+- [ ] `reference/sql-commands/sql-createrole.md` — CREATE ROLE（待核對）
+- [ ] `reference/sql-commands/sql-createrule.md` — CREATE RULE（待核對）
+- [ ] `reference/sql-commands/sql-createschema.md` — CREATE SCHEMA（待核對）
+- [ ] `reference/sql-commands/sql-createsequence.md` — CREATE SEQUENCE（待核對）
+- [ ] `reference/sql-commands/sql-createserver.md` — CREATE SERVER（待核對）
+- [ ] `reference/sql-commands/sql-createstatistics.md` — CREATE STATISTICS（待核對）
+- [ ] `reference/sql-commands/sql-createsubscription.md` — CREATE SUBSCRIPTION（待核對）
+- [ ] `reference/sql-commands/sql-createsubscription-parameters.md` — CREATE SUBSCRIPTION 訂閱參數（待核對）
+- [ ] `reference/sql-commands/sql-createtable.md` — CREATE TABLE（待核對）
+- [ ] `reference/sql-commands/sql-createtable-like-options.md` — CREATE TABLE：LIKE 複製選項（待核對）
+- [ ] `reference/sql-commands/sql-createtable-on-commit-options.md` — CREATE TABLE：ON COMMIT 選項（待核對）
+- [ ] `reference/sql-commands/sql-createtable-referential-actions.md` — CREATE TABLE：外鍵參照動作（待核對）
+- [ ] `reference/sql-commands/sql-createtableas.md` — CREATE TABLE AS（待核對）
+- [ ] `reference/sql-commands/sql-createtablespace.md` — CREATE TABLESPACE（待核對）
+- [ ] `reference/sql-commands/sql-createtsconfig.md` — CREATE TEXT SEARCH CONFIGURATION（待核對）
+- [ ] `reference/sql-commands/sql-createtsdictionary.md` — CREATE TEXT SEARCH DICTIONARY（待核對）
+- [ ] `reference/sql-commands/sql-createtsparser.md` — CREATE TEXT SEARCH PARSER（待核對）
+- [ ] `reference/sql-commands/sql-createtstemplate.md` — CREATE TEXT SEARCH TEMPLATE（待核對）
+- [ ] `reference/sql-commands/sql-createtransform.md` — CREATE TRANSFORM（待核對）
+- [ ] `reference/sql-commands/sql-createtrigger.md` — CREATE TRIGGER（待核對）
+- [ ] `reference/sql-commands/sql-createtype.md` — CREATE TYPE（待核對）
+- [ ] `reference/sql-commands/sql-createuser.md` — CREATE USER（待核對）
+- [ ] `reference/sql-commands/sql-createusermapping.md` — CREATE USER MAPPING（待核對）
+- [ ] `reference/sql-commands/sql-createview.md` — CREATE VIEW（待核對）
+- [ ] `reference/sql-commands/sql-deallocate.md` — DEALLOCATE（待核對）
+- [ ] `reference/sql-commands/sql-declare.md` — DECLARE（待核對）
+- [ ] `reference/sql-commands/sql-delete.md` — DELETE（待核對）
+- [ ] `reference/sql-commands/sql-discard.md` — DISCARD（待核對）
+- [ ] `reference/sql-commands/sql-do.md` — DO（待核對）
+- [ ] `reference/sql-commands/sql-drop-access-method.md` — DROP ACCESS METHOD（待核對）
+- [ ] `reference/sql-commands/sql-dropaggregate.md` — DROP AGGREGATE（待核對）
+- [ ] `reference/sql-commands/sql-dropcast.md` — DROP CAST — 移除型別轉換（待核對）
+- [ ] `reference/sql-commands/sql-dropcollation.md` — DROP COLLATION（待核對）
+- [ ] `reference/sql-commands/sql-dropconversion.md` — DROP CONVERSION — 移除轉換（待核對）
+- [ ] `reference/sql-commands/sql-dropdatabase.md` — DROP DATABASE（待核對）
+- [ ] `reference/sql-commands/sql-dropdomain.md` — DROP DOMAIN — 移除 domain（待核對）
+- [ ] `reference/sql-commands/sql-dropeventtrigger.md` — DROP EVENT TRIGGER — 移除事件觸發器（待核對）
+- [ ] `reference/sql-commands/sql-dropextension.md` — DROP EXTENSION（待核對）
+- [ ] `reference/sql-commands/sql-dropforeigndatawrapper.md` — DROP FOREIGN DATA WRAPPER（待核對）
+- [ ] `reference/sql-commands/sql-dropforeigntable.md` — DROP FOREIGN TABLE（待核對）
+- [ ] `reference/sql-commands/sql-dropfunction.md` — DROP FUNCTION（待核對）
+- [ ] `reference/sql-commands/sql-dropgroup.md` — DROP GROUP（待核對）
+- [ ] `reference/sql-commands/sql-dropindex.md` — DROP INDEX（待核對）
+- [ ] `reference/sql-commands/sql-droplanguage.md` — DROP LANGUAGE（待核對）
+- [ ] `reference/sql-commands/sql-dropmaterializedview.md` — DROP MATERIALIZED VIEW（待核對）
+- [ ] `reference/sql-commands/sql-dropoperator.md` — DROP OPERATOR（待核對）
+- [ ] `reference/sql-commands/sql-dropopclass.md` — DROP OPERATOR CLASS（待核對）
+- [ ] `reference/sql-commands/sql-dropopfamily.md` — DROP OPERATOR FAMILY（待核對）
+- [ ] `reference/sql-commands/sql-drop-owned.md` — DROP OWNED（待核對）
+- [ ] `reference/sql-commands/sql-droppolicy.md` — DROP POLICY（待核對）
+- [ ] `reference/sql-commands/sql-dropprocedure.md` — DROP PROCEDURE（待核對）
+- [ ] `reference/sql-commands/sql-droppublication.md` — DROP PUBLICATION（待核對）
+- [ ] `reference/sql-commands/sql-droprole.md` — DROP ROLE（待核對）
+- [ ] `reference/sql-commands/sql-droproutine.md` — DROP ROUTINE（待核對）
+- [ ] `reference/sql-commands/sql-droprule.md` — DROP RULE（待核對）
+- [ ] `reference/sql-commands/sql-dropschema.md` — DROP SCHEMA（待核對）
+- [ ] `reference/sql-commands/sql-dropsequence.md` — DROP SEQUENCE（待核對）
+- [ ] `reference/sql-commands/sql-dropserver.md` — DROP SERVER — 移除外部伺服器描述器（待核對）
+- [ ] `reference/sql-commands/sql-dropstatistics.md` — DROP STATISTICS — 移除擴充統計資訊（待核對）
+- [ ] `reference/sql-commands/sql-dropsubscription.md` — DROP SUBSCRIPTION（待核對）
+- [ ] `reference/sql-commands/sql-droptable.md` — DROP TABLE（待核對）
+- [ ] `reference/sql-commands/sql-droptablespace.md` — DROP TABLESPACE（待核對）
+- [ ] `reference/sql-commands/sql-droptsconfig.md` — DROP TEXT SEARCH CONFIGURATION（待核對）
+- [ ] `reference/sql-commands/sql-droptsdictionary.md` — DROP TEXT SEARCH DICTIONARY（待核對）
+- [ ] `reference/sql-commands/sql-droptsparser.md` — DROP TEXT SEARCH PARSER（待核對）
+- [ ] `reference/sql-commands/sql-droptstemplate.md` — DROP TEXT SEARCH TEMPLATE（待核對）
+- [ ] `reference/sql-commands/sql-droptransform.md` — DROP TRANSFORM（待核對）
+- [ ] `reference/sql-commands/sql-droptrigger.md` — DROP TRIGGER（待核對）
+- [ ] `reference/sql-commands/sql-droptype.md` — DROP TYPE（待核對）
+- [ ] `reference/sql-commands/sql-dropuser.md` — DROP USER（待核對）
+- [ ] `reference/sql-commands/sql-dropusermapping.md` — DROP USER MAPPING（待核對）
+- [ ] `reference/sql-commands/sql-dropview.md` — DROP VIEW（待核對）
+- [ ] `reference/sql-commands/sql-end.md` — END（待核對）
+- [ ] `reference/sql-commands/sql-execute.md` — EXECUTE（待核對）
+- [ ] `reference/sql-commands/sql-explain.md` — EXPLAIN（待核對）
+- [ ] `reference/sql-commands/sql-fetch.md` — FETCH（待核對）
+- [ ] `reference/sql-commands/sql-grant.md` — GRANT（待核對）
+- [ ] `reference/sql-commands/sql-importforeignschema.md` — IMPORT FOREIGN SCHEMA（待核對）
+- [ ] `reference/sql-commands/sql-insert.md` — INSERT（待核對）
+- [ ] `reference/sql-commands/sql-listen.md` — LISTEN（待核對）
+- [ ] `reference/sql-commands/sql-load.md` — LOAD（待核對）
+- [ ] `reference/sql-commands/sql-lock.md` — LOCK（待核對）
+- [ ] `reference/sql-commands/sql-merge.md` — MERGE（待核對）
+- [ ] `reference/sql-commands/sql-move.md` — MOVE（待核對）
+- [ ] `reference/sql-commands/sql-notify.md` — NOTIFY（待核對）
+- [ ] `reference/sql-commands/sql-prepare.md` — PREPARE（待核對）
+- [ ] `reference/sql-commands/sql-prepare-transaction.md` — PREPARE TRANSACTION（待核對）
+- [ ] `reference/sql-commands/sql-reassign-owned.md` — REASSIGN OWNED（待核對）
+- [ ] `reference/sql-commands/sql-refreshmaterializedview.md` — REFRESH MATERIALIZED VIEW（待核對）
+- [ ] `reference/sql-commands/sql-reindex.md` — REINDEX（待核對）
+- [ ] `reference/sql-commands/sql-release-savepoint.md` — RELEASE SAVEPOINT（待核對）
+- [ ] `reference/sql-commands/sql-repack.md` — REPACK（待翻譯）
+- [ ] `reference/sql-commands/sql-reset.md` — RESET（待核對）
+- [ ] `reference/sql-commands/sql-revoke.md` — REVOKE（待核對）
+- [ ] `reference/sql-commands/sql-rollback.md` — ROLLBACK（待核對）
+- [ ] `reference/sql-commands/sql-rollback-prepared.md` — ROLLBACK PREPARED（待核對）
+- [ ] `reference/sql-commands/sql-rollback-to.md` — ROLLBACK TO SAVEPOINT（待核對）
+- [ ] `reference/sql-commands/sql-savepoint.md` — SAVEPOINT（待核對）
+- [ ] `reference/sql-commands/sql-security-label.md` — SECURITY LABEL（待核對）
+- [ ] `reference/sql-commands/sql-select.md` — SELECT（待核對）
+- [ ] `reference/sql-commands/sql-selectinto.md` — SELECT INTO（待核對）
+- [ ] `reference/sql-commands/sql-set.md` — SET（待核對）
+- [ ] `reference/sql-commands/sql-set-constraints.md` — SET CONSTRAINTS（待核對）
+- [ ] `reference/sql-commands/sql-set-role.md` — SET ROLE（待核對）
+- [ ] `reference/sql-commands/sql-set-session-authorization.md` — SET SESSION AUTHORIZATION（待核對）
+- [ ] `reference/sql-commands/sql-set-transaction.md` — SET TRANSACTION（待核對）
+- [ ] `reference/sql-commands/sql-show.md` — SHOW（待核對）
+- [ ] `reference/sql-commands/sql-start-transaction.md` — START TRANSACTION（待核對）
+- [ ] `reference/sql-commands/sql-truncate.md` — TRUNCATE（待核對）
+- [ ] `reference/sql-commands/sql-unlisten.md` — UNLISTEN（待核對）
+- [ ] `reference/sql-commands/sql-update.md` — UPDATE（待核對）
+- [ ] `reference/sql-commands/sql-vacuum.md` — VACUUM（待核對）
+- [ ] `reference/sql-commands/sql-values.md` — VALUES（待核對）
+- [ ] `reference/sql-commands/sql-wait.md` — WAIT（待翻譯）
+- [ ] `reference/reference-client/README.md` — PostgreSQL 用戶端應用程式（待核對）
+- [ ] `reference/reference-client/app-clusterdb.md` — clusterdb（待核對）
+- [ ] `reference/reference-client/app-createdb.md` — createdb（待核對）
+- [ ] `reference/reference-client/app-createuser.md` — createuser（待核對）
+- [ ] `reference/reference-client/app-dropdb.md` — dropdb（待核對）
+- [ ] `reference/reference-client/app-dropuser.md` — dropuser（待核對）
+- [ ] `reference/reference-client/app-ecpg.md` — ecpg（待核對）
+- [ ] `reference/reference-client/app-pgamcheck.md` — pg\_amcheck（待核對）
+- [ ] `reference/reference-client/app-pgbasebackup.md` — pg\_basebackup（待核對）
+- [ ] `reference/reference-client/pgbench.md` — pgbench（待核對）
+- [ ] `reference/reference-client/pgbench-init-steps.md` — pgbench 初始化步驟（待核對）
+- [ ] `reference/reference-client/app-pgcombinebackup.md` — pg\_combinebackup（待核對）
+- [ ] `reference/reference-client/app-pgconfig.md` — pg\_config（待核對）
+- [ ] `reference/reference-client/app-pgdump.md` — pg\_dump（待核對）
+- [ ] `reference/reference-client/app-pg-dumpall.md` — pg\_dumpall（待核對）
+- [ ] `reference/reference-client/app-pg-isready.md` — pg\_isready（待核對）
+- [ ] `reference/reference-client/app-pgreceivewal.md` — pg\_receivewal（待核對）
+- [ ] `reference/reference-client/app-pgrecvlogical.md` — pg\_recvlogical（待核對）
+- [ ] `reference/reference-client/app-pgrestore.md` — pg\_restore（待核對）
+- [ ] `reference/reference-client/app-pgverifybackup.md` — pg\_verifybackup（待核對）
+- [ ] `reference/reference-client/app-psql.md` — psql（待核對）
+- [ ] `reference/reference-client/app-psql-print-options.md` — psql：\pset 列印選項（待核對）
+- [ ] `reference/reference-client/app-psql-patterns.md` — psql：模式（待核對）
+- [ ] `reference/reference-client/app-reindexdb.md` — reindexdb（待核對）
+- [ ] `reference/reference-client/app-vacuumdb.md` — vacuumdb（待核對）
+- [ ] `reference/reference-server/README.md` — PostgreSQL 伺服器應用程式（待核對）
+- [ ] `reference/reference-server/app-initdb.md` — initdb（待核對）
+- [ ] `reference/reference-server/pgarchivecleanup.md` — pg\_archivecleanup（待核對）
+- [ ] `reference/reference-server/app-pgchecksums.md` — pg\_checksums（待核對）
+- [ ] `reference/reference-server/app-pgcontroldata.md` — pg\_controldata — 顯示 PostgreSQL 資料庫叢集的控制資訊（待核對）
+- [ ] `reference/reference-server/app-pgcreatesubscriber.md` — pg\_createsubscriber（待核對）
+- [ ] `reference/reference-server/app-pg-ctl.md` — pg\_ctl（待核對）
+- [ ] `reference/reference-server/app-pgresetwal.md` — pg\_resetwal（待核對）
+- [ ] `reference/reference-server/app-pgrewind.md` — pg\_rewind（待核對）
+- [ ] `reference/reference-server/pgtestfsync.md` — pg\_test\_fsync（待核對）
+- [ ] `reference/reference-server/pgtesttiming.md` — pg\_test\_timing（待核對）
+- [ ] `reference/reference-server/pgupgrade.md` — pg\_upgrade（待核對）
+- [ ] `reference/reference-server/pgwaldump.md` — pg\_waldump（待核對）
+- [ ] `reference/reference-server/app-pgwalsummary.md` — pg\_walsummary（待核對）
+- [ ] `reference/reference-server/app-postgres.md` — postgres（待核對）
 
-- [x] `server-programming/README.md` — 第五部分：伺服器程式設計
-- [x] `server-programming/archive-modules/README.md` — 第 49 章 封存模組
-- [x] `server-programming/archive-modules/archive-module-callbacks.md` — 49.2. 封存模組回呼函式 #
-- [x] `server-programming/archive-modules/archive-module-init.md` — 49.1. 初始化函式
-- [x] `server-programming/bgworker/README.md` — 第 46 章 背景工作程序
-- [x] `server-programming/event-triggers/README.md` — 第 38 章 事件觸發程序
-- [x] `server-programming/event-triggers/event-trigger-database-login-example.md` — 38.5. 資料庫登入事件觸發程序範例 #
-- [x] `server-programming/event-triggers/event-trigger-definition.md` — 38.1. 事件觸發程序行為概觀 #
-- [x] `server-programming/event-triggers/event-trigger-example.md` — 38.3. 完整的事件觸發程序範例 #
-- [x] `server-programming/event-triggers/event-trigger-interface.md` — 38.2. 以 C 撰寫事件觸發程序函式 #
-- [x] `server-programming/event-triggers/event-trigger-table-rewrite-example.md` — 38.4. 資料表重寫事件觸發程序範例 #
-- [x] `server-programming/extend/README.md` — 第 36 章 擴充 SQL
-- [x] `server-programming/extend/extend-extensions.md` — 36.17. 將相關物件封裝成擴充功能 #
-- [x] `server-programming/extend/extend-how.md` — 36.1. 擴充性的運作方式 #
-- [x] `server-programming/extend/extend-pgxs.md` — 36.18. 擴充功能建置基礎架構 #
-- [x] `server-programming/extend/extend-type-system.md` — 36.2. PostgreSQL 型別系統 #
-- [x] `server-programming/extend/xaggr.md` — 36.12. 使用者自訂聚合 #
-- [x] `server-programming/extend/xfunc-c.md` — 36.10. C 語言函式 #
-- [x] `server-programming/extend/xfunc-internal.md` — 36.9. 內部函式
-- [x] `server-programming/extend/xfunc-optimization.md` — 36.11. 函式最佳化資訊 #
-- [x] `server-programming/extend/xfunc-overload.md` — 36.6. 函式多載 #
-- [x] `server-programming/extend/xfunc-pl.md` — 36.8. 程序語言函式
-- [x] `server-programming/extend/xfunc-sql.md` — 36.5. 查詢語言（SQL）函式 #
-- [x] `server-programming/extend/xfunc-volatility.md` — 36.7. 函式揮發性類別 #
-- [x] `server-programming/extend/xfunc.md` — 36.3. 使用者自訂函式 #
-- [x] `server-programming/extend/xindex.md` — 36.16. 將擴充功能與索引介接 #
-- [x] `server-programming/extend/xoper-optimization.md` — 36.15. 運算子最佳化資訊 #
-- [x] `server-programming/extend/xoper.md` — 36.14. 使用者自訂運算子 #
-- [x] `server-programming/extend/xproc.md` — 36.4. 使用者自訂程序 #
-- [x] `server-programming/extend/xtypes.md` — 36.13. 使用者自訂型別 #
-- [x] `server-programming/logicaldecoding/README.md` — 第 47 章 邏輯解碼
-- [x] `server-programming/logicaldecoding/logicaldecoding-catalogs.md` — 47.5. 與邏輯解碼相關的系統目錄
-- [x] `server-programming/logicaldecoding/logicaldecoding-example.md` — 47.1. 邏輯解碼範例 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-explanation.md` — 47.2. 邏輯解碼概念 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-output-plugin.md` — 47.6. 邏輯解碼輸出外掛程式 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-sql.md` — 47.4. Logical Decoding SQL Interface #
-- [x] `server-programming/logicaldecoding/logicaldecoding-streaming.md` — 47.9. 邏輯解碼的大型交易串流 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-synchronous.md` — 47.8. 邏輯解碼的同步複寫支援 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-two-phase-commits.md` — 47.10. 邏輯解碼的兩階段提交支援 #
-- [x] `server-programming/logicaldecoding/logicaldecoding-walsender.md` — 47.3. Streaming Replication Protocol Interface #
-- [x] `server-programming/logicaldecoding/logicaldecoding-writer.md` — 47.7. Logical Decoding Output Writers #
-- [x] `server-programming/oauth-validators/README.md` — 第 50 章 OAuth 驗證器模組
-- [x] `server-programming/oauth-validators/oauth-validator-callbacks.md` — 50.3. OAuth 驗證器回呼函式 #
-- [x] `server-programming/oauth-validators/oauth-validator-design.md` — 50.1. 安全地設計驗證器模組 #
-- [x] `server-programming/oauth-validators/oauth-validator-init.md` — 50.2. 初始化函式 #
-- [x] `server-programming/plperl/README.md` — 第 43 章 PL/Perl — Perl 程序語言
-- [x] `server-programming/plperl/plperl-builtins.md` — 43.3. 內建函式 #
-- [x] `server-programming/plperl/plperl-data.md` — 43.2. PL/Perl 中的資料值
-- [x] `server-programming/plperl/plperl-event-triggers.md` — 43.7. PL/Perl 事件觸發器
-- [x] `server-programming/plperl/plperl-funcs.md` — 43.1. PL/Perl 函式與引數 #
-- [x] `server-programming/plperl/plperl-global.md` — 43.4. PL/Perl 中的全域值 #
-- [x] `server-programming/plperl/plperl-triggers.md` — 43.6. PL/Perl 觸發程序 #
-- [x] `server-programming/plperl/plperl-trusted.md` — 43.5. 受信任與不受信任的 PL/Perl #
-- [x] `server-programming/plperl/plperl-under-the-hood.md` — 43.8. PL/Perl 內部運作原理 #
-- [x] `server-programming/plpgsql/README.md` — 第 41 章 PL/pgSQL — SQL 程序語言
-- [x] `server-programming/plpgsql/plpgsql-control-structures.md` — 41.6. 控制結構 #
-- [x] `server-programming/plpgsql/plpgsql-cursors.md` — 41.7. 游標 #
-- [x] `server-programming/plpgsql/plpgsql-declarations.md` — 41.3. 宣告 #
-- [x] `server-programming/plpgsql/plpgsql-development-tips.md` — 41.12. PL/pgSQL 開發技巧 #
-- [x] `server-programming/plpgsql/plpgsql-errors-and-messages.md` — 41.9. 錯誤與訊息 #
-- [x] `server-programming/plpgsql/plpgsql-expressions.md` — 41.4. 運算式 #
-- [x] `server-programming/plpgsql/plpgsql-implementation.md` — 41.11. PL/pgSQL 內部運作原理 #
-- [x] `server-programming/plpgsql/plpgsql-overview.md` — 41.1. 概觀 #
-- [x] `server-programming/plpgsql/plpgsql-porting.md` — 41.13. 從 Oracle PL/SQL 移植 #
-- [x] `server-programming/plpgsql/plpgsql-statements.md` — 41.5. 基本陳述式 #
-- [x] `server-programming/plpgsql/plpgsql-structure.md` — 41.2. PL/pgSQL 的結構 #
-- [x] `server-programming/plpgsql/plpgsql-transactions.md` — 41.8. 交易管理 #
-- [x] `server-programming/plpgsql/plpgsql-trigger.md` — 41.10. 觸發程序函式 #
-- [x] `server-programming/plpython/README.md` — 第 44 章 PL/Python — Python 程序語言
-- [x] `server-programming/plpython/plpython-data.md` — 44.2. 資料值 #
-- [x] `server-programming/plpython/plpython-database.md` — 44.6. 資料庫存取 #
-- [x] `server-programming/plpython/plpython-do.md` — 44.4. 匿名程式碼區塊
-- [x] `server-programming/plpython/plpython-envar.md` — 44.11. 環境變數
-- [x] `server-programming/plpython/plpython-funcs.md` — 44.1. PL/Python 函式 #
-- [x] `server-programming/plpython/plpython-python23.md` — 44.10. Python 2 與 Python 3
-- [x] `server-programming/plpython/plpython-sharing.md` — 44.3. 共用資料
-- [x] `server-programming/plpython/plpython-subtransaction.md` — 44.7. 明確的子交易 #
-- [x] `server-programming/plpython/plpython-transactions.md` — 44.8. 交易管理
-- [x] `server-programming/plpython/plpython-trigger.md` — 44.5. 觸發程序函式 #
-- [x] `server-programming/plpython/plpython-util.md` — 44.9. 公用函式 #
-- [x] `server-programming/pltcl/README.md` — 第 42 章 PL/Tcl — Tcl 程序語言
-- [x] `server-programming/pltcl/pltcl-config.md` — 42.11. PL/Tcl 組態設定 #
-- [x] `server-programming/pltcl/pltcl-data.md` — 42.3. PL/Tcl 中的資料值
-- [x] `server-programming/pltcl/pltcl-dbaccess.md` — 42.5. 從 PL/Tcl 存取資料庫 #
-- [x] `server-programming/pltcl/pltcl-error-handling.md` — 42.8. PL/Tcl 中的錯誤處理 #
-- [x] `server-programming/pltcl/pltcl-event-trigger.md` — 42.7. PL/Tcl 中的事件觸發器函式
-- [x] `server-programming/pltcl/pltcl-functions.md` — 42.2. PL/Tcl 函式與引數 #
-- [x] `server-programming/pltcl/pltcl-global.md` — 42.4. PL/Tcl 中的全域資料 #
-- [x] `server-programming/pltcl/pltcl-overview.md` — 42.1. 概觀 #
-- [x] `server-programming/pltcl/pltcl-procnames.md` — 42.12. Tcl 程序名稱
-- [x] `server-programming/pltcl/pltcl-subtransactions.md` — 42.9. PL/Tcl 中的明確子交易 #
-- [x] `server-programming/pltcl/pltcl-transactions.md` — 42.10. 交易管理
-- [x] `server-programming/pltcl/pltcl-trigger.md` — 42.6. PL/Tcl 中的觸發程序函式 #
-- [x] `server-programming/replication-origins/README.md` — 第 48 章 複寫進度追蹤
-- [x] `server-programming/rules/README.md` — 第 39 章 規則系統
-- [x] `server-programming/rules/querytree.md` — 39.1. 查詢樹 #
-- [x] `server-programming/rules/rules-materializedviews.md` — 39.3. 具體化檢視表 #
-- [x] `server-programming/rules/rules-privileges.md` — 39.5. 規則與權限 #
-- [x] `server-programming/rules/rules-status.md` — 39.6. 規則與指令狀態 #
-- [x] `server-programming/rules/rules-triggers.md` — 39.7. 規則與觸發程序的比較 #
-- [x] `server-programming/rules/rules-update.md` — 39.4. `INSERT`、`UPDATE` 與 `DELETE` 上的規則 #
-- [x] `server-programming/rules/rules-views.md` — 39.2. 檢視表與規則系統 #
-- [x] `server-programming/spi/README.md` — 第 45 章 伺服器程式設計介面
-- [x] `server-programming/spi/spi-examples.md` — 45.6. 範例 #
-- [x] `server-programming/spi/spi-interface-support.md` — 45.2. 介面支援函式
-- [x] `server-programming/spi/spi-interface.md` — 45.1. 介面函式 #
-- [x] `server-programming/spi/spi-memory.md` — 45.3. 記憶體管理 #
-- [x] `server-programming/spi/spi-realloc.md` — SPI_repalloc
-- [x] `server-programming/spi/spi-spi-commit.md` — SPI_commit
-- [x] `server-programming/spi/spi-spi-connect.md` — SPI_connect、SPI_connect_ext
-- [x] `server-programming/spi/spi-spi-copytuple.md` — SPI_copytuple
-- [x] `server-programming/spi/spi-spi-cursor-close.md` — SPI_cursor_close
-- [x] `server-programming/spi/spi-spi-cursor-fetch.md` — SPI_cursor_fetch
-- [x] `server-programming/spi/spi-spi-cursor-find.md` — SPI_cursor_find
-- [x] `server-programming/spi/spi-spi-cursor-move.md` — SPI_cursor_move
-- [x] `server-programming/spi/spi-spi-cursor-open-with-args.md` — SPI_cursor_open_with_args
-- [x] `server-programming/spi/spi-spi-cursor-open-with-paramlist.md` — SPI_cursor_open_with_paramlist
-- [x] `server-programming/spi/spi-spi-cursor-open.md` — SPI_cursor_open
-- [x] `server-programming/spi/spi-spi-cursor-parse-open.md` — SPI_cursor_parse_open
-- [x] `server-programming/spi/spi-spi-exec.md` — SPI_exec
-- [x] `server-programming/spi/spi-spi-execp.md` — SPI_execp
-- [x] `server-programming/spi/spi-spi-execute-extended.md` — SPI_execute_extended
-- [x] `server-programming/spi/spi-spi-execute-plan-extended.md` — SPI_execute_plan_extended
-- [x] `server-programming/spi/spi-spi-execute-plan-with-paramlist.md` — SPI_execute_plan_with_paramlist
-- [x] `server-programming/spi/spi-spi-execute-plan.md` — SPI_execute_plan
-- [x] `server-programming/spi/spi-spi-execute-with-args.md` — SPI_execute_with_args
-- [x] `server-programming/spi/spi-spi-execute.md` — SPI_execute
-- [x] `server-programming/spi/spi-spi-finish.md` — SPI_finish
-- [x] `server-programming/spi/spi-spi-fname.md` — SPI_fname
-- [x] `server-programming/spi/spi-spi-fnumber.md` — SPI_fnumber
-- [x] `server-programming/spi/spi-spi-freeplan.md` — SPI_freeplan
-- [x] `server-programming/spi/spi-spi-freetuple.md` — SPI_freetuple
-- [x] `server-programming/spi/spi-spi-freetupletable.md` — SPI_freetuptable
-- [x] `server-programming/spi/spi-spi-getargcount.md` — SPI_getargcount
-- [x] `server-programming/spi/spi-spi-getargtypeid.md` — SPI_getargtypeid
-- [x] `server-programming/spi/spi-spi-getbinval.md` — SPI_getbinval
-- [x] `server-programming/spi/spi-spi-getnspname.md` — SPI_getnspname
-- [x] `server-programming/spi/spi-spi-getrelname.md` — SPI_getrelname
-- [x] `server-programming/spi/spi-spi-gettype.md` — SPI_gettype
-- [x] `server-programming/spi/spi-spi-gettypeid.md` — SPI_gettypeid
-- [x] `server-programming/spi/spi-spi-getvalue.md` — SPI_getvalue
-- [x] `server-programming/spi/spi-spi-is-cursor-plan.md` — SPI_is_cursor_plan
-- [x] `server-programming/spi/spi-spi-keepplan.md` — SPI_keepplan
-- [x] `server-programming/spi/spi-spi-modifytuple.md` — SPI_modifytuple
-- [x] `server-programming/spi/spi-spi-palloc.md` — SPI_palloc
-- [x] `server-programming/spi/spi-spi-pfree.md` — SPI_pfree
-- [x] `server-programming/spi/spi-spi-prepare-cursor.md` — SPI_prepare_cursor
-- [x] `server-programming/spi/spi-spi-prepare-extended.md` — SPI_prepare_extended
-- [x] `server-programming/spi/spi-spi-prepare-params.md` — SPI_prepare_params
-- [x] `server-programming/spi/spi-spi-prepare.md` — SPI_prepare
-- [x] `server-programming/spi/spi-spi-register-relation.md` — SPI_register_relation
-- [x] `server-programming/spi/spi-spi-register-trigger-data.md` — SPI_register_trigger_data
-- [x] `server-programming/spi/spi-spi-result-code-string.md` — SPI_result_code_string
-- [x] `server-programming/spi/spi-spi-returntuple.md` — SPI_returntuple
-- [x] `server-programming/spi/spi-spi-rollback.md` — SPI_rollback
-- [x] `server-programming/spi/spi-spi-saveplan.md` — SPI_saveplan
-- [x] `server-programming/spi/spi-spi-scroll-cursor-fetch.md` — SPI_scroll_cursor_fetch
-- [x] `server-programming/spi/spi-spi-scroll-cursor-move.md` — SPI_scroll_cursor_move
-- [x] `server-programming/spi/spi-spi-start-transaction.md` — SPI_start_transaction
-- [x] `server-programming/spi/spi-spi-unregister-relation.md` — SPI_unregister_relation
-- [x] `server-programming/spi/spi-transaction.md` — 45.4. 交易管理
-- [x] `server-programming/spi/spi-visibility.md` — 45.5. 資料變更的可見性 #
-- [x] `server-programming/triggers/README.md` — 第 37 章 觸發器
-- [x] `server-programming/triggers/trigger-datachanges.md` — 37.2. 資料變更的可見性 #
-- [x] `server-programming/triggers/trigger-definition.md` — 37.1. 觸發程序行為總覽 #
-- [x] `server-programming/triggers/trigger-example.md` — 37.4. 完整的觸發程序範例 #
-- [x] `server-programming/triggers/trigger-interface.md` — 37.3. 以 C 撰寫觸發程序函式 #
-- [x] `server-programming/xplang/README.md` — 第 40 章 程序語言
-- [x] `server-programming/xplang/xplang-install.md` — 40.1. 安裝程序語言 #
+## 第七部分：內部機制
 
-## the-sql-language
+- [ ] `internals/README.md` — 第七部分：內部機制（待核對）
+- [ ] `internals/overview/README.md` — 第 51 章 PostgreSQL 內部機制概觀（待核對）
+- [ ] `internals/overview/query-path.md` — 51.1. 查詢的路徑 #（待核對）
+- [ ] `internals/overview/connect-estab.md` — 51.2. 如何建立連線 #（待核對）
+- [ ] `internals/overview/parser-stage.md` — 51.3. 剖析器階段 #（待核對）
+- [ ] `internals/overview/rule-system.md` — 51.4. PostgreSQL 規則系統（待核對）
+- [ ] `internals/overview/planner-optimizer.md` — 51.5. 規劃器／最佳化器 #（待核對）
+- [ ] `internals/overview/executor.md` — 51.6. 執行器 #（待核對）
+- [ ] `internals/catalogs/README.md` — 第 52 章 系統目錄（待核對）
+- [ ] `internals/catalogs/catalogs-overview.md` — 52.1. 概觀 #（待核對）
+- [ ] `internals/catalogs/catalog-pg-aggregate.md` — 52.2. pg\_aggregate #（待核對）
+- [ ] `internals/catalogs/catalog-pg-am.md` — 52.3. pg\_am #（待核對）
+- [ ] `internals/catalogs/catalog-pg-amop.md` — 52.4. pg\_amop #（待核對）
+- [ ] `internals/catalogs/catalog-pg-amproc.md` — 52.5. pg\_amproc #（待核對）
+- [ ] `internals/catalogs/catalog-pg-attrdef.md` — 52.6. pg\_attrdef #（待核對）
+- [ ] `internals/catalogs/catalog-pg-attribute.md` — 52.7. pg\_attribute #（待核對）
+- [ ] `internals/catalogs/catalog-pg-authid.md` — 52.8. pg\_authid #（待核對）
+- [ ] `internals/catalogs/catalog-pg-auth-members.md` — 52.9. pg\_auth\_members #（待核對）
+- [ ] `internals/catalogs/catalog-pg-cast.md` — 52.10. pg\_cast #（待核對）
+- [ ] `internals/catalogs/catalog-pg-class.md` — 52.11. pg\_class #（待核對）
+- [ ] `internals/catalogs/catalog-pg-collation.md` — 52.12. pg\_collation #（待核對）
+- [ ] `internals/catalogs/catalog-pg-constraint.md` — 52.13. pg\_constraint #（待核對）
+- [ ] `internals/catalogs/catalog-pg-conversion.md` — 52.14. pg\_conversion #（待核對）
+- [ ] `internals/catalogs/catalog-pg-database.md` — 52.15. pg\_database #（待核對）
+- [ ] `internals/catalogs/catalog-pg-db-role-setting.md` — 52.16. pg\_db\_role\_setting #（待核對）
+- [ ] `internals/catalogs/catalog-pg-default-acl.md` — 52.17. pg\_default\_acl #（待核對）
+- [ ] `internals/catalogs/catalog-pg-depend.md` — 52.18. pg\_depend #（待核對）
+- [ ] `internals/catalogs/catalog-pg-description.md` — 52.19. pg\_description #（待核對）
+- [ ] `internals/catalogs/catalog-pg-enum.md` — 52.20. pg\_enum #（待核對）
+- [ ] `internals/catalogs/catalog-pg-event-trigger.md` — 52.21. pg\_event\_trigger #（待核對）
+- [ ] `internals/catalogs/catalog-pg-extension.md` — 52.22. pg\_extension #（待核對）
+- [ ] `internals/catalogs/catalog-pg-foreign-data-wrapper.md` — 52.23. pg\_foreign\_data\_wrapper #（待核對）
+- [ ] `internals/catalogs/catalog-pg-foreign-server.md` — 52.24. pg\_foreign\_server #（待核對）
+- [ ] `internals/catalogs/catalog-pg-foreign-table.md` — 52.25. pg\_foreign\_table #（待核對）
+- [ ] `internals/catalogs/catalog-pg-index.md` — 52.26. pg\_index #（待核對）
+- [ ] `internals/catalogs/catalog-pg-inherits.md` — 52.27. pg\_inherits #（待核對）
+- [ ] `internals/catalogs/catalog-pg-init-privs.md` — 52.28. pg\_init\_privs #（待核對）
+- [ ] `internals/catalogs/catalog-pg-language.md` — 52.29. pg\_language #（待核對）
+- [ ] `internals/catalogs/catalog-pg-largeobject.md` — 52.30. pg\_largeobject #（待核對）
+- [ ] `internals/catalogs/catalog-pg-largeobject-metadata.md` — 52.31. pg\_largeobject\_metadata #（待核對）
+- [ ] `internals/catalogs/catalog-pg-namespace.md` — 52.32. pg\_namespace #（待核對）
+- [ ] `internals/catalogs/catalog-pg-opclass.md` — 52.33. pg\_opclass #（待核對）
+- [ ] `internals/catalogs/catalog-pg-operator.md` — 52.34. pg\_operator #（待核對）
+- [ ] `internals/catalogs/catalog-pg-opfamily.md` — 52.35. pg\_opfamily #（待核對）
+- [ ] `internals/catalogs/catalog-pg-parameter-acl.md` — 52.36. pg\_parameter\_acl #（待核對）
+- [ ] `internals/catalogs/catalog-pg-partitioned-table.md` — 52.37. pg\_partitioned\_table #（待核對）
+- [ ] `internals/catalogs/catalog-pg-policy.md` — 52.38. pg\_policy #（待核對）
+- [ ] `internals/catalogs/catalog-pg-proc.md` — 52.39. pg\_proc #（待核對）
+- [ ] `internals/catalogs/catalog-pg-publication.md` — 52.40. pg\_publication #（待核對）
+- [ ] `internals/catalogs/catalog-pg-publication-namespace.md` — 52.41. pg\_publication\_namespace #（待核對）
+- [ ] `internals/catalogs/catalog-pg-publication-rel.md` — 52.42. pg\_publication\_rel #（待核對）
+- [ ] `internals/catalogs/catalog-pg-range.md` — 52.43. pg\_range #（待核對）
+- [ ] `internals/catalogs/catalog-pg-replication-origin.md` — 52.44. pg\_replication\_origin #（待核對）
+- [ ] `internals/catalogs/catalog-pg-rewrite.md` — 52.45. pg\_rewrite #（待核對）
+- [ ] `internals/catalogs/catalog-pg-seclabel.md` — 52.46. pg\_seclabel #（待核對）
+- [ ] `internals/catalogs/catalog-pg-sequence.md` — 52.47. pg\_sequence #（待核對）
+- [ ] `internals/catalogs/catalog-pg-shdepend.md` — 52.48. pg\_shdepend #（待核對）
+- [ ] `internals/catalogs/catalog-pg-shdescription.md` — 52.49. pg\_shdescription #（待核對）
+- [ ] `internals/catalogs/catalog-pg-shseclabel.md` — 52.50. pg\_shseclabel #（待核對）
+- [ ] `internals/catalogs/catalog-pg-statistic.md` — 52.51. pg\_statistic #（待核對）
+- [ ] `internals/catalogs/catalog-pg-statistic-ext.md` — 52.52. pg\_statistic\_ext #（待核對）
+- [ ] `internals/catalogs/catalog-pg-statistic-ext-data.md` — 52.53. pg\_statistic\_ext\_data #（待核對）
+- [ ] `internals/catalogs/catalog-pg-subscription.md` — 52.54. pg\_subscription #（待核對）
+- [ ] `internals/catalogs/catalog-pg-subscription-rel.md` — 52.55. pg\_subscription\_rel #（待核對）
+- [ ] `internals/catalogs/catalog-pg-tablespace.md` — 52.56. pg\_tablespace #（待核對）
+- [ ] `internals/catalogs/catalog-pg-transform.md` — 52.57. pg\_transform #（待核對）
+- [ ] `internals/catalogs/catalog-pg-trigger.md` — 52.58. pg\_trigger #（待核對）
+- [ ] `internals/catalogs/catalog-pg-ts-config.md` — 52.59. pg\_ts\_config #（待核對）
+- [ ] `internals/catalogs/catalog-pg-ts-config-map.md` — 52.60. pg\_ts\_config\_map #（待核對）
+- [ ] `internals/catalogs/catalog-pg-ts-dict.md` — 52.61. pg\_ts\_dict #（待核對）
+- [ ] `internals/catalogs/catalog-pg-ts-parser.md` — 52.62. pg\_ts\_parser #（待核對）
+- [ ] `internals/catalogs/catalog-pg-ts-template.md` — 52.63. pg\_ts\_template #（待核對）
+- [ ] `internals/catalogs/catalog-pg-type.md` — 52.64. pg\_type #（待核對）
+- [ ] `internals/catalogs/catalog-pg-user-mapping.md` — 52.65. pg\_user\_mapping #（待核對）
+- [ ] `internals/views/README.md` — 第 53 章 系統檢視表（待核對）
+- [ ] `internals/views/views-overview.md` — 53.1. 概觀 #（待核對）
+- [ ] `internals/views/view-pg-aios.md` — 53.2. pg\_aios #（待核對）
+- [ ] `internals/views/view-pg-available-extensions.md` — 53.3. pg\_available\_extensions #（待核對）
+- [ ] `internals/views/view-pg-available-extension-versions.md` — 53.4. pg\_available\_extension\_versions #（待核對）
+- [ ] `internals/views/view-pg-backend-memory-contexts.md` — 53.5. pg\_backend\_memory\_contexts #（待核對）
+- [ ] `internals/views/view-pg-config.md` — 53.6. pg\_config（待核對）
+- [ ] `internals/views/view-pg-cursors.md` — 53.7. pg\_cursors #（待核對）
+- [ ] `internals/views/view-pg-dsm-registry-allocations.md` — 53.8. pg_dsm_registry_allocations（待翻譯）
+- [ ] `internals/views/view-pg-file-settings.md` — 53.9. pg\_file\_settings #（待核對）
+- [ ] `internals/views/view-pg-group.md` — 53.10. pg\_group #（待核對）
+- [ ] `internals/views/view-pg-hba-file-rules.md` — 53.11. pg\_hba\_file\_rules #（待核對）
+- [ ] `internals/views/view-pg-ident-file-mappings.md` — 53.12. pg\_ident\_file\_mappings #（待核對）
+- [ ] `internals/views/view-pg-indexes.md` — 53.13. pg\_indexes #（待核對）
+- [ ] `internals/views/view-pg-locks.md` — 53.14. pg\_locks #（待核對）
+- [ ] `internals/views/view-pg-matviews.md` — 53.15. pg\_matviews #（待核對）
+- [ ] `internals/views/view-pg-policies.md` — 53.16. pg\_policies #（待核對）
+- [ ] `internals/views/view-pg-prepared-statements.md` — 53.17. pg\_prepared\_statements #（待核對）
+- [ ] `internals/views/view-pg-prepared-xacts.md` — 53.18. pg\_prepared\_xacts #（待核對）
+- [ ] `internals/views/view-pg-publication-sequences.md` — 53.19. pg_publication_sequences（待翻譯）
+- [ ] `internals/views/view-pg-publication-tables.md` — 53.20. pg\_publication\_tables #（待核對）
+- [ ] `internals/views/view-pg-replication-origin-status.md` — 53.21. pg\_replication\_origin\_status #（待核對）
+- [ ] `internals/views/view-pg-replication-slots.md` — 53.22. pg\_replication\_slots #（待核對）
+- [ ] `internals/views/view-pg-roles.md` — 53.23. pg\_roles #（待核對）
+- [ ] `internals/views/view-pg-rules.md` — 53.24. pg\_rules #（待核對）
+- [ ] `internals/views/view-pg-seclabels.md` — 53.25. pg\_seclabels #（待核對）
+- [ ] `internals/views/view-pg-sequences.md` — 53.26. pg\_sequences #（待核對）
+- [ ] `internals/views/view-pg-settings.md` — 53.27. pg\_settings #（待核對）
+- [ ] `internals/views/view-pg-shadow.md` — 53.28. pg\_shadow #（待核對）
+- [ ] `internals/views/view-pg-shmem-allocations.md` — 53.29. pg\_shmem\_allocations #（待核對）
+- [ ] `internals/views/view-pg-shmem-allocations-numa.md` — 53.30. pg\_shmem\_allocations\_numa #（待核對）
+- [ ] `internals/views/view-pg-stats.md` — 53.31. pg\_stats #（待核對）
+- [ ] `internals/views/view-pg-stats-ext.md` — 53.32. pg\_stats\_ext #（待核對）
+- [ ] `internals/views/view-pg-stats-ext-exprs.md` — 53.33. pg\_stats\_ext\_exprs #（待核對）
+- [ ] `internals/views/view-pg-tables.md` — 53.34. pg\_tables #（待核對）
+- [ ] `internals/views/view-pg-timezone-abbrevs.md` — 53.35. pg\_timezone\_abbrevs #（待核對）
+- [ ] `internals/views/view-pg-timezone-names.md` — 53.36. pg\_timezone\_names #（待核對）
+- [ ] `internals/views/view-pg-user.md` — 53.37. pg\_user #（待核對）
+- [ ] `internals/views/view-pg-user-mappings.md` — 53.38. pg\_user\_mappings #（待核對）
+- [ ] `internals/views/view-pg-views.md` — 53.39. pg\_views #（待核對）
+- [ ] `internals/views/view-pg-wait-events.md` — 53.40. pg\_wait\_events（待核對）
+- [ ] `internals/protocol/README.md` — 第 54 章 前端／後端協定（待核對）
+- [ ] `internals/protocol/protocol-overview.md` — 54.1. 概觀 #（待核對）
+- [ ] `internals/protocol/protocol-overview/protocol-versions.md` — 54.1.4. 協定版本（待核對）
+- [ ] `internals/protocol/protocol-flow.md` — 54.2. 訊息流程 #（待核對）
+- [ ] `internals/protocol/sasl-authentication.md` — 54.3. SASL 身分驗證 #（待核對）
+- [ ] `internals/protocol/protocol-replication.md` — 54.4. 串流複寫協定 #（待核對）
+- [ ] `internals/protocol/protocol-logical-replication.md` — 54.5. 邏輯串流複寫協定 #（待核對）
+- [ ] `internals/protocol/protocol-message-types.md` — 54.6. 訊息資料型別 #（待核對）
+- [ ] `internals/protocol/protocol-message-formats.md` — 54.7. 訊息格式 #（待核對）
+- [ ] `internals/protocol/protocol-error-fields.md` — 54.8. 錯誤與通知訊息欄位 #（待核對）
+- [ ] `internals/protocol/protocol-logicalrep-message-formats.md` — 54.9. 邏輯複寫訊息格式 #（待核對）
+- [ ] `internals/protocol/protocol-changes.md` — 54.10. 自協定 2.0 以來的變更摘要 #（待核對）
+- [ ] `internals/source/README.md` — 第 55 章 PostgreSQL 程式碼撰寫慣例（待核對）
+- [ ] `internals/source/source-format.md` — 55.1. 格式 #（待核對）
+- [ ] `internals/source/error-message-reporting.md` — 55.2. 在伺服器內回報錯誤 #（待核對）
+- [ ] `internals/source/error-style-guide.md` — 55.3. 錯誤訊息風格指南 #（待核對）
+- [ ] `internals/source/source-conventions.md` — 55.4. 其他程式碼撰寫慣例 #（待核對）
+- [ ] `internals/nls/README.md` — 第 56 章 母語支援（待核對）
+- [ ] `internals/nls/nls-translator.md` — 56.1. 給翻譯者 #（待核對）
+- [ ] `internals/nls/nls-programmer.md` — 56.2. 給程式設計者 #（待核對）
+- [ ] `internals/plhandler/README.md` — 第 57 章 撰寫程序語言處理常式（待核對）
+- [ ] `internals/fdwhandler/README.md` — 第 58 章 撰寫外部資料包裝器（待核對）
+- [ ] `internals/fdwhandler/fdw-functions.md` — 58.1. 外部資料包裝器函式 #（待核對）
+- [ ] `internals/fdwhandler/fdw-callbacks.md` — 58.2. 外部資料包裝器回呼函式 #（待核對）
+- [ ] `internals/fdwhandler/fdw-helpers.md` — 58.3. 外部資料包裝器輔助函式 #（待核對）
+- [ ] `internals/fdwhandler/fdw-planning.md` — 58.4. 外部資料包裝器查詢規劃 #（待核對）
+- [ ] `internals/fdwhandler/fdw-row-locking.md` — 58.5. 外部資料包裝器中的資料列鎖定 #（待核對）
+- [ ] `internals/tablesample-method/README.md` — 第 59 章 撰寫資料表取樣方法（待核對）
+- [ ] `internals/tablesample-method/tablesample-support-functions.md` — 59.1. 取樣方法支援函式 #（待核對）
+- [ ] `internals/custom-scan/README.md` — 第 60 章 撰寫自訂掃描提供者（待核對）
+- [ ] `internals/custom-scan/custom-scan-path.md` — 60.1. 建立自訂掃描路徑 #（待核對）
+- [ ] `internals/custom-scan/custom-scan-plan.md` — 60.2. 建立自訂掃描計畫 #（待核對）
+- [ ] `internals/custom-scan/custom-scan-execution.md` — 60.3. 執行自訂掃描 #（待核對）
+- [ ] `internals/geqo/README.md` — 第 61 章：遺傳式查詢最佳化器（待核對）
+- [ ] `internals/geqo/geqo-intro.md` — 61.1. 將查詢處理視為複雜最佳化問題 #（待核對）
+- [ ] `internals/geqo/geqo-intro2.md` — 61.2. 遺傳演算法 #（待核對）
+- [ ] `internals/geqo/geqo-pg-intro.md` — 61.3. PostgreSQL 中的遺傳式查詢最佳化（GEQO） #（待核對）
+- [ ] `internals/geqo/geqo-biblio.md` — 61.4. 延伸閱讀（待核對）
+- [ ] `internals/tableam/README.md` — 第 62 章 資料表存取方法介面定義（待核對）
+- [ ] `internals/indexam/README.md` — 第 63 章：索引存取方法介面定義（待核對）
+- [ ] `internals/indexam/index-api.md` — 63.1. 索引的基本 API 結構 #（待核對）
+- [ ] `internals/indexam/index-functions.md` — 63.2. 索引存取方法函式 #（待核對）
+- [ ] `internals/indexam/index-scanning.md` — 63.3. 索引掃描 #（待核對）
+- [ ] `internals/indexam/index-locking.md` — 63.4. 索引鎖定的考量 #（待核對）
+- [ ] `internals/indexam/index-unique-checks.md` — 63.5. 索引唯一性檢查 #（待核對）
+- [ ] `internals/indexam/index-cost-estimation.md` — 63.6. 索引成本估算函式 #（待核對）
+- [ ] `internals/wal-for-extensions/README.md` — 第 64 章 擴充套件的預寫式日誌（待核對）
+- [ ] `internals/wal-for-extensions/generic-wal.md` — 64.1. 通用 WAL 記錄 #（待核對）
+- [ ] `internals/wal-for-extensions/custom-rmgr.md` — 64.2. 自訂 WAL 資源管理器 #（待核對）
+- [ ] `internals/indextypes/README.md` — 第 65 章 內建索引存取方法（待核對）
+- [ ] `internals/indextypes/btree.md` — 65.1. B-Tree 索引 #（待核對）
+- [ ] `internals/indextypes/gist.md` — 65.2. GiST 索引 #（待核對）
+- [ ] `internals/indextypes/gist/gist-builtin-opclasses.md` — 65.2.2. 內建運算子類別（待核對）
+- [ ] `internals/indextypes/spgist.md` — 65.3. SP-GiST 索引 #（待核對）
+- [ ] `internals/indextypes/spgist/spgist-builtin-opclasses.md` — 65.3.2. 內建運算子類別（待核對）
+- [ ] `internals/indextypes/gin.md` — 65.4. GIN 索引 #（待核對）
+- [ ] `internals/indextypes/gin/gin-builtin-opclasses.md` — 65.4.2. 內建運算子類別（待核對）
+- [ ] `internals/indextypes/brin.md` — 65.5. BRIN 索引 #（待核對）
+- [ ] `internals/indextypes/brin/brin-builtin-opclasses.md` — 65.5.2. 內建運算子類別（待核對）
+- [ ] `internals/indextypes/brin/brin-extensibility.md` — 65.5.3. 擴充性（待核對）
+- [ ] `internals/indextypes/hash-index.md` — 65.6. 雜湊索引 #（待核對）
+- [ ] `internals/storage/README.md` — 第 66 章 資料庫實體儲存（待核對）
+- [ ] `internals/storage/storage-file-layout.md` — 66.1. 資料庫檔案配置 #（待核對）
+- [ ] `internals/storage/storage-toast.md` — 66.2. TOAST #（待核對）
+- [ ] `internals/storage/storage-fsm.md` — 66.3. 可用空間對應表 #（待核對）
+- [ ] `internals/storage/storage-vm.md` — 66.4. 可見性對應表 #（待核對）
+- [ ] `internals/storage/storage-init.md` — 66.5. 初始化分支檔案（待核對）
+- [ ] `internals/storage/storage-page-layout.md` — 66.6. 資料庫頁面配置 #（待核對）
+- [ ] `internals/storage/storage-page-layout/storage-tuple-layout.md` — 66.6.1. 資料表資料列配置（待核對）
+- [ ] `internals/storage/storage-hot.md` — 66.7. 僅堆積元組（HOT） #（待核對）
+- [ ] `internals/transactions/README.md` — 第 67 章 交易處理（待核對）
+- [ ] `internals/transactions/transaction-id.md` — 67.1. 交易與識別碼 #（待核對）
+- [ ] `internals/transactions/xact-locking.md` — 67.2. 交易與鎖定 #（待核對）
+- [ ] `internals/transactions/subxacts.md` — 67.3. 子交易 #（待核對）
+- [ ] `internals/transactions/two-phase.md` — 67.4. 兩階段交易（待核對）
+- [ ] `internals/bki/README.md` — 第 68 章 系統目錄宣告與初始內容（待核對）
+- [ ] `internals/bki/system-catalog-declarations.md` — 68.1. 系統目錄宣告規則 #（待核對）
+- [ ] `internals/bki/system-catalog-initial-data.md` — 68.2. 系統目錄初始資料 #（待核對）
+- [ ] `internals/bki/bki-format.md` — 68.3. BKI 檔案格式（待核對）
+- [ ] `internals/bki/bki-commands.md` — 68.4. BKI 命令 #（待核對）
+- [ ] `internals/bki/bki-structure.md` — 68.5. 啟動初始化 BKI 檔案的結構（待核對）
+- [ ] `internals/bki/bki-example.md` — 68.6. BKI 範例（待核對）
+- [ ] `internals/planner-stats-details/README.md` — 第 69 章 規劃器如何使用統計資訊（待核對）
+- [ ] `internals/planner-stats-details/row-estimation-examples.md` — 69.1. 資料列估計範例 #（待核對）
+- [ ] `internals/planner-stats-details/multivariate-statistics-examples.md` — 69.2. 多變量統計資訊範例 #（待核對）
+- [ ] `internals/planner-stats-details/planner-stats-security.md` — 69.3. 規劃器統計資訊與安全性 #（待核對）
+- [ ] `internals/backup-manifest-format/README.md` — 第 70 章 備份清單格式（待核對）
+- [ ] `internals/backup-manifest-format/backup-manifest-toplevel.md` — 70.1. 備份清單頂層物件 #（待核對）
+- [ ] `internals/backup-manifest-format/backup-manifest-files.md` — 70.2. 備份清單檔案物件 #（待核對）
+- [ ] `internals/backup-manifest-format/backup-manifest-wal-ranges.md` — 70.3. 備份清單的 WAL 範圍物件（待核對）
 
-- [x] `the-sql-language/README.md` — 第二部分：SQL 語言
-- [x] `the-sql-language/datatype/README.md` — 第 8 章 資料型別
-- [x] `the-sql-language/datatype/arrays.md` — 8.15. 陣列 #
-- [x] `the-sql-language/datatype/datatype-binary.md` — 8.4. 二進位資料型別 #
-- [x] `the-sql-language/datatype/datatype-bit.md` — 8.10. 位元字串型別 #
-- [x] `the-sql-language/datatype/datatype-boolean.md` — 8.6. 布林型別 #
-- [x] `the-sql-language/datatype/datatype-character.md` — 8.3. 字元型別 #
-- [x] `the-sql-language/datatype/datatype-datetime.md` — 8.5. 日期／時間型別 #
-- [x] `the-sql-language/datatype/datatype-enum.md` — 8.7. 列舉型別 #
-- [x] `the-sql-language/datatype/datatype-geometric.md` — 8.8. 幾何型別 #
-- [x] `the-sql-language/datatype/datatype-json.md` — 8.14. JSON 型別 #
-- [x] `the-sql-language/datatype/datatype-money.md` — 8.2. 貨幣型別 #
-- [x] `the-sql-language/datatype/datatype-net-types.md` — 8.9. 網路位址型別 #
-- [x] `the-sql-language/datatype/datatype-numeric.md` — 8.1. 數值型別 #
-- [x] `the-sql-language/datatype/datatype-oid.md` — 8.19. 物件識別碼型別 #
-- [x] `the-sql-language/datatype/datatype-pg-lsn.md` — 8.20. pg_lsn Type #
-- [x] `the-sql-language/datatype/datatype-pseudo.md` — 8.21. 虛擬型別 #
-- [x] `the-sql-language/datatype/datatype-textsearch.md` — 8.11. 全文檢索型別 #
-- [x] `the-sql-language/datatype/datatype-uuid.md` — 8.12. UUID 型別 #
-- [x] `the-sql-language/datatype/datatype-xml.md` — 8.13. XML 型別 #
-- [x] `the-sql-language/datatype/domains.md` — 8.18. 網域型別 #
-- [x] `the-sql-language/datatype/rangetypes.md` — 8.17. 範圍型別 #
-- [x] `the-sql-language/datatype/rowtypes.md` — 8.16. 複合型別 #
-- [x] `the-sql-language/ddl/README.md` — 第 5 章 資料定義
-- [x] `the-sql-language/ddl/ddl-alter.md` — 5.7. 修改資料表 #
-- [x] `the-sql-language/ddl/ddl-basics.md` — 5.1. 資料表基礎 #
-- [x] `the-sql-language/ddl/ddl-constraints.md` — 5.5. 限制條件 #
-- [x] `the-sql-language/ddl/ddl-default.md` — 5.2. 預設值 #
-- [x] `the-sql-language/ddl/ddl-depend.md` — 5.15. 相依性追蹤 #
-- [x] `the-sql-language/ddl/ddl-foreign-data.md` — 5.13. 外部資料 #
-- [x] `the-sql-language/ddl/ddl-generated-columns.md` — 5.4. 產生欄位 #
-- [x] `the-sql-language/ddl/ddl-identity-columns.md` — 5.3. 識別欄位 #
-- [x] `the-sql-language/ddl/ddl-inherit.md` — 5.11. 繼承 #
-- [x] `the-sql-language/ddl/ddl-others.md` — 5.14. 其他資料庫物件
-- [x] `the-sql-language/ddl/ddl-partitioning.md` — 5.12. 資料表分割 #
-- [x] `the-sql-language/ddl/ddl-priv.md` — 5.8. 權限 #
-- [x] `the-sql-language/ddl/ddl-rowsecurity.md` — 5.9. 資料列安全政策 #
-- [x] `the-sql-language/ddl/ddl-schemas.md` — 5.10. 綱要 #
-- [x] `the-sql-language/ddl/ddl-system-columns.md` — 5.6. 系統欄位 #
-- [x] `the-sql-language/dml/README.md` — Chapter 6. Data Manipulation
-- [x] `the-sql-language/dml/dml-delete.md` — 6.3. 刪除資料
-- [x] `the-sql-language/dml/dml-insert.md` — 6.1. 插入資料 #
-- [x] `the-sql-language/dml/dml-returning.md` — 6.4. 從修改的資料列回傳資料 #
-- [x] `the-sql-language/dml/dml-update.md` — 6.2. 更新資料 #
-- [x] `the-sql-language/functions/README.md` — 第 9 章 函式與運算子
-- [x] `the-sql-language/functions/functions-admin.md` — 9.28. 系統管理函式 #
-- [x] `the-sql-language/functions/functions-aggregate.md` — 9.21. 彙總函式 #
-- [x] `the-sql-language/functions/functions-array.md` — 9.19. 陣列函式與運算子 #
-- [x] `the-sql-language/functions/functions-binarystring.md` — 9.5. 二進位字串函式與運算子 #
-- [x] `the-sql-language/functions/functions-bitstring.md` — 9.6. 位元字串函式與運算子 #
-- [x] `the-sql-language/functions/functions-comparison.md` — 9.2. 比較函式與運算子 #
-- [x] `the-sql-language/functions/functions-comparisons.md` — 9.25. 資料列與陣列比較 #
-- [x] `the-sql-language/functions/functions-conditional.md` — 9.18. 條件運算式 #
-- [x] `the-sql-language/functions/functions-datetime.md` — 9.9. 日期／時間函式與運算子 #
-- [x] `the-sql-language/functions/functions-enum.md` — 9.10. 列舉支援函式 #
-- [x] `the-sql-language/functions/functions-event-triggers.md` — 9.30. 事件觸發程序函式 #
-- [x] `the-sql-language/functions/functions-formatting.md` — 9.8. 資料型別格式化函式 #
-- [x] `the-sql-language/functions/functions-geometry.md` — 9.11. 幾何函式與運算子 #
-- [x] `the-sql-language/functions/functions-info.md` — 9.27. 系統資訊函式與運算子 #
-- [x] `the-sql-language/functions/functions-json.md` — 9.16. JSON 函式與運算子 #
-- [x] `the-sql-language/functions/functions-logical.md` — 9.1. 邏輯運算子 #
-- [x] `the-sql-language/functions/functions-matching.md` — 9.7. 模式比對 #
-- [x] `the-sql-language/functions/functions-math.md` — 9.3. 數學函式與運算子 #
-- [x] `the-sql-language/functions/functions-merge-support.md` — 9.23. 合併支援函式 #
-- [x] `the-sql-language/functions/functions-net.md` — 9.12. 網路位址函式與運算子 #
-- [x] `the-sql-language/functions/functions-range.md` — 9.20. 範圍／多重範圍函式與運算子 #
-- [x] `the-sql-language/functions/functions-sequence.md` — 9.17. 序列操作函式 #
-- [x] `the-sql-language/functions/functions-srf.md` — 9.26. 集合回傳函式 #
-- [x] `the-sql-language/functions/functions-statistics.md` — 9.31. 統計資訊函式 #
-- [x] `the-sql-language/functions/functions-string.md` — 9.4. 字串函式與運算子 #
-- [x] `the-sql-language/functions/functions-subquery.md` — 9.24. 子查詢運算式 #
-- [x] `the-sql-language/functions/functions-textsearch.md` — 9.13. 文字搜尋函式與運算子 #
-- [x] `the-sql-language/functions/functions-trigger.md` — 9.29. 觸發程序函式 #
-- [x] `the-sql-language/functions/functions-uuid.md` — 9.14. UUID 函式 #
-- [x] `the-sql-language/functions/functions-window.md` — 9.22. Window 函式 #
-- [x] `the-sql-language/functions/functions-xml.md` — 9.15. XML 函式 #
-- [x] `the-sql-language/indexes/README.md` — 第 11 章 索引
-- [x] `the-sql-language/indexes/indexes-bitmap-scans.md` — 11.5. 組合多個索引 #
-- [x] `the-sql-language/indexes/indexes-collations.md` — 11.11. 索引與定序
-- [x] `the-sql-language/indexes/indexes-examine.md` — 11.12. 檢查索引的使用情形 #
-- [x] `the-sql-language/indexes/indexes-expressional.md` — 11.7. 運算式索引 #
-- [x] `the-sql-language/indexes/indexes-index-only-scans.md` — 11.9. 僅索引掃描與涵蓋索引 #
-- [x] `the-sql-language/indexes/indexes-intro.md` — 11.1. 簡介 #
-- [x] `the-sql-language/indexes/indexes-multicolumn.md` — 11.3. 多欄位索引 #
-- [x] `the-sql-language/indexes/indexes-opclass.md` — 11.10. 運算子類別與運算子族系 #
-- [x] `the-sql-language/indexes/indexes-ordering.md` — 11.4. 索引與 `ORDER BY` #
-- [x] `the-sql-language/indexes/indexes-partial.md` — 11.8. 部分索引 #
-- [x] `the-sql-language/indexes/indexes-types.md` — 11.2. 索引類型 #
-- [x] `the-sql-language/indexes/indexes-unique.md` — 11.6. 唯一值索引
-- [x] `the-sql-language/mvcc/README.md` — 第 13 章 並行控制
-- [x] `the-sql-language/mvcc/applevel-consistency.md` — 13.4. 應用程式層級的資料一致性檢查 #
-- [x] `the-sql-language/mvcc/explicit-locking.md` — 13.3. 明確鎖定 #
-- [x] `the-sql-language/mvcc/locking-indexes.md` — 13.7. 鎖定與索引 #
-- [x] `the-sql-language/mvcc/mvcc-caveats.md` — 13.6. 注意事項 #
-- [x] `the-sql-language/mvcc/mvcc-intro.md` — 13.1. 簡介 #
-- [x] `the-sql-language/mvcc/mvcc-serialization-failure-handling.md` — 13.5. 序列化失敗的處理 #
-- [x] `the-sql-language/mvcc/transaction-iso.md` — 13.2. 交易隔離 #
-- [x] `the-sql-language/parallel-query/README.md` — 第 15 章 平行查詢
-- [x] `the-sql-language/parallel-query/how-parallel-query-works.md` — 15.1. 平行查詢的運作方式 #
-- [x] `the-sql-language/parallel-query/parallel-plans.md` — 15.3. 平行計畫 #
-- [x] `the-sql-language/parallel-query/parallel-safety.md` — 15.4. 平行安全性 #
-- [x] `the-sql-language/parallel-query/when-can-parallel-query-be-used.md` — 15.2. 何時可以使用平行查詢？ #
-- [x] `the-sql-language/performance-tips/README.md` — 第 14 章 效能提示
-- [x] `the-sql-language/performance-tips/explicit-joins.md` — 14.3. 以明確的 `JOIN` 子句控制規劃器 #
-- [x] `the-sql-language/performance-tips/non-durability.md` — 14.5. 非持久性設定 #
-- [x] `the-sql-language/performance-tips/planner-stats.md` — 14.2. 規劃器使用的統計資訊 #
-- [x] `the-sql-language/performance-tips/populate.md` — 14.4. 填入資料庫 #
-- [x] `the-sql-language/performance-tips/using-explain.md` — 14.1. 使用 `EXPLAIN` #
-- [x] `the-sql-language/queries/README.md` — 第 7 章 查詢
-- [x] `the-sql-language/queries/queries-limit.md` — 7.6. `LIMIT` 與 `OFFSET` #
-- [x] `the-sql-language/queries/queries-order.md` — 7.5. 排序資料列（`ORDER BY`） #
-- [x] `the-sql-language/queries/queries-overview.md` — 7.1. 概觀 #
-- [x] `the-sql-language/queries/queries-select-lists.md` — 7.3. 選取清單 #
-- [x] `the-sql-language/queries/queries-table-expressions.md` — 7.2. 資料表運算式 #
-- [x] `the-sql-language/queries/queries-union.md` — 7.4. 組合查詢（`UNION`、`INTERSECT`、`EXCEPT`） #
-- [x] `the-sql-language/queries/queries-values.md` — 7.7. `VALUES` 清單 #
-- [x] `the-sql-language/queries/queries-with.md` — 7.8. `WITH` 查詢（通用資料表運算式） #
-- [x] `the-sql-language/sql-syntax/README.md` — 第 4 章 SQL 語法
-- [x] `the-sql-language/sql-syntax/sql-expressions.md` — 4.2. 值運算式 #
-- [x] `the-sql-language/sql-syntax/sql-syntax-calling-funcs.md` — 4.3. 呼叫函式 #
-- [x] `the-sql-language/sql-syntax/sql-syntax-lexical.md` — 4.1. 詞彙結構 #
-- [x] `the-sql-language/textsearch/README.md` — 第 12 章 全文檢索
-- [x] `the-sql-language/textsearch/textsearch-configuration.md` — 12.7. 設定範例 #
-- [x] `the-sql-language/textsearch/textsearch-controls.md` — 12.3. 控制文字搜尋 #
-- [x] `the-sql-language/textsearch/textsearch-debugging.md` — 12.8. 測試與除錯文字搜尋 #
-- [x] `the-sql-language/textsearch/textsearch-dictionaries.md` — 12.6. 字典 #
-- [x] `the-sql-language/textsearch/textsearch-features.md` — 12.4. 其他功能 #
-- [x] `the-sql-language/textsearch/textsearch-indexes.md` — 12.9. 文字搜尋的建議索引型別 #
-- [x] `the-sql-language/textsearch/textsearch-intro.md` — 12.1. 簡介 #
-- [x] `the-sql-language/textsearch/textsearch-limitations.md` — 12.11. 限制
-- [x] `the-sql-language/textsearch/textsearch-parsers.md` — 12.5. 剖析器 #
-- [x] `the-sql-language/textsearch/textsearch-psql.md` — 12.10. psql 支援 #
-- [x] `the-sql-language/textsearch/textsearch-tables.md` — 12.2. 資料表與索引 #
-- [x] `the-sql-language/typeconv/README.md` — 第 10 章 型別轉換
-- [x] `the-sql-language/typeconv/typeconv-func.md` — 10.3. 函式 #
-- [x] `the-sql-language/typeconv/typeconv-oper.md` — 10.2. 運算子 #
-- [x] `the-sql-language/typeconv/typeconv-overview.md` — 10.1. 概觀 #
-- [x] `the-sql-language/typeconv/typeconv-query.md` — 10.4. 值的儲存 #
-- [x] `the-sql-language/typeconv/typeconv-select.md` — 10.6. `SELECT` 輸出欄位
-- [x] `the-sql-language/typeconv/typeconv-union-case.md` — 10.5. `UNION`、`CASE` 與相關結構 #
+## 第八部分：附錄
 
-## tutorial
+- [ ] `appendixes/README.md` — 第八部分：附錄（待核對）
+- [ ] `appendixes/errcodes-appendix/README.md` — 附錄 A. PostgreSQL 錯誤碼（待核對）
+- [ ] `appendixes/datetime-appendix/README.md` — 附錄 B. 日期／時間支援（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-input-rules.md` — B.1. 日期／時間輸入解讀 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-invalid-input.md` — B.2. 處理無效或模稜兩可的時間戳記 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-keywords.md` — B.3. 日期／時間關鍵字 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-config-files.md` — B.4. 日期／時間設定檔 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-posix-timezone-specs.md` — B.5. POSIX 時區規格 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-units-history.md` — B.6. 單位的歷史 #（待核對）
+- [ ] `appendixes/datetime-appendix/datetime-julian-dates.md` — B.7. 儒略日期 #（待核對）
+- [ ] `appendixes/sql-keywords-appendix/README.md` — 附錄 C. SQL 關鍵字（待核對）
+- [ ] `appendixes/features/README.md` — 附錄 D. SQL 符合性（待核對）
+- [ ] `appendixes/features/features-sql-standard.md` — D.1. 支援的特性 #（待核對）
+- [ ] `appendixes/features/unsupported-features-sql-standard.md` — D.2. 不支援的特性 #（待核對）
+- [ ] `appendixes/features/xml-limits-conformance.md` — D.3. XML 限制與 SQL/XML 符合性 #（待核對）
+- [ ] `appendixes/release/README.md` — 附錄 E. 版本說明（待核對）
+- [ ] `appendixes/release/release-19.md` — E.1. Release 19（待翻譯）
+- [ ] `appendixes/release/release-prior.md` — E.2. 舊版本（待核對）
+- [ ] `appendixes/contrib/README.md` — 附錄 F：額外提供的模組與擴充功能（待核對）
+- [ ] `appendixes/contrib/amcheck.md` — F.1. amcheck — 驗證資料表與索引一致性的工具（待核對）
+- [ ] `appendixes/contrib/auth-delay.md` — F.2. auth\_delay — 驗證失敗時暫停 #（待核對）
+- [ ] `appendixes/contrib/auto-explain.md` — F.3. auto\_explain — 記錄慢速查詢的執行計畫（待核對）
+- [ ] `appendixes/contrib/basebackup-to-shell.md` — F.4. basebackup\_to\_shell — 「shell」pg\_basebackup 模組範例 #（待核對）
+- [ ] `appendixes/contrib/basic-archive.md` — F.5. basic\_archive — WAL 封存模組範例 #（待核對）
+- [ ] `appendixes/contrib/bloom.md` — F.6. bloom — Bloom 篩選器索引存取方法（待核對）
+- [ ] `appendixes/contrib/btree-gin.md` — F.7. btree\_gin — 具有 B-tree 行為的 GIN 運算子類別（待核對）
+- [ ] `appendixes/contrib/btree-gist.md` — F.8. btree\_gist — 具有 B-tree 行為的 GiST 運算子類別（待核對）
+- [ ] `appendixes/contrib/citext.md` — F.9. citext — 不區分大小寫的字元字串型別（待核對）
+- [ ] `appendixes/contrib/cube.md` — F.10. cube — 多維 cube 資料型別 #（待核對）
+- [ ] `appendixes/contrib/cube/cube-syntax.md` — F.10.1. 語法（待核對）
+- [ ] `appendixes/contrib/cube/cube-usage.md` — F.10.3. 用法（待核對）
+- [ ] `appendixes/contrib/dblink.md` — F.11. dblink — 連線至其他 PostgreSQL 資料庫 #（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-connect.md` — dblink\_connect（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-connect-u.md` — dblink\_connect\_u（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-disconnect.md` — dblink\_disconnect（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-function.md` — dblink（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-exec.md` — dblink\_exec（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-open.md` — dblink\_open（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-fetch.md` — dblink\_fetch（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-close.md` — dblink\_close（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-get-connections.md` — dblink\_get\_connections（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-error-message.md` — dblink\_error\_message — 取得具名連線上的最新錯誤訊息（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-send-query.md` — dblink\_send\_query（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-is-busy.md` — dblink\_is\_busy（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-get-notify.md` — dblink\_get\_notify（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-get-result.md` — dblink\_get\_result（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-cancel-query.md` — dblink\_cancel\_query（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-get-pkey.md` — dblink\_get\_pkey（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-build-sql-insert.md` — dblink\_build\_sql\_insert（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-build-sql-delete.md` — dblink\_build\_sql\_delete（待核對）
+- [ ] `appendixes/contrib/contrib-dblink-build-sql-update.md` — dblink\_build\_sql\_update（待核對）
+- [ ] `appendixes/contrib/dict-int.md` — F.12. dict\_int — 整數全文檢索字典範例 #（待核對）
+- [ ] `appendixes/contrib/dict-xsyn.md` — F.13. dict\_xsyn — 同義詞全文檢索字典範例 #（待核對）
+- [ ] `appendixes/contrib/earthdistance.md` — F.14. earthdistance — 計算大圓距離 #（待核對）
+- [ ] `appendixes/contrib/earthdistance/earthdistance-cube-based.md` — F.14.1. 以 Cube 為基礎的地球距離（待核對）
+- [ ] `appendixes/contrib/earthdistance/earthdistance-point-based.md` — F.14.2. 以 Point 為基礎的地球距離（待核對）
+- [ ] `appendixes/contrib/file-fdw.md` — F.15. file\_fdw — 存取伺服器檔案系統中的資料檔案 #（待核對）
+- [ ] `appendixes/contrib/fuzzystrmatch.md` — F.16. fuzzystrmatch — 判定字串相似性與距離 #（待核對）
+- [ ] `appendixes/contrib/hstore.md` — F.17. hstore — hstore 鍵／值資料型別 #（待核對）
+- [ ] `appendixes/contrib/hstore/hstore-ops-funcs.md` — F.17.2. hstore 運算子與函式（待核對）
+- [ ] `appendixes/contrib/intagg.md` — F.18. intagg — 整數聚合器與列舉器 #（待核對）
+- [ ] `appendixes/contrib/intarray.md` — F.19. intarray — 操作整數陣列 #（待核對）
+- [ ] `appendixes/contrib/intarray/intarray-funcs-ops.md` — F.19.1. intarray 函式與運算子（待核對）
+- [ ] `appendixes/contrib/isn.md` — F.20. isn — 國際標準號碼的資料型別（ISBN、EAN、UPC 等） #（待核對）
+- [ ] `appendixes/contrib/isn/isn-data-types.md` — F.20.1. 資料型別（待核對）
+- [ ] `appendixes/contrib/isn/isn-funcs-ops.md` — F.20.3. 函式與運算子（待核對）
+- [ ] `appendixes/contrib/lo.md` — F.21. lo — 管理大型物件 #（待核對）
+- [ ] `appendixes/contrib/ltree.md` — F.22. ltree — 階層式樹狀資料型別（待核對）
+- [ ] `appendixes/contrib/ltree/ltree-ops-funcs.md` — F.22.2. 運算子與函式（待核對）
+- [ ] `appendixes/contrib/pageinspect.md` — F.23. pageinspect — 資料庫頁面的低階檢查 #（待核對）
+- [ ] `appendixes/contrib/passwordcheck.md` — F.24. passwordcheck — 驗證密碼強度 #（待核對）
+- [ ] `appendixes/contrib/pgbuffercache.md` — F.25. pg\_buffercache — 檢查 PostgreSQL 緩衝區快取狀態 #（待核對）
+- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md` — F.25.1. pg_buffercache 檢視表（待核對）
+- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache-numa.md` — F.25.3. pg_buffercache_numa 檢視表（待核對）
+- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-summary.md` — F.25.4. pg_buffercache_summary() 函式（待核對）
+- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-usage-counts.md` — F.25.5. pg_buffercache_usage_counts() 函式（待核對）
+- [ ] `appendixes/contrib/pgcrypto.md` — F.26. pgcrypto — 密碼學函式 #（待核對）
+- [ ] `appendixes/contrib/pgcrypto/pgcrypto-password-hashing-funcs.md` — F.26.2. 密碼雜湊函式（待核對）
+- [ ] `appendixes/contrib/pgfreespacemap.md` — F.27. pg\_freespacemap — 檢視可用空間對應表 #（待核對）
+- [ ] `appendixes/contrib/pglogicalinspect.md` — F.28. pg\_logicalinspect — 邏輯解碼元件檢查 #（待核對）
+- [ ] `appendixes/contrib/pgoverexplain.md` — F.29. pg\_overexplain — 允許 EXPLAIN 傾印更多細節 #（待核對）
+- [ ] `appendixes/contrib/pgplanadvice.md` — F.30. pg_plan_advice — help the planner get the right plan（待翻譯）
+- [ ] `appendixes/contrib/pgprewarm.md` — F.31. pg\_prewarm — 將關聯資料預先載入緩衝區快取 #（待核對）
+- [ ] `appendixes/contrib/pgrowlocks.md` — F.32. pgrowlocks — 顯示資料表的資料列鎖定資訊 #（待核對）
+- [ ] `appendixes/contrib/pgrowlocks/pgrowlocks-overview.md` — F.32.1. 概觀（待核對）
+- [ ] `appendixes/contrib/pgstashadvice.md` — F.33. pg_stash_advice — store and automatically apply plan advice（待翻譯）
+- [ ] `appendixes/contrib/pgstatstatements.md` — F.34. pg\_stat\_statements — 追蹤 SQL 規劃與執行的統計資訊 #（待核對）
+- [ ] `appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md` — F.34.1. pg_stat_statements 檢視表（待核對）
+- [ ] `appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements-info.md` — F.34.2. pg_stat_statements_info 檢視表（待核對）
+- [ ] `appendixes/contrib/pgstattuple.md` — F.35. pgstattuple — 取得元組層級的統計資訊 #（待核對）
+- [ ] `appendixes/contrib/pgstattuple/pgstattuple-funcs.md` — F.35.1. 函式（待核對）
+- [ ] `appendixes/contrib/pgsurgery.md` — F.36. pg\_surgery — 對關聯資料執行低階修復 #（待核對）
+- [ ] `appendixes/contrib/pgtrgm.md` — F.37. pg\_trgm — 支援以三元組比對文字相似度 #（待核對）
+- [ ] `appendixes/contrib/pgtrgm/pgtrgm-funcs-ops.md` — F.37.2. 函式與運算子（待核對）
+- [ ] `appendixes/contrib/pgvisibility.md` — F.38. pg\_visibility — 可見性對應表資訊與工具 #（待核對）
+- [ ] `appendixes/contrib/pgwalinspect.md` — F.39. pg\_walinspect — 低階 WAL 檢視 #（待核對）
+- [ ] `appendixes/contrib/postgres-fdw.md` — F.40. postgres\_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #（待核對）
+- [ ] `appendixes/contrib/postgres-fdw/postgres-fdw-functions.md` — F.40.2. 函式（待核對）
+- [ ] `appendixes/contrib/seg.md` — F.41. seg — 線段或浮點數區間的資料型別 #（待核對）
+- [ ] `appendixes/contrib/seg/seg-syntax.md` — F.41.2. 語法（待核對）
+- [ ] `appendixes/contrib/seg/seg-usage.md` — F.41.4. 用法（待核對）
+- [ ] `appendixes/contrib/sepgsql.md` — F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 #（待核對）
+- [ ] `appendixes/contrib/sepgsql/sepgsql-functions.md` — F.42.6. sepgsql 函式（待核對）
+- [ ] `appendixes/contrib/contrib-spi.md` — F.43. spi — Server Programming Interface 功能與範例 #（待核對）
+- [ ] `appendixes/contrib/sslinfo.md` — F.44. sslinfo — 取得用戶端 SSL 資訊 #（待核對）
+- [ ] `appendixes/contrib/tablefunc.md` — F.45. tablefunc — 傳回資料表的函式（crosstab 等） #（待核對）
+- [ ] `appendixes/contrib/tcn.md` — F.46. tcn — 通知監聽者資料表內容變更的觸發程序函式 #（待核對）
+- [ ] `appendixes/contrib/test-decoding.md` — F.47. test\_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #（待核對）
+- [ ] `appendixes/contrib/tsm-system-rows.md` — F.48. tsm\_system\_rows — TABLESAMPLE 的 SYSTEM\_ROWS 取樣方法 #（待核對）
+- [ ] `appendixes/contrib/tsm-system-time.md` — F.49. tsm\_system\_time — TABLESAMPLE 的 SYSTEM\_TIME 取樣方法 #（待核對）
+- [ ] `appendixes/contrib/unaccent.md` — F.50. unaccent — 移除變音符號的文字搜尋字典 #（待核對）
+- [ ] `appendixes/contrib/uuid-ossp.md` — F.51. uuid-ossp — UUID 產生器 #（待核對）
+- [ ] `appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md` — F.51.1. uuid-ossp 函式（待核對）
+- [ ] `appendixes/contrib/xml2.md` — F.52. xml2 — XPath 查詢與 XSLT 功能 #（待核對）
+- [ ] `appendixes/contrib/xml2/xml2-functions.md` — F.52.2. 函式說明（待核對）
+- [ ] `appendixes/contrib/xml2/xml2-xpath-table.md` — F.52.3. xpath_table（待核對）
+- [ ] `appendixes/contrib-prog/README.md` — 附錄 G. 額外提供的程式（待核對）
+- [ ] `appendixes/contrib-prog/contrib-prog-client.md` — G.1. 用戶端應用程式（待核對）
+- [ ] `appendixes/contrib-prog/oid2name.md` — oid2name（待核對）
+- [ ] `appendixes/contrib-prog/vacuumlo.md` — vacuumlo（待核對）
+- [ ] `appendixes/contrib-prog/contrib-prog-server.md` — G.2. 伺服器應用程式 #（待核對）
+- [ ] `appendixes/external-projects/README.md` — 附錄 H. 外部專案（待核對）
+- [ ] `appendixes/external-projects/external-interfaces.md` — H.1. 用戶端介面（待核對）
+- [ ] `appendixes/external-projects/external-admin-tools.md` — H.2. 管理工具 #（待核對）
+- [ ] `appendixes/external-projects/external-pl.md` — H.3. 程序語言（待核對）
+- [ ] `appendixes/external-projects/external-extensions.md` — H.4. 擴充套件（待核對）
+- [ ] `appendixes/sourcerepo/README.md` — 附錄 I. 原始碼儲存庫（待核對）
+- [ ] `appendixes/sourcerepo/git.md` — I.1. 透過 Git 取得原始碼 #（待核對）
+- [ ] `appendixes/docguide/README.md` — 附錄 J. 文件（待核對）
+- [ ] `appendixes/docguide/docguide-docbook.md` — J.1. DocBook（待核對）
+- [ ] `appendixes/docguide/docguide-toolsets.md` — J.2. 工具組 #（待核對）
+- [ ] `appendixes/docguide/docguide-build.md` — J.3. 使用 Make 建置文件 #（待核對）
+- [ ] `appendixes/docguide/docguide-build-meson.md` — J.4. 使用 Meson 建置文件（待核對）
+- [ ] `appendixes/docguide/docguide-authoring.md` — J.5. 文件撰寫（待核對）
+- [ ] `appendixes/docguide/docguide-style.md` — J.6. 風格指南 #（待核對）
+- [ ] `appendixes/limits/README.md` — 附錄 K. PostgreSQL 限制（待核對）
+- [ ] `appendixes/acronyms/README.md` — 附錄 L：縮寫（待核對）
+- [ ] `appendixes/glossary/README.md` — 附錄 M. 詞彙表（待核對）
+- [ ] `appendixes/color/README.md` — 附錄 N. 色彩支援（待核對）
+- [ ] `appendixes/color/color-when.md` — N.1. 何時使用色彩 #（待核對）
+- [ ] `appendixes/color/color-which.md` — N.2. 設定色彩 #（待核對）
+- [ ] `appendixes/appendix-obsolete/README.md` — 附錄 O. 已淘汰或改名的功能（待核對）
+- [ ] `appendixes/appendix-obsolete/recovery-config.md` — O.1. recovery.conf 檔案已併入 postgresql.conf #（待核對）
+- [ ] `appendixes/appendix-obsolete/default-roles.md` — O.2. 預設角色已改名為預先定義角色 #（待核對）
+- [ ] `appendixes/appendix-obsolete/pgxlogdump.md` — O.3. pg\_xlogdump 已改名為 pg\_waldump #（待核對）
+- [ ] `appendixes/appendix-obsolete/app-pgresetxlog.md` — O.4. pg\_resetxlog 已改名為 pg\_resetwal #（待核對）
+- [ ] `appendixes/appendix-obsolete/app-pgreceivexlog.md` — O.5. pg\_receivexlog 已改名為 pg\_receivewal #（待核對）
+- [ ] `server-administration/client-authentication/auth-radius.md` — O.6. RADIUS 驗證 #（待核對）
 
-- [x] `tutorial/README.md` — 第一部分：教學
-- [x] `tutorial/tutorial-advanced/README.md` — 第 3 章 進階功能
-- [x] `tutorial/tutorial-advanced/tutorial-advanced-intro.md` — 3.1. 簡介
-- [x] `tutorial/tutorial-advanced/tutorial-conclusion.md` — 3.7. 結語
-- [x] `tutorial/tutorial-advanced/tutorial-fk.md` — 3.3. 外部索引鍵 #
-- [x] `tutorial/tutorial-advanced/tutorial-inheritance.md` — 3.6. 繼承 #
-- [x] `tutorial/tutorial-advanced/tutorial-transactions.md` — 3.4. 交易 #
-- [x] `tutorial/tutorial-advanced/tutorial-views.md` — 3.2. 檢視表
-- [x] `tutorial/tutorial-advanced/tutorial-window.md` — 3.5. Window 函式 #
-- [x] `tutorial/tutorial-sql/README.md` — 第 2 章 SQL 語言
-- [x] `tutorial/tutorial-sql/tutorial-agg.md` — 2.7. 彙總函式 #
-- [x] `tutorial/tutorial-sql/tutorial-concepts.md` — 2.2. 概念
-- [x] `tutorial/tutorial-sql/tutorial-delete.md` — 2.9. 刪除
-- [x] `tutorial/tutorial-sql/tutorial-join.md` — 2.6. 資料表之間的聯結（JOIN） #
-- [x] `tutorial/tutorial-sql/tutorial-populate.md` — 2.4. 將資料列加入資料表 #
-- [x] `tutorial/tutorial-sql/tutorial-select.md` — 2.5. 查詢資料表 #
-- [x] `tutorial/tutorial-sql/tutorial-sql-intro.md` — 2.1. 簡介 #
-- [x] `tutorial/tutorial-sql/tutorial-table.md` — 2.3. 建立新資料表 #
-- [x] `tutorial/tutorial-sql/tutorial-update.md` — 2.8. 更新
-- [x] `tutorial/tutorial-start/README.md` — 第 1 章 入門
-- [x] `tutorial/tutorial-start/tutorial-accessdb.md` — 1.4. 存取資料庫 #
-- [x] `tutorial/tutorial-start/tutorial-arch.md` — 1.2. 架構基礎 #
-- [x] `tutorial/tutorial-start/tutorial-createdb.md` — 1.3. 建立資料庫 #
-- [x] `tutorial/tutorial-start/tutorial-install.md` — 1.1. 安裝 #
+## 參考書目
 
+- [ ] `bibliography.md` — 參考書目（待核對）

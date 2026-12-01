@@ -29,19 +29,9 @@
   - [D.3. XML 限制及對 SQL/XML 的相容性](features/xml-limits-conformance.md)
 
 - [E. 版本說明](release/README.md)
-  - [E.1. 18.6 版本](release/release-18-6.md)
+  - [E.1. Release 19](release/release-19.md)
 
-  - [E.2. 18.4 版本](release/release-18-4.md)
-
-  - [E.3. 18.3 版本](release/release-18-3.md)
-
-  - [E.4. 18.2 版本](release/release-18-2.md)
-
-  - [E.5. 18.1 版本](release/release-18-1.md)
-
-  - [E.6. 18 版本](release/release-18.md)
-
-  - [E.7. 先前版本](release/release-prior.md)
+  - [E.2. 先前版本](release/release-prior.md)
 
 - [F. 額外提供的模組與擴充功能](contrib/README.md)
   - [F.1. amcheck — 驗證資料表與索引一致性的工具](contrib/amcheck.md)
