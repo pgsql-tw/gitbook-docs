@@ -114,7 +114,7 @@
     * [9.11. 幾何函式與運算子 #](the-sql-language/functions/functions-geometry.md)
     * [9.12. 網路位址函式與運算子 #](the-sql-language/functions/functions-net.md)
     * [9.13. 文字搜尋函式與運算子 #](the-sql-language/functions/functions-textsearch.md)
-    * [9.14. TID Functions](the-sql-language/functions/functions-tid.md)
+    * [9.14. TID 函式](the-sql-language/functions/functions-tid.md)
     * [9.15. UUID 函式 #](the-sql-language/functions/functions-uuid.md)
     * [9.16. XML 函式 #](the-sql-language/functions/functions-xml.md)
     * [9.17. JSON 函式與運算子 #](the-sql-language/functions/functions-json.md)
