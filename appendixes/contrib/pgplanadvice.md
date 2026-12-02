@@ -1,42 +1,22 @@
 <a id="PGPLANADVICE"></a>
 
-# F.30. pg_plan_advice — help the planner get the right plan [#](#f.30.-pg_plan_advice-help-the-planner-get-the-right-plan)
+# F.30. pg_plan_advice — 協助規劃器取得正確的計畫 [#](#f.30.-pg_plan_advice-help-the-planner-get-the-right-plan) <a href="#f.30.-pg_plan_advice-help-the-planner-get-the-right-plan" id="f.30.-pg_plan_advice-help-the-planner-get-the-right-plan"></a>
 
-<dl class="toc"><dt><span class="sect2"><a href="#f.30.1.-getting-started">F.30.1. Getting Started</a></span></dt><dt><span class="sect2"><a href="#f.30.2.-how-it-works">F.30.2. How It Works</a></span></dt><dt><span class="sect2"><a href="#f.30.3.-advice-targets">F.30.3. Advice Targets</a></span></dt><dt><span class="sect2"><a href="#f.30.4.-advice-tags">F.30.4. Advice Tags</a></span></dt><dt><span class="sect2"><a href="#f.30.5.-advice-feedback">F.30.5. Advice Feedback</a></span></dt><dt><span class="sect2"><a href="#f.30.6.-configuration-parameters">F.30.6. Configuration Parameters</a></span></dt><dt><span class="sect2"><a href="#f.30.7.-limitations">F.30.7. Limitations</a></span></dt><dt><span class="sect2"><a href="#f.30.8.-author">F.30.8. Author</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#f.30.1.-getting-started">F.30.1. 入門</a></span></dt><dt><span class="sect2"><a href="#f.30.2.-how-it-works">F.30.2. 運作方式</a></span></dt><dt><span class="sect2"><a href="#f.30.3.-advice-targets">F.30.3. 建議目標</a></span></dt><dt><span class="sect2"><a href="#f.30.4.-advice-tags">F.30.4. 建議標籤</a></span></dt><dt><span class="sect2"><a href="#f.30.5.-advice-feedback">F.30.5. 建議回饋</a></span></dt><dt><span class="sect2"><a href="#f.30.6.-configuration-parameters">F.30.6. 設定參數</a></span></dt><dt><span class="sect2"><a href="#f.30.7.-limitations">F.30.7. 限制</a></span></dt><dt><span class="sect2"><a href="#f.30.8.-author">F.30.8. 作者</a></span></dt></dl>
 
 <a id="id-1.11.7.40.2"></a>
 
-The `pg_plan_advice` module allows key planner decisions
-to be described, reproduced, and altered using a special-purpose "plan
-advice" mini-language. It is intended to allow stabilization of plan choices
-that the user believes to be good, as well as experimentation with plans that
-the planner believes to be non-optimal.
+`pg_plan_advice` 模組可以使用一種專用的「計畫建議」（plan advice）迷你語言，描述、重現及改變規劃器的關鍵決策。它的用意是讓使用者能夠穩定自己認為良好的計畫選擇，也能試驗規劃器認為並非最佳的計畫。
 
-Note that, since the planner often makes good decisions, overriding its
-judgment can easily backfire. For example, if the distribution of the
-underlying data changes, the planner normally has the option to adjust the
-plan in an attempt to preserve good performance. If the plan advice prevents
-this, a very poor plan may be chosen. It is important to use plan advice
-only when the risks of constraining the planner's choices are outweighed by
-the benefits.
+請注意，由於規劃器通常會做出良好的決策，推翻它的判斷很容易適得其反。舉例來說，如果底層資料的分布改變，規劃器通常可以調整計畫，以設法維持良好的效能。如果計畫建議阻止了這一點，就可能會選出非常差的計畫。只有在限制規劃器選擇所帶來的好處大於風險時，才應使用計畫建議，這一點非常重要。
 
 <a id="PGPLANADVICE-GETTING-STARTED"></a>
 
-### F.30.1. Getting Started [#](#f.30.1.-getting-started)
+### F.30.1. 入門 [#](#f.30.1.-getting-started) <a href="#f.30.1.-getting-started" id="f.30.1.-getting-started"></a>
 
-First, you must arrange to load the `pg_plan_advice`
-module. You can do this on a system-wide basis by adding
-`pg_plan_advice` to
-[shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) and restarting the
-server, or by adding it to
-[session_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SESSION-PRELOAD-LIBRARIES) and starting a new session,
-or by loading it into an individual session using the
-[`LOAD`](../../reference/sql-commands/sql-load.md "LOAD") command.
+首先，你必須安排載入 `pg_plan_advice` 模組。你可以將 `pg_plan_advice` 加入 [shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) 並重新啟動伺服器，在全系統層級載入；也可以將它加入 [session_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SESSION-PRELOAD-LIBRARIES) 並啟動新的工作階段；或使用 [`LOAD`](../../reference/sql-commands/sql-load.md "LOAD") 指令將它載入個別工作階段。
 
-Once the `pg_plan_advice` module is loaded,
-[`EXPLAIN`](../../reference/sql-commands/sql-explain.md "EXPLAIN") will support
-a `PLAN_ADVICE` option. You can use this option to see
-a plan advice string for the chosen plan. For example:
+載入 `pg_plan_advice` 模組後，[`EXPLAIN`](../../reference/sql-commands/sql-explain.md "EXPLAIN") 就會支援 `PLAN_ADVICE` 選項。你可以使用此選項查看所選計畫的計畫建議字串。例如：
 
 ```
 
@@ -56,32 +36,9 @@ EXPLAIN (COSTS OFF, PLAN_ADVICE)
    NO_GATHER(f d)
 ```
 
-In this example, the user has not specified any advice; instead, the
-planner has been permitted to make whatever decisions it thinks best, and
-those decisions are memorialized in the form of an advice string.
-`JOIN_ORDER(f d)` means that `f` should
-be the driving table, and the first table to which it should be joined is
-`d`. `HASH_JOIN(d)` means that
-`d` should appear on the inner side of a hash join.
-`SEQ_SCAN(f d)` means that both `f`
-and `d` should be accessed via a sequential scan.
-`NO_GATHER(f d)` means that neither `f`
-nor `d` should appear beneath a `Gather`
-or `Gather Merge` node. For more details on the plan
-advice mini-language, see the information on
-[advice targets](#f.30.3.-advice-targets "F.30.3. Advice Targets") and
-[advice tags](#f.30.4.-advice-tags "F.30.4. Advice Tags"), below.
+在此範例中，使用者並未指定任何建議；規劃器可以自由做出它認為最好的決策，而這些決策會以建議字串的形式記錄下來。`JOIN_ORDER(f d)` 表示 `f` 應為驅動資料表，而它第一個要聯結的資料表是 `d`。`HASH_JOIN(d)` 表示 `d` 應出現在雜湊聯結的內側。`SEQ_SCAN(f d)` 表示 `f` 與 `d` 都應透過循序掃描存取。`NO_GATHER(f d)` 表示 `f` 與 `d` 都不應出現在 `Gather` 或 `Gather Merge` 節點之下。關於計畫建議迷你語言的更多詳細資訊，請參閱下文關於[建議目標](#f.30.3.-advice-targets "F.30.3. Advice Targets")與[建議標籤](#f.30.4.-advice-tags "F.30.4. Advice Tags")的說明。
 
-Once you have an advice string for a query, you can use it to control how
-that query is planned. You can do this by setting
-`pg_plan_advice.advice` to the advice string you've
-chosen. This can be an advice string that was generated by the system,
-or one you've written yourself. One good way of creating your own advice
-string is to take the string generated by the system and pick out just
-those elements that you wish to enforce. In the example above,
-`pg_plan_advice` emits advice for the join order, the
-join method, the scan method, and the use of parallelism, but you might
-only want to control the join order:
+取得某個查詢的建議字串後，你就可以用它來控制該查詢的規劃方式。做法是將 `pg_plan_advice.advice` 設為你選定的建議字串。這可以是系統產生的建議字串，也可以是你自己撰寫的。建立自己的建議字串的一個好方法，是取系統產生的字串，只挑出你想強制的元素。在上面的範例中，`pg_plan_advice` 針對聯結順序、聯結方法、掃描方法及平行處理的使用輸出了建議，但你可能只想控制聯結順序：
 
 ```
 
@@ -99,52 +56,15 @@ EXPLAIN (COSTS OFF)
    JOIN_ORDER(f d) /* matched */
 ```
 
-Since the `PLAN_ADVICE` option to
-`EXPLAIN` was not specified, no advice string is generated
-for the plan. However, the supplied plan advice is still shown so that
-anyone looking at the `EXPLAIN` output knows that the
-chosen plan was influenced by plan advice. If information about supplied
-plan advice is not desired, it can be suppressed by configuring
-`pg_plan_advice.always_explain_supplied_advice = false`.
-For each piece of supplied advice, the output shows
-[advice feedback](#f.30.5.-advice-feedback "F.30.5. Advice Feedback") indicating
-whether or not the advice was successfully applied to the query. In this
-case, the feedback says `/* matched */`, which means that
-`f` and `d` were found in the query and
-that the resulting query plan conforms to the specified advice.
+由於沒有指定 `EXPLAIN` 的 `PLAN_ADVICE` 選項，系統不會為此計畫產生建議字串。不過，所提供的計畫建議仍會顯示出來，讓任何查看 `EXPLAIN` 輸出的人都知道所選的計畫受到了計畫建議的影響。如果不需要所提供計畫建議的相關資訊，可以設定 `pg_plan_advice.always_explain_supplied_advice = false` 來隱藏。對於所提供的每一項建議，輸出都會顯示[建議回饋](#f.30.5.-advice-feedback "F.30.5. Advice Feedback")，指出該建議是否成功套用到查詢上。在這個例子中，回饋為 `/* matched */`，表示在查詢中找到了 `f` 與 `d`，且產生的查詢計畫符合指定的建議。
 
 <a id="PGPLANADVICE-HOW-IT-WORKS"></a>
 
-### F.30.2. How It Works [#](#f.30.2.-how-it-works)
+### F.30.2. 運作方式 [#](#f.30.2.-how-it-works) <a href="#f.30.2.-how-it-works" id="f.30.2.-how-it-works"></a>
 
-Plan advice is written imperatively; that is, it specifies what should be
-done. However, at an implementation level,
-`pg_plan_advice` works by telling the core planner what
-should not be done. In other words, it operates by constraining the
-planner's choices, not by replacing it. Therefore, no matter what advice
-you provide, you will only ever get a plan that the core planner would have
-considered for the query in question. If you attempt to force what you
-believe to be the correct plan by supplying an advice string, and the
-planner still fails to produce the desired plan, this means that either
-there is a bug in your advice string, or the plan in question was not
-considered viable by the core planner. This commonly happens for one of two
-reasons. First, it might be that the planner believes that the plan you're
-trying to force would be semantically incorrect - that is, it would produce
-the wrong results - and for that reason it wasn't considered. Second, it
-might be that the planner rejected the plan you were hoping to generate on
-some grounds other than cost. For example, given a very simple query such as
-`SELECT * FROM some_table`, the query planner will
-decide that the use of an index is worthless here before it performs any
-costing calculations. You cannot force it to use an index for this query
-even if you set `enable_seqscan = false`, and you can't
-force it to use an index using plan advice, either.
+計畫建議以命令式撰寫；也就是說，它指定應該做什麼。然而在實作層面，`pg_plan_advice` 的運作方式是告訴核心規劃器不應該做什麼。換句話說，它是透過限制規劃器的選擇來運作，而不是取代規劃器。因此，無論你提供什麼建議，得到的永遠只會是核心規劃器原本就會為該查詢考慮的計畫。如果你試圖提供建議字串來強制你認為正確的計畫，但規劃器仍然無法產生想要的計畫，這表示你的建議字串有錯誤，或者核心規劃器認為該計畫不可行。這通常出於兩個原因之一。第一，規劃器可能認為你試圖強制的計畫在語意上不正確，也就是會產生錯誤的結果，因此沒有考慮它。第二，規劃器可能基於成本以外的理由，排除了你希望產生的計畫。例如，對於像 `SELECT * FROM some_table` 這樣非常簡單的查詢，查詢規劃器會在進行任何成本計算之前，就判定在此使用索引毫無價值。即使你設定 `enable_seqscan = false`，也無法強制它為這個查詢使用索引，用計畫建議同樣無法強制。
 
-Specifying plan advice should never cause planner failure. However, if you
-specify plan advice that asks for something impossible, you may get a plan
-where some plan nodes are flagged as `Disabled: true` in
-the `EXPLAIN` output. In some cases, such plans will be
-basically the same plan you would have gotten with no supplied advice at
-all, but in other cases, they may be much worse. For example:
+指定計畫建議絕不應導致規劃器失敗。不過，如果你指定的計畫建議要求不可能的事，你可能會得到一個在 `EXPLAIN` 輸出中有某些計畫節點被標示為 `Disabled: true` 的計畫。在某些情況下，這樣的計畫基本上會與完全沒有提供建議時得到的計畫相同，但在其他情況下，它們可能會差很多。例如：
 
 ```
 
@@ -162,76 +82,34 @@ EXPLAIN (COSTS OFF)
    JOIN_ORDER(x f d) /* partially matched */
 ```
 
-Because neither `f` nor `d` is the
-first table in the `JOIN_ORDER()` specification, the
-planner disables all direct joins between the two of them, thinking that
-the join to `x` should happen first. Since planning isn't
-allowed to fail, a disabled plan between the two relations is eventually
-selected anyway, but here it's a `Nested Loop` rather than
-the `Hash Join` that was chosen in the above example where
-no advice was specified. There are several different ways that this kind
-of thing can happen; when it does, the resulting plan is generally worse
-than if no advice had been specified at all. Therefore, it is a good idea
-to validate that the advice you specify applies to the query to which it
-is applied and that the results are as expected.
+由於 `f` 與 `d` 都不是 `JOIN_ORDER()` 規格中的第一個資料表，規劃器會停用它們兩者之間所有的直接聯結，因為它認為應該先與 `x` 聯結。由於規劃不允許失敗，兩個關係之間被停用的計畫最終仍會被選出，但這裡用的是 `Nested Loop`，而不是上面未指定建議的範例中所選的 `Hash Join`。這類情況可能以數種不同的方式發生；一旦發生，產生的計畫通常會比完全未指定建議時更差。因此，最好確認你指定的建議確實適用於它所套用的查詢，且結果符合預期。
 
 <a id="PGPLANADVICE-TARGETS"></a>
 
-### F.30.3. Advice Targets [#](#f.30.3.-advice-targets)
+### F.30.3. 建議目標 [#](#f.30.3.-advice-targets) <a href="#f.30.3.-advice-targets" id="f.30.3.-advice-targets"></a>
 
-An *advice target* uniquely identifies a particular
-instance of a particular relation involved in a particular query. In simple
-cases, such as the examples shown above, the advice target is simply the
-relation alias. However, a more complex syntax is required when subqueries
-are used, when tables are partitioned, or when the same relation alias is
-mentioned more than once in the same subquery (e.g., `(foo JOIN bar
-ON foo.a = bar.a) x JOIN foo ON x.b = foo.b`). Any combination of
-these three things can occur simultaneously: a relation could be mentioned
-more than once, be partitioned, and be used inside of a subquery.
+*建議目標*（advice target）唯一識別特定查詢中所涉及之特定關係的特定實例。在簡單的情況下，例如上面所示的範例，建議目標就只是關係的別名。然而，當使用子查詢、資料表有分割，或同一個關係別名在同一個子查詢中被提及多次時（例如 `(foo JOIN bar ON foo.a = bar.a) x JOIN foo ON x.b = foo.b`），就需要更複雜的語法。這三種情況的任意組合都可能同時發生：一個關係可能被提及多次、有分割，並且在子查詢內使用。
 
-Because of this, the general syntax for a relation identifier is:
+因此，關係識別碼的一般語法為：
 
 ```
 
 alias_name#occurrence_number/partition_schema.partition_name@plan_name
 ```
 
-All components except for the `alias_name` are optional
-and are included only when required. When a component is omitted, the
-preceding punctuation must also be omitted. For the first occurrence of a
-relation within a given subquery, generated advice will omit the occurrence
-number, but it is legal to write `#1`, if desired. For
-children of partitioned tables, the partition schema and partition name are
-required; otherwise, both are omitted. The plan name is omitted for the
-top-level plan, and must be included for any subplan.
+除了 `alias_name` 之外，所有組成部分都是選用的，只在需要時才會包含。省略某個組成部分時，其前面的標點也必須一併省略。對於某個關係在指定子查詢中的第一次出現，產生的建議會省略出現次數編號，但如有需要，寫成 `#1` 也是合法的。對於分割資料表的子資料表，分割區的綱要與分割區名稱是必要的；否則兩者都會省略。最上層計畫的計畫名稱會省略，任何子計畫則必須包含計畫名稱。
 
-It is not always easy to determine the correct advice target by examining
-the query. For instance, if the planner pulls up a subquery into the parent
-query level, everything inside of it becomes part of the parent query level,
-and uses the parent query's subplan name (or no subplan name, if pulled up
-to the top level). Furthermore, the correct subquery name is sometimes not
-obvious. For example, when two queries are joined using an operation such as
-`UNION` or `INTERSECT`, no name for the
-subqueries is present in the SQL syntax; instead, a system-generated name is
-assigned to each branch. The easiest way to discover the proper advice
-targets is to use `EXPLAIN (PLAN_ADVICE)` and examine the
-generated advice.
+僅檢視查詢並不一定容易判斷正確的建議目標。例如，如果規劃器將子查詢提升到上層查詢層級，其中的所有內容都會成為上層查詢層級的一部分，並使用上層查詢的子計畫名稱（如果提升到最上層，則沒有子計畫名稱）。此外，正確的子查詢名稱有時並不明顯。例如，當兩個查詢使用 `UNION` 或 `INTERSECT` 等運算結合時，SQL 語法中並沒有子查詢的名稱；系統會改為每個分支指派一個系統產生的名稱。找出正確建議目標最簡單的方法，是使用 `EXPLAIN (PLAN_ADVICE)` 並檢查產生的建議。
 
 <a id="PGPLANADVICE-TAGS"></a>
 
-### F.30.4. Advice Tags [#](#f.30.4.-advice-tags)
+### F.30.4. 建議標籤 [#](#f.30.4.-advice-tags) <a href="#f.30.4.-advice-tags" id="f.30.4.-advice-tags"></a>
 
-An *advice tag* specifies a particular behavior that
-should be enforced for some portion of the query, such as a particular
-join order or join method. All advice tags take
-[advice targets](#f.30.3.-advice-targets "F.30.3. Advice Targets") as arguments,
-and many allow lists of advice targets, which in some cases can be nested
-multiple levels deep. Several different classes of advice tags exist,
-each controlling a different aspect of query planning.
+*建議標籤*（advice tag）指定應對查詢的某個部分強制執行的特定行為，例如特定的聯結順序或聯結方法。所有建議標籤都以[建議目標](#f.30.3.-advice-targets "F.30.3. Advice Targets")作為引數，許多標籤允許建議目標的清單，在某些情況下清單還可以巢狀多層。建議標籤分為數種不同類別，各自控制查詢規劃的不同面向。
 
 <a id="PGPLANADVICE-SCAN-METHOD"></a>
 
-#### F.30.4.1. Scan Method Advice [#](#f.30.4.1.-scan-method-advice)
+#### F.30.4.1. 掃描方法建議 [#](#f.30.4.1.-scan-method-advice) <a href="#f.30.4.1.-scan-method-advice" id="f.30.4.1.-scan-method-advice"></a>
 
 ```
 
@@ -244,47 +122,19 @@ BITMAP_HEAP_SCAN(target [ ... ])
 DO_NOT_SCAN(target [ ... ])
 ```
 
-`SEQ_SCAN` specifies that each target should be
-scanned using a `Seq Scan`. `TID_SCAN`
-specifies that each target should be scanned using a
-`TID Scan` or `TID Range Scan`.
-`BITMAP_HEAP_SCAN` specifies that each target
-should be scanned using a `Bitmap Heap Scan`.
+`SEQ_SCAN` 指定每個目標應使用 `Seq Scan` 掃描。`TID_SCAN` 指定每個目標應使用 `TID Scan` 或 `TID Range Scan` 掃描。`BITMAP_HEAP_SCAN` 指定每個目標應使用 `Bitmap Heap Scan` 掃描。
 
-`INDEX_SCAN` specifies that each target should
-be scanned using an `Index Scan` on the given index
-name. `INDEX_ONLY_SCAN` is similar, but specifies the
-use of an `Index Only Scan`. In either case, the index
-name can be, but does not have to be, schema-qualified.
+`INDEX_SCAN` 指定每個目標應在指定名稱的索引上使用 `Index Scan` 掃描。`INDEX_ONLY_SCAN` 類似，但指定使用 `Index Only Scan`。無論哪一種，索引名稱都可以加上綱要限定，但並非必要。
 
-`FOREIGN_JOIN` specifies that a join between two or
-more foreign tables should be pushed down to a remote server so
-that it can be implemented as a single `Foreign Scan`.
-Specifying `FOREIGN_JOIN` for a single foreign table is
-neither necessary nor permissible: a `Foreign Scan` will
-need to be used regardless. If you want to prevent a join from being
-pushed down, consider using the `JOIN_ORDER` tag for
-that purpose.
+`FOREIGN_JOIN` 指定兩個以上外部資料表之間的聯結應下推到遠端伺服器，使其能以單一 `Foreign Scan` 實作。對單一外部資料表指定 `FOREIGN_JOIN` 既不必要也不允許：無論如何都必須使用 `Foreign Scan`。如果你想防止某個聯結被下推，可以考慮為此使用 `JOIN_ORDER` 標籤。
 
-`DO_NOT_SCAN` specifies that a particular target
-should not appear in the final plan at all. In most cases, this is
-impossible, and will simply cause the scan of the target relation to
-be marked disabled. However, in certain cases, the planner considers
-optimizations where a portion of the plan tree is copied and mutated,
-and then considered as an alternative to the original. In those cases,
-`DO_NOT_SCAN` can be used to exclude the non-preferred
-alternative.
+`DO_NOT_SCAN` 指定某個特定目標完全不應出現在最終計畫中。在大多數情況下，這是不可能的，只會使目標關係的掃描被標示為停用。不過在某些情況下，規劃器會考慮一些最佳化，將計畫樹的一部分複製並變動後，作為原始部分的替代方案加以考慮。在這些情況下，可以使用 `DO_NOT_SCAN` 排除不偏好的替代方案。
 
-The planner supports many types of scans other than those listed here;
-however, in most of those cases, there is no meaningful decision to be
-made, and hence no need for advice. For example, the output of a
-set-returning function that appears in the `FROM` clause
-can only ever be scanned using a `Function Scan`, so
-there is no opportunity for advice to change anything.
+規劃器支援的掃描類型遠不只這裡列出的幾種；然而在大多數其他情況下，並沒有有意義的決策需要做，因此也不需要建議。例如，出現在 `FROM` 子句中的集合回傳函式，其輸出只能使用 `Function Scan` 掃描，因此建議沒有任何可以改變的空間。
 
 <a id="PGPLANADVICE-JOIN-ORDER"></a>
 
-#### F.30.4.2. Join Order Advice [#](#f.30.4.2.-join-order-advice)
+#### F.30.4.2. 聯結順序建議 [#](#f.30.4.2.-join-order-advice) <a href="#f.30.4.2.-join-order-advice" id="f.30.4.2.-join-order-advice"></a>
 
 ```
 
@@ -297,23 +147,9 @@ advice_target |
 { join_order_item [ ... ] }
 ```
 
-When `JOIN_ORDER` is used without any sublists, it
-specifies an outer-deep join with the first advice target as the driving
-table, joined to each subsequent advice target in turn in the order
-specified. For instance, `JOIN_ORDER(a b c)` means that
-`a` should be the driving table, and that it should be
-joined first to `b` and then to `c`.
-If there are more relations in the query than `a`,
-`b`, and `c`, the rest can be joined
-afterwards in any manner.
+使用不含任何子清單的 `JOIN_ORDER` 時，它指定一個外層深度（outer-deep）聯結，以第一個建議目標作為驅動資料表，並依指定的順序依次與後續每個建議目標聯結。例如，`JOIN_ORDER(a b c)` 表示 `a` 應為驅動資料表，且應先與 `b` 聯結，再與 `c` 聯結。如果查詢中除了 `a`、`b` 與 `c` 之外還有其他關係，其餘的關係之後可以用任何方式聯結。
 
-If a `JOIN_ORDER` list contains a parenthesized sublist,
-it specifies a non-outer-deep join. The relations in the sublist must first
-be joined to each other much as if the sublist were a top-level
-`JOIN_ORDER` list, and the resulting join product must
-then appear on the inner side of a join at the appropriate point in the
-join order. For example, `JOIN_ORDER(a (b c) d)` requires
-a plan of this form:
+如果 `JOIN_ORDER` 清單包含以小括號括住的子清單，它指定的是非外層深度聯結。子清單中的關係必須先彼此聯結，就如同該子清單是最上層的 `JOIN_ORDER` 清單一樣，而產生的聯結結果接著必須在聯結順序的適當位置出現在聯結的內側。例如，`JOIN_ORDER(a (b c) d)` 要求以下形式的計畫：
 
 ```
 
@@ -326,26 +162,15 @@ Join
   ->  Scan on d
 ```
 
-If a `JOIN_ORDER` list contains a sublist surrounded by
-curly braces, this also specifies a non-outer-deep join. However, the join
-order within the sublist is not constrained. For example, specifying
-`JOIN_ORDER(a {b c} d)` would allow the scans of
-`b` and `c` to be swapped in the
-previous example, which is not allowed when parentheses are used.
+如果 `JOIN_ORDER` 清單包含以大括號括住的子清單，同樣指定非外層深度聯結。不過，子清單內的聯結順序不受限制。例如，指定 `JOIN_ORDER(a {b c} d)` 會允許在前一個範例中交換 `b` 與 `c` 的掃描，而使用小括號時則不允許。
 
-Parenthesized sublists can be arbitrarily nested, but sublists surrounded
-by curly braces cannot themselves contain sublists.
+以小括號括住的子清單可以任意巢狀，但以大括號括住的子清單本身不能包含子清單。
 
-Multiple instances of `JOIN_ORDER()` can sometimes be
-needed in order to fully constrain the join order. This occurs when there
-are multiple join problems that are optimized separately by the planner.
-This can happen due to the presence of subqueries, or because there is a
-partitionwise join. In the latter case, each branch of the partitionwise
-join can have its own join order, independent of every other branch.
+有時需要多個 `JOIN_ORDER()` 實例，才能完全限制聯結順序。當規劃器分別最佳化多個聯結問題時就會發生這種情況。這可能是因為存在子查詢，或因為有分割區感知聯結。在後者的情況下，分割區感知聯結的每個分支都可以有自己的聯結順序，與其他分支互相獨立。
 
 <a id="PGPLANADVICE-JOIN-METHOD"></a>
 
-#### F.30.4.3. Join Method Advice [#](#f.30.4.3.-join-method-advice)
+#### F.30.4.3. 聯結方法建議 [#](#f.30.4.3.-join-method-advice) <a href="#f.30.4.3.-join-method-advice" id="f.30.4.3.-join-method-advice"></a>
 
 ```
 
@@ -361,34 +186,13 @@ and join_method_item is:
 ( advice_target [ ... ] ) }
 ```
 
-Join method advice specifies the relation, or set of relations, that should
-appear on the inner side of a join using the named join method. For
-example, `HASH_JOIN(a b)` means that each of
-`a` and `b` should appear on the inner
-side of a hash join; a conforming plan must contain at least two hash
-joins, one of which has `a` and nothing else on the
-inner side, and the other of which has `b` and nothing
-else on the inner side. On the other hand,
-`HASH_JOIN((a b))` means that the join product of
-`a` and `b` should appear together
-on the inner side of a single hash join.
+聯結方法建議指定應出現在使用指定聯結方法之聯結內側的關係或關係集合。例如，`HASH_JOIN(a b)` 表示 `a` 與 `b` 各自都應出現在雜湊聯結的內側；符合要求的計畫必須至少包含兩個雜湊聯結，其中一個的內側只有 `a`，另一個的內側只有 `b`。另一方面，`HASH_JOIN((a b))` 表示 `a` 與 `b` 的聯結結果應一起出現在單一雜湊聯結的內側。
 
-Note that join method advice implies a negative join order constraint.
-Since the named relation or relations must be on the inner side of a join
-using the specified method, none of them can be the driving table for the
-entire join problem. Moreover, no relation inside the set should be joined
-to any relation outside the set until all relations within the set have
-been joined to each other. For example, if the advice specifies
-`HASH_JOIN((a b))` and the system begins by joining either
-of those to some third relation `c`, the resulting
-plan could never be compliant with the request to put exactly those two
-relations on the inner side of a hash join. When using both join order
-advice and join method advice for the same query, it is a good idea to make
-sure that they do not mandate incompatible join orders.
+請注意，聯結方法建議隱含著一項否定性的聯結順序限制。由於指定的關係必須位於使用指定方法之聯結的內側，它們都不能作為整個聯結問題的驅動資料表。此外，在集合內的所有關係彼此聯結完成之前，集合內的任何關係都不應與集合外的任何關係聯結。例如，如果建議指定了 `HASH_JOIN((a b))`，而系統一開始就將其中任一個與第三個關係 `c` 聯結，產生的計畫就永遠無法符合「將恰好這兩個關係放在雜湊聯結內側」的要求。對同一個查詢同時使用聯結順序建議與聯結方法建議時，最好確認兩者不會要求互不相容的聯結順序。
 
 <a id="PGPLANADVICE-PARTITIONWISE"></a>
 
-#### F.30.4.4. Partitionwise Advice [#](#f.30.4.4.-partitionwise-advice)
+#### F.30.4.4. 分割區感知建議 [#](#f.30.4.4.-partitionwise-advice) <a href="#f.30.4.4.-partitionwise-advice" id="f.30.4.4.-partitionwise-advice"></a>
 
 ```
 
@@ -400,17 +204,11 @@ where partitionwise_item is:
 ( advice_target [ ... ] ) }
 ```
 
-When applied to a single target, `PARTITIONWISE`
-specifies that the specified table should not be part of any partitionwise
-join. When applied to a list of targets, `PARTITIONWISE`
-specifies that exactly that set of relations should be joined in
-partitionwise fashion. Note that, regardless of what advice is specified,
-no partitionwise joins will be possible if
-`enable_partitionwise_join = off`.
+套用於單一目標時，`PARTITIONWISE` 指定該資料表不應屬於任何分割區感知聯結。套用於目標清單時，`PARTITIONWISE` 指定恰好該組關係應以分割區感知的方式聯結。請注意，無論指定了什麼建議，若 `enable_partitionwise_join = off`，都不可能進行分割區感知聯結。
 
 <a id="PGPLANADVICE-SEMIJOIN-UNIQUE"></a>
 
-#### F.30.4.5. Semijoin Uniqueness Advice [#](#f.30.4.5.-semijoin-uniqueness-advice)
+#### F.30.4.5. 半聯結唯一性建議 [#](#f.30.4.5.-semijoin-uniqueness-advice) <a href="#f.30.4.5.-semijoin-uniqueness-advice" id="f.30.4.5.-semijoin-uniqueness-advice"></a>
 
 ```
 
@@ -423,17 +221,11 @@ where sj_unique_item is:
 ( advice_target [ ... ] ) }
 ```
 
-The planner sometimes has a choice between implementing a semijoin
-directly and implementing a semijoin by making the nullable side unique
-and then performing an inner join. `SEMIJOIN_UNIQUE`
-specifies the latter strategy, while `SEMIJOIN_NON_UNIQUE`
-specifies the former strategy. In either case, the argument is the single
-relation or list of relations that appear beneath the nullable side of the
-join.
+規劃器有時可以選擇直接實作半聯結，或是先讓可為 null 的一側變成唯一，再執行內部聯結來實作半聯結。`SEMIJOIN_UNIQUE` 指定後一種策略，`SEMIJOIN_NON_UNIQUE` 則指定前一種策略。無論哪一種，引數都是出現在聯結可為 null 一側之下的單一關係或關係清單。
 
 <a id="PGPLANADVICE-PARALLEL-QUERY"></a>
 
-#### F.30.4.6. Parallel Query Advice [#](#f.30.4.6.-parallel-query-advice)
+#### F.30.4.6. 平行查詢建議 [#](#f.30.4.6.-parallel-query-advice) <a href="#f.30.4.6.-parallel-query-advice" id="f.30.4.6.-parallel-query-advice"></a>
 
 ```
 
@@ -447,28 +239,9 @@ where gather_item is:
 ( advice_target [ ... ] ) }
 ```
 
-`GATHER` or `GATHER_MERGE` specifies
-that `Gather` or `Gather Merge`,
-respectively, should be placed on top of the single relation specified as
-a target, or on top of the join between the list of relations specified as
-a target. This means that `GATHER(a b c)` is a request
-for three different `Gather` nodes, while
-`GATHER((a b c))` is a request for a single
-`Gather` node on top of a 3-way join.
+`GATHER` 或 `GATHER_MERGE` 分別指定應將 `Gather` 或 `Gather Merge` 放在指定為目標的單一關係之上，或放在指定為目標之關係清單間的聯結之上。這表示 `GATHER(a b c)` 是要求三個不同的 `Gather` 節點，而 `GATHER((a b c))` 則是要求在三方聯結之上放置單一 `Gather` 節點。
 
-`NO_GATHER` specifies that no `Gather` or
-`Gather Merge` node should appear above any of the
-targets, but it only constrains planning within a given join problem,
-and parent tables or outer subquery levels can still use parallel query.
-For example,
-`NO_GATHER(inner_example@any_1)` precludes using a
-`Parallel Seq Scan` to access the
-`inner_example` table within the `any_1`
-subquery, but it does not prevent the planner from placing
-`SubPlan any_1` beneath a `Gather`
-or `Gather Merge` node. The following plan is
-compatible with `NO_GATHER(inner_example@any_1)`, but
-not with `NO_GATHER(outer_example)`:
+`NO_GATHER` 指定任何目標之上都不應出現 `Gather` 或 `Gather Merge` 節點，但它只限制指定聯結問題內的規劃，上層資料表或外層子查詢層級仍可使用平行查詢。例如，`NO_GATHER(inner_example@any_1)` 排除了在 `any_1` 子查詢中使用 `Parallel Seq Scan` 存取 `inner_example` 資料表，但並不阻止規劃器將 `SubPlan any_1` 放在 `Gather` 或 `Gather Merge` 節點之下。下列計畫與 `NO_GATHER(inner_example@any_1)` 相容，但與 `NO_GATHER(outer_example)` 不相容：
 
 ```
 
@@ -482,9 +255,7 @@ Finalize Aggregate
                             Filter: (something_else > 100)
 ```
 
-Here is the reverse case, that is, a plan compatible with
-`NO_GATHER(outer_example)` but not with
-`NO_GATHER(inner_example@any_1)`:
+以下是相反的情況，也就是與 `NO_GATHER(outer_example)` 相容、但與 `NO_GATHER(inner_example@any_1)` 不相容的計畫：
 
 ```
 
@@ -497,19 +268,13 @@ Aggregate
                      Filter: (something_else > 100)
 ```
 
-Similarly, when `NO_GATHER` is applied to an individual
-partition, it precludes a parallel scan of that particular partition, but
-it is still possible for a `Parallel Append` node to use
-a non-parallel scan of that partition. To rule out that possibility,
-use `NO_GATHER` on the parent rather than on the child.
+同樣地，將 `NO_GATHER` 套用於個別分割區時，它會排除對該特定分割區的平行掃描，但 `Parallel Append` 節點仍可能對該分割區使用非平行掃描。若要排除這種可能，請對上層資料表而非子資料表使用 `NO_GATHER`。
 
 <a id="PGPLANADVICE-FEEDBACK"></a>
 
-### F.30.5. Advice Feedback [#](#f.30.5.-advice-feedback)
+### F.30.5. 建議回饋 [#](#f.30.5.-advice-feedback) <a href="#f.30.5.-advice-feedback" id="f.30.5.-advice-feedback"></a>
 
-`EXPLAIN` provides feedback on whether supplied advice was
-successfully applied to the query in the form of a comment on each piece
-of supplied advice. For example:
+`EXPLAIN` 會以註解的形式，針對所提供的每一項建議，回饋該建議是否成功套用到查詢上。例如：
 
 ```
 
@@ -538,169 +303,70 @@ EXPLAIN (COSTS OFF)
    JOIN_ORDER(f g) /* partially matched */
 ```
 
-For this query, `f` is a valid advice target, but
-`g` is not. Therefore, the request to place
-`f` on the inner side of a hash join is listed as
-`matched`, but the request to place `g`
-on the inner side of a hash join is listed as
-`not matched`. The `JOIN_ORDER` advice
-tag involves one valid target and one invalid target, and so is listed as
-`partially matched`. Note that
-`HASH_JOIN(f g)` is actually a request for two logically
-separate behaviors, so in the feedback it is decomposed into
-`HASH_JOIN(f)` and `HASH_JOIN(g)`.
-By contrast, `JOIN_ORDER(f g)` is a single request and
-appears as-is.
+對於此查詢，`f` 是有效的建議目標，但 `g` 不是。因此，將 `f` 放在雜湊聯結內側的要求會列為 `matched`，而將 `g` 放在雜湊聯結內側的要求則列為 `not matched`。`JOIN_ORDER` 建議標籤涉及一個有效目標與一個無效目標，因此列為 `partially matched`。請注意，`HASH_JOIN(f g)` 實際上是兩個在邏輯上各自獨立之行為的要求，因此在回饋中會被拆解為 `HASH_JOIN(f)` 與 `HASH_JOIN(g)`。相較之下，`JOIN_ORDER(f g)` 是單一要求，會原樣顯示。
 
-Advice feedback can include any of the following:
+建議回饋可能包含下列任何一項：
 
-* `matched` means that all of the specified advice targets
-  were observed together during query planning, at a time at which the
-  advice could be enforced.
-* `partially matched` means that some but not all of the
-  specified advice targets were observed during query planning, or all
-  of the advice targets were observed but not together. For example, this
-  may happen if all the targets of `JOIN_ORDER` advice
-  individually match the query, but the proposed join order is not legal.
-* `not matched` means that none of the
-  specified advice targets were observed during query planning. This may
-  happen if the advice simply doesn't match the query, or it may
-  occur if the relevant portion of the query was not planned, perhaps
-  because it was gated by a condition that was simplified to constant false.
-* `inapplicable` means that the advice tag could not
-  be applied to the advice targets for some reason. For example, this will
-  happen if the use of a nonexistent index is requested, or if an attempt
-  is made to control semijoin uniqueness for a non-semijoin.
-* `conflicting` means that two or more pieces of advice
-  request incompatible behaviors. For example, if you advise a sequential
-  scan and an index scan for the same table, both requests will be flagged
-  as conflicting. This also commonly happens if join method advice or
-  semijoin uniqueness advice implies a join order incompatible with the
-  one explicitly specified; see
-  [Section F.30.4.3](#f.30.4.3.-join-method-advice "F.30.4.3. Join Method Advice").
-* `failed` means that the query plan does not comply with
-  the advice. This only occurs for entries that are also shown as
-  `matched`. It frequently occurs for entries that are
-  also marked as `conflicting` or
-  `inapplicable`. However, it can also occur when the
-  advice is valid insofar as `pg_plan_advice` is able
-  to determine, but the planner is not able to construct a legal
-  plan that can comply with the advice. It is important to note that the
-  sanity checks performed by `pg_plan_advice` are fairly
-  superficial and focused mostly on looking for logical inconsistencies in
-  the advice string; only the planner knows what will actually work.
+* `matched` 表示在查詢規劃期間，於可以強制執行建議的時間點，同時觀察到所有指定的建議目標。
+* `partially matched` 表示在查詢規劃期間只觀察到部分（而非全部）指定的建議目標，或觀察到了所有建議目標，但並非同時觀察到。例如，如果 `JOIN_ORDER` 建議的所有目標各自都符合查詢，但提議的聯結順序不合法，就可能發生這種情況。
+* `not matched` 表示在查詢規劃期間沒有觀察到任何指定的建議目標。這可能是因為建議根本不符合查詢，也可能是因為查詢的相關部分沒有被規劃，或許是因為它受一個被簡化為常數 false 的條件所限制。
+* `inapplicable` 表示該建議標籤因故無法套用到建議目標上。例如，要求使用不存在的索引，或試圖對非半聯結控制半聯結唯一性時，就會發生這種情況。
+* `conflicting` 表示兩項以上的建議要求了互不相容的行為。例如，如果你對同一個資料表同時建議循序掃描與索引掃描，這兩項要求都會被標示為衝突。當聯結方法建議或半聯結唯一性建議所隱含的聯結順序，與明確指定的聯結順序不相容時，也經常會發生這種情況；請參閱[第 F.30.4.3 節](#f.30.4.3.-join-method-advice "F.30.4.3. Join Method Advice")。
+* `failed` 表示查詢計畫不符合該建議。這只會發生在同時顯示為 `matched` 的項目上。它經常發生在同時被標示為 `conflicting` 或 `inapplicable` 的項目上。不過，當 `pg_plan_advice` 所能判斷的範圍內建議是有效的，但規劃器無法建構出符合該建議的合法計畫時，也可能發生。須特別注意的是，`pg_plan_advice` 所執行的合理性檢查相當表面，主要著重於找出建議字串中的邏輯矛盾；只有規劃器才知道什麼實際上可行。
 
-All advice should be marked as exactly one of `matched`,
-`partially matched`, or `not matched`.
+所有建議都應被標示為 `matched`、`partially matched` 或 `not matched` 其中恰好一項。
 
 <a id="PGPLANADVICE-CONFIG-PARAMS"></a>
 
-### F.30.6. Configuration Parameters [#](#f.30.6.-configuration-parameters)
+### F.30.6. 設定參數 [#](#f.30.6.-configuration-parameters) <a href="#f.30.6.-configuration-parameters" id="f.30.6.-configuration-parameters"></a>
 
 <dl class="variablelist"><dt><span class="term">
 <code class="varname">pg_plan_advice.advice</code> (<code class="type">string</code>)
      <a class="indexterm" id="id-1.11.7.40.10.2.1.1.3"></a>
 </span></dt><dd><p>
-<code class="varname">pg_plan_advice.advice</code> is an advice string to be
-      used during query planning.
+<code class="varname">pg_plan_advice.advice</code> 是查詢規劃期間要使用的建議字串。
      </p></dd><dt><span class="term">
 <code class="varname">pg_plan_advice.always_explain_supplied_advice</code> (<code class="type">boolean</code>)
      <a class="indexterm" id="id-1.11.7.40.10.2.2.1.3"></a>
 </span></dt><dd><p>
-<code class="varname">pg_plan_advice.always_explain_supplied_advice</code> causes
-      <code class="literal">EXPLAIN</code> to always show any supplied advice and the
-      associated
-      <a class="link" href="#f.30.5.-advice-feedback" title="F.30.5. Advice Feedback">advice feedback</a>.
-      The default value is <code class="literal">true</code>. If set to
-      <code class="literal">false</code>, this information will be displayed only when
-      <code class="literal">EXPLAIN (PLAN_ADVICE)</code> is used.
+<code class="varname">pg_plan_advice.always_explain_supplied_advice</code> 會使 <code class="literal">EXPLAIN</code> 一律顯示所提供的任何建議及相關的<a class="link" href="#f.30.5.-advice-feedback" title="F.30.5. Advice Feedback">建議回饋</a>。預設值為 <code class="literal">true</code>。若設為 <code class="literal">false</code>，則只有在使用 <code class="literal">EXPLAIN (PLAN_ADVICE)</code> 時才會顯示這些資訊。
      </p></dd><dt><span class="term">
 <code class="varname">pg_plan_advice.always_store_advice_details</code> (<code class="type">boolean</code>)
      <a class="indexterm" id="id-1.11.7.40.10.2.3.1.3"></a>
 </span></dt><dd><p>
-<code class="varname">pg_plan_advice.always_store_advice_details</code> allows
-      <code class="literal">EXPLAIN</code> to show details related to plan advice even
-      when prepared queries are used. The default value is
-      <code class="literal">false</code>. When planning a prepared query, it is not
-      possible to know whether <code class="literal">EXPLAIN</code> will later be used,
-      so by default, to reduce overhead, <code class="literal">pg_plan_advice</code>
-      will not generate plan advice or feedback on supplied advice. This means
-      that if <code class="literal">EXPLAIN EXECUTE</code> is used on the prepared query,
-      it will not be able to show this information. Changing this setting to
-      <code class="literal">true</code> avoids this problem, but adds additional
-      overhead. It is probably a good idea to enable this option only in
-      sessions where it is needed, rather than on a system-wide basis.
+<code class="varname">pg_plan_advice.always_store_advice_details</code> 讓 <code class="literal">EXPLAIN</code> 即使在使用預備查詢時，也能顯示與計畫建議相關的細節。預設值為 <code class="literal">false</code>。規劃預備查詢時，無法得知之後是否會使用 <code class="literal">EXPLAIN</code>，因此為了降低額外負擔，<code class="literal">pg_plan_advice</code> 預設不會產生計畫建議，也不會對所提供的建議產生回饋。這表示如果對預備查詢使用 <code class="literal">EXPLAIN EXECUTE</code>，將無法顯示這些資訊。將此設定改為 <code class="literal">true</code> 可以避免這個問題，但會增加額外負擔。比較好的做法或許是只在需要的工作階段中啟用此選項，而不是在全系統層級啟用。
      </p></dd><dt><span class="term">
 <code class="varname">pg_plan_advice.feedback_warnings</code> (<code class="type">boolean</code>)
      <a class="indexterm" id="id-1.11.7.40.10.2.4.1.3"></a>
 </span></dt><dd><p>
-      When set to true, <code class="varname">pg_plan_advice.feedback_warnings</code>
-      emits a warning whenever supplied plan advice is not successfully
-      enforced. The default value is <code class="literal">false</code>.
+      設為 true 時，每當所提供的計畫建議未能成功強制執行，<code class="varname">pg_plan_advice.feedback_warnings</code> 就會發出警告。預設值為 <code class="literal">false</code>。
      </p></dd><dt><span class="term">
 <code class="varname">pg_plan_advice.trace_mask</code> (<code class="type">boolean</code>)
      <a class="indexterm" id="id-1.11.7.40.10.2.5.1.3"></a>
 </span></dt><dd><p>
-      When <code class="varname">pg_plan_advice.trace_mask</code> is
-      <code class="literal">true</code>, <code class="literal">pg_plan_advice</code> will print
-      messages during query planning each time that
-      <code class="literal">pg_plan_advice</code> alters the mask of allowable query
-      plan types in response to supplied plan advice. The default value is
-      <code class="literal">false</code>. The messages printed by this setting are not
-      expected to be useful except for purposes of debugging this module.
+      當 <code class="varname">pg_plan_advice.trace_mask</code> 為 <code class="literal">true</code> 時，每當 <code class="literal">pg_plan_advice</code> 因應所提供的計畫建議而變更允許的查詢計畫類型遮罩，<code class="literal">pg_plan_advice</code> 就會在查詢規劃期間輸出訊息。預設值為 <code class="literal">false</code>。此設定輸出的訊息，預期除了用於除錯此模組之外並無其他用途。
      </p></dd></dl>
 
 <a id="PGPLANADVICE-LIMITATIONS"></a>
 
-### F.30.7. Limitations [#](#f.30.7.-limitations)
+### F.30.7. 限制 [#](#f.30.7.-limitations) <a href="#f.30.7.-limitations" id="f.30.7.-limitations"></a>
 
-It is currently not possible to control any aspect of the planner's behavior
-with respect to aggregation. This includes both whether aggregates are
-computed by sorting or hashing, and also whether strategies such as
-[eager aggregation](https://www.postgresql.org/docs/19/runtime-config-query.html#GUC-ENABLE-EAGER-AGGREGATE) or
-[partitionwise
-aggregation](https://www.postgresql.org/docs/19/runtime-config-query.html#GUC-ENABLE-PARTITIONWISE-AGGREGATE) are used.
+目前無法控制規劃器在彙總方面的任何行為。這包括彙總是以排序或雜湊計算，以及是否使用[積極彙總](https://www.postgresql.org/docs/19/runtime-config-query.html#GUC-ENABLE-EAGER-AGGREGATE)或[分割區感知彙總](https://www.postgresql.org/docs/19/runtime-config-query.html#GUC-ENABLE-PARTITIONWISE-AGGREGATE)等策略。
 
-It also is currently not possible to control any aspect of the planner's
-behavior with respect to set operations such as `UNION`
-or `INTERSECT`.
+目前同樣無法控制規劃器在 `UNION` 或 `INTERSECT` 等集合運算方面的任何行為。
 
-As discussed above under [How
-It Works](#f.30.2.-how-it-works "F.30.2. How It Works"), the use of plan advice can only affect which plan
-the planner chooses from among those it believes to be viable. It can never
-force the choice of a plan which the planner refused to consider in the
-first place.
+如上文[運作方式](#f.30.2.-how-it-works "F.30.2. How It Works")所述，使用計畫建議只能影響規劃器從它認為可行的計畫中選擇哪一個，永遠無法強制選擇規劃器一開始就拒絕考慮的計畫。
 
-One consequence of the limitation described in the previous paragraph is
-that plan advice works only probabilistically when
-[GEQO](../../internals/geqo/README.md "Chapter 61. Genetic Query Optimizer") is used. Even if plans
-compatible with the supplied advice exist, there is no guarantee that any
-of them will be a part of the randomly generated pool of candidates. If
-not, the planner will generate a plan that does not comply with the
-supplied advice, with some parts of that plan marked disabled. If you
-supply advice that only mildly constrains join planning,
-GEQO will usually manage to find a plan that conforms
-with it; but if you wish to constrain it more substantially, you may need
-to disable GEQO in order to obtain satisfactory results.
-Note that scan advice is not affected by this limitation because it does
-not constrain the join order.
+前一段所述限制的一個後果是，使用 [GEQO](../../internals/geqo/README.md "Chapter 61. Genetic Query Optimizer") 時，計畫建議只能以機率方式發揮作用。即使存在與所提供建議相容的計畫，也無法保證其中任何一個會出現在隨機產生的候選集合中。若沒有出現，規劃器會產生一個不符合所提供建議的計畫，並將該計畫的某些部分標示為停用。如果你提供的建議只是輕微限制聯結規劃，GEQO 通常能找到符合建議的計畫；但如果你希望更大幅度地限制它，可能需要停用 GEQO 才能得到令人滿意的結果。請注意，掃描建議不受此限制影響，因為它不會限制聯結順序。
 
-Plan advice is consulted only when a query is planned. If a prepared
-statement is re-executed under a different value of
-`pg_plan_advice.advice`, or with different advice supplied
-by another module such as [pg_stash_advice](pgstashadvice.md "F.33. pg_stash_advice — store and automatically apply plan advice"), it can still
-make use of a previously cached plan. The same thing can happen when
-re-executing a statement within a PL/pgSQL
-block, where plans can also be cached. Sessions that do not wish to reuse
-previously-cached plans can use
-[`DISCARD PLANS`](../../reference/sql-commands/sql-discard.md "DISCARD").
+計畫建議只會在規劃查詢時參考。如果預備陳述式在不同的 `pg_plan_advice.advice` 值下重新執行，或由其他模組（例如 [pg_stash_advice](pgstashadvice.md "F.33. pg_stash_advice — store and automatically apply plan advice")）提供不同的建議，它仍可能使用先前快取的計畫。在 PL/pgSQL 區塊中重新執行陳述式時也可能發生相同情況，因為那裡的計畫同樣可能被快取。不希望重用先前快取之計畫的工作階段，可以使用 [`DISCARD PLANS`](../../reference/sql-commands/sql-discard.md "DISCARD")。
 
 <a id="PGPLANADVICE-AUTHOR"></a>
 
-### F.30.8. Author [#](#f.30.8.-author)
+### F.30.8. 作者 [#](#f.30.8.-author) <a href="#f.30.8.-author" id="f.30.8.-author"></a>
 
 Robert Haas `<rhaas@postgresql.org>`
 
 ---
 
-原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgplanadvice.html)（英文原文，待翻譯；擷取日期：2026-12-01）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgplanadvice.html)（原文版本：19.0；核對日期：2026-12-02）
