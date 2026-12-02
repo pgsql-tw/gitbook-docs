@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1308 頁。
+待譯頁面：1307 頁。
 
 
 ## 前言
@@ -1081,7 +1081,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/views/view-pg-policies.md` — 53.16. pg\_policies #（待核對）
 - [ ] `internals/views/view-pg-prepared-statements.md` — 53.17. pg\_prepared\_statements #（待核對）
 - [ ] `internals/views/view-pg-prepared-xacts.md` — 53.18. pg\_prepared\_xacts #（待核對）
-- [ ] `internals/views/view-pg-publication-sequences.md` — 53.19. pg_publication_sequences（待翻譯）
+- [x] `internals/views/view-pg-publication-sequences.md` — 53.19. `pg_publication_sequences`
 - [ ] `internals/views/view-pg-publication-tables.md` — 53.20. pg\_publication\_tables #（待核對）
 - [ ] `internals/views/view-pg-replication-origin-status.md` — 53.21. pg\_replication\_origin\_status #（待核對）
 - [ ] `internals/views/view-pg-replication-slots.md` — 53.22. pg\_replication\_slots #（待核對）
