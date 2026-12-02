@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1304 頁。
+待譯頁面：1303 頁。
 
 
 ## 前言
@@ -944,7 +944,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `reference/sql-commands/sql-update.md` — UPDATE（待核對）
 - [ ] `reference/sql-commands/sql-vacuum.md` — VACUUM（待核對）
 - [ ] `reference/sql-commands/sql-values.md` — VALUES（待核對）
-- [ ] `reference/sql-commands/sql-wait.md` — WAIT（待翻譯）
+- [x] `reference/sql-commands/sql-wait.md` — WAIT
 - [ ] `reference/reference-client/README.md` — PostgreSQL 用戶端應用程式（待核對）
 - [ ] `reference/reference-client/app-clusterdb.md` — clusterdb（待核對）
 - [ ] `reference/reference-client/app-createdb.md` — createdb（待核對）

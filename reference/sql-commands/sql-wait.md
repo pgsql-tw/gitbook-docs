@@ -4,9 +4,9 @@
 
 # WAIT
 
-WAIT — wait for WAL to reach a target LSN
+WAIT — 等待 WAL 到達目標 LSN
 
-## Synopsis
+## 語法
 
 ```
 
@@ -26,168 +26,57 @@ and mode can be:
 
 <a id="id-1.9.3.187.5"></a>
 
-## Description
+## 說明
 
-Waits until the specified *`lsn`* is reached
-according to the specified *`mode`*,
-which determines whether to wait for WAL to be written, flushed, or replayed.
-If no *`timeout`* is specified or it is set to
-zero, this command waits indefinitely for the
-*`lsn`*.
+依指定的 *`mode`* 等待，直到到達指定的 *`lsn`*；模式決定要等待 WAL 被寫入、刷寫還是重播。如果未指定 *`timeout`* 或將其設為零，此指令會無限期等待 *`lsn`*。
 
-On timeout, an error is emitted unless `NO_THROW`
-is specified in the WITH clause. For standby modes
-(`standby_replay`, `standby_write`,
-`standby_flush`), an error is also emitted if the
-server is promoted before the *`lsn`* is reached.
-If *`NO_THROW`* is specified, the command reports
-these outcomes as a status string instead of raising an error.
+逾時時會發出錯誤，除非在 WITH 子句中指定了 `NO_THROW`。對於待命模式（`standby_replay`、`standby_write`、`standby_flush`），如果伺服器在到達 *`lsn`* 之前被提升，也會發出錯誤。如果指定了 *`NO_THROW`*，此指令會改以狀態字串回報這些結果，而不是引發錯誤。
 
-The possible return values are `success`,
-`timeout`, and `not in recovery`.
+可能的回傳值為 `success`、`timeout` 及 `not in recovery`。
 
 <a id="id-1.9.3.187.6"></a>
 
-## Parameters
+## 參數
 
-<dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>lsn</code></em></span></dt><dd><p> Specifies the target <acronym class="acronym">LSN</acronym> to wait for. </p></dd><dt><span class="term"><code class="literal">WITH ( <em class="replaceable"><code>option</code></em> [, ...] )</code></span></dt><dd><p> This clause specifies optional parameters for the wait operation. The following parameters are supported:  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">MODE</code> '<em class="replaceable"><code>mode</code></em>'</span></dt><dd><p> Specifies the type of LSN processing to wait for. If not specified, the default is <code class="literal">standby_replay</code>. The valid modes are: </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p> <code class="literal">standby_replay</code>: Wait for the LSN to be replayed (applied to the database) on a standby server. After successful completion, <code class="function">pg_last_wal_replay_lsn()</code> will return a value greater than or equal to the target LSN. This mode can only be used during recovery. </p></li><li class="listitem"><p> <code class="literal">standby_write</code>: Wait for the WAL containing the LSN to be written to disk on a standby server, but not yet necessarily flushed.  This is faster than <code class="literal">standby_flush</code> but provides weaker durability guarantees since the data may still be in operating system buffers.  This is satisfied by WAL already present on the standby from a base backup, archive restore, or prior streaming, as well as WAL newly received from the primary. This mode can only be used during recovery. </p></li><li class="listitem"><p> <code class="literal">standby_flush</code>: Wait for the WAL containing the LSN to be flushed to disk on a standby server.  This provides a durability guarantee without waiting for the WAL to be applied.  This is satisfied by WAL already present on the standby from a base backup, archive restore, or prior streaming, as well as WAL newly received from the primary. This mode can only be used during recovery. </p></li><li class="listitem"><p> <code class="literal">primary_flush</code>: Wait for the WAL containing the LSN to be flushed to disk on a primary server. After successful completion, <code class="function">pg_current_wal_flush_lsn()</code> will return a value greater than or equal to the target LSN. This mode can only be used on a primary server (not during recovery). </p></li></ul></div></dd><dt><span class="term"><code class="literal">TIMEOUT</code> '<em class="replaceable"><code>timeout</code></em>'</span></dt><dd><p> When specified and <em class="parameter"><code>timeout</code></em> is greater than zero, the command waits until <em class="parameter"><code>lsn</code></em> is reached or the specified <em class="parameter"><code>timeout</code></em> has elapsed.  A value of zero (the default) means the command waits indefinitely. </p><p> The <em class="parameter"><code>timeout</code></em> is an amount of time in milliseconds.  It may also be specified as a string containing the numerical value followed by a time unit (see <a class="xref" href="https://www.postgresql.org/docs/19/config-setting.html#CONFIG-SETTING-NAMES-VALUES" title="19.1.1. Parameter Names and Values">Section 19.1.1</a>).  The maximum value is <code class="literal">2147483647 ms</code>. </p><p> Fractional values are rounded to the nearest millisecond.  Note that a <em class="parameter"><code>timeout</code></em> of half a millisecond or less therefore rounds down to zero, which means waiting indefinitely. </p></dd><dt><span class="term"><code class="literal">NO_THROW</code></span></dt><dd><p> Specify to not throw an error in the case of timeout or running on the primary.  In this case the result status can be obtained from the return value. </p><p> Use this option when <code class="literal">timeout</code> or <code class="literal">not in recovery</code> is an expected result that the application intends to handle, for example by retrying the wait, reporting replication delay, or choosing another server for a subsequent operation.  The command then returns the result as a status, which the application must check before assuming that the target <acronym class="acronym">LSN</acronym> was reached.  Omit the option when the application must not proceed unless the target <acronym class="acronym">LSN</acronym> is reached, so that an unsuccessful wait stops normal execution with an error. </p><p> Returning a status also leaves an explicit transaction usable; without this option, the corresponding error requires rolling back the transaction, or rolling back to a savepoint, before further commands can be issued. </p><p> This option changes only how <code class="literal">timeout</code> and <code class="literal">not in recovery</code> are reported.  Other errors are still raised.  That covers invalid input, such as a malformed <acronym class="acronym">LSN</acronym> or an unrecognized option value, and every condition that is checked before the wait begins, such as requesting <code class="literal">primary_flush</code> during recovery or holding a lock while waiting for a standby <acronym class="acronym">LSN</acronym>.  The option also does not limit the duration of the wait; specify <code class="literal">TIMEOUT</code> for that purpose. </p></dd></dl></div><p> </p></dd></dl>
+<dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>lsn</code></em></span></dt><dd><p> 指定要等待的目標 <acronym class="acronym">LSN</acronym>。 </p></dd><dt><span class="term"><code class="literal">WITH ( <em class="replaceable"><code>option</code></em> [, ...] )</code></span></dt><dd><p> 此子句指定等待操作的選擇性參數。支援下列參數：  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">MODE</code> '<em class="replaceable"><code>mode</code></em>'</span></dt><dd><p> 指定要等待的 LSN 處理類型。若未指定，預設為 <code class="literal">standby_replay</code>。有效的模式為： </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p> <code class="literal">standby_replay</code>：等待該 LSN 在待命伺服器上被重播（套用到資料庫）。成功完成後，<code class="function">pg_last_wal_replay_lsn()</code> 會回傳大於或等於目標 LSN 的值。此模式只能在復原期間使用。 </p></li><li class="listitem"><p> <code class="literal">standby_write</code>：等待包含該 LSN 的 WAL 在待命伺服器上寫入磁碟，但不一定已經刷寫。這比 <code class="literal">standby_flush</code> 快，但提供的持久性保證較弱，因為資料可能仍位於作業系統緩衝區中。待命伺服器上既有的 WAL（來自基礎備份、封存還原或先前的串流）以及從主要伺服器新接收的 WAL，都能滿足此條件。此模式只能在復原期間使用。 </p></li><li class="listitem"><p> <code class="literal">standby_flush</code>：等待包含該 LSN 的 WAL 在待命伺服器上刷寫到磁碟。這提供了持久性保證，而不必等待 WAL 被套用。待命伺服器上既有的 WAL（來自基礎備份、封存還原或先前的串流）以及從主要伺服器新接收的 WAL，都能滿足此條件。此模式只能在復原期間使用。 </p></li><li class="listitem"><p> <code class="literal">primary_flush</code>：等待包含該 LSN 的 WAL 在主要伺服器上刷寫到磁碟。成功完成後，<code class="function">pg_current_wal_flush_lsn()</code> 會回傳大於或等於目標 LSN 的值。此模式只能在主要伺服器上使用（不能在復原期間使用）。 </p></li></ul></div></dd><dt><span class="term"><code class="literal">TIMEOUT</code> '<em class="replaceable"><code>timeout</code></em>'</span></dt><dd><p> 若有指定且 <em class="parameter"><code>timeout</code></em> 大於零，此指令會等待直到到達 <em class="parameter"><code>lsn</code></em>，或經過指定的 <em class="parameter"><code>timeout</code></em> 為止。值為零（預設值）表示此指令會無限期等待。 </p><p> <em class="parameter"><code>timeout</code></em> 是以毫秒為單位的時間長度。它也可以指定為一個字串，內容為數值後接時間單位（請參閱<a class="xref" href="https://www.postgresql.org/docs/19/config-setting.html#CONFIG-SETTING-NAMES-VALUES" title="19.1.1. Parameter Names and Values">第 19.1.1 節</a>）。最大值為 <code class="literal">2147483647 ms</code>。 </p><p> 小數值會四捨五入到最接近的毫秒。請注意，因此 <em class="parameter"><code>timeout</code></em> 若為半毫秒或更小，會捨入為零，也就是無限期等待。 </p></dd><dt><span class="term"><code class="literal">NO_THROW</code></span></dt><dd><p> 指定在逾時或於主要伺服器上執行時不拋出錯誤。在這種情況下，可以從回傳值取得結果狀態。 </p><p> 當 <code class="literal">timeout</code> 或 <code class="literal">not in recovery</code> 是應用程式打算自行處理的預期結果時，請使用此選項，例如重試等待、回報複寫延遲，或為後續操作改選其他伺服器。此時指令會以狀態回傳結果，應用程式必須先檢查該狀態，才能假設已到達目標 <acronym class="acronym">LSN</acronym>。若應用程式在未到達目標 <acronym class="acronym">LSN</acronym> 時絕不能繼續執行，請省略此選項，讓未成功的等待以錯誤中止正常執行。 </p><p> 回傳狀態也會讓明確交易保持可用；若未使用此選項，對應的錯誤會要求先回復該交易，或回復到某個交易儲存點，才能下達後續指令。 </p><p> 此選項只改變 <code class="literal">timeout</code> 與 <code class="literal">not in recovery</code> 的回報方式，其他錯誤仍會引發。這包括無效的輸入，例如格式錯誤的 <acronym class="acronym">LSN</acronym> 或無法辨識的選項值，以及等待開始前檢查的所有條件，例如在復原期間要求 <code class="literal">primary_flush</code>，或在等待待命伺服器 <acronym class="acronym">LSN</acronym> 時持有鎖。此選項也不會限制等待的時間長度；如需限制，請指定 <code class="literal">TIMEOUT</code>。 </p></dd></dl></div><p> </p></dd></dl>
 
 <a id="id-1.9.3.187.7"></a>
 
-## Outputs
+## 輸出
 
 <dl class="variablelist"><dt><span class="term"><code class="literal">success</code></span></dt><dd><p>
-      This return value denotes that we have successfully reached
-      the target <em class="parameter"><code>lsn</code></em>.
+      此回傳值表示已成功到達目標 <em class="parameter"><code>lsn</code></em>。
      </p></dd><dt><span class="term"><code class="literal">timeout</code></span></dt><dd><p>
-      This return value denotes that the timeout happened before reaching
-      the target <em class="parameter"><code>lsn</code></em>.
+      此回傳值表示在到達目標 <em class="parameter"><code>lsn</code></em> 之前已經逾時。
      </p></dd><dt><span class="term"><code class="literal">not in recovery</code></span></dt><dd><p>
-      This return value denotes that the database server is not in a recovery
-      state. This might mean either the database server was not in recovery
-      at the moment of receiving the command (i.e., executed on a primary),
-      or it was promoted before reaching the target <em class="parameter"><code>lsn</code></em>.
-      In the promotion case, this status indicates a timeline change occurred,
-      and the application should re-evaluate whether the target LSN is still
-      relevant.
+      此回傳值表示資料庫伺服器不在復原狀態。這可能表示資料庫伺服器在收到指令時並不在復原中（亦即在主要伺服器上執行），或是在到達目標 <em class="parameter"><code>lsn</code></em> 之前已被提升。在提升的情況下，此狀態表示發生了時間軸變更，應用程式應重新評估目標 LSN 是否仍然適用。
      </p></dd></dl>
 
 <a id="id-1.9.3.187.8"></a>
 
-## Notes
+## 注意事項
 
-`WAIT` must be executed as a top-level command.
-It cannot be executed from a function, procedure, or
-`DO` block. It also cannot be executed while the
-current transaction holds a snapshot. `WAIT` itself
-acquires none, so it can run before the first snapshot-taking statement
-of a `REPEATABLE READ` or `SERIALIZABLE`
-transaction, but not after it, and not while a cursor or an exported
-snapshot holds one at any isolation level. A snapshot held here could
-delay replay, which `standby_replay` waits for and which
-other standby modes can end up waiting for too. That is also why
-`WAIT` is a command rather than a function or a
-procedure, which execute with one held.
+`WAIT` 必須以最上層指令執行，不能從函式、程序或 `DO` 區塊中執行。在目前交易持有快照時也不能執行。`WAIT` 本身不會取得快照，因此它可以在 `REPEATABLE READ` 或 `SERIALIZABLE` 交易中第一個取得快照的陳述式之前執行，但不能在其之後執行；在任何隔離等級下，當游標或匯出的快照持有快照時也不能執行。在此持有的快照可能會延遲重播，而 `standby_replay` 等待的正是重播，其他待命模式最終也可能需要等待重播。這也是 `WAIT` 是指令而非函式或程序的原因，因為函式與程序執行時會持有快照。
 
-While recovery is in progress, a wait in `standby_replay`
-(the default), `standby_write`, or
-`standby_flush` mode is rejected when the session already
-holds a lock and the target *`lsn`* has not been reached
-yet. Such a lock can make the startup process wait for this session, either
-directly or through another session, while this session waits for the
-startup process to advance recovery. That cycle involves no lock wait on
-this side, so deadlock detection does not see it and nothing breaks it. A
-wait whose target has already been reached returns immediately and is
-therefore always allowed.
+在復原進行中，當工作階段已持有鎖且尚未到達目標 *`lsn`* 時，以 `standby_replay`（預設）、`standby_write` 或 `standby_flush` 模式進行的等待會被拒絕。這樣的鎖可能使啟動程序直接或透過另一個工作階段等待此工作階段，而此工作階段又在等待啟動程序推進復原。這個循環在此工作階段這一側並不涉及鎖等待，因此死結偵測看不到它，也沒有任何機制能打破它。目標已經到達的等待會立即返回，因此一律允許。
 
-Issue `WAIT FOR` outside a transaction block, or as the
-first statement of one, before running anything that takes locks. That is
-also the natural order for the read-your-writes pattern shown in the
-examples below: wait for the target *`lsn`* first, then
-run the queries that have to see it. Note that a lock taken by an earlier
-statement is still held at `READ COMMITTED`, even though
-its snapshot is gone, so a wait placed after such a statement is rejected
-even when the isolation level permits it.
+請在交易區塊之外下達 `WAIT FOR`，或將它作為交易區塊的第一個陳述式，並在執行任何取得鎖的操作之前下達。這也是下方範例所示「讀取自身寫入」（read-your-writes）模式的自然順序：先等待目標 *`lsn`*，再執行需要看到該結果的查詢。請注意，在 `READ COMMITTED` 下，先前陳述式取得的鎖即使其快照已不存在，仍會繼續持有；因此即使隔離等級允許，放在這類陳述式之後的等待仍會被拒絕。
 
-The restriction covers `standby_write` and
-`standby_flush` as well, even though streaming replication
-can advance those positions without the startup process. Both positions are
-at least the replay position, so without an active walreceiver replay can
-be their only source of progress. If a held lock blocks replay, the session
-waits for replay to advance while replay waits for the session to release
-the lock. Under streaming replication the positions advance independently
-only while WAL keeps arriving. If reception stops before the target is
-reached, a blocked startup process cannot restart the walreceiver. It also
-cannot replay newer checkpoint records needed to advance restartpoints and
-recycle WAL, so `pg_wal` can fill up and reception can
-stop before the target is reached. The restriction therefore also applies
-when streaming is active at the start of the wait.
+此限制同樣涵蓋 `standby_write` 與 `standby_flush`，即使串流複寫可以在不經過啟動程序的情況下推進這些位置。這兩個位置至少都會等於重播位置，因此在沒有運作中的 walreceiver 時，重播可能是它們唯一的推進來源。如果持有的鎖阻擋了重播，工作階段會等待重播推進，而重播則等待該工作階段釋放鎖。在串流複寫下，只有在 WAL 持續到達時，這些位置才會獨立推進。如果接收在到達目標之前停止，被阻擋的啟動程序無法重新啟動 walreceiver，也無法重播推進重新啟動點及回收 WAL 所需的較新檢查點記錄，因此 `pg_wal` 可能會被填滿，使接收在到達目標之前停止。因此，即使等待開始時串流處於運作中，此限制仍然適用。
 
-`WAIT` waits until the specified
-*`lsn`* is reached according to the specified
-*`mode`*. The `standby_replay` mode
-waits for the LSN to be replayed (applied to the database), which is
-useful to achieve read-your-writes consistency while using an async
-replica for reads and the primary for writes, provided that the target
-LSN is at or after the end of the relevant write
-transaction's `COMMIT` record on the primary. The
-`standby_flush` mode waits for the WAL to be flushed
-to durable storage on the replica, or to have already been replayed
-from WAL present on the standby. The `standby_write` mode
-waits for the WAL to be written to the operating system, or to have
-already been replayed, which is faster than flush for newly received
-WAL but provides weaker durability guarantees. The
-`primary_flush` mode waits for WAL to be flushed on
-a primary server. In all cases, the LSN of the last
-modification should be stored on the client application side or the
-connection pooler side.
+`WAIT` 會依指定的 *`mode`* 等待，直到到達指定的 *`lsn`*。`standby_replay` 模式等待該 LSN 被重播（套用到資料庫）；在讀取使用非同步副本、寫入使用主要伺服器的情況下，只要目標 LSN 位於主要伺服器上相關寫入交易之 `COMMIT` 記錄結尾或之後，這個模式就有助於達成「讀取自身寫入」的一致性。`standby_flush` 模式等待 WAL 在副本上刷寫到持久儲存裝置，或已經從待命伺服器上既有的 WAL 重播。`standby_write` 模式等待 WAL 寫入作業系統，或已經被重播；對於新接收的 WAL，這比刷寫快，但提供的持久性保證較弱。`primary_flush` 模式等待 WAL 在主要伺服器上被刷寫。在所有情況下，最後一次修改的 LSN 都應該儲存在用戶端應用程式端或連線池端。
 
-The standby modes (`standby_replay`,
-`standby_write`, `standby_flush`)
-can only be used during recovery, and `primary_flush`
-can only be used on a primary server. Using the wrong mode for the
-current server state will result in an error. If a standby is promoted
-while waiting with a standby mode, the command will return
-`not in recovery` (or throw an error if
-`NO_THROW` is not specified). Promotion creates a new
-timeline, and the LSN being waited for may refer to WAL from the old
-timeline.
+待命模式（`standby_replay`、`standby_write`、`standby_flush`）只能在復原期間使用，`primary_flush` 則只能在主要伺服器上使用。針對目前的伺服器狀態使用錯誤的模式會導致錯誤。如果待命伺服器在以待命模式等待期間被提升，此指令會回傳 `not in recovery`（若未指定 `NO_THROW` 則會拋出錯誤）。提升會建立新的時間軸，而所等待的 LSN 可能指向舊時間軸上的 WAL。
 
-`WAIT` compares only the numeric
-LSN; it has no notion of which timeline a WAL
-record belongs to. This matters when a standby continues recovery
-across an upstream timeline switch — for example, a cascading
-standby whose upstream gets promoted. In that case
-`WAIT` will return `success`
-as soon as the position used by the selected wait mode reaches or
-passes the numeric LSN, regardless of which
-timeline that LSN belongs to. Applications that need to
-confirm the target refers to the expected timeline must validate
-the timeline themselves.
+`WAIT` 只比較 LSN 數值，並不考量 WAL 記錄屬於哪一條時間軸。當待命伺服器跨越上游的時間軸切換繼續復原時，這一點就很重要，例如上游被提升的串接待命伺服器。在這種情況下，只要所選等待模式使用的位置到達或超過該 LSN 數值，`WAIT` 就會回傳 `success`，不論該 LSN 屬於哪一條時間軸。需要確認目標指向預期時間軸的應用程式，必須自行驗證時間軸。
 
-On a standby server, `WAIT` sessions may be
-interrupted by recovery conflicts. Some recovery conflicts are
-unavoidable: for example, replaying a tablespace drop resolves
-conflicts by terminating all backends, regardless of what they are
-doing. Applications using `WAIT` on a standby
-should be prepared to handle such interruptions, for example by
-retrying the command or falling back to an alternative mechanism.
+在待命伺服器上，`WAIT` 工作階段可能會因復原衝突而被中斷。有些復原衝突是無法避免的，例如重播刪除資料表空間的操作時，會終止所有後端程序來解決衝突，不論它們正在做什麼。在待命伺服器上使用 `WAIT` 的應用程式應準備好處理這類中斷，例如重試指令或改用替代機制。
 
 <a id="id-1.9.3.187.9"></a>
 
-## Examples
+## 範例
 
-You can use the `WAIT` command to wait for
-the `pg_lsn` value. For example, an application could update
-the `movie` table and get an lsn that
-is at or after the end of the relevant write transaction's
-`COMMIT` record. In the default autocommit mode shown
-here, the `UPDATE` commits before the subsequent
-`SELECT`. This example uses
-`pg_current_wal_insert_lsn` on primary server to get
-the lsn given that
-`synchronous_commit` could be set to
-`off`.
+你可以使用 `WAIT` 指令等待 `pg_lsn` 值。舉例來說，應用程式可以更新 `movie` 資料表，並取得一個位於相關寫入交易之 `COMMIT` 記錄結尾或之後的 lsn。在此處所示的預設自動提交模式下，`UPDATE` 會在後續的 `SELECT` 之前提交。由於 `synchronous_commit` 可能設為 `off`，此範例在主要伺服器上使用 `pg_current_wal_insert_lsn` 取得 lsn。
 
 ```
 
@@ -200,10 +89,7 @@ postgres=# SELECT pg_current_wal_insert_lsn();
 (1 row)
 ```
 
-Then an application could run `WAIT`
-with the *`lsn`* obtained from the primary after the
-commit. After that, the changes made on the primary should be guaranteed
-to be visible on the replica.
+接著，應用程式可以使用提交後從主要伺服器取得的 *`lsn`* 執行 `WAIT`。之後，在主要伺服器上所做的變更應保證在副本上可見。
 
 ```
 
@@ -218,7 +104,7 @@ postgres=# SELECT * FROM movie WHERE genre = 'Drama';
 (0 rows)
 ```
 
-Wait for flush (data durable on replica):
+等待刷寫（資料在副本上已持久化）：
 
 ```
 
@@ -229,7 +115,7 @@ postgres=# WAIT FOR LSN '0/0306EE20' WITH (MODE 'standby_flush');
 (1 row)
 ```
 
-Wait for write with timeout:
+等待寫入並設定逾時：
 
 ```
 
@@ -240,7 +126,7 @@ postgres=# WAIT FOR LSN '0/0306EE20' WITH (MODE 'standby_write', TIMEOUT '100ms'
 (1 row)
 ```
 
-Wait for flush on primary:
+在主要伺服器上等待刷寫：
 
 ```
 
@@ -251,7 +137,7 @@ postgres=# WAIT FOR LSN '0/0306EE20' WITH (MODE 'primary_flush');
 (1 row)
 ```
 
-If the target LSN is not reached before the timeout, an error is thrown:
+如果在逾時前未到達目標 LSN，會拋出錯誤：
 
 ```
 
@@ -259,8 +145,7 @@ postgres=# WAIT FOR LSN '0/0306EE20' WITH (TIMEOUT '0.1s');
 ERROR:  timed out while waiting for target LSN 0/0306EE20 to be replayed; current standby_replay LSN 0/0306EA60
 ```
 
-The same example uses `WAIT` with the
-*`NO_THROW`* option:
+同一個範例改用帶有 *`NO_THROW`* 選項的 `WAIT`：
 
 ```
 
@@ -273,4 +158,4 @@ postgres=# WAIT FOR LSN '0/0306EE20' WITH (TIMEOUT '100ms', NO_THROW);
 
 ---
 
-原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-wait.html)（英文原文，待翻譯；擷取日期：2026-12-01）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-wait.html)（原文版本：19.0；核對日期：2026-12-02）
