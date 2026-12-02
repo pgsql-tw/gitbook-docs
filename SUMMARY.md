@@ -357,7 +357,7 @@
       * [29.4.3. UPDATE 轉換](server-administration/logical-replication/logical-replication-row-filter/logical-replication-row-filter-transformations.md)
     * [29.5. 欄位清單 #](server-administration/logical-replication/logical-replication-col-lists.md)
     * [29.6. 產生欄位的複寫 #](server-administration/logical-replication/logical-replication-gencols.md)
-    * [29.7. Replicating Sequences](server-administration/logical-replication/logical-replication-sequences.md)
+    * [29.7. 複寫序列](server-administration/logical-replication/logical-replication-sequences.md)
     * [29.8. 衝突 #](server-administration/logical-replication/logical-replication-conflicts.md)
     * [29.9. 限制 #](server-administration/logical-replication/logical-replication-restrictions.md)
     * [29.10. 架構 #](server-administration/logical-replication/logical-replication-architecture.md)

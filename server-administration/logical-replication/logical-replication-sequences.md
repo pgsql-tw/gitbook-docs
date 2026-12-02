@@ -1,77 +1,48 @@
 <a id="LOGICAL-REPLICATION-SEQUENCES"></a>
 
-# 29.7. Replicating Sequences [#](#id-29.7.-replicating-sequences)
+# 29.7. 複寫序列 [#](#id-29.7.-replicating-sequences) <a href="#id-29.7.-replicating-sequences" id="id-29.7.-replicating-sequences"></a>
 
-<dl class="toc"><dt><span class="sect2"><a href="#id-29.7.1.-sequence-definition-mismatches">29.7.1. Sequence Definition Mismatches</a></span></dt><dt><span class="sect2"><a href="#id-29.7.2.-refreshing-out-of-sync-sequences">29.7.2. Refreshing Out-of-Sync Sequences</a></span></dt><dt><span class="sect2"><a href="#id-29.7.3.-examples">29.7.3. Examples</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-29.7.1.-sequence-definition-mismatches">29.7.1. 序列定義不一致</a></span></dt><dt><span class="sect2"><a href="#id-29.7.2.-refreshing-out-of-sync-sequences">29.7.2. 重新整理不同步的序列</a></span></dt><dt><span class="sect2"><a href="#id-29.7.3.-examples">29.7.3. 範例</a></span></dt></dl>
 
-To synchronize sequences from a publisher to a subscriber, first publish
-them using [`CREATE PUBLICATION ... FOR ALL SEQUENCES`](https://www.postgresql.org/docs/19/sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-SEQUENCES) and then
-on the subscriber:
+若要將序列從發佈者同步到訂閱者，首先使用 [`CREATE PUBLICATION ... FOR ALL SEQUENCES`](https://www.postgresql.org/docs/19/sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-SEQUENCES) 發佈這些序列，接著在訂閱者上：
 
-* use [`CREATE SUBSCRIPTION`](../../reference/sql-commands/sql-createsubscription.md "CREATE SUBSCRIPTION")
-  with [`copy_data = true`](https://www.postgresql.org/docs/19/sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-COPY-DATA) (the default) to copy the
-  initial sequence values from the publisher.
-* use [`ALTER SUBSCRIPTION ... REFRESH PUBLICATION`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-PUBLICATION)
-  to synchronize only newly added sequences.
-* use [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES)
-  to re-synchronize all sequences currently known to the subscription.
+* 使用 [`CREATE SUBSCRIPTION`](../../reference/sql-commands/sql-createsubscription.md "CREATE SUBSCRIPTION") 並設定 [`copy_data = true`](https://www.postgresql.org/docs/19/sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-COPY-DATA)（預設值），從發佈者複製初始的序列值。
+* 使用 [`ALTER SUBSCRIPTION ... REFRESH PUBLICATION`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-PUBLICATION)，只同步新加入的序列。
+* 使用 [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES)，重新同步該訂閱目前已知的所有序列。
 
-A *sequence synchronization worker* will be started
-after executing any of the above subscriber commands, and will exit once the
-sequences are synchronized.
+執行上述任一個訂閱者指令後，會啟動一個*序列同步工作程序*，並在序列同步完成後結束。
 
-The ability to launch a sequence synchronization worker is limited by the
-[`max_sync_workers_per_subscription`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-MAX-SYNC-WORKERS-PER-SUBSCRIPTION)
-configuration.
+能否啟動序列同步工作程序，受 [`max_sync_workers_per_subscription`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-MAX-SYNC-WORKERS-PER-SUBSCRIPTION) 設定的限制。
 
-### Note
+### 注意
 
-Sequence synchronization requires the publisher to be running
-PostgreSQL 19 or later.
+序列同步要求發佈者執行 PostgreSQL 19 或更新的版本。
 
 <a id="SEQUENCE-DEFINITION-MISMATCHES"></a>
 
-### 29.7.1. Sequence Definition Mismatches [#](#id-29.7.1.-sequence-definition-mismatches)
+### 29.7.1. 序列定義不一致 [#](#id-29.7.1.-sequence-definition-mismatches) <a href="#id-29.7.1.-sequence-definition-mismatches" id="id-29.7.1.-sequence-definition-mismatches"></a>
 
-The sequence synchronization worker validates that sequence definitions
-match between publisher and subscriber. If mismatches exist, the worker
-logs an error identifying them and exits. The apply worker continues
-respawning the sequence synchronization worker until synchronization
-succeeds. See also
-[`wal_retrieve_retry_interval`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-WAL-RETRIEVE-RETRY-INTERVAL).
+序列同步工作程序會驗證發佈者與訂閱者之間的序列定義是否一致。如果有不一致之處，工作程序會記錄一則指出這些不一致的錯誤，然後結束。套用工作程序會持續重新啟動序列同步工作程序，直到同步成功為止。另請參閱 [`wal_retrieve_retry_interval`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-WAL-RETRIEVE-RETRY-INTERVAL)。
 
-To resolve this, use
-[`ALTER SEQUENCE`](../../reference/sql-commands/sql-altersequence.md "ALTER SEQUENCE")
-to align the subscriber's sequence parameters with those of the publisher.
+要解決此問題，請使用 [`ALTER SEQUENCE`](../../reference/sql-commands/sql-altersequence.md "ALTER SEQUENCE") 將訂閱者的序列參數調整為與發佈者一致。
 
 <a id="SEQUENCES-OUT-OF-SYNC"></a>
 
-### 29.7.2. Refreshing Out-of-Sync Sequences [#](#id-29.7.2.-refreshing-out-of-sync-sequences)
+### 29.7.2. 重新整理不同步的序列 [#](#id-29.7.2.-refreshing-out-of-sync-sequences) <a href="#id-29.7.2.-refreshing-out-of-sync-sequences" id="id-29.7.2.-refreshing-out-of-sync-sequences"></a>
 
-Subscriber sequence values will become out of sync as the publisher
-advances them.
+隨著發佈者推進序列，訂閱者的序列值會變得不同步。
 
-To detect this, compare the
-[pg_subscription_rel](../../internals/catalogs/catalog-pg-subscription-rel.md "52.55. pg_subscription_rel").`srsublsn`
-on the subscriber with the `page_lsn` obtained
-from the [`pg_get_sequence_data`](https://www.postgresql.org/docs/19/functions-sequence.html#FUNC-PG-GET-SEQUENCE-DATA)
-function for the sequence on the publisher. Then run
-[`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES) to
-re-synchronize if necessary.
+要偵測這種情況，請比較訂閱者上的 [pg_subscription_rel](../../internals/catalogs/catalog-pg-subscription-rel.md "52.55. pg_subscription_rel").`srsublsn` 與發佈者上該序列透過 [`pg_get_sequence_data`](https://www.postgresql.org/docs/19/functions-sequence.html#FUNC-PG-GET-SEQUENCE-DATA) 函式取得的 `page_lsn`。接著視需要執行 [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES) 重新同步。
 
-### Warning
+### 警告
 
-Each sequence caches a block of values (typically 32) in memory before
-generating a new WAL record, so its LSN advances only after the entire
-cached batch has been consumed. As a result, sequence value drift cannot
-be detected by LSN comparison when sequence increments fall within the
-same cached block (typically 32 values).
+每個序列在產生新的 WAL 記錄之前，會先在記憶體中快取一批值（通常為 32 個），因此只有在整批快取值都用完後，其 LSN 才會推進。因此，當序列的遞增仍落在同一個快取區塊內（通常為 32 個值）時，無法透過比較 LSN 偵測序列值的偏移。
 
 <a id="LOGICAL-REPLICATION-SEQUENCES-EXAMPLES"></a>
 
-### 29.7.3. Examples [#](#id-29.7.3.-examples)
+### 29.7.3. 範例 [#](#id-29.7.3.-examples) <a href="#id-29.7.3.-examples" id="id-29.7.3.-examples"></a>
 
-Create some sequences on the publisher.
+在發佈者上建立一些序列。
 
 ```
 
@@ -79,7 +50,7 @@ Create some sequences on the publisher.
 /* pub # */ CREATE SEQUENCE s2 START WITH 100 INCREMENT BY 10;
 ```
 
-Create the same sequences on the subscriber.
+在訂閱者上建立相同的序列。
 
 ```
 
@@ -87,7 +58,7 @@ Create the same sequences on the subscriber.
 /* sub # */ CREATE SEQUENCE s2 START WITH 100 INCREMENT BY 10;
 ```
 
-Advance the sequences on the publisher a few times.
+在發佈者上推進序列幾次。
 
 ```
 
@@ -113,7 +84,7 @@ Advance the sequences on the publisher a few times.
 (1 row)
 ```
 
-Check the sequence page LSNs on the publisher.
+檢查發佈者上的序列頁面 LSN。
 
 ```
 
@@ -129,14 +100,14 @@ Check the sequence page LSNs on the publisher.
 (1 row)
 ```
 
-Create a publication for the sequences.
+為這些序列建立發佈。
 
 ```
 
 /* pub # */ CREATE PUBLICATION pub1 FOR ALL SEQUENCES;
 ```
 
-Subscribe to the publication.
+訂閱該發佈。
 
 ```
 
@@ -145,7 +116,7 @@ Subscribe to the publication.
 /* sub - */ PUBLICATION pub1;
 ```
 
-Verify that the initial sequence values are synchronized.
+確認初始的序列值已同步。
 
 ```
 
@@ -162,8 +133,7 @@ Verify that the initial sequence values are synchronized.
 (1 row)
 ```
 
-Confirm that the sequence page LSNs on the publisher have been recorded
-on the subscriber.
+確認發佈者上的序列頁面 LSN 已記錄在訂閱者上。
 
 ```
 
@@ -175,7 +145,7 @@ on the subscriber.
 (2 rows)
 ```
 
-Advance the sequences on the publisher 50 more times.
+在發佈者上再推進序列 50 次。
 
 ```
 
@@ -183,7 +153,7 @@ Advance the sequences on the publisher 50 more times.
 /* pub # */  SELECT nextval('s2') FROM generate_series(1,50);
 ```
 
-Check the sequence page LSNs on the publisher.
+檢查發佈者上的序列頁面 LSN。
 
 ```
 
@@ -200,17 +170,14 @@ Check the sequence page LSNs on the publisher.
 (1 row)
 ```
 
-The difference between the sequence page LSNs on the publisher and the
-sequence page LSNs on the subscriber indicates that the sequences are out
-of sync. Re-synchronize all sequences known to the subscriber using
-[`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES).
+發佈者上的序列頁面 LSN 與訂閱者上的序列頁面 LSN 之間的差異，表示序列已不同步。使用 [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES) 重新同步訂閱者已知的所有序列。
 
 ```
 
 /* sub # */ ALTER SUBSCRIPTION sub1 REFRESH SEQUENCES;
 ```
 
-Recheck the sequences on the subscriber.
+再次檢查訂閱者上的序列。
 
 ```
 
@@ -229,4 +196,4 @@ Recheck the sequences on the subscriber.
 
 ---
 
-原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-sequences.html)（英文原文，待翻譯；擷取日期：2026-12-01）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-sequences.html)（原文版本：19.0；核對日期：2026-12-02）
