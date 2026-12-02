@@ -8,8 +8,24 @@ import subprocess
 BASE = 'outputs/pg-translation'
 
 
+def project_config(root):
+    config = root / 'pg-project.json'
+    return json.loads(config.read_text(encoding='utf-8-sig')) if config.exists() else {}
+
+
 def translation_root(root):
     root = Path(root).resolve()
+    configured = project_config(root).get('translation_root')
+    if configured is not None:
+        if not isinstance(configured, str):
+            raise ValueError('pg-project.json translation_root must be a project-relative path')
+        path = Path(configured)
+        if path.anchor or not path.parts or '..' in path.parts:
+            raise ValueError('pg-project.json translation_root must be a project-relative path')
+        selected = (root / path).resolve()
+        if selected == root or not selected.is_relative_to(root):
+            raise ValueError('Translation root must remain inside the project')
+        return selected
     preferred = root / BASE
     # Existing evidence can contain nested Git repositories and absolute paths.
     # Discover it without renaming or copying it into a second publisher queue.
@@ -35,8 +51,8 @@ def translation_relative(root, suffix=''):
 
 def major_version(root):
     root = Path(root)
-    config = root / 'pg-project.json'
-    configured = str(json.loads(config.read_text(encoding='utf-8-sig'))['major']) if config.exists() else None
+    config = project_config(root)
+    configured = str(config['major']) if 'major' in config else None
     result = subprocess.run(['git', '-C', str(root), 'branch', '--show-current'],
                             capture_output=True, text=True, encoding='utf-8')
     branch = (result.stdout or '').strip() if result.returncode == 0 else ''

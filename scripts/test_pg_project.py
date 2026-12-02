@@ -47,6 +47,28 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Multiple translation roots'):
             translation_root(root)
 
+    def test_configured_neutral_root_keeps_legacy_history_separate(self):
+        root = self.repo('19')
+        old = root / 'outputs/pg18-translation/agents/PROTOCOL.md'
+        write_text(old, 'Historical protocol\n')
+        write_text(root / 'pg-project.json', json.dumps({'translation_root': BASE}))
+        q = Queue(root)
+        self.addCleanup(q.db.close)
+        self.assertEqual(q.pending, BASE + '/pending-pages.md')
+        self.assertEqual(q.rt, root / BASE / 'pipeline-runtime')
+        self.assertEqual(h.claims_dir(root), root / BASE / 'agents/claims')
+        self.assertEqual(h.inbox_dir(root, 'claude'), root / BASE / 'agents/inbox/claude')
+        self.assertEqual(source_prefix(root), 'https://www.postgresql.org/docs/19/')
+        self.assertEqual(old.read_text(encoding='utf-8'), 'Historical protocol\n')
+
+    def test_configured_root_rejects_escape(self):
+        root = self.repo()
+        for path in ('../outside', str(root.parent), '.', ''):
+            with self.subTest(path=path):
+                write_text(root / 'pg-project.json', json.dumps({'translation_root': path}))
+                with self.assertRaisesRegex(ValueError, 'project-relative path'):
+                    translation_root(root)
+
     def test_version_branch_drives_official_prefix(self):
         for major in ['18', '19']:
             root = self.repo(major)
