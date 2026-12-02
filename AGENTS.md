@@ -4,7 +4,7 @@
 
 > 若你是 translation-only worker（提示詞要求只處理單一頁面、不得修改其他檔案），請忽略本檔，只遵守提示詞。
 
-現行翻譯資料使用 `outputs/pg-translation`，版本更新時沿用同一命名。既有版本目錄保存歷史資料，交稿及審稿使用工具選定的現行目錄。
+現行翻譯資料使用 `outputs/pg-translation`，版本更新時沿用同一命名。跨版本適用的協作約定集中於現行協定。18 版歷史資料封存在本機 `outputs/archive/pg18/`。
 
 開始任何翻譯或發佈工作前，先讀 [協作協定](outputs/pg-translation/agents/PROTOCOL.md) 及 [翻譯清單](outputs/pg-translation/pending-pages.md)。
 

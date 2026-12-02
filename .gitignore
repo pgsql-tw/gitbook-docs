@@ -22,6 +22,7 @@ __pycache__/
 /outputs/**/*.tmp
 
 # 2026-11-07 後續裁決：歷次及後續稽核／驗收證據僅在本地保存。
+/outputs/archive/pg18/
 /outputs/pg*-translation/final-audit/
 /outputs/pg*-translation/review-fixes/
 /outputs/pg*-translation/skill-drafts/
