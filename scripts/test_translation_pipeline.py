@@ -45,6 +45,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(parts(SOURCE)), len(parts(TARGET)))
         self.assertEqual(structural_errors(SOURCE, TARGET, PAGE), [])
 
+    def test_fragment_ignores_link_title_without_unprotecting_it(self):
+        body = '<a id="section"></a>\n\n[Example](#section "Example title")\n'
+        self.assertEqual(structural_errors(body, body, PAGE), [])
+        self.assertIn('changed protected links',
+                      structural_errors(body, body.replace('Example title', 'Translated title'), PAGE))
+        self.assertIn('missing anchor section',
+                      structural_errors(body, body.replace('id="section"', 'id="other"'), PAGE))
+
     def test_event_output_uses_utf8_when_windows_stream_is_cp950(self):
         raw = io.BytesIO()
         cp950 = io.TextIOWrapper(raw, encoding='cp950', errors='strict')

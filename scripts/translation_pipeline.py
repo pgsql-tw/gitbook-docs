@@ -173,7 +173,9 @@ def structural_errors(baseline, current, page):
         elif a[key] != b[key]:
             errors.append('changed protected ' + key)
     for link in b['links']:
-        target, sep, anchor = link.partition('#')
+        # The protected link includes its optional title. Only the URL has a fragment.
+        destination = re.sub(r"""\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*$""", '', link)
+        target, sep, anchor = destination.partition('#')
         if sep and target in ('', Path(page).name) and anchor not in b['anchors']:
             errors.append('missing anchor ' + anchor)
     if '英文原文，待翻譯' in current:
