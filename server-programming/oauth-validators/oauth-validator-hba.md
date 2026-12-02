@@ -1,28 +1,18 @@
 <a id="OAUTH-VALIDATOR-HBA"></a>
 
-## 50.4. Custom HBA Options [#](#id-50.4.-custom-hba-options)
+## 50.4. 自訂 HBA 選項 [#](#id-50.4.-custom-hba-options) <a href="#id-50.4.-custom-hba-options" id="id-50.4.-custom-hba-options"></a>
 
-<dl class="toc"><dt><span class="sect2"><a href="#id-50.4.1.-options-api">50.4.1. Options API</a></span></dt><dt><span class="sect2"><a href="#id-50.4.2.-limitations">50.4.2. Limitations</a></span></dt><dt><span class="sect2"><a href="#id-50.4.3.-example-usage">50.4.3. Example Usage</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-50.4.1.-options-api">50.4.1. 選項 API</a></span></dt><dt><span class="sect2"><a href="#id-50.4.2.-limitations">50.4.2. 限制</a></span></dt><dt><span class="sect2"><a href="#id-50.4.3.-example-usage">50.4.3. 使用範例</a></span></dt></dl>
 
-Like other preloaded libraries, validator modules may define
-[custom GUC parameters](../../server-administration/runtime-config/runtime-config-custom.md "19.16. Customized Options") for user
-configuration in `postgresql.conf`. However, it may be
-desirable to configure behavior at a more granular level (say, for a
-particular issuer or a group of users) instead of globally.
+如同其他預先載入的程式庫，驗證器模組可以定義[自訂 GUC 參數](../../server-administration/runtime-config/runtime-config-custom.md "19.16. Customized Options")，讓使用者在 `postgresql.conf` 中設定。然而，有時會希望以更細的粒度設定行為（例如針對特定發行者或一組使用者），而不是全域設定。
 
-Beginning in PostgreSQL 19, validator
-implementations may define custom options for use inside
-`pg_hba.conf`. These options are then
-[made available](https://www.postgresql.org/docs/19/auth-oauth.html#AUTH-OAUTH-VALIDATOR-OPTION) to the user
-as `validator.option`. The API
-for registering and retrieving custom options is described below.
+從 PostgreSQL 19 開始，驗證器的實作可以定義在 `pg_hba.conf` 中使用的自訂選項。這些選項接著會以 `validator.option` 的形式[提供給](https://www.postgresql.org/docs/19/auth-oauth.html#AUTH-OAUTH-VALIDATOR-OPTION)使用者。註冊及取得自訂選項的 API 說明如下。
 
 <a id="OAUTH-VALIDATOR-HBA-API"></a>
 
-### 50.4.1. Options API [#](#id-50.4.1.-options-api)
+### 50.4.1. 選項 API [#](#id-50.4.1.-options-api) <a href="#id-50.4.1.-options-api" id="id-50.4.1.-options-api"></a>
 
-Modules register custom HBA option names during the `startup_cb`
-callback, using `RegisterOAuthHBAOptions()`:
+模組在 `startup_cb` 回呼期間，使用 `RegisterOAuthHBAOptions()` 註冊自訂 HBA 選項名稱：
 
 ```
 
@@ -52,8 +42,7 @@ void RegisterOAuthHBAOptions(ValidatorModuleState *state, int num,
                              const char *opts[]);
 ```
 
-Each option's value, if set, may be later retrieved using
-`GetOAuthHBAOption()`:
+每個選項的值若有設定，之後可以使用 `GetOAuthHBAOption()` 取得：
 
 ```
 
@@ -76,28 +65,21 @@ const char *GetOAuthHBAOption(const ValidatorModuleState *state,
                               const char *optname);
 ```
 
-See [Section 50.4.3](#id-50.4.3.-example-usage "50.4.3. Example Usage") for sample usage.
+使用範例請參閱[第 50.4.3 節](#id-50.4.3.-example-usage "50.4.3. Example Usage")。
 
 <a id="OAUTH-VALIDATOR-HBA-LIMITATIONS"></a>
 
-### 50.4.2. Limitations [#](#id-50.4.2.-limitations)
+### 50.4.2. 限制 [#](#id-50.4.2.-limitations) <a href="#id-50.4.2.-limitations" id="id-50.4.2.-limitations"></a>
 
-* Option names are limited to ASCII alphanumeric characters,
-  underscores (`_`), and hyphens (`-`).
-* Option values are always freeform strings (in contrast to custom GUCs,
-  which support numerics, booleans, and enums).
-* Option names and values cannot be checked by the server during a reload of
-  the configuration. Any unregistered options in `pg_hba.conf`
-  will instead result in connection failures. It is the responsibility of
-  each module to document and verify the syntax of option values as needed.
-  [<a id="id-1.8.17.9.5.2.1.3.1.2"></a><sup class="footnote">[18]</sup>](#ftn.id-1.8.17.9.5.2.1.3.1.2)
+* 選項名稱僅限 ASCII 英數字元、底線（`_`）及連字號（`-`）。
+* 選項值一律是自由格式的字串（自訂 GUC 則不同，支援數值、布林值及列舉）。
+* 伺服器在重新載入設定時，無法檢查選項名稱與選項值。`pg_hba.conf` 中任何未註冊的選項，會改為導致連線失敗。各模組有責任視需要說明並驗證選項值的語法。[<a id="id-1.8.17.9.5.2.1.3.1.2"></a><sup class="footnote">[18]</sup>](#ftn.id-1.8.17.9.5.2.1.3.1.2)
 
 <a id="OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE"></a>
 
-### 50.4.3. Example Usage [#](#id-50.4.3.-example-usage)
+### 50.4.3. 使用範例 [#](#id-50.4.3.-example-usage) <a href="#id-50.4.3.-example-usage" id="id-50.4.3.-example-usage"></a>
 
-For a hypothetical module, the options `foo` and
-`bar` could be registered as follows:
+對於一個假想的模組，可以如下註冊 `foo` 與 `bar` 兩個選項：
 
 ```
 
@@ -115,8 +97,7 @@ validator_startup(ValidatorModuleState *state)
 }
 ```
 
-The following sample entries in `pg_hba.conf` can then
-make use of these options:
+接著，`pg_hba.conf` 中的下列範例項目便可以使用這些選項：
 
 ```
 
@@ -133,7 +114,7 @@ hostssl  postgres   all    0.0.0.0/0  oauth issuer=https://www.example.com \
                                             validator.foo="user access"
 ```
 
-The module can retrieve the option settings from the HBA during validation:
+模組可以在驗證期間從 HBA 取得選項設定：
 
 ```
 
@@ -155,8 +136,7 @@ validate_token(const ValidatorModuleState *state,
 }
 ```
 
-When multiple validators are in use, their registered option lists remain
-independent:
+使用多個驗證器時，各自註冊的選項清單彼此獨立：
 
 ```
 
@@ -186,12 +166,8 @@ hostssl  postgres   all    0.0.0.0/0  oauth issuer=https://www.example.org \
 
 <a id="ftn.id-1.8.17.9.5.2.1.3.1.2"></a>
 
-[<sup class="para">[18] </sup>](https://www.postgresql.org/docs/19/oauth-validator-hba.html#id-1.8.17.9.5.2.1.3.1.2)
-If a module finds an invalid option value during `validate_cb`,
-it's recommended to [signal
-an internal error](https://www.postgresql.org/docs/19/oauth-validator-callbacks.html#OAUTH-VALIDATOR-CALLBACK-VALIDATE "50.3.2. Validate Callback") by setting `result->error_detail`
-to a description of the problem and returning `false`.
+[<sup class="para">[18] </sup>](https://www.postgresql.org/docs/19/oauth-validator-hba.html#id-1.8.17.9.5.2.1.3.1.2) 如果模組在 `validate_cb` 期間發現無效的選項值，建議將 `result->error_detail` 設為問題的說明並回傳 `false`，以[發出內部錯誤](https://www.postgresql.org/docs/19/oauth-validator-callbacks.html#OAUTH-VALIDATOR-CALLBACK-VALIDATE "50.3.2. Validate Callback")。
 
 ---
 
-原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/oauth-validator-hba.html)（英文原文，待翻譯；擷取日期：2026-12-01）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/oauth-validator-hba.html)（原文版本：19.0；核對日期：2026-12-02）

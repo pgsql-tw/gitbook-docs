@@ -723,7 +723,7 @@
     * [50.1. 安全地設計驗證器模組 #](server-programming/oauth-validators/oauth-validator-design.md)
     * [50.2. 初始化函式 #](server-programming/oauth-validators/oauth-validator-init.md)
     * [50.3. OAuth 驗證器回呼函式 #](server-programming/oauth-validators/oauth-validator-callbacks.md)
-    * [50.4. Custom HBA Options](server-programming/oauth-validators/oauth-validator-hba.md)
+    * [50.4. 自訂 HBA 選項](server-programming/oauth-validators/oauth-validator-hba.md)
 * [第六部分：參考](reference/README.md)
   * [SQL 命令](reference/sql-commands/README.md)
     * [ABORT](reference/sql-commands/sql-abort.md)

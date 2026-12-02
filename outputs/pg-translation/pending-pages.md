@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1307 頁。
+待譯頁面：1306 頁。
 
 
 ## 前言
@@ -747,7 +747,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/oauth-validators/oauth-validator-design.md` — 50.1. 安全地設計驗證器模組 #（待核對）
 - [ ] `server-programming/oauth-validators/oauth-validator-init.md` — 50.2. 初始化函式 #（待核對）
 - [ ] `server-programming/oauth-validators/oauth-validator-callbacks.md` — 50.3. OAuth 驗證器回呼函式 #（待核對）
-- [ ] `server-programming/oauth-validators/oauth-validator-hba.md` — 50.4. Custom HBA Options（待翻譯）
+- [x] `server-programming/oauth-validators/oauth-validator-hba.md` — 50.4. 自訂 HBA 選項
 
 ## 第六部分：參考
 
