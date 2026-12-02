@@ -6,7 +6,7 @@
 
 工具共用名稱採 `pg`；先執行 `python scripts/pg_project.py` 確認目標版本及實際資料根目錄。以下 `outputs/pg-translation` 是新專案預設；既有版本目錄由工具自動辨識，勿直接搬動審查存檔或另建競爭佇列。
 
-開始任何翻譯或發佈工作前，先讀協作協定：`outputs/pg-translation/agents/PROTOCOL.md`。
+開始任何翻譯或發佈工作前，先讀協作協定：`outputs/pg-translation/agents/PROTOCOL.md`。 在 `19` 分支，先讀工具所選資料根目錄下的 `agents/PROTOCOL-19.md`，該頁的版本來源與分工優先於下方通用摘要及 18 版協定。
 
 重點摘要：
 
