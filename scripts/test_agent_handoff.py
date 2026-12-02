@@ -132,15 +132,17 @@ class Tests(unittest.TestCase):
 
     def test_publish_commits_one_page_with_author_and_trailers(self):
         h.claim(self.root, PAGE, 'claude')
-        item = self.submit()
+        target = TARGET.replace('[#](#TUTORIAL-INSTALL)\n',
+                                '[#](#TUTORIAL-INSTALL) <a href="#tutorial-install" id="tutorial-install"></a>\n')
+        item = self.submit(text=target)
         result = h.publish(self.root)
         self.assertEqual(result[0]['outcome'], 'published', result)
         log = h.git(self.root, 'log', '-1', '--format=%an <%ae>%n%s%n%b')
         self.assertIn('Claude <noreply@anthropic.com>', log)
         self.assertIn('文件(pg)：翻譯 tutorial-install', log)
-        self.assertIn('Translation-Page-SHA256: ' + h.digest(TARGET), log)
+        self.assertIn('Translation-Page-SHA256: ' + h.digest(target), log)
         self.assertIn('Co-Authored-By: Claude', log)
-        self.assertEqual(h.read(self.root / PAGE), TARGET)
+        self.assertEqual(h.read(self.root / PAGE), target)
         pending_raw = (self.root / h.PENDING).read_bytes()
         self.assertTrue(pending_raw.startswith(b'\xef\xbb\xbf') and b'\r\n' in pending_raw)
         pending = h.read(self.root / h.PENDING)

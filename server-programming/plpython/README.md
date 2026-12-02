@@ -23,21 +23,23 @@
 
 - [44.5. 觸發程序函式](plpython-trigger.md)
 
-- [44.6. 存取資料庫](plpython-database.md)
-  - [44.6.1. 資料庫存取函式](plpython-database.md#plpython-database-access-funcs)
+- [44.6. 事件觸發程序函式](plpython-event-trigger.md)
 
-  - [44.6.2. 攔截錯誤](plpython-database.md#plpython-trapping)
+- [44.7. 存取資料庫](plpython-database.md)
+  - [44.7.1. 資料庫存取函式](plpython-database.md#plpython-database-access-funcs)
 
-- [44.7. 明確子交易](plpython-subtransaction.md)
-  - [44.7.1. 子交易情境管理器](plpython-subtransaction.md#plpython-subtransaction-context-managers)
+  - [44.7.2. 攔截錯誤](plpython-database.md#plpython-trapping)
 
-- [44.8. 交易管理](plpython-transactions.md)
+- [44.8. 明確子交易](plpython-subtransaction.md)
+  - [44.8.1. 子交易情境管理器](plpython-subtransaction.md#plpython-subtransaction-context-managers)
 
-- [44.9. 公用函式](plpython-util.md)
+- [44.9. 交易管理](plpython-transactions.md)
 
-- [44.10. Python 2 與 Python 3 的差異](plpython-python23.md)
+- [44.10. 公用函式](plpython-util.md)
 
-- [44.11. 環境變數](plpython-envar.md)
+- [44.11. Python 2 與 Python 3 的差異](plpython-python23.md)
+
+- [44.12. 環境變數](plpython-envar.md)
 
 <a id="id-1.8.11.2"></a><a id="id-1.8.11.3"></a>
 

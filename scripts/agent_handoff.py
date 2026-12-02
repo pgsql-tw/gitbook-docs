@@ -184,6 +184,7 @@ def todo_pages(root):
 
 def page_title(text):
     heading = next(l for l in text.splitlines() if l.startswith('#'))
+    heading = re.sub(r'(?:\s*<a\b[^>]*>\s*</a>)+\s*$', '', heading, flags=re.I)
     return re.sub(r'\s*\[#\]\(#[^)]+\)', '', heading).lstrip('# ').strip()
 
 
