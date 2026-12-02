@@ -1040,7 +1040,7 @@
     * [53.5. pg\_backend\_memory\_contexts #](internals/views/view-pg-backend-memory-contexts.md)
     * [53.6. pg\_config](internals/views/view-pg-config.md)
     * [53.7. pg\_cursors #](internals/views/view-pg-cursors.md)
-    * [53.8. pg_dsm_registry_allocations](internals/views/view-pg-dsm-registry-allocations.md)
+    * [53.8. `pg_dsm_registry_allocations`](internals/views/view-pg-dsm-registry-allocations.md)
     * [53.9. pg\_file\_settings #](internals/views/view-pg-file-settings.md)
     * [53.10. pg\_group #](internals/views/view-pg-group.md)
     * [53.11. pg\_hba\_file\_rules #](internals/views/view-pg-hba-file-rules.md)
