@@ -1,8 +1,8 @@
 <a id="OAUTH-VALIDATOR-HBA"></a>
 
-## 50.4. Custom HBA Options [#](#OAUTH-VALIDATOR-HBA)
+## 50.4. Custom HBA Options [#](#id-50.4.-custom-hba-options)
 
-<dl class="toc"><dt><span class="sect2"><a href="#OAUTH-VALIDATOR-HBA-API">50.4.1. Options API</a></span></dt><dt><span class="sect2"><a href="#OAUTH-VALIDATOR-HBA-LIMITATIONS">50.4.2. Limitations</a></span></dt><dt><span class="sect2"><a href="#OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE">50.4.3. Example Usage</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-50.4.1.-options-api">50.4.1. Options API</a></span></dt><dt><span class="sect2"><a href="#id-50.4.2.-limitations">50.4.2. Limitations</a></span></dt><dt><span class="sect2"><a href="#id-50.4.3.-example-usage">50.4.3. Example Usage</a></span></dt></dl>
 
 Like other preloaded libraries, validator modules may define
 [custom GUC parameters](../../server-administration/runtime-config/runtime-config-custom.md "19.16. Customized Options") for user
@@ -19,7 +19,7 @@ for registering and retrieving custom options is described below.
 
 <a id="OAUTH-VALIDATOR-HBA-API"></a>
 
-### 50.4.1. Options API [#](#OAUTH-VALIDATOR-HBA-API)
+### 50.4.1. Options API [#](#id-50.4.1.-options-api)
 
 Modules register custom HBA option names during the `startup_cb`
 callback, using `RegisterOAuthHBAOptions()`:
@@ -76,11 +76,11 @@ const char *GetOAuthHBAOption(const ValidatorModuleState *state,
                               const char *optname);
 ```
 
-See [Section 50.4.3](#OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE "50.4.3. Example Usage") for sample usage.
+See [Section 50.4.3](#id-50.4.3.-example-usage "50.4.3. Example Usage") for sample usage.
 
 <a id="OAUTH-VALIDATOR-HBA-LIMITATIONS"></a>
 
-### 50.4.2. Limitations [#](#OAUTH-VALIDATOR-HBA-LIMITATIONS)
+### 50.4.2. Limitations [#](#id-50.4.2.-limitations)
 
 * Option names are limited to ASCII alphanumeric characters,
   underscores (`_`), and hyphens (`-`).
@@ -94,7 +94,7 @@ See [Section 50.4.3](#OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE "50.4.3. Example Usage
 
 <a id="OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE"></a>
 
-### 50.4.3. Example Usage [#](#OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE)
+### 50.4.3. Example Usage [#](#id-50.4.3.-example-usage)
 
 For a hypothetical module, the options `foo` and
 `bar` could be registered as follows:
@@ -186,7 +186,7 @@ hostssl  postgres   all    0.0.0.0/0  oauth issuer=https://www.example.org \
 
 <a id="ftn.id-1.8.17.9.5.2.1.3.1.2"></a>
 
-[<sup class="para">[18] </sup>](#id-1.8.17.9.5.2.1.3.1.2)
+[<sup class="para">[18] </sup>](https://www.postgresql.org/docs/19/oauth-validator-hba.html#id-1.8.17.9.5.2.1.3.1.2)
 If a module finds an invalid option value during `validate_cb`,
 it's recommended to [signal
 an internal error](https://www.postgresql.org/docs/19/oauth-validator-callbacks.html#OAUTH-VALIDATOR-CALLBACK-VALIDATE "50.3.2. Validate Callback") by setting `result->error_detail`

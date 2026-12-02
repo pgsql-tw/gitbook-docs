@@ -1,6 +1,6 @@
 <a id="VIEW-PG-DSM-REGISTRY-ALLOCATIONS"></a>
 
-# 53.8. `pg_dsm_registry_allocations` [#](#VIEW-PG-DSM-REGISTRY-ALLOCATIONS)
+# 53.8. `pg_dsm_registry_allocations` [#](#id-53.8.-pg_dsm_registry_allocations)
 
 <a id="id-1.10.5.12.2"></a>
 

@@ -1,6 +1,6 @@
 <a id="PLPYTHON-EVENT-TRIGGER"></a>
 
-# 44.6. Event Trigger Functions [#](#PLPYTHON-EVENT-TRIGGER)
+# 44.6. Event Trigger Functions [#](#id-44.6.-event-trigger-functions)
 
 <a id="id-1.8.11.14.2"></a>
 
@@ -21,7 +21,7 @@ When a function is used as an event trigger, the dictionary
        example <code class="literal">DROP TABLE</code>.
       </p></dd></dl>
 
-[Example 44.1](#PLPYTHON-EVENT-TRIGGER-EXAMPLE "Example 44.1. A PL/Python Event Trigger Function") shows an example of an
+[Example 44.1](https://www.postgresql.org/docs/19/plpython-event-trigger.html#PLPYTHON-EVENT-TRIGGER-EXAMPLE "Example 44.1. A PL/Python Event Trigger Function") shows an example of an
 event trigger function in PL/Python.
 
 <a id="PLPYTHON-EVENT-TRIGGER-EXAMPLE"></a>

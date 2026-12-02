@@ -1,6 +1,6 @@
 <a id="VIEW-PG-PUBLICATION-SEQUENCES"></a>
 
-# 53.19. `pg_publication_sequences` [#](#VIEW-PG-PUBLICATION-SEQUENCES)
+# 53.19. `pg_publication_sequences` [#](#id-53.19.-pg_publication_sequences)
 
 <a id="id-1.10.5.23.2"></a>
 

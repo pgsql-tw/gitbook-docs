@@ -1,8 +1,8 @@
 <a id="PGSTASHADVICE"></a>
 
-# F.33. pg_stash_advice — store and automatically apply plan advice [#](#PGSTASHADVICE)
+# F.33. pg_stash_advice — store and automatically apply plan advice [#](#f.33.-pg_stash_advice-store-and-automatically-apply-plan-advice)
 
-<dl class="toc"><dt><span class="sect2"><a href="#PGSTASHADVICE-FUNCTIONS">F.33.1. Functions</a></span></dt><dt><span class="sect2"><a href="#PGSTASHADVICE-CONFIG-PARAMS">F.33.2. Configuration Parameters</a></span></dt><dt><span class="sect2"><a href="#PGSTASHADVICE-AUTHOR">F.33.3. Author</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#f.33.1.-functions">F.33.1. Functions</a></span></dt><dt><span class="sect2"><a href="#f.33.2.-configuration-parameters">F.33.2. Configuration Parameters</a></span></dt><dt><span class="sect2"><a href="#f.33.3.-author">F.33.3. Author</a></span></dt></dl>
 
 <a id="id-1.11.7.43.2"></a>
 
@@ -82,7 +82,7 @@ to non-privileged users.
 
 <a id="PGSTASHADVICE-FUNCTIONS"></a>
 
-### F.33.1. Functions [#](#PGSTASHADVICE-FUNCTIONS)
+### F.33.1. Functions [#](#f.33.1.-functions)
 
 <dl class="variablelist"><dt><span class="term">
 <code class="function">pg_create_advice_stash(stash_name text) returns void</code>
@@ -135,7 +135,7 @@ to non-privileged users.
 
 <a id="PGSTASHADVICE-CONFIG-PARAMS"></a>
 
-### F.33.2. Configuration Parameters [#](#PGSTASHADVICE-CONFIG-PARAMS)
+### F.33.2. Configuration Parameters [#](#f.33.2.-configuration-parameters)
 
 <dl class="variablelist"><dt><span class="term">
 <code class="varname">pg_stash_advice.persist</code> (<code class="type">boolean</code>)
@@ -166,7 +166,7 @@ to non-privileged users.
 
 <a id="PGSTASHADVICE-AUTHOR"></a>
 
-### F.33.3. Author [#](#PGSTASHADVICE-AUTHOR)
+### F.33.3. Author [#](#f.33.3.-author)
 
 Robert Haas `<rhaas@postgresql.org>`
 

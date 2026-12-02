@@ -1,8 +1,8 @@
 <a id="PGPLANADVICE"></a>
 
-# F.30. pg_plan_advice — help the planner get the right plan [#](#PGPLANADVICE)
+# F.30. pg_plan_advice — help the planner get the right plan [#](#f.30.-pg_plan_advice-help-the-planner-get-the-right-plan)
 
-<dl class="toc"><dt><span class="sect2"><a href="#PGPLANADVICE-GETTING-STARTED">F.30.1. Getting Started</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-HOW-IT-WORKS">F.30.2. How It Works</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-TARGETS">F.30.3. Advice Targets</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-TAGS">F.30.4. Advice Tags</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-FEEDBACK">F.30.5. Advice Feedback</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-CONFIG-PARAMS">F.30.6. Configuration Parameters</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-LIMITATIONS">F.30.7. Limitations</a></span></dt><dt><span class="sect2"><a href="#PGPLANADVICE-AUTHOR">F.30.8. Author</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#f.30.1.-getting-started">F.30.1. Getting Started</a></span></dt><dt><span class="sect2"><a href="#f.30.2.-how-it-works">F.30.2. How It Works</a></span></dt><dt><span class="sect2"><a href="#f.30.3.-advice-targets">F.30.3. Advice Targets</a></span></dt><dt><span class="sect2"><a href="#f.30.4.-advice-tags">F.30.4. Advice Tags</a></span></dt><dt><span class="sect2"><a href="#f.30.5.-advice-feedback">F.30.5. Advice Feedback</a></span></dt><dt><span class="sect2"><a href="#f.30.6.-configuration-parameters">F.30.6. Configuration Parameters</a></span></dt><dt><span class="sect2"><a href="#f.30.7.-limitations">F.30.7. Limitations</a></span></dt><dt><span class="sect2"><a href="#f.30.8.-author">F.30.8. Author</a></span></dt></dl>
 
 <a id="id-1.11.7.40.2"></a>
 
@@ -22,7 +22,7 @@ the benefits.
 
 <a id="PGPLANADVICE-GETTING-STARTED"></a>
 
-### F.30.1. Getting Started [#](#PGPLANADVICE-GETTING-STARTED)
+### F.30.1. Getting Started [#](#f.30.1.-getting-started)
 
 First, you must arrange to load the `pg_plan_advice`
 module. You can do this on a system-wide basis by adding
@@ -69,8 +69,8 @@ and `d` should be accessed via a sequential scan.
 nor `d` should appear beneath a `Gather`
 or `Gather Merge` node. For more details on the plan
 advice mini-language, see the information on
-[advice targets](#PGPLANADVICE-TARGETS "F.30.3. Advice Targets") and
-[advice tags](#PGPLANADVICE-TAGS "F.30.4. Advice Tags"), below.
+[advice targets](#f.30.3.-advice-targets "F.30.3. Advice Targets") and
+[advice tags](#f.30.4.-advice-tags "F.30.4. Advice Tags"), below.
 
 Once you have an advice string for a query, you can use it to control how
 that query is planned. You can do this by setting
@@ -107,7 +107,7 @@ chosen plan was influenced by plan advice. If information about supplied
 plan advice is not desired, it can be suppressed by configuring
 `pg_plan_advice.always_explain_supplied_advice = false`.
 For each piece of supplied advice, the output shows
-[advice feedback](#PGPLANADVICE-FEEDBACK "F.30.5. Advice Feedback") indicating
+[advice feedback](#f.30.5.-advice-feedback "F.30.5. Advice Feedback") indicating
 whether or not the advice was successfully applied to the query. In this
 case, the feedback says `/* matched */`, which means that
 `f` and `d` were found in the query and
@@ -115,7 +115,7 @@ that the resulting query plan conforms to the specified advice.
 
 <a id="PGPLANADVICE-HOW-IT-WORKS"></a>
 
-### F.30.2. How It Works [#](#PGPLANADVICE-HOW-IT-WORKS)
+### F.30.2. How It Works [#](#f.30.2.-how-it-works)
 
 Plan advice is written imperatively; that is, it specifies what should be
 done. However, at an implementation level,
@@ -177,7 +177,7 @@ is applied and that the results are as expected.
 
 <a id="PGPLANADVICE-TARGETS"></a>
 
-### F.30.3. Advice Targets [#](#PGPLANADVICE-TARGETS)
+### F.30.3. Advice Targets [#](#f.30.3.-advice-targets)
 
 An *advice target* uniquely identifies a particular
 instance of a particular relation involved in a particular query. In simple
@@ -219,19 +219,19 @@ generated advice.
 
 <a id="PGPLANADVICE-TAGS"></a>
 
-### F.30.4. Advice Tags [#](#PGPLANADVICE-TAGS)
+### F.30.4. Advice Tags [#](#f.30.4.-advice-tags)
 
 An *advice tag* specifies a particular behavior that
 should be enforced for some portion of the query, such as a particular
 join order or join method. All advice tags take
-[advice targets](#PGPLANADVICE-TARGETS "F.30.3. Advice Targets") as arguments,
+[advice targets](#f.30.3.-advice-targets "F.30.3. Advice Targets") as arguments,
 and many allow lists of advice targets, which in some cases can be nested
 multiple levels deep. Several different classes of advice tags exist,
 each controlling a different aspect of query planning.
 
 <a id="PGPLANADVICE-SCAN-METHOD"></a>
 
-#### F.30.4.1. Scan Method Advice [#](#PGPLANADVICE-SCAN-METHOD)
+#### F.30.4.1. Scan Method Advice [#](#f.30.4.1.-scan-method-advice)
 
 ```
 
@@ -284,7 +284,7 @@ there is no opportunity for advice to change anything.
 
 <a id="PGPLANADVICE-JOIN-ORDER"></a>
 
-#### F.30.4.2. Join Order Advice [#](#PGPLANADVICE-JOIN-ORDER)
+#### F.30.4.2. Join Order Advice [#](#f.30.4.2.-join-order-advice)
 
 ```
 
@@ -345,7 +345,7 @@ join can have its own join order, independent of every other branch.
 
 <a id="PGPLANADVICE-JOIN-METHOD"></a>
 
-#### F.30.4.3. Join Method Advice [#](#PGPLANADVICE-JOIN-METHOD)
+#### F.30.4.3. Join Method Advice [#](#f.30.4.3.-join-method-advice)
 
 ```
 
@@ -388,7 +388,7 @@ sure that they do not mandate incompatible join orders.
 
 <a id="PGPLANADVICE-PARTITIONWISE"></a>
 
-#### F.30.4.4. Partitionwise Advice [#](#PGPLANADVICE-PARTITIONWISE)
+#### F.30.4.4. Partitionwise Advice [#](#f.30.4.4.-partitionwise-advice)
 
 ```
 
@@ -410,7 +410,7 @@ no partitionwise joins will be possible if
 
 <a id="PGPLANADVICE-SEMIJOIN-UNIQUE"></a>
 
-#### F.30.4.5. Semijoin Uniqueness Advice [#](#PGPLANADVICE-SEMIJOIN-UNIQUE)
+#### F.30.4.5. Semijoin Uniqueness Advice [#](#f.30.4.5.-semijoin-uniqueness-advice)
 
 ```
 
@@ -433,7 +433,7 @@ join.
 
 <a id="PGPLANADVICE-PARALLEL-QUERY"></a>
 
-#### F.30.4.6. Parallel Query Advice [#](#PGPLANADVICE-PARALLEL-QUERY)
+#### F.30.4.6. Parallel Query Advice [#](#f.30.4.6.-parallel-query-advice)
 
 ```
 
@@ -505,7 +505,7 @@ use `NO_GATHER` on the parent rather than on the child.
 
 <a id="PGPLANADVICE-FEEDBACK"></a>
 
-### F.30.5. Advice Feedback [#](#PGPLANADVICE-FEEDBACK)
+### F.30.5. Advice Feedback [#](#f.30.5.-advice-feedback)
 
 `EXPLAIN` provides feedback on whether supplied advice was
 successfully applied to the query in the form of a comment on each piece
@@ -577,7 +577,7 @@ Advice feedback can include any of the following:
   as conflicting. This also commonly happens if join method advice or
   semijoin uniqueness advice implies a join order incompatible with the
   one explicitly specified; see
-  [Section F.30.4.3](#PGPLANADVICE-JOIN-METHOD "F.30.4.3. Join Method Advice").
+  [Section F.30.4.3](#f.30.4.3.-join-method-advice "F.30.4.3. Join Method Advice").
 * `failed` means that the query plan does not comply with
   the advice. This only occurs for entries that are also shown as
   `matched`. It frequently occurs for entries that are
@@ -595,7 +595,7 @@ All advice should be marked as exactly one of `matched`,
 
 <a id="PGPLANADVICE-CONFIG-PARAMS"></a>
 
-### F.30.6. Configuration Parameters [#](#PGPLANADVICE-CONFIG-PARAMS)
+### F.30.6. Configuration Parameters [#](#f.30.6.-configuration-parameters)
 
 <dl class="variablelist"><dt><span class="term">
 <code class="varname">pg_plan_advice.advice</code> (<code class="type">string</code>)
@@ -610,7 +610,7 @@ All advice should be marked as exactly one of `matched`,
 <code class="varname">pg_plan_advice.always_explain_supplied_advice</code> causes
       <code class="literal">EXPLAIN</code> to always show any supplied advice and the
       associated
-      <a class="link" href="#PGPLANADVICE-FEEDBACK" title="F.30.5. Advice Feedback">advice feedback</a>.
+      <a class="link" href="#f.30.5.-advice-feedback" title="F.30.5. Advice Feedback">advice feedback</a>.
       The default value is <code class="literal">true</code>. If set to
       <code class="literal">false</code>, this information will be displayed only when
       <code class="literal">EXPLAIN (PLAN_ADVICE)</code> is used.
@@ -652,7 +652,7 @@ All advice should be marked as exactly one of `matched`,
 
 <a id="PGPLANADVICE-LIMITATIONS"></a>
 
-### F.30.7. Limitations [#](#PGPLANADVICE-LIMITATIONS)
+### F.30.7. Limitations [#](#f.30.7.-limitations)
 
 It is currently not possible to control any aspect of the planner's behavior
 with respect to aggregation. This includes both whether aggregates are
@@ -666,7 +666,7 @@ behavior with respect to set operations such as `UNION`
 or `INTERSECT`.
 
 As discussed above under [How
-It Works](#PGPLANADVICE-HOW-IT-WORKS "F.30.2. How It Works"), the use of plan advice can only affect which plan
+It Works](#f.30.2.-how-it-works "F.30.2. How It Works"), the use of plan advice can only affect which plan
 the planner chooses from among those it believes to be viable. It can never
 force the choice of a plan which the planner refused to consider in the
 first place.
@@ -697,7 +697,7 @@ previously-cached plans can use
 
 <a id="PGPLANADVICE-AUTHOR"></a>
 
-### F.30.8. Author [#](#PGPLANADVICE-AUTHOR)
+### F.30.8. Author [#](#f.30.8.-author)
 
 Robert Haas `<rhaas@postgresql.org>`
 

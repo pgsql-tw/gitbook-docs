@@ -1,14 +1,14 @@
 <a id="RELEASE-19"></a>
 
-# E.1. Release 19 [#](#RELEASE-19)
+# E.1. Release 19 [#](#e.1.-release-19)
 
-<dl class="toc"><dt><span class="sect2"><a href="#RELEASE-19-HIGHLIGHTS">E.1.1. Overview</a></span></dt><dt><span class="sect2"><a href="#RELEASE-19-MIGRATION">E.1.2. Migration to Version 19</a></span></dt><dt><span class="sect2"><a href="#RELEASE-19-CHANGES">E.1.3. Changes</a></span></dt><dt><span class="sect2"><a href="#RELEASE-19-ACKNOWLEDGEMENTS">E.1.4. Acknowledgments</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#e.1.1.-overview">E.1.1. Overview</a></span></dt><dt><span class="sect2"><a href="#e.1.2.-migration-to-version-19">E.1.2. Migration to Version 19</a></span></dt><dt><span class="sect2"><a href="#e.1.3.-changes">E.1.3. Changes</a></span></dt><dt><span class="sect2"><a href="#e.1.4.-acknowledgments">E.1.4. Acknowledgments</a></span></dt></dl>
 
 **Release date:**2026-11-19
 
 <a id="RELEASE-19-HIGHLIGHTS"></a>
 
-### E.1.1. Overview [#](#RELEASE-19-HIGHLIGHTS)
+### E.1.1. Overview [#](#e.1.1.-overview)
 
 PostgreSQL 19 contains many new features
 and enhancements, including:
@@ -40,7 +40,7 @@ in the sections below.
 
 <a id="RELEASE-19-MIGRATION"></a>
 
-### E.1.2. Migration to Version 19 [#](#RELEASE-19-MIGRATION)
+### E.1.2. Migration to Version 19 [#](#e.1.2.-migration-to-version-19)
 
 A dump/restore using [pg_dumpall](../../reference/reference-client/app-pg-dumpall.md "pg_dumpall") or use of
 [pg_upgrade](../../reference/reference-server/pgupgrade.md "pg_upgrade") or logical replication is required for
@@ -131,7 +131,7 @@ with previous releases. Observe the following incompatibilities:
 * Remove server variable `io_workers` (Thomas Munro)
   [§](https://postgr.es/c/d1c01b79d)
 
-  This has been replaced by four new variables; see [Section E.1.3.1.2](#RELEASE-19-PERFORMANCE "E.1.3.1.2. General Performance").
+  This has been replaced by four new variables; see [Section E.1.3.1.2](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-PERFORMANCE "E.1.3.1.2. General Performance").
 * Change [JIT](../../server-administration/jit/README.md "Chapter 30. Just-in-Time Compilation (JIT)") to be
   disabled by default (Jelte Fennema-Nio)
   [§](https://postgr.es/c/7f8c88c2b)
@@ -221,7 +221,7 @@ with previous releases. Observe the following incompatibilities:
 
 <a id="RELEASE-19-CHANGES"></a>
 
-### E.1.3. Changes [#](#RELEASE-19-CHANGES)
+### E.1.3. Changes [#](#e.1.3.-changes)
 
 Below you will find a detailed account of the changes between
 PostgreSQL 19 and the previous major
@@ -229,11 +229,11 @@ release.
 
 <a id="RELEASE-19-SERVER"></a>
 
-#### E.1.3.1. Server [#](#RELEASE-19-SERVER)
+#### E.1.3.1. Server [#](#e.1.3.1.-server)
 
 <a id="RELEASE-19-OPTIMIZER"></a>
 
-##### E.1.3.1.1. Optimizer [#](#RELEASE-19-OPTIMIZER)
+##### E.1.3.1.1. Optimizer [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-OPTIMIZER)
 
 * Allow `NOT IN` clauses to be converted to more
   efficient `ANTI JOIN`s when NULLs are not present
@@ -314,7 +314,7 @@ release.
 
 <a id="RELEASE-19-PERFORMANCE"></a>
 
-##### E.1.3.1.2. General Performance [#](#RELEASE-19-PERFORMANCE)
+##### E.1.3.1.2. General Performance [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-PERFORMANCE)
 
 * Improve performance of foreign key constraint checks (Junwang Zhao,
   Amit Langote, Chao Li)
@@ -402,7 +402,7 @@ release.
 
 <a id="RELEASE-19-SYSTEM-VIEWS"></a>
 
-##### E.1.3.1.3. System Views [#](#RELEASE-19-SYSTEM-VIEWS)
+##### E.1.3.1.3. System Views [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-SYSTEM-VIEWS)
 
 * Add system view [`pg_stat_lock`](https://www.postgresql.org/docs/19/monitoring-stats.html#PG-STAT-LOCK-VIEW "Table 27.25. pg_stat_lock View")
   and function [`pg_stat_get_lock()`](https://www.postgresql.org/docs/19/monitoring-stats.html#MONITORING-PG-STAT-LOCK-VIEW "27.2.15. pg_stat_lock")
@@ -522,7 +522,7 @@ release.
 
 <a id="RELEASE-19-MONITORING"></a>
 
-##### E.1.3.1.4. Monitoring [#](#RELEASE-19-MONITORING)
+##### E.1.3.1.4. Monitoring [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MONITORING)
 
 * Allow [`log_min_messages`](https://www.postgresql.org/docs/19/runtime-config-logging.html#GUC-LOG-MIN-MESSAGES)
   log levels to be specified by process type (Euler Taveira)
@@ -582,7 +582,7 @@ release.
 
 <a id="RELEASE-19-SERVER-CONFIG"></a>
 
-##### E.1.3.1.5. Server Configuration [#](#RELEASE-19-SERVER-CONFIG)
+##### E.1.3.1.5. Server Configuration [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-SERVER-CONFIG)
 
 * Add scoring system to control the order that tables are processed
   by [autovacuum](https://www.postgresql.org/docs/19/routine-vacuuming.html#AUTOVACUUM "24.1.6. The Autovacuum Daemon") (Nathan Bossart)
@@ -626,7 +626,7 @@ release.
 
 <a id="RELEASE-19-REPLICATION"></a>
 
-##### E.1.3.1.6. [Streaming Replication and Recovery](https://www.postgresql.org/docs/19/warm-standby.html#STREAMING-REPLICATION "26.2.5. Streaming Replication") [#](#RELEASE-19-REPLICATION)
+##### E.1.3.1.6. [Streaming Replication and Recovery](https://www.postgresql.org/docs/19/warm-standby.html#STREAMING-REPLICATION "26.2.5. Streaming Replication") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-REPLICATION)
 
 * Add [`WAIT`](../../reference/sql-commands/sql-wait.md "WAIT")
   command to allow standbys to wait for [LSN](../../server-administration/wal/wal-internals.md "28.6. WAL Internals") values to be
@@ -649,7 +649,7 @@ release.
 
 <a id="RELEASE-19-LOGICAL"></a>
 
-##### E.1.3.1.7. [Logical Replication](../../server-administration/logical-replication/README.md "Chapter 29. Logical Replication") [#](#RELEASE-19-LOGICAL)
+##### E.1.3.1.7. [Logical Replication](../../server-administration/logical-replication/README.md "Chapter 29. Logical Replication") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-LOGICAL)
 
 * Allow sequence values stored in subscribers to match the publisher
   (Vignesh C)
@@ -724,7 +724,7 @@ release.
 
 <a id="RELEASE-19-QUERY"></a>
 
-#### E.1.3.2. Query Commands [#](#RELEASE-19-QUERY)
+#### E.1.3.2. Query Commands [#](#e.1.3.2.-query-commands)
 
 * Allow `GROUP BY` to process target list subqueries
   that have expressions referencing non-subquery columns (Tom Lane)
@@ -752,7 +752,7 @@ release.
 
 <a id="RELEASE-19-UTILITY"></a>
 
-#### E.1.3.3. Utility Commands [#](#RELEASE-19-UTILITY)
+#### E.1.3.3. Utility Commands [#](#e.1.3.3.-utility-commands)
 
 * Add [`REPACK`](../../reference/sql-commands/sql-repack.md "REPACK")
   command which replaces [`VACUUM FULL`](../../reference/sql-commands/sql-vacuum.md "VACUUM") and
@@ -808,7 +808,7 @@ release.
 
 <a id="RELEASE-19-CONSTRAINTS"></a>
 
-##### E.1.3.3.1. [Constraints](../../the-sql-language/ddl/ddl-constraints.md "5.5. Constraints") [#](#RELEASE-19-CONSTRAINTS)
+##### E.1.3.3.1. [Constraints](../../the-sql-language/ddl/ddl-constraints.md "5.5. Constraints") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-CONSTRAINTS)
 
 * Allow [`ALTER TABLE
   ALTER CONSTRAINT ... [NOT] ENFORCED`](../../reference/sql-commands/sql-altertable.md "ALTER TABLE") for
@@ -826,7 +826,7 @@ release.
 
 <a id="RELEASE-19-COPY"></a>
 
-##### E.1.3.3.2. [COPY](../../reference/sql-commands/sql-copy.md "COPY") [#](#RELEASE-19-COPY)
+##### E.1.3.3.2. [COPY](../../reference/sql-commands/sql-copy.md "COPY") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-COPY)
 
 * Allow multiple headers lines to be skipped by [`COPY FROM`](../../reference/sql-commands/sql-copy.md "COPY") (Shinya
   Kato, Fujii Masao)
@@ -860,7 +860,7 @@ release.
 
 <a id="RELEASE-19-EXPLAIN"></a>
 
-##### E.1.3.3.3. [EXPLAIN](../../reference/sql-commands/sql-explain.md "EXPLAIN") [#](#RELEASE-19-EXPLAIN)
+##### E.1.3.3.3. [EXPLAIN](../../reference/sql-commands/sql-explain.md "EXPLAIN") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-EXPLAIN)
 
 * Add [`EXPLAIN
   ANALYZE`](../../reference/sql-commands/sql-explain.md "EXPLAIN") option `IO` to report
@@ -880,7 +880,7 @@ release.
 
 <a id="RELEASE-19-DATATYPES"></a>
 
-#### E.1.3.4. Data Types [#](#RELEASE-19-DATATYPES)
+#### E.1.3.4. Data Types [#](#e.1.3.4.-data-types)
 
 * Add the 64-bit unsigned data type [`oid8`](../../the-sql-language/datatype/datatype-oid.md "8.19. Object Identifier Types") (Michael Paquier)
   [§](https://postgr.es/c/b139bd3b6)
@@ -911,7 +911,7 @@ release.
 
 <a id="RELEASE-19-FUNCTIONS"></a>
 
-#### E.1.3.5. Functions [#](#RELEASE-19-FUNCTIONS)
+#### E.1.3.5. Functions [#](#e.1.3.5.-functions)
 
 * Add [`date`](../../the-sql-language/datatype/datatype-datetime.md "8.5. Date/Time Types"),
   [`timestamp`](../../the-sql-language/datatype/datatype-datetime.md "8.5. Date/Time Types"), and
@@ -964,7 +964,7 @@ release.
 
 <a id="RELEASE-19-LIBPQ"></a>
 
-#### E.1.3.6. [Libpq](../../client-interfaces/libpq/README.md "Chapter 32. libpq — C Library") [#](#RELEASE-19-LIBPQ)
+#### E.1.3.6. [Libpq](../../client-interfaces/libpq/README.md "Chapter 32. libpq — C Library") [#](#e.1.3.6.-libpq)
 
 * Add special libpq protocol parameters for compatibility testing
   (Jelte Fennema-Nio, Jacob Champion)
@@ -1004,7 +1004,7 @@ release.
 
 <a id="RELEASE-19-PSQL"></a>
 
-#### E.1.3.7. [psql](../../reference/reference-client/app-psql.md "psql") [#](#RELEASE-19-PSQL)
+#### E.1.3.7. [psql](../../reference/reference-client/app-psql.md "psql") [#](#e.1.3.7.-psql)
 
 * Allow the search path to appear in the [psql](../../reference/reference-client/app-psql.md "psql") prompt via
   [`%S`](https://www.postgresql.org/docs/19/app-psql.html#APP-PSQL-PROMPTING-S)
@@ -1056,7 +1056,7 @@ release.
 
 <a id="RELEASE-19-SERVER-APPS"></a>
 
-#### E.1.3.8. Server Applications [#](#RELEASE-19-SERVER-APPS)
+#### E.1.3.8. Server Applications [#](#e.1.3.8.-server-applications)
 
 * Allow [pg_dump](../../reference/reference-client/app-pgdump.md "pg_dump")
   to include restorable extended statistics (Corey Huinker)
@@ -1117,7 +1117,7 @@ release.
 
 <a id="RELEASE-19-PG-CREATESUBSCRIBER"></a>
 
-##### E.1.3.8.1. [pg_createsubscriber](../../reference/reference-server/app-pgcreatesubscriber.md "pg_createsubscriber") [#](#RELEASE-19-PG-CREATESUBSCRIBER)
+##### E.1.3.8.1. [pg_createsubscriber](../../reference/reference-server/app-pgcreatesubscriber.md "pg_createsubscriber") [#](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-PG-CREATESUBSCRIBER)
 
 * Allow [pg_createsubscriber](../../reference/reference-server/app-pgcreatesubscriber.md "pg_createsubscriber")
   to ignore specified publications that already exist (Shubham
@@ -1139,7 +1139,7 @@ release.
 
 <a id="RELEASE-19-SOURCE-CODE"></a>
 
-#### E.1.3.9. Source Code [#](#RELEASE-19-SOURCE-CODE)
+#### E.1.3.9. Source Code [#](#e.1.3.9.-source-code)
 
 * Restore support for [AIX](https://www.postgresql.org/docs/19/installation-platform-notes.html#INSTALLATION-NOTES-AIX "17.7.1. AIX") (Aditya Kamath, Srirama
   Kucherlapati, Peter Eisentraut)
@@ -1239,7 +1239,7 @@ release.
 
 <a id="RELEASE-19-MODULES"></a>
 
-#### E.1.3.10. Additional Modules [#](#RELEASE-19-MODULES)
+#### E.1.3.10. Additional Modules [#](#e.1.3.10.-additional-modules)
 
 * Add [pg_plan_advice](../contrib/pgplanadvice.md "F.30. pg_plan_advice — help the planner get the right plan") module to stabilize and control
   planner decisions (Robert Haas)
@@ -1315,7 +1315,7 @@ release.
 
 <a id="RELEASE-19-ACKNOWLEDGEMENTS"></a>
 
-### E.1.4. Acknowledgments [#](#RELEASE-19-ACKNOWLEDGEMENTS)
+### E.1.4. Acknowledgments [#](#e.1.4.-acknowledgments)
 
 The following individuals (in alphabetical order) have contributed
 to this release as patch authors, committers, reviewers, testers,

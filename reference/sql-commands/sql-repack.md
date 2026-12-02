@@ -46,11 +46,11 @@ the `CONCURRENTLY` option is used.
 
 If a `USING INDEX` clause is specified, the rows are
 physically reordered based on information from an index. Please see
-[Notes on Clustering](#SQL-REPACK-NOTES-ON-CLUSTERING "Notes on Clustering") below.
+[Notes on Clustering](#notes-on-clustering "Notes on Clustering") below.
 
 When a table is being repacked, an `ACCESS EXCLUSIVE` lock
 is acquired on it, unless the `CONCURRENTLY` option is given.
-See [Notes on Concurrent Operation](#SQL-REPACK-NOTES-ON-CONCURRENTLY "Notes on Concurrent Operation") for a discussion
+See [Notes on Concurrent Operation](#notes-on-concurrent-operation "Notes on Concurrent Operation") for a discussion
 on the effects of this option.
 
 <a id="id-1.9.3.165.6"></a>
@@ -67,7 +67,7 @@ on the effects of this option.
       The name of an index.
      </p></dd><dt><span class="term"><code class="literal">CONCURRENTLY</code></span></dt><dd><p>
       Allow other transactions to use the table while it is being repacked.
-      See <a class="xref" href="#SQL-REPACK-NOTES-ON-CONCURRENTLY" title="Notes on Concurrent Operation">Notes on Concurrent Operation</a> for more details.
+      See <a class="xref" href="#notes-on-concurrent-operation" title="Notes on Concurrent Operation">Notes on Concurrent Operation</a> for more details.
      </p></dd><dt><span class="term"><code class="literal">VERBOSE</code></span></dt><dd><p>
       Prints a progress report as each table is repacked
       at <code class="literal">INFO</code> level.

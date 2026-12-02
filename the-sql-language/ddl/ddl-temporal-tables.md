@@ -1,8 +1,8 @@
 <a id="DDL-TEMPORAL-TABLES"></a>
 
-# 5.7. Temporal Tables [#](#DDL-TEMPORAL-TABLES)
+# 5.7. Temporal Tables [#](#id-5.7.-temporal-tables)
 
-<dl class="toc"><dt><span class="sect2"><a href="#DDL-APPLICATION-TIME">5.7.1. Application Time</a></span></dt><dt><span class="sect2"><a href="#DDL-SYSTEM-TIME">5.7.2. System Time</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-5.7.1.-application-time">5.7.1. Application Time</a></span></dt><dt><span class="sect2"><a href="#id-5.7.2.-system-time">5.7.2. System Time</a></span></dt></dl>
 
 <a id="id-1.5.4.9.2"></a>
 
@@ -15,7 +15,7 @@ to express and manage such histories in temporal tables.
 
 <a id="DDL-APPLICATION-TIME"></a>
 
-### 5.7.1. Application Time [#](#DDL-APPLICATION-TIME)
+### 5.7.1. Application Time [#](#id-5.7.1.-application-time)
 
 <a id="id-1.5.4.9.4.2"></a>
 
@@ -37,7 +37,7 @@ CREATE TABLE products (
 );
 ```
 
-Records in a temporal table can be imagined on a timeline, as in [Figure 5.1](#TEMPORAL-ENTITIES-FIGURE "Figure 5.1. Application Time Example"). Here we show three records
+Records in a temporal table can be imagined on a timeline, as in [Figure 5.1](https://www.postgresql.org/docs/19/ddl-temporal-tables.html#TEMPORAL-ENTITIES-FIGURE "Figure 5.1. Application Time Example"). Here we show three records
 describing two products. Each record is a tuple with three attributes:
 the product number, the price, and the application time. So product 5 was
 first offered for a price of 5.00 starting January 1, 2020, but then
@@ -80,7 +80,7 @@ operations, where records change infrequently enough that separate
 
 <a id="DDL-APPLICATION-TIME-PRIMARY-KEYS"></a>
 
-#### 5.7.1.1. Temporal Primary Keys and Unique Constraints [#](#DDL-APPLICATION-TIME-PRIMARY-KEYS)
+#### 5.7.1.1. Temporal Primary Keys and Unique Constraints [#](#id-5.7.1.1.-temporal-primary-keys-and-unique-constraints)
 
 A table with application time has a different concept of entity
 uniqueness than a non-temporal table. Temporal entity uniqueness can be
@@ -146,7 +146,7 @@ difference is that they also forbid an empty application time.
 
 <a id="DDL-APPLICATION-TIME-FOREIGN-KEYS"></a>
 
-#### 5.7.1.2. Temporal Foreign Keys [#](#DDL-APPLICATION-TIME-FOREIGN-KEYS)
+#### 5.7.1.2. Temporal Foreign Keys [#](#id-5.7.1.2.-temporal-foreign-keys)
 
 A temporal foreign key is a reference from one application-time table to
 another application-time table. Just as a non-temporal reference
@@ -174,7 +174,7 @@ CREATE TABLE variants (
 We have included a temporal primary key as a best practice, but it is not
 strictly required by foreign keys.
 
-[Figure 5.2](#TEMPORAL-REFERENCES-FIGURE "Figure 5.2. Temporal Foreign Key Example") plots product 5 (in green)
+[Figure 5.2](https://www.postgresql.org/docs/19/ddl-temporal-tables.html#TEMPORAL-REFERENCES-FIGURE "Figure 5.2. Temporal Foreign Key Example") plots product 5 (in green)
 and two variants referencing it (in yellow) on the same timeline.
 Variant 8 (Medium) was introduced first, then variant 9 (XXL). Both
 satisfy the foreign key constraint, because the referenced product exists
@@ -229,7 +229,7 @@ DEFAULT`.
 
 <a id="DDL-SYSTEM-TIME"></a>
 
-### 5.7.2. System Time [#](#DDL-SYSTEM-TIME)
+### 5.7.2. System Time [#](#id-5.7.2.-system-time)
 
 <a id="id-1.5.4.9.5.2"></a>
 

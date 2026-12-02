@@ -1,10 +1,10 @@
 <a id="FUNCTIONS-TID"></a>
 
-# 9.14. TID Functions [#](#FUNCTIONS-TID)
+# 9.14. TID Functions [#](#id-9.14.-tid-functions)
 
 <a id="id-1.5.8.20.2"></a><a id="id-1.5.8.20.3"></a><a id="id-1.5.8.20.4"></a>
 
-[Table 9.45](#FUNCTIONS-TID-TABLE "Table 9.45. TID Functions") lists functions for
+[Table 9.45](https://www.postgresql.org/docs/19/functions-tid.html#FUNCTIONS-TID-TABLE "Table 9.45. TID Functions") lists functions for
 the `tid` data type (tuple identifier).
 
 <a id="FUNCTIONS-TID-TABLE"></a>

@@ -1,8 +1,8 @@
 <a id="LOGICAL-REPLICATION-SEQUENCES"></a>
 
-# 29.7. Replicating Sequences [#](#LOGICAL-REPLICATION-SEQUENCES)
+# 29.7. Replicating Sequences [#](#id-29.7.-replicating-sequences)
 
-<dl class="toc"><dt><span class="sect2"><a href="#SEQUENCE-DEFINITION-MISMATCHES">29.7.1. Sequence Definition Mismatches</a></span></dt><dt><span class="sect2"><a href="#SEQUENCES-OUT-OF-SYNC">29.7.2. Refreshing Out-of-Sync Sequences</a></span></dt><dt><span class="sect2"><a href="#LOGICAL-REPLICATION-SEQUENCES-EXAMPLES">29.7.3. Examples</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-29.7.1.-sequence-definition-mismatches">29.7.1. Sequence Definition Mismatches</a></span></dt><dt><span class="sect2"><a href="#id-29.7.2.-refreshing-out-of-sync-sequences">29.7.2. Refreshing Out-of-Sync Sequences</a></span></dt><dt><span class="sect2"><a href="#id-29.7.3.-examples">29.7.3. Examples</a></span></dt></dl>
 
 To synchronize sequences from a publisher to a subscriber, first publish
 them using [`CREATE PUBLICATION ... FOR ALL SEQUENCES`](https://www.postgresql.org/docs/19/sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-SEQUENCES) and then
@@ -31,7 +31,7 @@ PostgreSQL 19 or later.
 
 <a id="SEQUENCE-DEFINITION-MISMATCHES"></a>
 
-### 29.7.1. Sequence Definition Mismatches [#](#SEQUENCE-DEFINITION-MISMATCHES)
+### 29.7.1. Sequence Definition Mismatches [#](#id-29.7.1.-sequence-definition-mismatches)
 
 The sequence synchronization worker validates that sequence definitions
 match between publisher and subscriber. If mismatches exist, the worker
@@ -46,7 +46,7 @@ to align the subscriber's sequence parameters with those of the publisher.
 
 <a id="SEQUENCES-OUT-OF-SYNC"></a>
 
-### 29.7.2. Refreshing Out-of-Sync Sequences [#](#SEQUENCES-OUT-OF-SYNC)
+### 29.7.2. Refreshing Out-of-Sync Sequences [#](#id-29.7.2.-refreshing-out-of-sync-sequences)
 
 Subscriber sequence values will become out of sync as the publisher
 advances them.
@@ -69,7 +69,7 @@ same cached block (typically 32 values).
 
 <a id="LOGICAL-REPLICATION-SEQUENCES-EXAMPLES"></a>
 
-### 29.7.3. Examples [#](#LOGICAL-REPLICATION-SEQUENCES-EXAMPLES)
+### 29.7.3. Examples [#](#id-29.7.3.-examples)
 
 Create some sequences on the publisher.
 

@@ -1,8 +1,8 @@
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-WRITING"></a>
 
-# 47.7. Writing Logical Decoding Output Plugins [#](#LOGICALDECODING-OUTPUT-PLUGIN-WRITING)
+# 47.7. Writing Logical Decoding Output Plugins [#](#id-47.7.-writing-logical-decoding-output-plugins)
 
-<dl class="toc"><dt><span class="sect2"><a href="#LOGICALDECODING-OUTPUT-INIT">47.7.1. Initialization Function</a></span></dt><dt><span class="sect2"><a href="#LOGICALDECODING-CAPABILITIES">47.7.2. Capabilities</a></span></dt><dt><span class="sect2"><a href="#LOGICALDECODING-OUTPUT-MODE">47.7.3. Output Modes</a></span></dt><dt><span class="sect2"><a href="#LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS">47.7.4. Output Plugin Callbacks</a></span></dt><dt><span class="sect2"><a href="#LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT">47.7.5. Functions for Producing Output</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-47.7.1.-initialization-function">47.7.1. Initialization Function</a></span></dt><dt><span class="sect2"><a href="#id-47.7.2.-capabilities">47.7.2. Capabilities</a></span></dt><dt><span class="sect2"><a href="#id-47.7.3.-output-modes">47.7.3. Output Modes</a></span></dt><dt><span class="sect2"><a href="#id-47.7.4.-output-plugin-callbacks">47.7.4. Output Plugin Callbacks</a></span></dt><dt><span class="sect2"><a href="#id-47.7.5.-functions-for-producing-output">47.7.5. Functions for Producing Output</a></span></dt></dl>
 
 An example output plugin can be found in the
 [`contrib/test_decoding`](../../appendixes/contrib/test-decoding.md "F.47. test_decoding — SQL-based test/example module for WAL logical decoding")
@@ -10,7 +10,7 @@ subdirectory of the PostgreSQL source tree.
 
 <a id="LOGICALDECODING-OUTPUT-INIT"></a>
 
-### 47.7.1. Initialization Function [#](#LOGICALDECODING-OUTPUT-INIT)
+### 47.7.1. Initialization Function [#](#id-47.7.1.-initialization-function)
 
 <a id="id-1.8.14.13.3.2"></a>
 
@@ -80,7 +80,7 @@ also supports the streaming of large in-progress transactions.
 
 <a id="LOGICALDECODING-CAPABILITIES"></a>
 
-### 47.7.2. Capabilities [#](#LOGICALDECODING-CAPABILITIES)
+### 47.7.2. Capabilities [#](#id-47.7.2.-capabilities)
 
 To decode, format and output changes, output plugins can use most of the
 backend's normal infrastructure, including calling output functions. Read
@@ -104,7 +104,7 @@ DDL changes, and calling `pg_current_xact_id()`.
 
 <a id="LOGICALDECODING-OUTPUT-MODE"></a>
 
-### 47.7.3. Output Modes [#](#LOGICALDECODING-OUTPUT-MODE)
+### 47.7.3. Output Modes [#](#id-47.7.3.-output-modes)
 
 Output plugin callbacks can pass data to the consumer in nearly arbitrary
 formats. For some use cases, like viewing the changes via SQL, returning
@@ -115,13 +115,13 @@ setting `OutputPluginOptions.output_type`
 to `OUTPUT_PLUGIN_TEXTUAL_OUTPUT` instead
 of `OUTPUT_PLUGIN_BINARY_OUTPUT` in
 the [startup
-callback](#LOGICALDECODING-OUTPUT-PLUGIN-STARTUP "47.7.4.1. Startup Callback"). In that case, all the data has to be in the server's encoding
+callback](#id-47.7.4.1.-startup-callback "47.7.4.1. Startup Callback"). In that case, all the data has to be in the server's encoding
 so that a `text` datum can contain it. This is checked in assertion-enabled
 builds.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS"></a>
 
-### 47.7.4. Output Plugin Callbacks [#](#LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS)
+### 47.7.4. Output Plugin Callbacks [#](#id-47.7.4.-output-plugin-callbacks)
 
 An output plugin gets notified about changes that are happening via
 various callbacks it needs to provide.
@@ -156,7 +156,7 @@ to `off`.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STARTUP"></a>
 
-#### 47.7.4.1. Startup Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STARTUP)
+#### 47.7.4.1. Startup Callback [#](#id-47.7.4.1.-startup-callback)
 
 The optional `startup_cb` callback is called whenever
 a replication slot is created or asked to stream changes, independent
@@ -186,7 +186,7 @@ typedef struct OutputPluginOptions
 `output_type` has to either be set to
 `OUTPUT_PLUGIN_TEXTUAL_OUTPUT`
 or `OUTPUT_PLUGIN_BINARY_OUTPUT`. See also
-[Section 47.7.3](#LOGICALDECODING-OUTPUT-MODE "47.7.3. Output Modes").
+[Section 47.7.3](#id-47.7.3.-output-modes "47.7.3. Output Modes").
 If `receive_rewrites` is true, the output plugin will
 also be called for changes made by heap rewrites during certain DDL
 operations. These are of interest to plugins that handle DDL
@@ -199,7 +199,7 @@ use `ctx->output_plugin_private` to store it.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN"></a>
 
-#### 47.7.4.2. Shutdown Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN)
+#### 47.7.4.2. Shutdown Callback [#](#id-47.7.4.2.-shutdown-callback)
 
 The optional `shutdown_cb` callback is called
 whenever a formerly active replication slot is not used anymore and can
@@ -213,7 +213,7 @@ typedef void (*LogicalDecodeShutdownCB) (struct LogicalDecodingContext *ctx);
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN"></a>
 
-#### 47.7.4.3. Transaction Begin Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-BEGIN)
+#### 47.7.4.3. Transaction Begin Callback [#](#id-47.7.4.3.-transaction-begin-callback)
 
 The required `begin_cb` callback is called whenever a
 start of a committed transaction has been decoded. Aborted transactions
@@ -231,7 +231,7 @@ its XID.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT"></a>
 
-#### 47.7.4.4. Transaction End Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-COMMIT)
+#### 47.7.4.4. Transaction End Callback [#](#id-47.7.4.4.-transaction-end-callback)
 
 The required `commit_cb` callback is called whenever
 a transaction commit has been
@@ -248,7 +248,7 @@ typedef void (*LogicalDecodeCommitCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-CHANGE"></a>
 
-#### 47.7.4.5. Change Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-CHANGE)
+#### 47.7.4.5. Change Callback [#](#id-47.7.4.5.-change-callback)
 
 The required `change_cb` callback is called for every
 individual row modification inside a transaction, may it be
@@ -288,7 +288,7 @@ logical decoding.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE"></a>
 
-#### 47.7.4.6. Truncate Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE)
+#### 47.7.4.6. Truncate Callback [#](#id-47.7.4.6.-truncate-callback)
 
 The optional `truncate_cb` callback is called for a
 `TRUNCATE` command.
@@ -311,7 +311,7 @@ details.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN"></a>
 
-#### 47.7.4.7. Origin Filter Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN)
+#### 47.7.4.7. Origin Filter Callback [#](#id-47.7.4.7.-origin-filter-callback)
 
 The optional `filter_by_origin_cb` callback
 is called to determine whether data that has been replayed
@@ -340,7 +340,7 @@ more efficient.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE"></a>
 
-#### 47.7.4.8. Generic Message Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE)
+#### 47.7.4.8. Generic Message Callback [#](#id-47.7.4.8.-generic-message-callback)
 
 The optional `message_cb` callback is called whenever
 a logical decoding message has been decoded.
@@ -379,7 +379,7 @@ output plugin itself is often a good choice.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE"></a>
 
-#### 47.7.4.9. Prepare Filter Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE)
+#### 47.7.4.9. Prepare Filter Callback [#](#id-47.7.4.9.-prepare-filter-callback)
 
 The optional `filter_prepare_cb` callback
 is called to determine whether data that is part of the current
@@ -412,7 +412,7 @@ it is called.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE"></a>
 
-#### 47.7.4.10. Transaction Begin Prepare Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE)
+#### 47.7.4.10. Transaction Begin Prepare Callback [#](#id-47.7.4.10.-transaction-begin-prepare-callback)
 
 The required `begin_prepare_cb` callback is called
 whenever the start of a prepared transaction has been decoded. The
@@ -430,7 +430,7 @@ typedef void (*LogicalDecodeBeginPrepareCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-PREPARE"></a>
 
-#### 47.7.4.11. Transaction Prepare Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-PREPARE)
+#### 47.7.4.11. Transaction Prepare Callback [#](#id-47.7.4.11.-transaction-prepare-callback)
 
 The required `prepare_cb` callback is called whenever
 a transaction which is prepared for two-phase commit has been
@@ -448,7 +448,7 @@ typedef void (*LogicalDecodePrepareCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED"></a>
 
-#### 47.7.4.12. Transaction Commit Prepared Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED)
+#### 47.7.4.12. Transaction Commit Prepared Callback [#](#id-47.7.4.12.-transaction-commit-prepared-callback)
 
 The required `commit_prepared_cb` callback is called
 whenever a transaction `COMMIT PREPARED` has been decoded.
@@ -464,7 +464,7 @@ typedef void (*LogicalDecodeCommitPreparedCB) (struct LogicalDecodingContext *ct
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED"></a>
 
-#### 47.7.4.13. Transaction Rollback Prepared Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED)
+#### 47.7.4.13. Transaction Rollback Prepared Callback [#](#id-47.7.4.13.-transaction-rollback-prepared-callback)
 
 The required `rollback_prepared_cb` callback is called
 whenever a transaction `ROLLBACK PREPARED` has been
@@ -487,7 +487,7 @@ typedef void (*LogicalDecodeRollbackPreparedCB) (struct LogicalDecodingContext *
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START"></a>
 
-#### 47.7.4.14. Stream Start Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START)
+#### 47.7.4.14. Stream Start Callback [#](#id-47.7.4.14.-stream-start-callback)
 
 The required `stream_start_cb` callback is called when
 opening a block of streamed changes from an in-progress transaction.
@@ -500,7 +500,7 @@ typedef void (*LogicalDecodeStreamStartCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP"></a>
 
-#### 47.7.4.15. Stream Stop Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP)
+#### 47.7.4.15. Stream Stop Callback [#](#id-47.7.4.15.-stream-stop-callback)
 
 The required `stream_stop_cb` callback is called when
 closing a block of streamed changes from an in-progress transaction.
@@ -513,7 +513,7 @@ typedef void (*LogicalDecodeStreamStopCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT"></a>
 
-#### 47.7.4.16. Stream Abort Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT)
+#### 47.7.4.16. Stream Abort Callback [#](#id-47.7.4.16.-stream-abort-callback)
 
 The required `stream_abort_cb` callback is called to
 abort a previously streamed transaction.
@@ -527,7 +527,7 @@ typedef void (*LogicalDecodeStreamAbortCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE"></a>
 
-#### 47.7.4.17. Stream Prepare Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE)
+#### 47.7.4.17. Stream Prepare Callback [#](#id-47.7.4.17.-stream-prepare-callback)
 
 The `stream_prepare_cb` callback is called to prepare
 a previously streamed transaction as part of a two-phase commit. This
@@ -543,7 +543,7 @@ typedef void (*LogicalDecodeStreamPrepareCB) (struct LogicalDecodingContext *ctx
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT"></a>
 
-#### 47.7.4.18. Stream Commit Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT)
+#### 47.7.4.18. Stream Commit Callback [#](#id-47.7.4.18.-stream-commit-callback)
 
 The required `stream_commit_cb` callback is called to
 commit a previously streamed transaction.
@@ -557,7 +557,7 @@ typedef void (*LogicalDecodeStreamCommitCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE"></a>
 
-#### 47.7.4.19. Stream Change Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE)
+#### 47.7.4.19. Stream Change Callback [#](#id-47.7.4.19.-stream-change-callback)
 
 The required `stream_change_cb` callback is called
 when sending a change in a block of streamed changes (demarcated by
@@ -575,7 +575,7 @@ typedef void (*LogicalDecodeStreamChangeCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE"></a>
 
-#### 47.7.4.20. Stream Message Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE)
+#### 47.7.4.20. Stream Message Callback [#](#id-47.7.4.20.-stream-message-callback)
 
 The optional `stream_message_cb` callback is called when
 sending a generic message in a block of streamed changes (demarcated by
@@ -597,7 +597,7 @@ typedef void (*LogicalDecodeStreamMessageCB) (struct LogicalDecodingContext *ctx
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE"></a>
 
-#### 47.7.4.21. Stream Truncate Callback [#](#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE)
+#### 47.7.4.21. Stream Truncate Callback [#](#id-47.7.4.21.-stream-truncate-callback)
 
 The optional `stream_truncate_cb` callback is called
 for a `TRUNCATE` command in a block of streamed changes
@@ -622,7 +622,7 @@ details.
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT"></a>
 
-### 47.7.5. Functions for Producing Output [#](#LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT)
+### 47.7.5. Functions for Producing Output [#](#id-47.7.5.-functions-for-producing-output)
 
 To actually produce output, output plugins can write data to
 the `StringInfo` output buffer
