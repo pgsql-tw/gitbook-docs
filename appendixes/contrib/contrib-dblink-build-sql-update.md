@@ -67,4 +67,4 @@ SELECT dblink_build_sql_update('foo', '1 2', 2, '{"1", "a"}', '{"1", "b"}');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-build-sql-update.html)（原文版本：18.6；核對日期：2026-09-06）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-build-sql-update.html)（原文版本：19.0；核對日期：2026-12-03）

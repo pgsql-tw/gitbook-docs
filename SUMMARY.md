@@ -1213,7 +1213,7 @@
       * [dblink\_get\_pkey](appendixes/contrib/contrib-dblink-get-pkey.md)
       * [dblink_build_sql_insert](appendixes/contrib/contrib-dblink-build-sql-insert.md)
       * [dblink_build_sql_delete](appendixes/contrib/contrib-dblink-build-sql-delete.md)
-      * [dblink\_build\_sql\_update](appendixes/contrib/contrib-dblink-build-sql-update.md)
+      * [dblink_build_sql_update](appendixes/contrib/contrib-dblink-build-sql-update.md)
     * [F.12. dict\_int — 整數全文檢索字典範例 #](appendixes/contrib/dict-int.md)
     * [F.13. dict\_xsyn — 同義詞全文檢索字典範例 #](appendixes/contrib/dict-xsyn.md)
     * [F.14. earthdistance — 計算大圓距離 #](appendixes/contrib/earthdistance.md)
