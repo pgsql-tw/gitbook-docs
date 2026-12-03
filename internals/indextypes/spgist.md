@@ -39,7 +39,7 @@ SP-GiST 樹的葉 tuple 通常包含與被索引欄位相同資料型別的值�
 
 使用 `INCLUDE` 欄位建立 SP-GiST 索引時，這些欄位的值也會儲存在葉 tuple 中。`INCLUDE` 欄位與 SP-GiST 運算子類別無關，因此這裡不再進一步討論。
 
-內部 tuple 較為複雜，因為它們是搜尋樹中的分支點。每個內部 tuple 包含一組一個或多個*節點*，代表相似葉值的群組。節點包含一個下行連結（downlink），它要麼通往另一個較低層級的內部 tuple，要麼通往一份全部位於同一索引頁面上的葉 tuple 短清單。每個節點通常有一個描述它的*標籤*；例如，在基數樹中，節點標籤可以是字串值的下一個字元。（另外，如果運算子類別對所有內部 tuple 都使用一組固定的節點，則可以省略節點標籤；請參閱[第 65.3.4.2 節](spgist.md#SPGIST-NULL-LABELS)。）內部 tuple 可以選擇性地具有描述其所有成員的*前綴*值。在基數樹中，這可以是所代表字串的共同前綴。前綴值不一定真的是前綴，而可以是運算子類別所需的任何資料；例如，在四元樹中，它可以儲存作為四個象限劃分基準的中心點。如此一來，四元樹的內部 tuple 也會包含四個節點，分別對應這個中心點周圍的各個象限。
+內部 tuple 較為複雜，因為它們是搜尋樹中的分支點。每個內部 tuple 包含一組一個或多個*節點*，代表相似葉值的群組。節點包含一個下行連結（downlink），它要麼通往另一個較低層級的內部 tuple，要麼通往一份全部位於同一索引頁面上的葉 tuple 短清單。每個節點通常有一個描述它的*標籤*；例如，在基數樹中，節點標籤可以是字串值的下一個字元。（另外，如果運算子類別對所有內部 tuple 都使用一組固定的節點，則可以省略節點標籤；請參閱[第 65.3.4.2 節](spgist.md#id-65.3.4.2.-mei-you-jie-dian-biao-qian-de-spgist)。）內部 tuple 可以選擇性地具有描述其所有成員的*前綴*值。在基數樹中，這可以是所代表字串的共同前綴。前綴值不一定真的是前綴，而可以是運算子類別所需的任何資料；例如，在四元樹中，它可以儲存作為四個象限劃分基準的中心點。如此一來，四元樹的內部 tuple 也會包含四個節點，分別對應這個中心點周圍的各個象限。
 
 有些樹演算法需要知道目前 tuple 的層級（或深度），因此 SP-GiST 核心讓運算子類別可以在沿樹往下走訪時管理層級計數。它也支援在需要時逐步重建所代表的值，以及在沿樹往下走訪期間向下傳遞額外資料（稱為*遍歷值*，traverse values）。
 
@@ -83,7 +83,7 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
 
 傳入 `attType` 是為了支援多型的索引運算子類別；對於一般固定資料型別的運算子類別，它的值永遠相同，因此可以忽略。
 
-對於不使用前綴的運算子類別，可以將 `prefixType` 設為 `VOIDOID`。同樣地，對於不使用節點標籤的運算子類別，可以將 `labelType` 設為 `VOIDOID`。如果運算子類別能夠重建原本提供的索引值，應該將 `canReturnData` 設為 true。只有在 `attType` 為可變長度，且運算子類別能夠透過反覆取後綴來分段處理長值時（也就是每往下一層就移除一段前綴、只保留較短的後綴，與下方 picksplit 去除前綴的做法一致），才應該將 `longValuesOK` 設為 true（請參閱[第 65.3.4.1 節](spgist.md#SPGIST-LIMITS)）。
+對於不使用前綴的運算子類別，可以將 `prefixType` 設為 `VOIDOID`。同樣地，對於不使用節點標籤的運算子類別，可以將 `labelType` 設為 `VOIDOID`。如果運算子類別能夠重建原本提供的索引值，應該將 `canReturnData` 設為 true。只有在 `attType` 為可變長度，且運算子類別能夠透過反覆取後綴來分段處理長值時（也就是每往下一層就移除一段前綴、只保留較短的後綴，與下方 picksplit 去除前綴的做法一致），才應該將 `longValuesOK` 設為 true（請參閱[第 65.3.4.1 節](spgist.md#id-65.3.4.1.-spgist-de-xian-zhi)）。
 
 `leafType` 應該與運算子類別的 `opckeytype` 系統目錄項目所定義的索引儲存型別相符。（請注意，`opckeytype` 可以是零，表示儲存型別與運算子類別的輸入型別相同，這是最常見的情況。）基於向後相容性的理由，`config` 方法可以將 `leafType` 設為其他值，而該值會被使用；但這種做法已被棄用，因為如此一來索引內容在系統目錄中會被錯誤識別。此外，也允許讓 `leafType` 保持未初始化（零）；這會被解讀為使用從 `opckeytype` 推導出的索引儲存型別。
 
@@ -159,7 +159,7 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
     } spgChooseOut;
 ```
 
-`datum` 是要插入索引的原始 datum，型別為 `spgConfigIn`.`attType`。`leafDatum` 是型別為 `spgConfigOut`.`leafType` 的值，當有提供 `compress` 方法時，它最初是將 `compress` 方法套用於 `datum` 的結果，否則就是與 `datum` 相同的值。如果 `choose` 或 `picksplit` 方法改變了 `leafDatum`，它可能會在樹的較低層級改變。當插入搜尋到達葉頁面時，`leafDatum` 的目前值就是要儲存在新建立之葉 tuple 中的值。`level` 是目前內部 tuple 的層級，根層級從零開始。如果目前內部 tuple 被標記為包含多個等價節點，`allTheSame` 為 true（請參閱[第 65.3.4.3 節](spgist.md#SPGIST-ALL-THE-SAME)）。如果目前內部 tuple 包含前綴，`hasPrefix` 為 true；此時 `prefixDatum` 就是前綴的值。`nNodes` 是內部 tuple 所包含的子節點數量，`nodeLabels` 則是它們的標籤值陣列，若沒有標籤則為 NULL。
+`datum` 是要插入索引的原始 datum，型別為 `spgConfigIn`.`attType`。`leafDatum` 是型別為 `spgConfigOut`.`leafType` 的值，當有提供 `compress` 方法時，它最初是將 `compress` 方法套用於 `datum` 的結果，否則就是與 `datum` 相同的值。如果 `choose` 或 `picksplit` 方法改變了 `leafDatum`，它可能會在樹的較低層級改變。當插入搜尋到達葉頁面時，`leafDatum` 的目前值就是要儲存在新建立之葉 tuple 中的值。`level` 是目前內部 tuple 的層級，根層級從零開始。如果目前內部 tuple 被標記為包含多個等價節點，`allTheSame` 為 true（請參閱[第 65.3.4.3 節](spgist.md#id-65.3.4.3.-quan-bu-xiang-tong-allthesame-de-nei-bu-yuan-zu)）。如果目前內部 tuple 包含前綴，`hasPrefix` 為 true；此時 `prefixDatum` 就是前綴的值。`nNodes` 是內部 tuple 所包含的子節點數量，`nodeLabels` 則是它們的標籤值陣列，若沒有標籤則為 NULL。
 
 `choose` 函式可以判定新值與現有的某個子節點相符，或必須新增一個子節點，或新值與 tuple 前綴不一致，因而必須分裂內部 tuple，以建立限制較寬鬆的前綴。
 
@@ -208,9 +208,9 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
 
 設定 `hasPrefix` 以表示新的內部 tuple 是否應該有前綴，若是，則將 `prefixDatum` 設為前綴值。設定 `nNodes` 以表示新內部 tuple 將包含的節點數量，並將 `nodeLabels` 設為它們的標籤值陣列，若不需要節點標籤則設為 NULL。將 `mapTuplesToNodes` 設為一個陣列，提供每個葉 tuple 應指派到之節點的索引（從零起算）。將 `leafTupleDatums` 設為要儲存在新葉 tuple 中的值陣列（如果運算子類別不會在層級之間修改 datum，這些值會與輸入的 `datums` 相同）。請注意，`picksplit` 函式負責以 palloc 配置 `nodeLabels`、`mapTuplesToNodes` 與 `leafTupleDatums` 陣列。
 
-如果提供了超過一個葉 tuple，則預期 `picksplit` 函式會將它們分類到超過一個節點中；否則就無法將葉 tuple 分散到多個頁面，而這正是此操作的最終目的。因此，如果 `picksplit` 函式最後將所有葉 tuple 都放在同一個節點中，SP-GiST 核心程式碼會推翻該決定，並產生一個內部 tuple，其中的葉 tuple 會被隨機指派到數個標籤相同的節點。這樣的 tuple 會被標記為 `allTheSame`，以表示發生了這種情況。`choose` 與 `inner_consistent` 函式必須適當地處理這類內部 tuple。詳細資訊請參閱[第 65.3.4.3 節](spgist.md#SPGIST-ALL-THE-SAME)。
+如果提供了超過一個葉 tuple，則預期 `picksplit` 函式會將它們分類到超過一個節點中；否則就無法將葉 tuple 分散到多個頁面，而這正是此操作的最終目的。因此，如果 `picksplit` 函式最後將所有葉 tuple 都放在同一個節點中，SP-GiST 核心程式碼會推翻該決定，並產生一個內部 tuple，其中的葉 tuple 會被隨機指派到數個標籤相同的節點。這樣的 tuple 會被標記為 `allTheSame`，以表示發生了這種情況。`choose` 與 `inner_consistent` 函式必須適當地處理這類內部 tuple。詳細資訊請參閱[第 65.3.4.3 節](spgist.md#id-65.3.4.3.-quan-bu-xiang-tong-allthesame-de-nei-bu-yuan-zu)。
 
-只有在 `config` 函式將 `longValuesOK` 設為 true，且提供了大於一個頁面的輸入值時，`picksplit` 才可以套用於單一葉 tuple。在這種情況下，此操作的目的是去除一個前綴，產生一個新的、較短的葉 datum 值。此呼叫會反覆進行，直到產生出短到足以放進一個頁面的葉 datum 為止。詳細資訊請參閱[第 65.3.4.1 節](spgist.md#SPGIST-LIMITS)。
+只有在 `config` 函式將 `longValuesOK` 設為 true，且提供了大於一個頁面的輸入值時，`picksplit` 才可以套用於單一葉 tuple。在這種情況下，此操作的目的是去除一個前綴，產生一個新的、較短的葉 datum 值。此呼叫會反覆進行，直到產生出短到足以放進一個頁面的葉 datum 為止。詳細資訊請參閱[第 65.3.4.1 節](spgist.md#id-65.3.4.1.-spgist-de-xian-zhi)。
 
 `inner_consistent`
 
@@ -260,7 +260,7 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
     } spgInnerConsistentOut;
 ```
 
-長度為 `nkeys` 的 `scankeys` 陣列描述索引搜尋條件。這些條件以 AND 結合——只有滿足所有條件的索引項目才是我們感興趣的。（請注意，`nkeys` = 0 表示所有索引項目都滿足查詢。）consistent 函式通常只關心每個陣列項目的 `sk_strategy` 與 `sk_argument` 欄位，它們分別提供可索引運算子與比較值。特別是，不需要檢查 `sk_flags` 來確認比較值是否為 NULL，因為 SP-GiST 核心程式碼會濾除這類條件。長度為 `norderbys` 的 `orderbys` 陣列以相同的方式描述排序運算子（若有的話）。`reconstructedValue` 是為父 tuple 重建的值；在根層級，或 `inner_consistent` 函式未在父層級提供值時，它為 `(Datum) 0`。`traversalValue` 是一個指標，指向前一次對父索引 tuple 呼叫 `inner_consistent` 時向下傳遞的任何遍歷資料，在根層級則為 NULL。`traversalMemoryContext` 是用來儲存輸出遍歷值的記憶體上下文（見下文）。`level` 是目前內部 tuple 的層級，根層級從零開始。如果此查詢需要重建資料，`returnData` 為 `true`；只有在 `config` 函式宣告了 `canReturnData` 時才會如此。如果目前內部 tuple 被標記為「all-the-same」，`allTheSame` 為 true；在這種情況下，所有節點都具有相同的標籤（若有的話），因此要麼全部與查詢相符，要麼全部不相符（請參閱[第 65.3.4.3 節](spgist.md#SPGIST-ALL-THE-SAME)）。如果目前內部 tuple 包含前綴，`hasPrefix` 為 true；此時 `prefixDatum` 就是前綴的值。`nNodes` 是內部 tuple 所包含的子節點數量，`nodeLabels` 則是它們的標籤值陣列，若節點沒有標籤則為 NULL。
+長度為 `nkeys` 的 `scankeys` 陣列描述索引搜尋條件。這些條件以 AND 結合——只有滿足所有條件的索引項目才是我們感興趣的。（請注意，`nkeys` = 0 表示所有索引項目都滿足查詢。）consistent 函式通常只關心每個陣列項目的 `sk_strategy` 與 `sk_argument` 欄位，它們分別提供可索引運算子與比較值。特別是，不需要檢查 `sk_flags` 來確認比較值是否為 NULL，因為 SP-GiST 核心程式碼會濾除這類條件。長度為 `norderbys` 的 `orderbys` 陣列以相同的方式描述排序運算子（若有的話）。`reconstructedValue` 是為父 tuple 重建的值；在根層級，或 `inner_consistent` 函式未在父層級提供值時，它為 `(Datum) 0`。`traversalValue` 是一個指標，指向前一次對父索引 tuple 呼叫 `inner_consistent` 時向下傳遞的任何遍歷資料，在根層級則為 NULL。`traversalMemoryContext` 是用來儲存輸出遍歷值的記憶體上下文（見下文）。`level` 是目前內部 tuple 的層級，根層級從零開始。如果此查詢需要重建資料，`returnData` 為 `true`；只有在 `config` 函式宣告了 `canReturnData` 時才會如此。如果目前內部 tuple 被標記為「all-the-same」，`allTheSame` 為 true；在這種情況下，所有節點都具有相同的標籤（若有的話），因此要麼全部與查詢相符，要麼全部不相符（請參閱[第 65.3.4.3 節](spgist.md#id-65.3.4.3.-quan-bu-xiang-tong-allthesame-de-nei-bu-yuan-zu)）。如果目前內部 tuple 包含前綴，`hasPrefix` 為 true；此時 `prefixDatum` 就是前綴的值。`nNodes` 是內部 tuple 所包含的子節點數量，`nodeLabels` 則是它們的標籤值陣列，若節點沒有標籤則為 NULL。
 
 `nNodes` 必須設為搜尋需要造訪的子節點數量，而 `nodeNumbers` 必須設為它們的索引陣列。如果運算子類別會追蹤層級，請將 `levelAdds` 設為往下走訪到每個要造訪之節點時所需的層級增量陣列。（這些增量通常對所有節點都相同，但不一定如此，因此使用陣列。）如果需要重建值，請將 `reconstructedValues` 設為為每個要造訪之子節點所重建的值陣列；否則將 `reconstructedValues` 保持為 NULL。重建的值假設為 `spgConfigOut`.`leafType` 型別。（不過，由於核心系統除了可能複製它們之外，不會對它們做任何處理，因此只要它們具有與 `leafType` 相同的 `typlen` 與 `typbyval` 屬性就足夠了。）如果執行的是有序搜尋，請依照 `orderbys` 陣列將 `distances` 設為距離值陣列（距離最小的節點會最先處理）；否則將它保持為 NULL。如果想要將額外的頻外資訊（「遍歷值」）向下傳遞到樹搜尋的較低層級，請將 `traversalValues` 設為適當遍歷值的陣列，每個要造訪的子節點各一個；否則將 `traversalValues` 保持為 NULL。請注意，`inner_consistent` 函式負責在目前的記憶體上下文 中以 palloc 配置 `nodeNumbers`、`levelAdds`、`distances`、`reconstructedValues` 與 `traversalValues` 陣列。不過，`traversalValues` 陣列所指向的任何輸出遍歷值，都應該配置在 `traversalMemoryContext` 中。每個遍歷值都必須是單一的 palloc 配置區塊。
 
@@ -346,19 +346,19 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
 
 <a id="SPGIST-LIMITS"></a>
 
-#### 65.3.4.1. SP-GiST 的限制 [#](#SPGIST-LIMITS)
+#### 65.3.4.1. SP-GiST 的限制 [#](#id-65.3.4.1.-spgist-de-xian-zhi)
 
 個別的葉 tuple 與內部 tuple 都必須能放進單一索引頁面（預設為 8kB）。因此，在為可變長度資料型別的值建立索引時，只有像基數樹這類方法才能支援長值；在這類方法中，樹的每一層都包含一個短到足以放進一個頁面的前綴，而最終的葉層級則包含一個同樣短到足以放進一個頁面的後綴。只有在運算子類別已準備好做到這一點時，才應該將 `longValuesOK` 設為 true。否則，SP-GiST 核心會拒絕任何要為大到無法放進索引頁面之值建立索引的請求。
 
 同樣地，確保內部 tuple 不會大到無法放進索引頁面，是運算子類別的責任；這限制了單一內部 tuple 中可使用的子節點數量，以及前綴值的最大大小。
 
-另一個限制是，當內部 tuple 的節點指向一組葉 tuple 時，這些 tuple 必須全部位於同一個索引頁面中。（這是一項設計決策，目的是減少磁碟尋軌，並節省將這類 tuple 串連在一起之連結所需的空間。）如果這組葉 tuple 變得太大而無法放進一個頁面，就會執行分裂，並插入一個中間的內部 tuple。為了讓這樣做能解決問題，新的內部 tuple *必須*將這組葉值劃分到超過一個節點群組中。如果運算子類別的 `picksplit` 函式無法做到這一點，SP-GiST 核心會採取[第 65.3.4.3 節](spgist.md#SPGIST-ALL-THE-SAME)所述的特殊措施。
+另一個限制是，當內部 tuple 的節點指向一組葉 tuple 時，這些 tuple 必須全部位於同一個索引頁面中。（這是一項設計決策，目的是減少磁碟尋軌，並節省將這類 tuple 串連在一起之連結所需的空間。）如果這組葉 tuple 變得太大而無法放進一個頁面，就會執行分裂，並插入一個中間的內部 tuple。為了讓這樣做能解決問題，新的內部 tuple *必須*將這組葉值劃分到超過一個節點群組中。如果運算子類別的 `picksplit` 函式無法做到這一點，SP-GiST 核心會採取[第 65.3.4.3 節](spgist.md#id-65.3.4.3.-quan-bu-xiang-tong-allthesame-de-nei-bu-yuan-zu)所述的特殊措施。
 
 當 `longValuesOK` 為 true 時，預期 SP-GiST 樹的後續各層會將越來越多的資訊吸收到內部 tuple 的前綴與節點標籤中，使所需的葉 datum 越來越小，最終能夠放進一個頁面。為了防止運算子類別中的錯誤導致無限的插入迴圈，如果葉 datum 在十個 `choose` 方法呼叫週期內都沒有變得更小，SP-GiST 核心就會引發錯誤。
 
 <a id="SPGIST-NULL-LABELS"></a>
 
-#### 65.3.4.2. 沒有節點標籤的 SP-GiST [#](#SPGIST-NULL-LABELS)
+#### 65.3.4.2. 沒有節點標籤的 SP-GiST [#](#id-65.3.4.2.-mei-you-jie-dian-biao-qian-de-spgist)
 
 有些樹演算法對每個內部 tuple 使用一組固定的節點；例如，在四元樹中，永遠恰好有四個節點，對應於內部 tuple 中心點周圍的四個象限。在這種情況下，程式碼通常以編號來處理節點，不需要明確的節點標籤。若要省略節點標籤（藉此節省一些空間），`picksplit` 函式可以對 `nodeLabels` 陣列傳回 NULL，同樣地，`choose` 函式在 `spgSplitTuple` 動作期間也可以對 `prefixNodeLabels` 陣列傳回 NULL。這接著會使 `nodeLabels` 在後續呼叫 `choose` 與 `inner_consistent` 時為 NULL。原則上，在同一個索引中，可以對某些內部 tuple 使用節點標籤，而對其他內部 tuple 省略節點標籤。
 
@@ -366,7 +366,7 @@ SP-GiST 的索引運算子類別必須提供五個使用者定義的方法，另
 
 <a id="SPGIST-ALL-THE-SAME"></a>
 
-#### 65.3.4.3. 「全部相同」（All-the-Same）的內部元組 [#](#SPGIST-ALL-THE-SAME)
+#### 65.3.4.3. 「全部相同」（All-the-Same）的內部元組 [#](#id-65.3.4.3.-quan-bu-xiang-tong-allthesame-de-nei-bu-yuan-zu)
 
 當 `picksplit` 無法將所提供的葉值劃分到至少兩個節點類別中時，SP-GiST 核心可以推翻運算子類別之 `picksplit` 函式的結果。發生這種情況時，新的內部 tuple 會以多個節點建立，每個節點都具有與 `picksplit` 為它實際使用的那一個節點所指定的相同標籤（若有的話），而葉值會被隨機分配到這些等價的節點中。內部 tuple 上會設定 `allTheSame` 旗標，以警告 `choose` 與 `inner_consistent` 函式：該 tuple 不具有它們原本可能預期的節點集合。
 

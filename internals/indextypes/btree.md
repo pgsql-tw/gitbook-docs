@@ -479,7 +479,7 @@ API 定義在 `src/include/utils/skipsupport.h` 中。
 
 <a id="BTREE-STRUCTURE"></a>
 
-#### 65.1.4.1. B-Tree 結構 [#](#BTREE-STRUCTURE)
+#### 65.1.4.1. B-Tree 結構 [#](#id-65.1.4.1.-btree-jie-gou)
 
 PostgreSQL 的 B-Tree 索引是
 多層的樹狀結構，樹的每一層都可以
@@ -508,7 +508,7 @@ PostgreSQL 的 B-Tree 索引是
 
 <a id="BTREE-DELETION"></a>
 
-#### 65.1.4.2. 由下而上索引刪除 [#](#BTREE-DELETION)
+#### 65.1.4.2. 由下而上索引刪除 [#](#id-65.1.4.2.-you-xia-er-shang-suo-yin-shan-chu)
 
 B-Tree 索引並不會直接察覺到，在 MVCC 之下，同一個邏輯資料表資料列
 可能有多個現存版本；對
@@ -605,7 +605,7 @@ TID 的方式（不過對於生命週期跨越同一個
 
 <a id="BTREE-DEDUPLICATION"></a>
 
-#### 65.1.4.3. 去重複 [#](#BTREE-DEDUPLICATION)
+#### 65.1.4.3. 去重複 [#](#id-65.1.4.3.-qu-zhong-fu)
 
 重複項目是一個葉頁面 tuple（指向資料表
 資料列的 tuple），其*所有*索引鍵欄位的值，

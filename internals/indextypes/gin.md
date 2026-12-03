@@ -100,7 +100,7 @@ GIN 的運算子類別可以選擇性地提供下列方法：
 
 由於被索引值的鍵擷取方式，以及鍵在 GIN 中的表示方式都具有彈性，它們可能取決於使用者指定的參數。
 
-為了支援「部分比對」查詢，運算子類別必須提供 `comparePartial` 方法，而且它的 `extractQuery` 方法在遇到部分比對查詢時必須設定 `pmatch` 參數。詳細資訊請參閱[第 65.4.4.2 節](gin.md#GIN-PARTIAL-MATCH)。
+為了支援「部分比對」查詢，運算子類別必須提供 `comparePartial` 方法，而且它的 `extractQuery` 方法在遇到部分比對查詢時必須設定 `pmatch` 參數。詳細資訊請參閱[第 65.4.4.2 節](gin.md#id-65.4.4.2.-bu-fen-bi-dui-yan-suan-fa)。
 
 上述各種 `Datum` 值的實際資料型別會依運算子類別而不同。傳給 `extractValue` 的項目值一律屬於運算子類別的輸入型別，而所有鍵值都必須屬於該類別的 `STORAGE` 型別。傳給 `extractQuery`、`consistent` 與 `triConsistent` 的 `query` 引數，其型別是由策略編號所識別之類別成員運算子的右側輸入型別。只要能從中擷取出正確型別的鍵值，它就不必與被索引的型別相同。不過，建議這三個支援函式的 SQL 宣告對 `query` 引數使用該運算子類別的被索引資料型別，即使實際型別可能依運算子而是其他型別。
 
@@ -124,7 +124,7 @@ GIN 的運算子類別可以選擇性地提供下列方法：
 
 <a id="GIN-FAST-UPDATE"></a>
 
-#### 65.4.4.1. GIN 快速更新技術 [#](#GIN-FAST-UPDATE)
+#### 65.4.4.1. GIN 快速更新技術 [#](#id-65.4.4.1.-gin-kuai-su-geng-xin-ji-shu)
 
 由於倒排索引的本質，更新 GIN 索引往往很慢：插入或更新一筆堆積資料列，可能會導致對索引進行許多次插入（從被索引項目擷取出的每個鍵各一次）。GIN 能夠將這項工作的大部分延後，方法是將新的 tuple 插入一個暫存、未排序的待處理項目清單中。當資料表被執行 vacuum 或 autoanalyze 時、呼叫 `gin_clean_pending_list` 函式時，或待處理清單變得大於 [gin_pending_list_limit](../../server-administration/runtime-config/runtime-config-client.md#GUC-GIN-PENDING-LIST-LIMIT) 時，這些項目會以初次建立索引時所用的相同批次插入技術，移到主要的 GIN 資料結構中。即使把額外的 vacuum 負擔計算在內，這也大幅提升了 GIN 索引的更新速度。此外，這些額外負擔的工作可以由背景程序完成，而不是在前景的查詢處理中進行。
 
@@ -134,7 +134,7 @@ GIN 的運算子類別可以選擇性地提供下列方法：
 
 <a id="GIN-PARTIAL-MATCH"></a>
 
-#### 65.4.4.2. 部分比對演算法 [#](#GIN-PARTIAL-MATCH)
+#### 65.4.4.2. 部分比對演算法 [#](#id-65.4.4.2.-bu-fen-bi-dui-yan-suan-fa)
 
 GIN 可以支援「部分比對」查詢，這類查詢不會為一個或多個鍵決定精確的相符，而是可能的相符落在一個相當窄的鍵值範圍內（依 `compare` 支援方法所決定的鍵排序順序）。`extractQuery` 方法不會傳回要精確比對的鍵值，而是傳回要搜尋之範圍下界的鍵值，並將 `pmatch` 旗標設為 true。接著使用 `comparePartial` 方法掃描該鍵範圍。對於相符的索引鍵，`comparePartial` 必須傳回零；對於不相符但仍在要搜尋之範圍內的索引鍵，傳回小於零的值；如果索引鍵已超出可能相符的範圍，則傳回大於零的值。
 
@@ -146,7 +146,7 @@ GIN 可以支援「部分比對」查詢，這類查詢不會為一個或多個�
 
 插入 GIN 索引可能很慢，因為每個項目可能都要插入許多鍵。因此，對資料表進行大量插入時，建議先移除 GIN 索引，並在大量插入完成後再重新建立。
 
-為 GIN 啟用 `fastupdate` 時（詳細資訊請參閱[第 65.4.4.1 節](gin.md#GIN-FAST-UPDATE)），代價會比未啟用時小。但對於非常大量的更新，移除並重新建立索引可能仍是最好的做法。
+為 GIN 啟用 `fastupdate` 時（詳細資訊請參閱[第 65.4.4.1 節](gin.md#id-65.4.4.1.-gin-kuai-su-geng-xin-ji-shu)），代價會比未啟用時小。但對於非常大量的更新，移除並重新建立索引可能仍是最好的做法。
 
 [maintenance_work_mem](../../server-administration/runtime-config/runtime-config-resource.md#GUC-MAINTENANCE-WORK-MEM)
 
