@@ -43,7 +43,7 @@
 
 ```
 
-select cube_union('(0,5,2),(2,3,1)', '0');
+SELECT cube_union('(0,5,2),(2,3,1)', '0');
 cube_union
 -------------------
 (0, 0, 0),(2, 5, 2)
@@ -54,7 +54,7 @@ cube_union
 
 ```
 
-select cube_inter('(0,-1),(1,1)', '(-2),(2)');
+SELECT cube_inter('(0,-1),(1,1)', '(-2),(2)');
 cube_inter
 -------------
 (0, 0),(1, 0)
@@ -75,7 +75,7 @@ cube_inter('(0,-1),(1,1)','(-2,0),(2,0)');
 
 ```
 
-select cube_contains('(0,0),(1,1)', '0.5,0.5');
+SELECT cube_contains('(0,0),(1,1)', '0.5,0.5');
 cube_contains
 --------------
 t
@@ -113,4 +113,4 @@ V0 協定。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/cube.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/cube.html)（原文版本：19.0；核對日期：2026-12-03）

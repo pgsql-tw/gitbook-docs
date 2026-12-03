@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1175 頁。
+待譯頁面：1174 頁。
 
 
 ## 前言
@@ -1224,7 +1224,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/btree-gin.md` — F.7. btree_gin — 具有 B-tree 行為的 GIN 運算子類別
 - [x] `appendixes/contrib/btree-gist.md` — F.8. btree_gist — 具有 B-tree 行為的 GiST 運算子類別
 - [x] `appendixes/contrib/citext.md` — F.9. citext — 不區分大小寫的字元字串型別
-- [ ] `appendixes/contrib/cube.md` — F.10. cube — 多維 cube 資料型別 #（待核對）
+- [x] `appendixes/contrib/cube.md` — F.10. cube — 多維 cube 資料型別
 - [ ] `appendixes/contrib/cube/cube-syntax.md` — F.10.1. 語法（待核對）
 - [ ] `appendixes/contrib/cube/cube-usage.md` — F.10.3. 用法（待核對）
 - [ ] `appendixes/contrib/dblink.md` — F.11. dblink — 連線至其他 PostgreSQL 資料庫 #（待核對）
