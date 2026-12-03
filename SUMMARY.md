@@ -1255,7 +1255,7 @@
     * [F.35. pgstattuple — 取得元組層級的統計資訊 #](appendixes/contrib/pgstattuple.md)
       * [F.35.1. 函式](appendixes/contrib/pgstattuple/pgstattuple-funcs.md)
     * [F.36. `pg_surgery` — 對關聯資料執行低階修復 #](appendixes/contrib/pgsurgery.md)
-    * [F.37. pg\_trgm — 支援以三元組比對文字相似度 #](appendixes/contrib/pgtrgm.md)
+    * [F.37. pg_trgm — 支援以三元組比對文字相似度 #](appendixes/contrib/pgtrgm.md)
       * [F.37.2. 函式與運算子](appendixes/contrib/pgtrgm/pgtrgm-funcs-ops.md)
     * [F.38. pg\_visibility — 可見性對應表資訊與工具 #](appendixes/contrib/pgvisibility.md)
     * [F.39. pg\_walinspect — 低階 WAL 檢視 #](appendixes/contrib/pgwalinspect.md)

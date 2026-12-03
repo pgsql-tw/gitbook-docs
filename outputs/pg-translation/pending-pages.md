@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1205 頁。
+待譯頁面：1204 頁。
 
 
 ## 前言
@@ -1288,7 +1288,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgstattuple.md` — F.35. pgstattuple — 取得元組層級的統計資訊
 - [x] `appendixes/contrib/pgstattuple/pgstattuple-funcs.md` — F.35.1. 函式
 - [x] `appendixes/contrib/pgsurgery.md` — F.36. `pg_surgery` — 對關聯資料執行低階修復
-- [ ] `appendixes/contrib/pgtrgm.md` — F.37. pg\_trgm — 支援以三元組比對文字相似度 #（待核對）
+- [x] `appendixes/contrib/pgtrgm.md` — F.37. pg_trgm — 支援以三元組比對文字相似度
 - [ ] `appendixes/contrib/pgtrgm/pgtrgm-funcs-ops.md` — F.37.2. 函式與運算子（待核對）
 - [ ] `appendixes/contrib/pgvisibility.md` — F.38. pg\_visibility — 可見性對應表資訊與工具 #（待核對）
 - [ ] `appendixes/contrib/pgwalinspect.md` — F.39. pg\_walinspect — 低階 WAL 檢視 #（待核對）
