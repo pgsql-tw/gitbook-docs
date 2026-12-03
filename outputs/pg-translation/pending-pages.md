@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1218 頁。
+待譯頁面：1217 頁。
 
 
 ## 前言
@@ -1273,7 +1273,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgbuffercache/pgbuffercache-summary.md` — F.25.4. pg_buffercache_summary() 函式
 - [x] `appendixes/contrib/pgbuffercache/pgbuffercache-usage-counts.md` — F.25.5. pg_buffercache_usage_counts() 函式
 - [x] `appendixes/contrib/pgcrypto.md` — F.26. pgcrypto — 密碼學函式
-- [ ] `appendixes/contrib/pgcrypto/pgcrypto-password-hashing-funcs.md` — F.26.2. 密碼雜湊函式（待核對）
+- [x] `appendixes/contrib/pgcrypto/pgcrypto-password-hashing-funcs.md` — F.26.2. 密碼雜湊函式
 - [ ] `appendixes/contrib/pgfreespacemap.md` — F.27. pg\_freespacemap — 檢視可用空間對應表 #（待核對）
 - [ ] `appendixes/contrib/pglogicalinspect.md` — F.28. pg\_logicalinspect — 邏輯解碼元件檢查 #（待核對）
 - [ ] `appendixes/contrib/pgoverexplain.md` — F.29. pg\_overexplain — 允許 EXPLAIN 傾印更多細節 #（待核對）

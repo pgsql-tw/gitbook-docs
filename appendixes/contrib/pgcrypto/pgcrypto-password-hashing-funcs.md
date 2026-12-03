@@ -13,11 +13,11 @@
 3. 它們會在結果中包含演算法類型，因此以不同演算法雜湊的密碼可以並存。
 4. 其中有些是可調適的——也就是說，當電腦變得更快時，你可以調整演算法使其變慢，而不會與現有密碼產生不相容。
 
-[表 F.18](#pgcrypto-crypt-algorithms)列出 `crypt()` 函式所支援的演算法。
+[表 F.19](#pgcrypto-crypt-algorithms)列出 `crypt()` 函式所支援的演算法。
 
 <a id="PGCRYPTO-CRYPT-ALGORITHMS"></a>
 
-### 表 F.18. `crypt()` 支援的演算法 [#](#pgcrypto-crypt-algorithms) <a href="#pgcrypto-crypt-algorithms" id="pgcrypto-crypt-algorithms"></a>
+### 表 F.19. `crypt()` 支援的演算法 [#](#pgcrypto-crypt-algorithms) <a href="#pgcrypto-crypt-algorithms" id="pgcrypto-crypt-algorithms"></a>
 
 <table border="1" class="table" summary="表 F.18. crypt() 支援的演算法"><colgroup><col class="col1"/><col class="col2"/><col class="col3"/><col class="col4"/><col class="col5"/><col class="col6"/></colgroup><thead><tr><th>演算法</th><th>密碼最大長度</th><th>可調適？</th><th>鹽值位元數</th><th>輸出長度</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">bf</code></td><td>72</td><td>是</td><td>128</td><td>60</td><td>以 Blowfish 為基礎，2a 變體</td></tr><tr><td><code class="literal">md5</code></td><td>無限制</td><td>否</td><td>48</td><td>34</td><td>以 MD5 為基礎的 crypt</td></tr><tr><td><code class="literal">xdes</code></td><td>8</td><td>是</td><td>24</td><td>20</td><td>擴充 DES</td></tr><tr><td><code class="literal">des</code></td><td>8</td><td>否</td><td>12</td><td>13</td><td>原始的 UNIX crypt</td></tr><tr><td><code class="literal">sha256crypt</code></td><td>無限制</td><td>是</td><td>最多 32</td><td>80</td><td>改編自公開的參考實作
        <a class="ulink" href="https://www.akkadia.org/drepper/SHA-crypt.txt" target="_top">使用 SHA-256 與 SHA-512 的 Unix crypt
@@ -73,11 +73,11 @@ gen_salt(type text [, iter_count integer ]) returns text
 
 *`type`* 參數指定雜湊演算法。可接受的類型有：`des`、`xdes`、`md5`、`bf`、`sha256crypt` 與 `sha512crypt`。最後兩種 `sha256crypt` 與 `sha512crypt`，是以 `SHA-2` 為基礎的現代密碼雜湊。
 
-對於具有迭代次數的演算法，*`iter_count`* 參數讓使用者指定迭代次數。次數越高，雜湊密碼所需的時間就越長，因此破解所需的時間也越長。不過，若次數過高，計算一次雜湊的時間可能長達數年——這有點不切實際。若省略 *`iter_count`* 參數，則使用預設的迭代次數。*`iter_count`* 的允許值取決於演算法，列於[表 F.19](#PGCRYPTO-ICFC-TABLE)。
+對於具有迭代次數的演算法，*`iter_count`* 參數讓使用者指定迭代次數。次數越高，雜湊密碼所需的時間就越長，因此破解所需的時間也越長。不過，若次數過高，計算一次雜湊的時間可能長達數年——這有點不切實際。若省略 *`iter_count`* 參數，則使用預設的迭代次數。*`iter_count`* 的允許值取決於演算法，列於[表 F.20](#PGCRYPTO-ICFC-TABLE)。
 
 <a id="PGCRYPTO-ICFC-TABLE"></a>
 
-**表 F.19. `crypt()` 的迭代次數**
+**表 F.20. `crypt()` 的迭代次數**
 
 <table border="1" class="table" summary="表 F.19. crypt() 的迭代次數"><colgroup><col/><col/><col/><col/></colgroup><thead><tr><th>演算法</th><th>預設值</th><th>最小值</th><th>最大值</th></tr></thead><tbody><tr><td><code class="literal">xdes</code></td><td>725</td><td>1</td><td>16777215</td></tr><tr><td><code class="literal">bf</code></td><td>6</td><td>4</td><td>31</td></tr><tr><td><code class="literal">sha256crypt, sha512crypt</code></td><td>5000</td><td>1000</td><td>999999999</td></tr></tbody></table>
 
@@ -87,13 +87,13 @@ gen_salt(type text [, iter_count integer ]) returns text
 
 要選擇適當的迭代次數，請考慮原始的 DES crypt 在設計上，是讓當時的硬體每秒執行 4 次雜湊。比每秒 4 次雜湊更慢，可能會降低可用性；比每秒 100 次雜湊更快，則可能太快了。
 
-[表 F.20](#PGCRYPTO-HASH-SPEED-TABLE)概述不同雜湊演算法的相對緩慢程度。此表顯示，在假設密碼只包含小寫字母，或包含大小寫字母與數字的情況下，嘗試 8 個字元之密碼的所有字元組合需要多少時間。在 `crypt-bf` 項目中，斜線後面的數字是 `gen_salt` 的 *`iter_count`* 參數。
+[表 F.21](#PGCRYPTO-HASH-SPEED-TABLE)概述不同雜湊演算法的相對緩慢程度。此表顯示，在假設密碼只包含小寫字母，或包含大小寫字母與數字的情況下，嘗試 8 個字元之密碼的所有字元組合需要多少時間。在 `crypt-bf` 項目中，斜線後面的數字是 `gen_salt` 的 *`iter_count`* 參數。
 
 `sha256crypt` 與 `sha512crypt` 的預設 *`iter_count`* 為 `5000`，對現代硬體而言被認為過低，但可以調整以產生更強的密碼雜湊。除此之外，`sha256crypt` 與 `sha512crypt` 這兩種雜湊都被認為是安全的。
 
 <a id="PGCRYPTO-HASH-SPEED-TABLE"></a>
 
-**表 F.20. 雜湊演算法速度**
+**表 F.21. 雜湊演算法速度**
 
 <table border="1" class="table" summary="表 F.20. 雜湊演算法速度"><colgroup><col/><col/><col/><col/><col/></colgroup><thead><tr><th>演算法</th><th>每秒雜湊次數</th><th><code class="literal">[a-z]</code> 所需時間</th><th><code class="literal">[A-Za-z0-9]</code> 所需時間</th><th>相對於 <code class="literal">md5 hash</code> 的耗時</th></tr></thead><tbody><tr><td><code class="literal">crypt-bf/8</code></td><td>1792</td><td>4 年</td><td>3927 年</td><td>100k</td></tr><tr><td><code class="literal">crypt-bf/7</code></td><td>3648</td><td>2 年</td><td>1929 年</td><td>50k</td></tr><tr><td><code class="literal">crypt-bf/6</code></td><td>7168</td><td>1 年</td><td>982 年</td><td>25k</td></tr><tr><td><code class="literal">crypt-bf/5</code></td><td>13504</td><td>188 天</td><td>521 年</td><td>12.5k</td></tr><tr><td><code class="literal">crypt-md5</code></td><td>171584</td><td>15 天</td><td>41 年</td><td>1k</td></tr><tr><td><code class="literal">crypt-des</code></td><td>23221568</td><td>157.5 分鐘</td><td>108 天</td><td>7</td></tr><tr><td><code class="literal">sha1</code></td><td>37774272</td><td>90 分鐘</td><td>68 天</td><td>4</td></tr><tr><td><code class="literal">md5</code>（雜湊）</td><td>150085504</td><td>22.5 分鐘</td><td>17 天</td><td>1</td></tr></tbody></table>
 
@@ -115,4 +115,4 @@ gen_salt(type text [, iter_count integer ]) returns text
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgcrypto.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgcrypto.html)（原文版本：19.0；核對日期：2026-12-03）
