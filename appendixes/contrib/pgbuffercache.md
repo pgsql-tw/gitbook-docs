@@ -4,21 +4,29 @@
 
 [F.25.1. `pg_buffercache` 檢視表](pgbuffercache/pgbuffercache-pg-buffercache.md#pgbuffercache-pg-buffercache)
 
-[F.25.2. `pg_buffercache_numa` 檢視表](pgbuffercache/pgbuffercache-pg-buffercache-numa.md#pgbuffercache-pg-buffercache-numa)
+[F.25.2. `pg_buffercache_os_pages` 檢視表](pgbuffercache.md#pgbuffercache-pg-buffercache-os-pages)
 
-[F.25.3. `pg_buffercache_summary()` 函式](pgbuffercache/pgbuffercache-summary.md#pgbuffercache-summary)
+[F.25.3. `pg_buffercache_numa` 檢視表](pgbuffercache/pgbuffercache-pg-buffercache-numa.md#pgbuffercache-pg-buffercache-numa)
 
-[F.25.4. `pg_buffercache_usage_counts()` 函式](pgbuffercache/pgbuffercache-usage-counts.md#pgbuffercache-usage-counts)
+[F.25.4. `pg_buffercache_summary()` 函式](pgbuffercache/pgbuffercache-summary.md#pgbuffercache-summary)
 
-[F.25.5. `pg_buffercache_evict()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict)
+[F.25.5. `pg_buffercache_usage_counts()` 函式](pgbuffercache/pgbuffercache-usage-counts.md#pgbuffercache-usage-counts)
 
-[F.25.6. `pg_buffercache_evict_relation()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict-relation)
+[F.25.6. `pg_buffercache_evict()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict)
 
-[F.25.7. `pg_buffercache_evict_all()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict-all)
+[F.25.7. `pg_buffercache_evict_relation()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict-relation)
 
-[F.25.8. 輸出範例](pgbuffercache.md#pgbuffercache-sample-output)
+[F.25.8. `pg_buffercache_evict_all()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-evict-all)
 
-[F.25.9. 作者](pgbuffercache.md#pgbuffercache-authors)
+[F.25.9. `pg_buffercache_mark_dirty()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-mark-dirty)
+
+[F.25.10. `pg_buffercache_mark_dirty_relation()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-mark-dirty-relation)
+
+[F.25.11. `pg_buffercache_mark_dirty_all()` 函式](pgbuffercache.md#pgbuffercache-pg-buffercache-mark-dirty-all)
+
+[F.25.12. 輸出範例](pgbuffercache.md#pgbuffercache-sample-output)
+
+[F.25.13. 作者](pgbuffercache.md#pgbuffercache-authors)
 
 <a id="id-1.11.7.35.2"></a>
 
@@ -26,11 +34,11 @@
 
 <a id="id-1.11.7.35.4"></a><a id="id-1.11.7.35.5"></a><a id="id-1.11.7.35.6"></a><a id="id-1.11.7.35.7"></a><a id="id-1.11.7.35.8"></a><a id="id-1.11.7.35.9"></a><a id="id-1.11.7.35.10"></a>
 
-此模組提供 `pg_buffercache_pages()` 函式（包裝於 `pg_buffercache` 檢視表中）、`pg_buffercache_numa_pages()` 函式（包裝於 `pg_buffercache_numa` 檢視表中）、`pg_buffercache_summary()` 函式、`pg_buffercache_usage_counts()` 函式、`pg_buffercache_evict()` 函式、`pg_buffercache_evict_relation()` 函式，以及 `pg_buffercache_evict_all()` 函式。
+此模組提供 `pg_buffercache_pages()` 函式（包裝於 `pg_buffercache` 檢視表中）、`pg_buffercache_os_pages()` 函式（包裝於 `pg_buffercache_os_pages` 與 `pg_buffercache_numa` 檢視表中）、`pg_buffercache_summary()` 函式、`pg_buffercache_usage_counts()` 函式、`pg_buffercache_evict()` 函式、`pg_buffercache_evict_relation()` 函式、`pg_buffercache_evict_all()` 函式、`pg_buffercache_mark_dirty()` 函式、`pg_buffercache_mark_dirty_relation()` 函式，以及 `pg_buffercache_mark_dirty_all()` 函式。
 
 `pg_buffercache_pages()` 函式傳回一組紀錄，每個資料列描述一個共享緩衝區項目的狀態。`pg_buffercache` 檢視表包裝了此函式，以便於使用。
 
-`pg_buffercache_numa_pages()` 函式提供共享緩衝區項目對應到 NUMA 節點的資訊。此資訊不屬於 `pg_buffercache_pages()` 本身，因為擷取它要慢得多。`pg_buffercache_numa` 檢視表包裝了此函式，以便於使用。
+`pg_buffercache_os_pages()` 函式提供共享緩衝區項目對應到作業系統頁面的資訊。當其引數為 `true` 時，它還會提供共享緩衝區項目對應到 NUMA 節點的資訊（此資訊不屬於 `pg_buffercache_pages()` 本身，因為擷取它要慢得多）。`pg_buffercache_os_pages` 與 `pg_buffercache_numa` 檢視表包裝了此函式以便於使用，分別將其引數設為 `false` 與 `true`。
 
 `pg_buffercache_summary()` 函式傳回單一資料列，彙總共享緩衝區快取的狀態。
 
@@ -44,43 +52,96 @@
 
 `pg_buffercache_evict_all()` 函式可將緩衝池中所有未被釘住的共享緩衝區逐出。此函式僅限超級使用者使用。
 
+`pg_buffercache_mark_dirty()` 函式可在給定緩衝區識別碼時，將緩衝池中的一個區塊標示為已修改（dirty）。此函式僅限超級使用者使用。
+
+`pg_buffercache_mark_dirty_relation()` 函式可在給定關聯識別碼時，將該關聯中所有未被釘住的共享緩衝區在緩衝池中標示為已修改。此函式僅限超級使用者使用。
+
+`pg_buffercache_mark_dirty_all()` 函式可將緩衝池中所有未被釘住的共享緩衝區標示為已修改。此函式僅限超級使用者使用。
+
 ### F.25.1. `pg_buffercache` 檢視表 [#](#pgbuffercache-pg-buffercache) <a href="#pgbuffercache-pg-buffercache" id="pgbuffercache-pg-buffercache"></a>
 
 完整內容請見 [F.25.1. pg_buffercache 檢視表](pgbuffercache/pgbuffercache-pg-buffercache.md#pgbuffercache-pg-buffercache)。
 
-### F.25.2. `pg_buffercache_numa` 檢視表 [#](#pgbuffercache-pg-buffercache-numa) <a href="#pgbuffercache-pg-buffercache-numa" id="pgbuffercache-pg-buffercache-numa"></a>
+<a id="PGBUFFERCACHE-PG-BUFFERCACHE-OS-PAGES"></a>
 
-完整內容請見 [F.25.2. pg_buffercache_numa 檢視表](pgbuffercache/pgbuffercache-pg-buffercache-numa.md#pgbuffercache-pg-buffercache-numa)。
+### F.25.2. `pg_buffercache_os_pages` 檢視表 [#](#pgbuffercache-pg-buffercache-os-pages) <a href="#pgbuffercache-pg-buffercache-os-pages" id="pgbuffercache-pg-buffercache-os-pages"></a>
 
-### F.25.3. `pg_buffercache_summary()` 函式 [#](#pgbuffercache-summary) <a href="#pgbuffercache-summary" id="pgbuffercache-summary"></a>
+此檢視表所提供欄位的定義如[表 F.15](#pgbuffercache-os-pages-columns)所示。
 
-完整內容請見 [F.25.3. pg_buffercache_summary() 函式](pgbuffercache/pgbuffercache-summary.md#pgbuffercache-summary)。
+<a id="PGBUFFERCACHE-OS-PAGES-COLUMNS"></a>
 
-### F.25.4. `pg_buffercache_usage_counts()` 函式 [#](#pgbuffercache-usage-counts) <a href="#pgbuffercache-usage-counts" id="pgbuffercache-usage-counts"></a>
+#### 表 F.15. `pg_buffercache_os_pages` 欄位 [#](#pgbuffercache-os-pages-columns) <a href="#pgbuffercache-os-pages-columns" id="pgbuffercache-os-pages-columns"></a>
 
-完整內容請見 [F.25.4. pg_buffercache_usage_counts() 函式](pgbuffercache/pgbuffercache-usage-counts.md#pgbuffercache-usage-counts)。
+<table border="1" class="table" summary="pg_buffercache_os_pages 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+       欄位類型
+      </p>
+<p>
+       說明
+      </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">bufferid</code> <code class="type">integer</code>
+</p>
+<p>
+       ID，範圍為 1..<code class="varname">shared_buffers</code>
+</p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">os_page_num</code> <code class="type">bigint</code>
+</p>
+<p>
+       此緩衝區所在的作業系統記憶體頁面編號
+      </p></td></tr></tbody></table>
+
+<br>
+
+### F.25.3. `pg_buffercache_numa` 檢視表 [#](#pgbuffercache-pg-buffercache-numa) <a href="#pgbuffercache-pg-buffercache-numa" id="pgbuffercache-pg-buffercache-numa"></a>
+
+完整內容請見 [F.25.3. pg_buffercache_numa 檢視表](pgbuffercache/pgbuffercache-pg-buffercache-numa.md#pgbuffercache-pg-buffercache-numa)。
+
+### F.25.4. `pg_buffercache_summary()` 函式 [#](#pgbuffercache-summary) <a href="#pgbuffercache-summary" id="pgbuffercache-summary"></a>
+
+完整內容請見 [F.25.4. pg_buffercache_summary() 函式](pgbuffercache/pgbuffercache-summary.md#pgbuffercache-summary)。
+
+### F.25.5. `pg_buffercache_usage_counts()` 函式 [#](#pgbuffercache-usage-counts) <a href="#pgbuffercache-usage-counts" id="pgbuffercache-usage-counts"></a>
+
+完整內容請見 [F.25.5. pg_buffercache_usage_counts() 函式](pgbuffercache/pgbuffercache-usage-counts.md#pgbuffercache-usage-counts)。
 
 <a id="PGBUFFERCACHE-PG-BUFFERCACHE-EVICT"></a>
 
-### F.25.5. `pg_buffercache_evict()` 函式 [#](#pgbuffercache-pg-buffercache-evict) <a href="#pgbuffercache-pg-buffercache-evict" id="pgbuffercache-pg-buffercache-evict"></a>
+### F.25.6. `pg_buffercache_evict()` 函式 [#](#pgbuffercache-pg-buffercache-evict) <a href="#pgbuffercache-pg-buffercache-evict" id="pgbuffercache-pg-buffercache-evict"></a>
 
-`pg_buffercache_evict()` 函式接受一個緩衝區識別碼，即 `bufferid` 欄位中所顯示者（屬於 `pg_buffercache` 檢視表）。它傳回該緩衝區是否已被逐出以及是否已被刷寫的資訊。成功時 buffer_evicted 欄位為 true；若緩衝區無效、因被釘住而無法逐出，或在嘗試將其寫出後又再度變髒，則為 false。若緩衝區已被刷寫，buffer_flushed 欄位為 true。這不一定表示該緩衝區是由我們刷寫的，也可能是由其他人刷寫的。結果在傳回的當下就已過時，因為並行活動可能隨時使該緩衝區再次變為有效。此函式僅供開發人員測試使用。
+`pg_buffercache_evict()` 函式接受一個緩衝區識別碼，即 `bufferid` 欄位中所顯示者（屬於 `pg_buffercache` 檢視表）。它傳回該緩衝區是否已被逐出以及是否已被刷寫的資訊。成功時 `buffer_evicted` 欄位為 true；若緩衝區無效、因被釘住而無法逐出，或在嘗試將其寫出後又再度變髒，則為 false。若緩衝區已被刷寫，`buffer_flushed` 欄位為 true。這不一定表示該緩衝區是由我們刷寫的，也可能是由其他人刷寫的。結果在傳回的當下就已過時，因為並行活動可能隨時使該緩衝區再次變為有效。此函式僅供開發人員測試使用。
 
 <a id="PGBUFFERCACHE-PG-BUFFERCACHE-EVICT-RELATION"></a>
 
-### F.25.6. `pg_buffercache_evict_relation()` 函式 [#](#pgbuffercache-pg-buffercache-evict-relation) <a href="#pgbuffercache-pg-buffercache-evict-relation" id="pgbuffercache-pg-buffercache-evict-relation"></a>
+### F.25.7. `pg_buffercache_evict_relation()` 函式 [#](#pgbuffercache-pg-buffercache-evict-relation) <a href="#pgbuffercache-pg-buffercache-evict-relation" id="pgbuffercache-pg-buffercache-evict-relation"></a>
 
 `pg_buffercache_evict_relation()` 函式與 `pg_buffercache_evict()` 函式非常相似。差別在於 `pg_buffercache_evict_relation()` 接受的是關聯識別碼，而不是緩衝區識別碼。它會嘗試逐出該關聯所有分支的所有緩衝區。它傳回已逐出的緩衝區數量、已刷寫的緩衝區數量，以及無法逐出的緩衝區數量。已刷寫的緩衝區不一定是由我們刷寫的，也可能是由其他人刷寫的。結果在傳回的當下就已過時，因為並行活動可能使緩衝區立即被再次讀入。此函式僅供開發人員測試使用。
 
 <a id="PGBUFFERCACHE-PG-BUFFERCACHE-EVICT-ALL"></a>
 
-### F.25.7. `pg_buffercache_evict_all()` 函式 [#](#pgbuffercache-pg-buffercache-evict-all) <a href="#pgbuffercache-pg-buffercache-evict-all" id="pgbuffercache-pg-buffercache-evict-all"></a>
+### F.25.8. `pg_buffercache_evict_all()` 函式 [#](#pgbuffercache-pg-buffercache-evict-all) <a href="#pgbuffercache-pg-buffercache-evict-all" id="pgbuffercache-pg-buffercache-evict-all"></a>
 
 `pg_buffercache_evict_all()` 函式與 `pg_buffercache_evict()` 函式非常相似。差別在於 `pg_buffercache_evict_all()` 函式不接受參數，而是嘗試逐出緩衝池中的所有緩衝區。它傳回已逐出的緩衝區數量、已刷寫的緩衝區數量，以及無法逐出的緩衝區數量。已刷寫的緩衝區不一定是由我們刷寫的，也可能是由其他人刷寫的。結果在傳回的當下就已過時，因為並行活動可能使緩衝區立即被再次讀入。此函式僅供開發人員測試使用。
 
+<a id="PGBUFFERCACHE-PG-BUFFERCACHE-MARK-DIRTY"></a>
+
+### F.25.9. `pg_buffercache_mark_dirty()` 函式 [#](#pgbuffercache-pg-buffercache-mark-dirty) <a href="#pgbuffercache-pg-buffercache-mark-dirty" id="pgbuffercache-pg-buffercache-mark-dirty"></a>
+
+`pg_buffercache_mark_dirty()` 函式接受一個緩衝區識別碼，即 `pg_buffercache` 檢視表的 `bufferid` 欄位中所顯示者。它傳回該緩衝區是否已被標示為已修改（dirty）的資訊。成功時 `buffer_dirtied` 欄位為 true；若緩衝區原本就已修改、緩衝區無效，或因被釘住而無法標示為已修改，則為 false。若緩衝區因原本就已修改而無法標示，`buffer_already_dirty` 欄位為 true。結果在傳回的當下就已過時，因為並行活動隨時可能使緩衝區再度變為有效。此函式僅供開發者測試之用。
+
+<a id="PGBUFFERCACHE-PG-BUFFERCACHE-MARK-DIRTY-RELATION"></a>
+
+### F.25.10. `pg_buffercache_mark_dirty_relation()` 函式 [#](#pgbuffercache-pg-buffercache-mark-dirty-relation) <a href="#pgbuffercache-pg-buffercache-mark-dirty-relation" id="pgbuffercache-pg-buffercache-mark-dirty-relation"></a>
+
+`pg_buffercache_mark_dirty_relation()` 函式與 `pg_buffercache_mark_dirty()` 函式非常相似。差別在於 `pg_buffercache_mark_dirty_relation()` 函式接受的是關聯識別碼，而不是緩衝區識別碼。它會嘗試將該關聯所有分支的所有緩衝區標示為已修改。它傳回被標示為已修改的緩衝區數量、原本就已修改的緩衝區數量，以及因已被釘住或無效而略過的緩衝區數量。結果在傳回的當下就已過時，因為並行活動隨時可能使緩衝區再度變為有效。此函式僅供開發者測試之用。
+
+<a id="PGBUFFERCACHE-PG-BUFFERCACHE-MARK-DIRTY-ALL"></a>
+
+### F.25.11. `pg_buffercache_mark_dirty_all()` 函式 [#](#pgbuffercache-pg-buffercache-mark-dirty-all) <a href="#pgbuffercache-pg-buffercache-mark-dirty-all" id="pgbuffercache-pg-buffercache-mark-dirty-all"></a>
+
+`pg_buffercache_mark_dirty_all()` 函式與 `pg_buffercache_mark_dirty()` 函式非常相似。差別在於 `pg_buffercache_mark_dirty_all()` 會嘗試將緩衝池中的所有緩衝區標示為已修改。它傳回被標示為已修改的緩衝區數量、原本就已修改的緩衝區數量，以及因已被釘住或無效而略過的緩衝區數量。結果在傳回的當下就已過時，因為並行活動隨時可能使緩衝區再度變為有效。此函式僅供開發者測試之用。
+
 <a id="PGBUFFERCACHE-SAMPLE-OUTPUT"></a>
 
-### F.25.8. 輸出範例 [#](#pgbuffercache-sample-output) <a href="#pgbuffercache-sample-output" id="pgbuffercache-sample-output"></a>
+### F.25.12. 輸出範例 [#](#pgbuffercache-sample-output) <a href="#pgbuffercache-sample-output" id="pgbuffercache-sample-output"></a>
 
 ```
 
@@ -108,6 +169,46 @@ regression=# SELECT n.nspname, c.relname, count(*) AS buffers
  public     | spgist_text_tbl        |     182
 (10 rows)
 
+regression=# SELECT pages_per_buffer, COUNT(*) as buffer_count
+             FROM (
+                   SELECT bufferid, COUNT(*) as pages_per_buffer
+                   FROM pg_buffercache_os_pages
+                   GROUP BY bufferid
+                  )
+             GROUP BY pages_per_buffer
+             ORDER BY pages_per_buffer;
+
+ pages_per_buffer | buffer_count
+------------------+--------------
+                1 |       261120
+                2 |         1024
+(2 rows)
+
+regression=# SELECT n.nspname, c.relname, count(*) AS buffers_on_multiple_pages
+             FROM pg_buffercache b JOIN pg_class c
+             ON b.relfilenode = pg_relation_filenode(c.oid) AND
+                b.reldatabase IN (0, (SELECT oid FROM pg_database
+                                      WHERE datname = current_database()))
+             JOIN pg_namespace n ON n.oid = c.relnamespace
+             JOIN (SELECT bufferid FROM pg_buffercache_os_pages
+                   GROUP BY bufferid HAVING count(*) > 1) m on m.bufferid = b.bufferid
+             GROUP BY n.nspname, c.relname
+             ORDER BY 3 DESC
+             LIMIT 10;
+
+  nspname   |           relname            | buffers_on_multiple_pages
+------------+------------------------------+---------------------------
+ public     | delete_test_table            |                         3
+ public     | gin_test_idx                 |                         2
+ pg_catalog | pg_depend                    |                         2
+ public     | quad_poly_tbl                |                         2
+ pg_catalog | pg_depend_reference_index    |                         1
+ pg_catalog | pg_index_indexrelid_index    |                         1
+ pg_catalog | pg_constraint_contypid_index |                         1
+ pg_catalog | pg_statistic                 |                         1
+ pg_catalog | pg_depend_depender_index     |                         1
+ pg_catalog | pg_operator                  |                         1
+(10 rows)
 
 regression=# SELECT * FROM pg_buffercache_summary();
  buffers_used | buffers_unused | buffers_dirty | buffers_pinned | usagecount_avg
@@ -130,7 +231,7 @@ regression=# SELECT * FROM pg_buffercache_usage_counts();
 
 <a id="PGBUFFERCACHE-AUTHORS"></a>
 
-### F.25.9. 作者 [#](#pgbuffercache-authors) <a href="#pgbuffercache-authors" id="pgbuffercache-authors"></a>
+### F.25.13. 作者 [#](#pgbuffercache-authors) <a href="#pgbuffercache-authors" id="pgbuffercache-authors"></a>
 
 Mark Kirkwood `<markir@paradise.net.nz>`
 
@@ -140,4 +241,4 @@ Mark Kirkwood `<markir@paradise.net.nz>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgbuffercache.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgbuffercache.html)（原文版本：19.0；核對日期：2026-12-03）
