@@ -1196,7 +1196,7 @@
       * [F.10.3. 用法](appendixes/contrib/cube/cube-usage.md)
     * [F.11. dblink — 連線至其他 PostgreSQL 資料庫 #](appendixes/contrib/dblink.md)
       * [dblink\_connect](appendixes/contrib/contrib-dblink-connect.md)
-      * [dblink\_connect\_u](appendixes/contrib/contrib-dblink-connect-u.md)
+      * [dblink_connect_u](appendixes/contrib/contrib-dblink-connect-u.md)
       * [dblink\_disconnect](appendixes/contrib/contrib-dblink-disconnect.md)
       * [dblink](appendixes/contrib/contrib-dblink-function.md)
       * [dblink\_exec](appendixes/contrib/contrib-dblink-exec.md)
