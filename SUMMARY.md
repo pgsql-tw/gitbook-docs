@@ -1270,7 +1270,7 @@
     * [F.44. sslinfo — 取得用戶端 SSL 資訊 #](appendixes/contrib/sslinfo.md)
     * [F.45. tablefunc — 傳回資料表的函式（`crosstab` 等） #](appendixes/contrib/tablefunc.md)
     * [F.46. tcn — 通知監聽者資料表內容變更的觸發程序函式 #](appendixes/contrib/tcn.md)
-    * [F.47. test\_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #](appendixes/contrib/test-decoding.md)
+    * [F.47. test_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #](appendixes/contrib/test-decoding.md)
     * [F.48. tsm\_system\_rows — TABLESAMPLE 的 SYSTEM\_ROWS 取樣方法 #](appendixes/contrib/tsm-system-rows.md)
     * [F.49. tsm\_system\_time — TABLESAMPLE 的 SYSTEM\_TIME 取樣方法 #](appendixes/contrib/tsm-system-time.md)
     * [F.50. unaccent — 移除變音符號的文字搜尋字典 #](appendixes/contrib/unaccent.md)
