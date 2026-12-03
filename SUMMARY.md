@@ -1272,7 +1272,7 @@
     * [F.46. tcn — 通知監聽者資料表內容變更的觸發程序函式 #](appendixes/contrib/tcn.md)
     * [F.47. test_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #](appendixes/contrib/test-decoding.md)
     * [F.48. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法 #](appendixes/contrib/tsm-system-rows.md)
-    * [F.49. tsm\_system\_time — TABLESAMPLE 的 SYSTEM\_TIME 取樣方法 #](appendixes/contrib/tsm-system-time.md)
+    * [F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 #](appendixes/contrib/tsm-system-time.md)
     * [F.50. unaccent — 移除變音符號的文字搜尋字典 #](appendixes/contrib/unaccent.md)
     * [F.51. uuid-ossp — UUID 產生器 #](appendixes/contrib/uuid-ossp.md)
       * [F.51.1. uuid-ossp 函式](appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md)

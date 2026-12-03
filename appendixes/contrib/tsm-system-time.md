@@ -1,6 +1,6 @@
 <a id="TSM-SYSTEM-TIME"></a>
 
-## F.47. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 [#](#tsm-system-time) <a href="#tsm-system-time" id="tsm-system-time"></a>
+## F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 [#](#tsm-system-time) <a href="#tsm-system-time" id="tsm-system-time"></a>
 
 [F.47.1. 範例](tsm-system-time.md#tsm-system-time-examples)
 
@@ -18,7 +18,7 @@
 
 <a id="TSM-SYSTEM-TIME-EXAMPLES"></a>
 
-### F.47.1. 範例 [#](#tsm-system-time-examples) <a href="#tsm-system-time-examples" id="tsm-system-time-examples"></a>
+### F.49.1. 範例 [#](#tsm-system-time-examples) <a href="#tsm-system-time-examples" id="tsm-system-time-examples"></a>
 
 以下是使用 `SYSTEM_TIME` 選取資料表樣本的範例。首先安裝擴充功能：
 
@@ -38,4 +38,4 @@ SELECT * FROM my_table TABLESAMPLE SYSTEM_TIME(1000);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tsm-system-time.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tsm-system-time.html)（原文版本：19.0；核對日期：2026-12-03）
