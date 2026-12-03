@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1294 頁。
+待譯頁面：1293 頁。
 
 
 ## 前言
@@ -1340,7 +1340,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/appendix-obsolete/README.md` — 附錄 O. 已淘汰或改名的功能（待核對）
 - [ ] `appendixes/appendix-obsolete/recovery-config.md` — O.1. recovery.conf 檔案已併入 postgresql.conf #（待核對）
 - [x] `appendixes/appendix-obsolete/default-roles.md` — O.2. 預設角色已改名為預先定義角色
-- [ ] `appendixes/appendix-obsolete/pgxlogdump.md` — O.3. pg\_xlogdump 已改名為 pg\_waldump #（待核對）
+- [x] `appendixes/appendix-obsolete/pgxlogdump.md` — O.3. `pg_xlogdump` 已改名為 `pg_waldump`
 - [x] `appendixes/appendix-obsolete/app-pgresetxlog.md` — O.4. `pg_resetxlog` 已改名為 `pg_resetwal`
 - [x] `appendixes/appendix-obsolete/app-pgreceivexlog.md` — O.5. `pg_receivexlog` 已改名為 `pg_receivewal`
 - [ ] `server-administration/client-authentication/auth-radius.md` — O.6. RADIUS 驗證 #（待核對）
