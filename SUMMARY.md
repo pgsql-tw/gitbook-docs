@@ -1201,7 +1201,7 @@
       * [dblink](appendixes/contrib/contrib-dblink-function.md)
       * [dblink_exec](appendixes/contrib/contrib-dblink-exec.md)
       * [dblink\_open](appendixes/contrib/contrib-dblink-open.md)
-      * [dblink\_fetch](appendixes/contrib/contrib-dblink-fetch.md)
+      * [dblink_fetch](appendixes/contrib/contrib-dblink-fetch.md)
       * [dblink_close](appendixes/contrib/contrib-dblink-close.md)
       * [dblink\_get\_connections](appendixes/contrib/contrib-dblink-get-connections.md)
       * [dblink_error_message](appendixes/contrib/contrib-dblink-error-message.md)
