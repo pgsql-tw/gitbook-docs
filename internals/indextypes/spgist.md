@@ -382,4 +382,4 @@ PostgreSQL 原始碼發行版本包含數個 SP-GiST 索引運算子類別的範
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spgist.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spgist.html)（原文版本：19.0；核對日期：2026-12-03）
