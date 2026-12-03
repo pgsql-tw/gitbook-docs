@@ -1204,7 +1204,7 @@
       * [dblink\_fetch](appendixes/contrib/contrib-dblink-fetch.md)
       * [dblink_close](appendixes/contrib/contrib-dblink-close.md)
       * [dblink\_get\_connections](appendixes/contrib/contrib-dblink-get-connections.md)
-      * [dblink\_error\_message — 取得具名連線上的最新錯誤訊息](appendixes/contrib/contrib-dblink-error-message.md)
+      * [dblink_error_message](appendixes/contrib/contrib-dblink-error-message.md)
       * [dblink\_send\_query](appendixes/contrib/contrib-dblink-send-query.md)
       * [dblink\_is\_busy](appendixes/contrib/contrib-dblink-is-busy.md)
       * [dblink\_get\_notify](appendixes/contrib/contrib-dblink-get-notify.md)
