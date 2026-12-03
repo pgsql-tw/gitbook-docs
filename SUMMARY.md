@@ -1260,7 +1260,7 @@
     * [F.38. pg_visibility — 可見性對應表資訊與工具 #](appendixes/contrib/pgvisibility.md)
     * [F.39. pg_walinspect — 低階 WAL 檢視 #](appendixes/contrib/pgwalinspect.md)
     * [F.40. postgres\_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #](appendixes/contrib/postgres-fdw.md)
-      * [F.40.2. 函式](appendixes/contrib/postgres-fdw/postgres-fdw-functions.md)
+      * [F.40.2. 函式](appendixes/contrib/postgres-fdw/postgres-fdw-functions.md)
     * [F.41. seg — 線段或浮點數區間的資料型別 #](appendixes/contrib/seg.md)
       * [F.41.2. 語法](appendixes/contrib/seg/seg-syntax.md)
       * [F.41.4. 用法](appendixes/contrib/seg/seg-usage.md)

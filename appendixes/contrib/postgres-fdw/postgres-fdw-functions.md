@@ -1,8 +1,8 @@
-# F.38.2. 函式
+# F.40.2. 函式
 
 <a id="POSTGRES-FDW-FUNCTIONS"></a>
 
-## F.38.2. 函式 [#](#postgres-fdw-functions) <a href="#postgres-fdw-functions" id="postgres-fdw-functions"></a>
+## F.40.2. 函式 [#](#postgres-fdw-functions) <a href="#postgres-fdw-functions" id="postgres-fdw-functions"></a>
 
 `postgres_fdw_get_connections( IN check_conn boolean DEFAULT false, OUT server_name text, OUT user_name text, OUT valid boolean, OUT used_in_xact boolean, OUT closed boolean, OUT remote_backend_pid int4) returns setof record`
 
@@ -30,11 +30,11 @@
 ```
 
 輸出欄位說明列於
-[表 F.28](#postgres-fdw-get-connections-columns)。
+[表 F.29](#postgres-fdw-get-connections-columns)。
 
 <a id="POSTGRES-FDW-GET-CONNECTIONS-COLUMNS"></a>
 
-### 表 F.28. `postgres_fdw_get_connections` 輸出欄位 [#](#postgres-fdw-get-connections-columns) <a href="#postgres-fdw-get-connections-columns" id="postgres-fdw-get-connections-columns"></a>
+### 表 F.29. `postgres_fdw_get_connections` 輸出欄位 [#](#postgres-fdw-get-connections-columns) <a href="#postgres-fdw-get-connections-columns" id="postgres-fdw-get-connections-columns"></a>
 
 <table border="1" class="table" summary="postgres_fdw_get_connections 輸出欄位"><colgroup><col/><col/><col/></colgroup><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">server_name</code></td><td><code class="type">text</code></td><td>
              此連線的外部伺服器名稱。若伺服器已被刪除但連線仍保持開啟（亦即被標記為無效），此值將為 <code class="literal">NULL</code>。
@@ -93,4 +93,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/postgres-fdw.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/postgres-fdw.html)（原文版本：19.0；核對日期：2026-12-03）
