@@ -1152,7 +1152,7 @@
     * [68.1. 系統目錄宣告規則 #](internals/bki/system-catalog-declarations.md)
     * [68.2. 系統目錄初始資料 #](internals/bki/system-catalog-initial-data.md)
     * [68.3. BKI 檔案格式](internals/bki/bki-format.md)
-    * [68.4. BKI 命令 #](internals/bki/bki-commands.md)
+    * [68.4. BKI 命令 #](internals/bki/bki-commands.md)
     * [68.5. 啟動初始化 BKI 檔案的結構](internals/bki/bki-structure.md)
     * [68.6. BKI 範例](internals/bki/bki-example.md)
   * [第 69 章 規劃器如何使用統計資訊](internals/planner-stats-details/README.md)

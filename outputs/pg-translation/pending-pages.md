@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1148 頁。
+待譯頁面：1147 頁。
 
 
 ## 前言
@@ -1182,7 +1182,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/bki/system-catalog-declarations.md` — 68.1. 系統目錄宣告規則 #（待核對）
 - [ ] `internals/bki/system-catalog-initial-data.md` — 68.2. 系統目錄初始資料 #（待核對）
 - [ ] `internals/bki/bki-format.md` — 68.3. BKI 檔案格式（待核對）
-- [ ] `internals/bki/bki-commands.md` — 68.4. BKI 命令 #（待核對）
+- [x] `internals/bki/bki-commands.md` — 68.4. BKI 命令
 - [ ] `internals/bki/bki-structure.md` — 68.5. 啟動初始化 BKI 檔案的結構（待核對）
 - [ ] `internals/bki/bki-example.md` — 68.6. BKI 範例（待核對）
 - [ ] `internals/planner-stats-details/README.md` — 第 69 章 規劃器如何使用統計資訊（待核對）

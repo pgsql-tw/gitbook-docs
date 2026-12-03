@@ -10,11 +10,11 @@
 
 `bootstrap.c` 直接支援下列欄位型別：`bool`、
 `bytea`、`char`（1 位元組）、
-`name`、`int2`、
-`int4`、`regproc`、`regclass`、
-`regtype`、`text`、
-`oid`、`tid`、`xid`、
-`cid`、`int2vector`、`oidvector`、
+`int2`、`int4`、`int8`、
+`float4`、`float8`、`name`、
+`regproc`、`text`、`jsonb`、
+`oid`、`pg_node_tree`、
+`int2vector`、`oidvector`、
 `_int4`（陣列）、`_text`（陣列）、
 `_oid`（陣列）、`_char`（陣列）、
 `_aclitem`（陣列）。雖然可以建立含有其他型別欄位的資料表，
@@ -44,7 +44,7 @@
 
 關閉已開啟的資料表。必須提供資料表名稱作為交叉核對。
 
-`insert` `(` [*`oid_value`*] *`value1`* *`value2`* ... `)`
+`insert` `(` *`value1`* *`value2`* ... `)`
 
 使用 *`value1`*、*`value2`* 等作為欄位值，
 在已開啟的資料表中插入一筆新的資料列。
@@ -53,6 +53,8 @@ NULL 值可以使用特殊關鍵字 `_null_` 指定。
 看起來不像識別字或數字字串的值必須以單引號括住。
 （要在值中包含單引號，請將它寫兩次。
 字串中也允許使用跳脫字串風格的反斜線跳脫。）
+
+在大多數情況下，*`value`* 字串在必要時去除引號之後，會直接交給該欄位資料型別的輸入函式處理。不過如前所述，某些欄位有例外。
 
 `declare` [`unique`] `index` *`indexname`* *`indexoid`* `on` *`tablename`* `using` *`amname`* `(` *`opclass1`* *`name1`* [, ...] `)`
 
@@ -78,4 +80,4 @@ NULL 值可以使用特殊關鍵字 `_null_` 指定。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/bki-commands.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/bki-commands.html)（原文版本：19.0；核對日期：2026-12-03）
