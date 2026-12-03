@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1298 頁。
+待譯頁面：1297 頁。
 
 
 ## 前言
@@ -1332,7 +1332,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/docguide/docguide-authoring.md` — J.5. 文件撰寫（待核對）
 - [ ] `appendixes/docguide/docguide-style.md` — J.6. 風格指南 #（待核對）
 - [ ] `appendixes/limits/README.md` — 附錄 K. PostgreSQL 限制（待核對）
-- [ ] `appendixes/acronyms/README.md` — 附錄 L：縮寫（待核對）
+- [x] `appendixes/acronyms/README.md` — 附錄 L：縮寫
 - [ ] `appendixes/glossary/README.md` — 附錄 M. 詞彙表（待核對）
 - [ ] `appendixes/color/README.md` — 附錄 N. 色彩支援（待核對）
 - [ ] `appendixes/color/color-when.md` — N.1. 何時使用色彩 #（待核對）
