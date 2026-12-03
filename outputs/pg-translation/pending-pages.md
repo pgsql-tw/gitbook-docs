@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1235 頁。
+待譯頁面：1234 頁。
 
 
 ## 前言
@@ -1256,7 +1256,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/fuzzystrmatch.md` — F.16. fuzzystrmatch — 判定字串相似性與距離
 - [x] `appendixes/contrib/hstore.md` — F.17. hstore — hstore 鍵／值資料型別
 - [x] `appendixes/contrib/hstore/hstore-ops-funcs.md` — F.17.2. hstore 運算子與函式
-- [ ] `appendixes/contrib/intagg.md` — F.18. intagg — 整數聚合器與列舉器 #（待核對）
+- [x] `appendixes/contrib/intagg.md` — F.18. intagg — 整數聚合器與列舉器
 - [ ] `appendixes/contrib/intarray.md` — F.19. intarray — 操作整數陣列 #（待核對）
 - [ ] `appendixes/contrib/intarray/intarray-funcs-ops.md` — F.19.1. intarray 函式與運算子（待核對）
 - [ ] `appendixes/contrib/isn.md` — F.20. isn — 國際標準號碼的資料型別（ISBN、EAN、UPC 等） #（待核對）
