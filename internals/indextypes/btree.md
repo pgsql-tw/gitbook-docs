@@ -701,9 +701,10 @@ TID。葉頁面會以
 具有語意上重要差異的情況中，去重複會被認定為不安全而無法使用：
 
 * 使用
-  *非決定性*定序時，`text`、`varchar` 與 `char`
+  *非決定性*定序時，`text` 與 `varchar`
   無法使用去重複。相等的 datum 之間
   必須保留大小寫與重音的差異。
+* `character`（及其別名 `char` 與 `bpchar`）無法使用去重複。比較兩個值時會忽略結尾空白，但相等的 datum 之間必須保留結尾空白。
 * `numeric` 無法使用去重複。相等的 datum 之間
   必須保留數值的顯示小數位數（display scale）。
 * `jsonb` 無法使用去重複，因為
@@ -729,4 +730,4 @@ PostgreSQL 中解除：
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/btree.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/btree.html)（原文版本：19.0；核對日期：2026-12-03）
