@@ -1216,7 +1216,7 @@
       * [dblink_build_sql_update](appendixes/contrib/contrib-dblink-build-sql-update.md)
     * [F.12. `dict_int` — 整數全文檢索字典範例 #](appendixes/contrib/dict-int.md)
     * [F.13. `dict_xsyn` — 同義詞全文檢索字典範例 #](appendixes/contrib/dict-xsyn.md)
-    * [F.14. earthdistance — 計算大圓距離 #](appendixes/contrib/earthdistance.md)
+    * [F.14. earthdistance — 計算大圓距離 #](appendixes/contrib/earthdistance.md)
       * [F.14.1. 以 Cube 為基礎的地球距離](appendixes/contrib/earthdistance/earthdistance-cube-based.md)
       * [F.14.2. 以 Point 為基礎的地球距離](appendixes/contrib/earthdistance/earthdistance-point-based.md)
     * [F.15. file\_fdw — 存取伺服器檔案系統中的資料檔案 #](appendixes/contrib/file-fdw.md)
