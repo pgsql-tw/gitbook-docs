@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1244 頁。
+待譯頁面：1243 頁。
 
 
 ## 前言
@@ -1247,7 +1247,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/contrib-dblink-build-sql-insert.md` — dblink_build_sql_insert
 - [x] `appendixes/contrib/contrib-dblink-build-sql-delete.md` — dblink_build_sql_delete
 - [x] `appendixes/contrib/contrib-dblink-build-sql-update.md` — dblink_build_sql_update
-- [ ] `appendixes/contrib/dict-int.md` — F.12. dict\_int — 整數全文檢索字典範例 #（待核對）
+- [x] `appendixes/contrib/dict-int.md` — F.12. `dict_int` — 整數全文檢索字典範例
 - [ ] `appendixes/contrib/dict-xsyn.md` — F.13. dict\_xsyn — 同義詞全文檢索字典範例 #（待核對）
 - [ ] `appendixes/contrib/earthdistance.md` — F.14. earthdistance — 計算大圓距離 #（待核對）
 - [ ] `appendixes/contrib/earthdistance/earthdistance-cube-based.md` — F.14.1. 以 Cube 為基礎的地球距離（待核對）
