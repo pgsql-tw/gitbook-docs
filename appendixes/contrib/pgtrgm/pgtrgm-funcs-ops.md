@@ -1,14 +1,14 @@
-# F.35.2. 函式與運算子
+# F.37.2. 函式與運算子
 
 <a id="PGTRGM-FUNCS-OPS"></a>
 
-## F.35.2. 函式與運算子 [#](#pgtrgm-funcs-ops) <a href="#pgtrgm-funcs-ops" id="pgtrgm-funcs-ops"></a>
+## F.37.2. 函式與運算子 [#](#pgtrgm-funcs-ops) <a href="#pgtrgm-funcs-ops" id="pgtrgm-funcs-ops"></a>
 
-`pg_trgm` 模組提供的函式列於[表 F.26](#pgtrgm-func-table)，運算子則列於[表 F.27](#pgtrgm-op-table)。
+`pg_trgm` 模組提供的函式列於[表 F.27](#pgtrgm-func-table)，運算子則列於[表 F.28](#pgtrgm-op-table)。
 
 <a id="PGTRGM-FUNC-TABLE"></a>
 
-### 表 F.26. `pg_trgm` 函式 [#](#pgtrgm-func-table) <a href="#pgtrgm-func-table" id="pgtrgm-func-table"></a>
+### 表 F.27. `pg_trgm` 函式 [#](#pgtrgm-func-table) <a href="#pgtrgm-func-table" id="pgtrgm-func-table"></a>
 
 <table border="1" class="table" summary="pg_trgm 函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -99,7 +99,7 @@
 
 <a id="PGTRGM-OP-TABLE"></a>
 
-### 表 F.27. `pg_trgm` 運算子 [#](#pgtrgm-op-table) <a href="#pgtrgm-op-table" id="pgtrgm-op-table"></a>
+### 表 F.28. `pg_trgm` 運算子 [#](#pgtrgm-op-table) <a href="#pgtrgm-op-table" id="pgtrgm-op-table"></a>
 
 <table border="1" class="table" summary="pg_trgm 運算子"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -170,10 +170,10 @@
 
 <br>
 
-譯註：上表說明 %、<%、<<% 等運算子在相似度「大於」目前門檻時傳回 true；但依 PostgreSQL 18 原始碼（contrib/pg_trgm/trgm_op.c），實際判斷條件是相似度「大於或等於」門檻。
+譯註：上表說明 %、<%、<<% 等運算子在相似度「大於」目前門檻時傳回 true；但依 PostgreSQL 19 原始碼（contrib/pg_trgm/trgm_op.c），實際判斷條件是相似度「大於或等於」門檻。
 
 [返回 F.35. pg_trgm — 支援以三元組比對文字相似度](../pgtrgm.md#pgtrgm)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgtrgm.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgtrgm.html)（原文版本：19.0；核對日期：2026-12-03）
