@@ -363,7 +363,7 @@ b
         將 <code class="type">hstore</code> 的鍵和值擷取為一組記錄。
        </p>
 <p>
-<code class="literal">select * from each('a=&gt;1,b=&gt;2')</code>
+<code class="literal">SELECT * FROM each('a=&gt;1,b=&gt;2')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  key | value
@@ -465,4 +465,4 @@ SELECT h FROM mytable;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/hstore.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/hstore.html)（原文版本：19.0；核對日期：2026-12-03）
