@@ -157,4 +157,4 @@ PostgreSQL 唯一能作為 XPath 上下文項目提供的 XML 值形式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xml-limits-conformance.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xml-limits-conformance.html)（原文版本：19.0；核對日期：2026-12-03）
