@@ -1,14 +1,14 @@
-# F.40.6. sepgsql 函式
+# F.42.6. sepgsql 函式
 
 <a id="SEPGSQL-FUNCTIONS"></a>
 
-## F.40.6. sepgsql 函式 [#](#sepgsql-functions) <a href="#sepgsql-functions" id="sepgsql-functions"></a>
+## F.42.6. sepgsql 函式 [#](#sepgsql-functions) <a href="#sepgsql-functions" id="sepgsql-functions"></a>
 
-[表 F.32](#sepgsql-functions-table) 列出可用的函式。
+[表 F.33](#sepgsql-functions-table) 列出可用的函式。
 
 <a id="SEPGSQL-FUNCTIONS-TABLE"></a>
 
-### 表 F.32. sepgsql 函式 [#](#sepgsql-functions-table) <a href="#sepgsql-functions-table" id="sepgsql-functions-table"></a>
+### 表 F.33. sepgsql 函式 [#](#sepgsql-functions-table) <a href="#sepgsql-functions-table" id="sepgsql-functions-table"></a>
 
 <table border="1" class="table" summary="sepgsql 函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -54,4 +54,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sepgsql.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sepgsql.html)（原文版本：19.0；核對日期：2026-12-03）
