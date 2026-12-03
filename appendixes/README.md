@@ -92,47 +92,51 @@
 
   - [F.29. pg_overexplain — 允許 EXPLAIN 傾印更多細節](contrib/pgoverexplain.md)
 
-  - [F.30. pg_prewarm — 將關聯資料預先載入緩衝區快取](contrib/pgprewarm.md)
+  - [F.30. pg_plan_advice — 協助規劃器取得正確的計畫](contrib/pgplanadvice.md)
 
-  - [F.31. pgrowlocks — 顯示資料表的資料列鎖定資訊](contrib/pgrowlocks.md)
+  - [F.31. pg_prewarm — 將關聯資料預先載入緩衝區快取](contrib/pgprewarm.md)
 
-  - [F.32. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊](contrib/pgstatstatements.md)
+  - [F.32. pgrowlocks — 顯示資料表的資料列鎖定資訊](contrib/pgrowlocks.md)
 
-  - [F.33. pgstattuple — 取得 tuple 層級的統計資訊](contrib/pgstattuple.md)
+  - [F.33. pg_stash_advice — 儲存並自動套用計畫建議](contrib/pgstashadvice.md)
 
-  - [F.34. pg_surgery — 對關聯資料執行低階修復](contrib/pgsurgery.md)
+  - [F.34. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊](contrib/pgstatstatements.md)
 
-  - [F.35. pg_trgm — 支援以三元組比對文字相似度](contrib/pgtrgm.md)
+  - [F.35. pgstattuple — 取得 tuple 層級的統計資訊](contrib/pgstattuple.md)
 
-  - [F.36. pg_visibility — 可見性對應表資訊與工具](contrib/pgvisibility.md)
+  - [F.36. pg_surgery — 對關聯資料執行低階修復](contrib/pgsurgery.md)
 
-  - [F.37. pg_walinspect — WAL 低階檢查](contrib/pgwalinspect.md)
+  - [F.37. pg_trgm — 支援以三元組比對文字相似度](contrib/pgtrgm.md)
 
-  - [F.38. postgres_fdw — 存取外部 PostgreSQL 伺服器中的資料](contrib/postgres-fdw.md)
+  - [F.38. pg_visibility — 可見性對應表資訊與工具](contrib/pgvisibility.md)
 
-  - [F.39. seg — 線段或浮點數區間的資料型別](contrib/seg.md)
+  - [F.39. pg_walinspect — WAL 低階檢查](contrib/pgwalinspect.md)
 
-  - [F.40. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組](contrib/sepgsql.md)
+  - [F.40. postgres_fdw — 存取外部 PostgreSQL 伺服器中的資料](contrib/postgres-fdw.md)
 
-  - [F.41. spi — 伺服器程式設計介面功能與範例](contrib/contrib-spi.md)
+  - [F.41. seg — 線段或浮點數區間的資料型別](contrib/seg.md)
 
-  - [F.42. sslinfo — 取得用戶端 SSL 資訊](contrib/sslinfo.md)
+  - [F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組](contrib/sepgsql.md)
 
-  - [F.43. tablefunc — 傳回資料表的函式（`crosstab` 等）](contrib/tablefunc.md)
+  - [F.43. spi — 伺服器程式設計介面功能與範例](contrib/contrib-spi.md)
 
-  - [F.44. tcn — 通知監聽者資料表內容變更的觸發程序函式](contrib/tcn.md)
+  - [F.44. sslinfo — 取得用戶端 SSL 資訊](contrib/sslinfo.md)
 
-  - [F.45. test_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組](contrib/test-decoding.md)
+  - [F.45. tablefunc — 傳回資料表的函式（`crosstab` 等）](contrib/tablefunc.md)
 
-  - [F.46. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法](contrib/tsm-system-rows.md)
+  - [F.46. tcn — 通知監聽者資料表內容變更的觸發程序函式](contrib/tcn.md)
 
-  - [F.47. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法](contrib/tsm-system-time.md)
+  - [F.47. test_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組](contrib/test-decoding.md)
 
-  - [F.48. unaccent — 移除變音符號的文字檢索字典](contrib/unaccent.md)
+  - [F.48. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法](contrib/tsm-system-rows.md)
 
-  - [F.49. uuid-ossp — UUID 產生器](contrib/uuid-ossp.md)
+  - [F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法](contrib/tsm-system-time.md)
 
-  - [F.50. xml2 — XPath 查詢與 XSLT 功能](contrib/xml2.md)
+  - [F.50. unaccent — 移除變音符號的文字檢索字典](contrib/unaccent.md)
+
+  - [F.51. uuid-ossp — UUID 產生器](contrib/uuid-ossp.md)
+
+  - [F.52. xml2 — XPath 查詢與 XSLT 功能](contrib/xml2.md)
 
 - [G. 額外提供的程式](contrib-prog/README.md)
   - [G.1. 用戶端應用程式](contrib-prog/contrib-prog-client.md)
@@ -186,6 +190,8 @@
 
   - [O.5. `pg_receivexlog` 已改名為 `pg_receivewal`](appendix-obsolete/app-pgreceivexlog.md)
 
+  - [O.6. RADIUS 驗證已移除](../server-administration/client-authentication/auth-radius.md)
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/appendixes.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/appendixes.html)（原文版本：19.0；核對日期：2026-12-03）
