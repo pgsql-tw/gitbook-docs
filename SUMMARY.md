@@ -1247,7 +1247,7 @@
     * [F.30. pg_plan_advice — 協助規劃器取得正確的計畫](appendixes/contrib/pgplanadvice.md)
     * [F.31. pg_prewarm — 將關聯資料預先載入緩衝區快取 #](appendixes/contrib/pgprewarm.md)
     * [F.32. pgrowlocks — 顯示資料表的資料列鎖定資訊 #](appendixes/contrib/pgrowlocks.md)
-      * [F.32.1. 概觀](appendixes/contrib/pgrowlocks/pgrowlocks-overview.md)
+      * [F.32.1. 概觀](appendixes/contrib/pgrowlocks/pgrowlocks-overview.md)
     * [F.33. pg_stash_advice — 儲存並自動套用計畫建議](appendixes/contrib/pgstashadvice.md)
     * [F.34. pg\_stat\_statements — 追蹤 SQL 規劃與執行的統計資訊 #](appendixes/contrib/pgstatstatements.md)
       * [F.34.1. pg_stat_statements 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md)

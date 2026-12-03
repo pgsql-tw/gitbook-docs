@@ -1,8 +1,8 @@
-# F.31.1. 概觀
+# F.32.1. 概觀
 
 <a id="PGROWLOCKS-OVERVIEW"></a>
 
-## F.31.1. 概觀 [#](#pgrowlocks-overview) <a href="#pgrowlocks-overview" id="pgrowlocks-overview"></a>
+## F.32.1. 概觀 [#](#pgrowlocks-overview) <a href="#pgrowlocks-overview" id="pgrowlocks-overview"></a>
 
 <a id="id-1.11.7.41.5.2"></a>
 
@@ -11,11 +11,11 @@
 pgrowlocks(text) returns setof record
 ```
 
-參數是資料表的名稱。結果是一組紀錄，資料表中每個被鎖定的資料列各對應一筆。輸出欄位如[表 F.21](#pgrowlocks-columns) 所示。
+參數是資料表的名稱。結果是一組紀錄，資料表中每個被鎖定的資料列各對應一筆。輸出欄位如[表 F.22](#pgrowlocks-columns) 所示。
 
 <a id="PGROWLOCKS-COLUMNS"></a>
 
-### 表 F.21. `pgrowlocks` 輸出欄位 [#](#pgrowlocks-columns) <a href="#pgrowlocks-columns" id="pgrowlocks-columns"></a>
+### 表 F.22. `pgrowlocks` 輸出欄位 [#](#pgrowlocks-columns) <a href="#pgrowlocks-columns" id="pgrowlocks-columns"></a>
 
 <table border="1" class="table" summary="pgrowlocks 輸出欄位"><colgroup><col/><col/><col/></colgroup><thead><tr><th>名稱</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">locked_row</code></td><td><code class="type">tid</code></td><td>被鎖定資料列的元組 ID（TID）</td></tr><tr><td><code class="structfield">locker</code></td><td><code class="type">xid</code></td><td>鎖定者的交易 ID；若為多重交易（multitransaction），則為 multixact ID；請參閱<a class="xref" href="../../../internals/transactions/transaction-id.md">第 67.1 節</a></td></tr><tr><td><code class="structfield">multi</code></td><td><code class="type">boolean</code></td><td>若鎖定者為多重交易則為真</td></tr><tr><td><code class="structfield">xids</code></td><td><code class="type">xid[]</code></td><td>鎖定者的交易 ID（若為多重交易則超過一個）</td></tr><tr><td><code class="structfield">modes</code></td><td><code class="type">text[]</code></td><td>鎖定者的鎖定模式（若為多重交易則超過一個），為由 <code class="literal">For Key Share</code>、<code class="literal">For Share</code>、
        <code class="literal">For No Key Update</code>、<code class="literal">No Key Update</code>、
@@ -43,4 +43,4 @@ SELECT * FROM accounts AS a, pgrowlocks('accounts') AS p
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgrowlocks.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgrowlocks.html)（原文版本：19.0；核對日期：2026-12-03）
