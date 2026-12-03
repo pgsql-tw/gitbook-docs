@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1166 頁。
+待譯頁面：1165 頁。
 
 
 ## 前言
@@ -1201,7 +1201,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/datetime-appendix/README.md` — 附錄 B. 日期／時間支援（待核對）
 - [x] `appendixes/datetime-appendix/datetime-input-rules.md` — B.1. 日期／時間輸入解讀
 - [x] `appendixes/datetime-appendix/datetime-invalid-input.md` — B.2. 處理無效或模稜兩可的時間戳記
-- [ ] `appendixes/datetime-appendix/datetime-keywords.md` — B.3. 日期／時間關鍵字 #（待核對）
+- [x] `appendixes/datetime-appendix/datetime-keywords.md` — B.3. 日期／時間關鍵字
 - [x] `appendixes/datetime-appendix/datetime-config-files.md` — B.4. 日期／時間設定檔
 - [ ] `appendixes/datetime-appendix/datetime-posix-timezone-specs.md` — B.5. POSIX 時區規格 #（待核對）
 - [ ] `appendixes/datetime-appendix/datetime-units-history.md` — B.6. 單位的歷史 #（待核對）
