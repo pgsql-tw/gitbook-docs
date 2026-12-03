@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1252 頁。
+待譯頁面：1251 頁。
 
 
 ## 前言
@@ -1323,7 +1323,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/external-projects/external-pl.md` — H.3. 程序語言
 - [x] `appendixes/external-projects/external-extensions.md` — H.4. 擴充套件
 - [ ] `appendixes/sourcerepo/README.md` — 附錄 I. 原始碼儲存庫（待核對）
-- [ ] `appendixes/sourcerepo/git.md` — I.1. 透過 Git 取得原始碼 #（待核對）
+- [x] `appendixes/sourcerepo/git.md` — I.1. 透過 Git 取得原始碼
 - [x] `appendixes/docguide/README.md` — 附錄 J. 文件
 - [x] `appendixes/docguide/docguide-docbook.md` — J.1. DocBook
 - [x] `appendixes/docguide/docguide-toolsets.md` — J.2. 工具組

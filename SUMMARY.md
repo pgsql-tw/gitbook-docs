@@ -1290,7 +1290,7 @@
     * [H.3. 程序語言](appendixes/external-projects/external-pl.md)
     * [H.4. 擴充套件](appendixes/external-projects/external-extensions.md)
   * [附錄 I. 原始碼儲存庫](appendixes/sourcerepo/README.md)
-    * [I.1. 透過 Git 取得原始碼 #](appendixes/sourcerepo/git.md)
+    * [I.1. 透過 Git 取得原始碼 #](appendixes/sourcerepo/git.md)
   * [附錄 J. 文件](appendixes/docguide/README.md)
     * [J.1. DocBook](appendixes/docguide/docguide-docbook.md)
     * [J.2. 工具組 #](appendixes/docguide/docguide-toolsets.md)
