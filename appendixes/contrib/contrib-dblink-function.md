@@ -34,7 +34,7 @@ dblink(text sql [, bool fail_on_error]) returns setof record
 :   連線資訊字串，如 `dblink_connect` 先前所述。
 
 *`sql`*
-:   要在遠端資料庫執行的 SQL 查詢，例如 `select * from foo`。
+:   要在遠端資料庫執行的 SQL 查詢，例如 `SELECT * FROM foo`。
 
 *`fail_on_error`*
 :   若為 true（省略時的預設值），連線遠端引發的錯誤也會在本端引發
@@ -53,7 +53,7 @@ dblink(text sql [, bool fail_on_error]) returns setof record
 
 SELECT *
     FROM dblink('dbname=mydb options=-csearch_path=',
-                'select proname, prosrc from pg_proc')
+                'SELECT proname, prosrc FROM pg_proc')
       AS t1(proname name, prosrc text)
     WHERE proname LIKE 'bytea%';
 ```
@@ -78,7 +78,7 @@ SELECT *
 CREATE VIEW myremote_pg_proc AS
   SELECT *
     FROM dblink('dbname=postgres options=-csearch_path=',
-                'select proname, prosrc from pg_proc')
+                'SELECT proname, prosrc FROM pg_proc')
     AS t1(proname name, prosrc text);
 
 SELECT * FROM myremote_pg_proc WHERE proname LIKE 'bytea%';
@@ -91,7 +91,7 @@ SELECT * FROM myremote_pg_proc WHERE proname LIKE 'bytea%';
 ```
 
 SELECT * FROM dblink('dbname=postgres options=-csearch_path=',
-                     'select proname, prosrc from pg_proc')
+                     'SELECT proname, prosrc FROM pg_proc')
   AS t1(proname name, prosrc text) WHERE proname LIKE 'bytea%';
   proname   |   prosrc
 ------------+------------
@@ -115,7 +115,7 @@ SELECT dblink_connect('dbname=postgres options=-csearch_path=');
  OK
 (1 row)
 
-SELECT * FROM dblink('select proname, prosrc from pg_proc')
+SELECT * FROM dblink('SELECT proname, prosrc FROM pg_proc')
   AS t1(proname name, prosrc text) WHERE proname LIKE 'bytea%';
   proname   |   prosrc
 ------------+------------
@@ -139,7 +139,7 @@ SELECT dblink_connect('myconn', 'dbname=regression options=-csearch_path=');
  OK
 (1 row)
 
-SELECT * FROM dblink('myconn', 'select proname, prosrc from pg_proc')
+SELECT * FROM dblink('myconn', 'SELECT proname, prosrc FROM pg_proc')
   AS t1(proname name, prosrc text) WHERE proname LIKE 'bytea%';
   proname   |   prosrc
 ------------+------------
@@ -162,4 +162,4 @@ SELECT * FROM dblink('myconn', 'select proname, prosrc from pg_proc')
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-function.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-function.html)（原文版本：19.0；核對日期：2026-12-03）
