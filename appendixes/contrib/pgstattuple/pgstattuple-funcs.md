@@ -1,8 +1,8 @@
-# F.33.1. 函式
+# F.35.1. 函式
 
 <a id="PGSTATTUPLE-FUNCS"></a>
 
-## F.33.1. 函式 [#](#pgstattuple-funcs) <a href="#pgstattuple-funcs" id="pgstattuple-funcs"></a>
+## F.35.1. 函式 [#](#pgstattuple-funcs) <a href="#pgstattuple-funcs" id="pgstattuple-funcs"></a>
 
 <a id="id-1.11.7.43.5.2.1.1.1"></a> `pgstattuple(regclass) returns record`
 
@@ -24,11 +24,11 @@
     free_percent       | 1.95
 ```
 
-輸出欄位說明請參閱[表 F.24](#pgstattuple-columns).
+輸出欄位說明請參閱[表 F.25](#pgstattuple-columns).
 
 <a id="PGSTATTUPLE-COLUMNS"></a>
 
-### 表 F.24. `pgstattuple` 輸出欄位 [#](#pgstattuple-columns) <a href="#pgstattuple-columns" id="pgstattuple-columns"></a>
+### 表 F.25. `pgstattuple` 輸出欄位 [#](#pgstattuple-columns) <a href="#pgstattuple-columns" id="pgstattuple-columns"></a>
 
 <table border="1" class="table" summary="pgstattuple 輸出欄位"><colgroup><col/><col/><col/></colgroup><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">table_len</code></td><td><code class="type">bigint</code></td><td>關聯的實體長度，以位元組為單位</td></tr><tr><td><code class="structfield">tuple_count</code></td><td><code class="type">bigint</code></td><td>存活資料列數</td></tr><tr><td><code class="structfield">tuple_len</code></td><td><code class="type">bigint</code></td><td>存活資料列的總長度，以位元組為單位</td></tr><tr><td><code class="structfield">tuple_percent</code></td><td><code class="type">float8</code></td><td>存活資料列的百分比</td></tr><tr><td><code class="structfield">dead_tuple_count</code></td><td><code class="type">bigint</code></td><td>死亡資料列數</td></tr><tr><td><code class="structfield">dead_tuple_len</code></td><td><code class="type">bigint</code></td><td>死亡資料列的總長度，以位元組為單位</td></tr><tr><td><code class="structfield">dead_tuple_percent</code></td><td><code class="type">float8</code></td><td>死亡資料列的百分比</td></tr><tr><td><code class="structfield">free_space</code></td><td><code class="type">bigint</code></td><td>可用空間總量，以位元組為單位</td></tr><tr><td><code class="structfield">free_percent</code></td><td><code class="type">float8</code></td><td>可用空間的百分比</td></tr></tbody></table>
 
@@ -73,7 +73,7 @@
 <table border="1" class="informaltable"><colgroup><col/><col/><col/></colgroup><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">version</code></td><td><code class="type">integer</code></td><td>B-tree 版本編號</td></tr><tr><td><code class="structfield">tree_level</code></td><td><code class="type">integer</code></td><td>根頁面的樹層級</td></tr><tr><td><code class="structfield">index_size</code></td><td><code class="type">bigint</code></td><td>索引總大小，以位元組為單位</td></tr><tr><td><code class="structfield">root_block_no</code></td><td><code class="type">bigint</code></td><td>根頁面的位置（若無則為零）</td></tr><tr><td><code class="structfield">internal_pages</code></td><td><code class="type">bigint</code></td><td><span class="quote">「<span class="quote">內部</span>」</span>（上層）頁面數</td></tr><tr><td><code class="structfield">leaf_pages</code></td><td><code class="type">bigint</code></td><td>葉頁面數</td></tr><tr><td><code class="structfield">empty_pages</code></td><td><code class="type">bigint</code></td><td>空頁面數</td></tr><tr><td><code class="structfield">deleted_pages</code></td><td><code class="type">bigint</code></td><td>已刪除頁面數</td></tr><tr><td><code class="structfield">avg_leaf_density</code></td><td><code class="type">float8</code></td><td>葉頁面的平均密度</td></tr><tr><td><code class="structfield">leaf_fragmentation</code></td><td><code class="type">float8</code></td><td>葉頁面的碎片化程度</td></tr></tbody></table>
 
 回報的 `index_size` 通常會比 `internal_pages + leaf_pages +
-empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包含索引的中繼頁面（metapage）。
+empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包含索引的中繼頁面（metapage）。`avg_leaf_density` 是索引大小中由使用者資料所占的比例。由於索引的預設填充因子為 90，對於大小不可忽略的新建索引，此值應在 90 左右，但通常會隨時間降低。`leaf_fragmentation` 代表失序程度的量度。`leaf_fragmentation` 越高，表示索引葉頁面的實體順序與其邏輯順序的偏離越大。若索引有很大一部分是從磁碟讀取，這可能會造成顯著影響。
 
 與 `pgstattuple` 相同，結果是逐頁累計的，不應預期它代表整個索引的瞬間快照。
 
@@ -103,7 +103,7 @@ empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包
 
 ```
 
-    test=> select * from pgstathashindex('con_hash_index');
+    test=> SELECT * FROM pgstathashindex('con_hash_index');
     -[ RECORD 1 ]--+-----------------
     version        | 4
     bucket_pages   | 33081
@@ -150,7 +150,7 @@ empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包
     approx_free_percent  | 2.09
 ```
 
-輸出欄位說明請參閱[表 F.25](#pgstatapprox-columns).
+輸出欄位說明請參閱[表 F.26](#pgstatapprox-columns).
 
 `pgstattuple` 一律執行全資料表掃描，並傳回存活與死亡資料列的精確數量（及其大小）與可用空間；`pgstattuple_approx`
 則會盡量避免全資料表掃描，傳回精確的死亡資料列統計資訊，以及存活資料列數量與大小和可用空間的近似值。
@@ -161,7 +161,7 @@ empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包
 
 <a id="PGSTATAPPROX-COLUMNS"></a>
 
-### 表 F.25. `pgstattuple_approx` 輸出欄位 [#](#pgstatapprox-columns) <a href="#pgstatapprox-columns" id="pgstatapprox-columns"></a>
+### 表 F.26. `pgstattuple_approx` 輸出欄位 [#](#pgstatapprox-columns) <a href="#pgstatapprox-columns" id="pgstatapprox-columns"></a>
 
 <table border="1" class="table" summary="pgstattuple_approx 輸出欄位"><colgroup><col/><col/><col/></colgroup><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">table_len</code></td><td><code class="type">bigint</code></td><td>關聯的實體長度，以位元組為單位（精確值）</td></tr><tr><td><code class="structfield">scanned_percent</code></td><td><code class="type">float8</code></td><td>已掃描資料表的百分比</td></tr><tr><td><code class="structfield">approx_tuple_count</code></td><td><code class="type">bigint</code></td><td>存活資料列數（估計值）</td></tr><tr><td><code class="structfield">approx_tuple_len</code></td><td><code class="type">bigint</code></td><td>存活資料列的總長度，以位元組為單位（估計值）</td></tr><tr><td><code class="structfield">approx_tuple_percent</code></td><td><code class="type">float8</code></td><td>存活資料列的百分比</td></tr><tr><td><code class="structfield">dead_tuple_count</code></td><td><code class="type">bigint</code></td><td>死亡資料列數（精確值）</td></tr><tr><td><code class="structfield">dead_tuple_len</code></td><td><code class="type">bigint</code></td><td>死亡資料列的總長度，以位元組為單位（精確值）</td></tr><tr><td><code class="structfield">dead_tuple_percent</code></td><td><code class="type">float8</code></td><td>死亡資料列的百分比</td></tr><tr><td><code class="structfield">approx_free_space</code></td><td><code class="type">bigint</code></td><td>可用空間總量，以位元組為單位（估計值）</td></tr><tr><td><code class="structfield">approx_free_percent</code></td><td><code class="type">float8</code></td><td>可用空間的百分比</td></tr></tbody></table>
 
@@ -174,4 +174,4 @@ empty_pages + deleted_pages` 所計入的頁面多一個頁面，因為它還包
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgstattuple.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgstattuple.html)（原文版本：19.0；核對日期：2026-12-03）
