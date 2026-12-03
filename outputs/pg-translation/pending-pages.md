@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1104 頁。
+待譯頁面：1103 頁。
 
 
 ## 前言
@@ -1175,7 +1175,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/storage/storage-hot.md` — 66.7. 僅堆積元組（HOT）
 - [x] `internals/transactions/README.md` — 第 67 章 交易處理
 - [x] `internals/transactions/transaction-id.md` — 67.1. 交易與識別碼
-- [ ] `internals/transactions/xact-locking.md` — 67.2. 交易與鎖定 #（待核對）
+- [x] `internals/transactions/xact-locking.md` — 67.2. 交易與鎖定
 - [x] `internals/transactions/subxacts.md` — 67.3. 子交易
 - [x] `internals/transactions/two-phase.md` — 67.4. 兩階段交易
 - [x] `internals/bki/README.md` — 第 68 章 系統目錄宣告與初始內容
