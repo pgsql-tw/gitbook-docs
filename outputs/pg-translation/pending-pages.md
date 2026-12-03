@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1110 頁。
+待譯頁面：1109 頁。
 
 
 ## 前言
@@ -1168,7 +1168,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/storage/storage-file-layout.md` — 66.1. 資料庫檔案配置
 - [x] `internals/storage/storage-toast.md` — 66.2. TOAST
 - [x] `internals/storage/storage-fsm.md` — 66.3. 可用空間對應表
-- [ ] `internals/storage/storage-vm.md` — 66.4. 可見性對應表 #（待核對）
+- [x] `internals/storage/storage-vm.md` — 66.4. 可見性對應表
 - [x] `internals/storage/storage-init.md` — 66.5. 初始化分支檔案
 - [ ] `internals/storage/storage-page-layout.md` — 66.6. 資料庫頁面配置 #（待核對）
 - [x] `internals/storage/storage-page-layout/storage-tuple-layout.md` — 66.6.1. 資料表資料列配置
