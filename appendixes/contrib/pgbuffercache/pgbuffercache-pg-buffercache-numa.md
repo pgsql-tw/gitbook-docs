@@ -1,14 +1,14 @@
-# F.25.2. pg_buffercache_numa 檢視表
+# F.25.3. pg_buffercache_numa 檢視表
 
 <a id="PGBUFFERCACHE-PG-BUFFERCACHE-NUMA"></a>
 
-## F.25.2. `pg_buffercache_numa` 檢視表 [#](#pgbuffercache-pg-buffercache-numa) <a href="#pgbuffercache-pg-buffercache-numa" id="pgbuffercache-pg-buffercache-numa"></a>
+## F.25.3. `pg_buffercache_numa` 檢視表 [#](#pgbuffercache-pg-buffercache-numa) <a href="#pgbuffercache-pg-buffercache-numa" id="pgbuffercache-pg-buffercache-numa"></a>
 
-此檢視表所提供欄位的定義如[表 F.15](#pgbuffercache-numa-columns)所示。
+此檢視表所提供欄位的定義如[表 F.16](#pgbuffercache-numa-columns)所示。
 
 <a id="PGBUFFERCACHE-NUMA-COLUMNS"></a>
 
-### 表 F.15. `pg_buffercache_numa` 欄位 [#](#pgbuffercache-numa-columns) <a href="#pgbuffercache-numa-columns" id="pgbuffercache-numa-columns"></a>
+### 表 F.16. `pg_buffercache_numa` 欄位 [#](#pgbuffercache-numa-columns) <a href="#pgbuffercache-numa-columns" id="pgbuffercache-numa-columns"></a>
 
 <table border="1" class="table" summary="pg_buffercache_numa 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -44,4 +44,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgbuffercache.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgbuffercache.html)（原文版本：19.0；核對日期：2026-12-03）
