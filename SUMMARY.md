@@ -1224,7 +1224,7 @@
     * [F.17. hstore — hstore 鍵／值資料型別 #](appendixes/contrib/hstore.md)
       * [F.17.2. hstore 運算子與函式](appendixes/contrib/hstore/hstore-ops-funcs.md)
     * [F.18. intagg — 整數聚合器與列舉器 #](appendixes/contrib/intagg.md)
-    * [F.19. intarray — 操作整數陣列 #](appendixes/contrib/intarray.md)
+    * [F.19. intarray — 操作整數陣列 #](appendixes/contrib/intarray.md)
       * [F.19.1. intarray 函式與運算子](appendixes/contrib/intarray/intarray-funcs-ops.md)
     * [F.20. isn — 國際標準號碼的資料型別（ISBN、EAN、UPC 等） #](appendixes/contrib/isn.md)
       * [F.20.1. 資料型別](appendixes/contrib/isn/isn-data-types.md)
