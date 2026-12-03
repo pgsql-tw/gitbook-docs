@@ -1292,7 +1292,7 @@
   * [附錄 I. 原始碼儲存庫](appendixes/sourcerepo/README.md)
     * [I.1. 透過 Git 取得原始碼 #](appendixes/sourcerepo/git.md)
   * [附錄 J. 文件](appendixes/docguide/README.md)
-    * [J.1. DocBook](appendixes/docguide/docguide-docbook.md)
+    * [J.1. DocBook](appendixes/docguide/docguide-docbook.md)
     * [J.2. 工具組 #](appendixes/docguide/docguide-toolsets.md)
     * [J.3. 使用 Make 建置文件 #](appendixes/docguide/docguide-build.md)
     * [J.4. 使用 Meson 建置文件](appendixes/docguide/docguide-build-meson.md)

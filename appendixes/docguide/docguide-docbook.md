@@ -8,4 +8,4 @@ DocBook 讓作者能指定技術文件的結構與內容，而不必操心呈現
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/docguide-docbook.html)（原文版本：18.6；核對日期：2026-09-07）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/docguide-docbook.html)（原文版本：19.0；核對日期：2026-12-03）
