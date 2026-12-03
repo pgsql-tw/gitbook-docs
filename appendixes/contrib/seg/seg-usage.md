@@ -1,16 +1,16 @@
-# F.39.4. 用法
+# F.41.4. 用法
 
 <a id="SEG-USAGE"></a>
 
-## F.39.4. 用法 [#](#seg-usage) <a href="#seg-usage" id="seg-usage"></a>
+## F.41.4. 用法 [#](#seg-usage) <a href="#seg-usage" id="seg-usage"></a>
 
 `seg` 模組包含一個用於
 `seg` 值的 GiST 索引運算子類別。
-該 GiST 運算子類別支援的運算子列於[表 F.31](#seg-gist-operators)。
+該 GiST 運算子類別支援的運算子列於[表 F.32](#seg-gist-operators)。
 
 <a id="SEG-GIST-OPERATORS"></a>
 
-### 表 F.31. Seg GiST 運算子 [#](#seg-gist-operators) <a href="#seg-gist-operators" id="seg-gist-operators"></a>
+### 表 F.32. Seg GiST 運算子 [#](#seg-gist-operators) <a href="#seg-gist-operators" id="seg-gist-operators"></a>
 
 <table border="1" class="table" summary="Seg GiST 運算子"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -81,4 +81,4 @@ ORDER BY，這會很有用。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/seg.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/seg.html)（原文版本：19.0；核對日期：2026-12-03）
