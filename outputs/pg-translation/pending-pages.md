@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1118 頁。
+待譯頁面：1117 頁。
 
 
 ## 前言
@@ -1186,7 +1186,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/bki/bki-structure.md` — 68.5. 啟動初始化 BKI 檔案的結構
 - [x] `internals/bki/bki-example.md` — 68.6. BKI 範例
 - [x] `internals/planner-stats-details/README.md` — 第 69 章 規劃器如何使用統計資訊
-- [ ] `internals/planner-stats-details/row-estimation-examples.md` — 69.1. 資料列估計範例 #（待核對）
+- [x] `internals/planner-stats-details/row-estimation-examples.md` — 69.1. 資料列估計範例
 - [x] `internals/planner-stats-details/multivariate-statistics-examples.md` — 69.2. 多變量統計資訊範例
 - [x] `internals/planner-stats-details/planner-stats-security.md` — 69.3. 規劃器統計資訊與安全性
 - [x] `internals/backup-manifest-format/README.md` — 第 70 章 備份清單格式
