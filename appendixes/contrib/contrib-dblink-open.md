@@ -30,7 +30,7 @@ dblink_open(text connname, text cursorname, text sql [, bool fail_on_error]) ret
 :   要指派給此游標的名稱。
 
 *`sql`*
-:   要在遠端資料庫執行的 `SELECT` 陳述式，例如 `select * from pg_class`。
+:   要在遠端資料庫執行的 `SELECT` 陳述式，例如 `SELECT * FROM pg_class`。
 
 *`fail_on_error`*
 :   若為 true（省略時的預設值），連線遠端引發的錯誤也會在本端引發
@@ -65,7 +65,7 @@ SELECT dblink_connect('dbname=postgres options=-csearch_path=');
  OK
 (1 row)
 
-SELECT dblink_open('foo', 'select proname, prosrc from pg_proc');
+SELECT dblink_open('foo', 'SELECT proname, prosrc FROM pg_proc');
  dblink_open
 -------------
  OK
@@ -74,4 +74,4 @@ SELECT dblink_open('foo', 'select proname, prosrc from pg_proc');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-open.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-open.html)（原文版本：19.0；核對日期：2026-12-03）

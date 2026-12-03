@@ -1200,7 +1200,7 @@
       * [dblink_disconnect](appendixes/contrib/contrib-dblink-disconnect.md)
       * [dblink](appendixes/contrib/contrib-dblink-function.md)
       * [dblink_exec](appendixes/contrib/contrib-dblink-exec.md)
-      * [dblink\_open](appendixes/contrib/contrib-dblink-open.md)
+      * [dblink_open](appendixes/contrib/contrib-dblink-open.md)
       * [dblink_fetch](appendixes/contrib/contrib-dblink-fetch.md)
       * [dblink_close](appendixes/contrib/contrib-dblink-close.md)
       * [dblink_get_connections](appendixes/contrib/contrib-dblink-get-connections.md)
