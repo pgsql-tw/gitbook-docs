@@ -1179,7 +1179,7 @@
     * [D.2. 不支援的特性 #](appendixes/features/unsupported-features-sql-standard.md)
     * [D.3. XML 限制與 SQL/XML 符合性 #](appendixes/features/xml-limits-conformance.md)
   * [附錄 E. 版本說明](appendixes/release/README.md)
-    * [E.1. Release 19](appendixes/release/release-19.md)
+    * [E.1. 19 版](appendixes/release/release-19.md)
     * [E.2. 舊版本](appendixes/release/release-prior.md)
   * [附錄 F：額外提供的模組與擴充功能](appendixes/contrib/README.md)
     * [F.1. amcheck — 驗證資料表與索引一致性的工具](appendixes/contrib/amcheck.md)
