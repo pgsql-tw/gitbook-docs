@@ -53,6 +53,29 @@ class Tests(unittest.TestCase):
         h.write_json(item / 'meta.json', meta)
         return item
 
+    def test_version_alignment_changes_only_the_trailing_source_citation(self):
+        prefix = 'https://www.postgresql.org/docs/19/'
+        old_url = 'https://www.postgresql.org/docs/18/tutorial-install.html'
+        new_url = prefix + 'tutorial-install.html'
+        old = f'[related]({old_url})\n\n原文：[PostgreSQL 18.6]({old_url})\n'
+        new = f'[related]({old_url})\n\n原文：[PostgreSQL 19.0]({new_url})（原文版本：19.0）\n'
+        self.assertEqual(h.version_aligned_baseline(old, new, new_url, prefix),
+                         old[:old.rindex(old_url)] + new_url + ')\n')
+        wrong_url = prefix + 'different.html'
+        self.assertEqual(h.version_aligned_baseline(old, new.replace(new_url, wrong_url), wrong_url, prefix), old)
+
+    def test_structural_approval_is_bound_to_exact_reviewed_bytes(self):
+        changed = TARGET.replace('`PGHOST`', '`PGPORT`')
+        item = self.submit(text=changed)
+        meta, _, errors = h.validate(self.root, item)
+        self.assertEqual(errors, ['changed protected inline'])
+        approval = {PAGE: (meta['base_sha256'], meta['page_sha256'], meta['source_url'], tuple(errors))}
+        self.assertEqual(h.validate(self.root, item, approval)[2], [])
+        self.submit(text=changed + '另加一段。\n')
+        self.assertEqual(h.validate(self.root, item, approval)[2], errors)
+        with self.assertRaisesRegex(ValueError, 'explicit reviewer'):
+            h.publish(self.root, reviewed_structure=approval)
+
     def test_write_styled_retries_when_file_is_briefly_locked(self):
         target = Path(self.root) / 'SUMMARY.md'
         h.write_styled(target, 'a\n')

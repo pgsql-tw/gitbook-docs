@@ -390,6 +390,9 @@ def structural_errors(baseline, current, page):
 
 REQUIRED_META = ['page', 'agent', 'base_sha256', 'page_sha256', 'source_url', 'source_version',
                  'retrieved', 'submitted_at', 'self_review']
+SOURCE_FOOTER_RE = re.compile(
+    r'^原文：\[[^\]\n]+\]\((https://www\.postgresql\.org/docs/([1-9][0-9]*)/([A-Za-z0-9_-]+\.html))\)(?:（[^\n]+）)?\s*\Z',
+    re.M)
 
 
 def inbox_dir(root, agent=None):
@@ -416,7 +419,17 @@ def inbox_items(root, agent=None):
     return sorted(items, key=order)
 
 
-def validate(root, item):
+def version_aligned_baseline(baseline, candidate, source_url, expected_prefix):
+    """Remap only the trailing source citation when its official HTML filename is unchanged."""
+    old = SOURCE_FOOTER_RE.search(baseline)
+    new = SOURCE_FOOTER_RE.search(candidate)
+    if (old and new and new[1] == source_url and new[1].startswith(expected_prefix)
+            and old[3] == new[3] and int(old[2]) < int(new[2])):
+        return baseline[:old.start(1)] + new[1] + baseline[old.end(1):]
+    return baseline
+
+
+def validate(root, item, reviewed_structure=None):
     """回傳 (meta, candidate, errors)。不修改任何檔案。"""
     root = Path(root)
     errors = []
@@ -457,7 +470,14 @@ def validate(root, item):
     baseline = read(target)
     if digest(baseline) != meta['base_sha256']:
         errors.append('stale base: target page changed since the agent read it')
-    errors += structural_errors(baseline, candidate, page)
+    aligned = version_aligned_baseline(baseline, candidate, meta['source_url'], expected_source)
+    structure = structural_errors(aligned, candidate, page)
+    if reviewed_structure and page in reviewed_structure:
+        approval = reviewed_structure[page]
+        evidence = (digest(baseline), digest(candidate), meta['source_url'], tuple(structure))
+        if evidence == approval:
+            structure = []
+    errors += structure
     return meta, candidate, errors
 
 
@@ -501,7 +521,11 @@ def semantic_review(root, meta, candidate):
         queue.db.close()
 
 
-def publish(root, agent=None, dry_run=False, limit=None, publisher='codex', reviewer=None):
+def publish(root, agent=None, dry_run=False, limit=None, publisher='codex', reviewer=None,
+            reviewed_structure=None):
+    # Target-version changes still require semantic review and matching exact validation evidence.
+    if reviewed_structure and reviewer is None:
+        raise ValueError('structural approvals require an explicit reviewer')
     """把 inbox 中通過檢查的譯稿逐頁提交；每頁一筆 commit。回傳結果清單。"""
     root = Path(root).resolve()
     results = []
@@ -515,7 +539,7 @@ def publish(root, agent=None, dry_run=False, limit=None, publisher='codex', revi
         if git(root, 'diff', '--cached', '--name-only'):
             raise RuntimeError('index is not empty; refusing to publish')
         for item in items[:limit] if limit else items:
-            meta, candidate, errors = validate(root, item)
+            meta, candidate, errors = validate(root, item, reviewed_structure)
             page = meta.get('page', item.name)
             if meta.get('page_sha256') == digest(candidate) and PAGE_RE.fullmatch(page) and '..' not in page.split('/'):
                 prior = already_committed(root, meta['page_sha256'])
@@ -551,12 +575,12 @@ def publish(root, agent=None, dry_run=False, limit=None, publisher='codex', revi
                 results.append(dict(page=page, outcome='review_rejected', errors=review_errors))
                 move_item(item, '_rejected', dict(page=page, errors=review_errors, at=stamp(), by=publisher))
                 release(root, page, meta['agent'])
-                message(root, publisher, meta['agent'], '語意審查退件',
+                message(root, publisher, meta['agent'], f'語意審查退件 {slug(page)}',
                         f'`{page}`：\n' + '\n'.join(review_errors))
                 continue
             # Recheck after a potentially long review. A lock coordinates our
             # publishers, but cannot stop edits by an unrelated user/tool.
-            latest_meta, latest_candidate, latest_errors = validate(root, item)
+            latest_meta, latest_candidate, latest_errors = validate(root, item, reviewed_structure)
             if latest_errors or latest_meta != meta or latest_candidate != candidate:
                 raise RuntimeError('inbox changed during semantic review; preserving item')
             if git(root, 'diff', '--cached', '--name-only') or git(root, 'diff', '--name-only', '--', *targets):
