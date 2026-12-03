@@ -27,7 +27,7 @@ dblink_send_query(text connname, text sql) returns int
 :   要使用的連線名稱。
 
 *`sql`*
-:   要在遠端資料庫執行的 SQL 陳述式，例如 `select * from pg_class`。
+:   要在遠端資料庫執行的 SQL 陳述式，例如 `SELECT * FROM pg_class`。
 
 <a id="id-1.11.7.21.17.7"></a>
 
@@ -46,4 +46,4 @@ SELECT dblink_send_query('dtest1', 'SELECT * FROM foo WHERE f1 < 3');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-send-query.html)（原文版本：18.6；核對日期：2026-09-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-send-query.html)（原文版本：19.0；核對日期：2026-12-03）
