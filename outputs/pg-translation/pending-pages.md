@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1152 頁。
+待譯頁面：1151 頁。
 
 
 ## 前言
@@ -1192,7 +1192,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/backup-manifest-format/README.md` — 第 70 章 備份清單格式（待核對）
 - [x] `internals/backup-manifest-format/backup-manifest-toplevel.md` — 70.1. 備份清單頂層物件
 - [x] `internals/backup-manifest-format/backup-manifest-files.md` — 70.2. 備份清單檔案物件
-- [ ] `internals/backup-manifest-format/backup-manifest-wal-ranges.md` — 70.3. 備份清單的 WAL 範圍物件（待核對）
+- [x] `internals/backup-manifest-format/backup-manifest-wal-ranges.md` — 70.3. 備份清單的 WAL 範圍物件
 
 ## 第八部分：附錄
 
