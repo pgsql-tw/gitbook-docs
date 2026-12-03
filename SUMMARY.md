@@ -1257,7 +1257,7 @@
     * [F.36. `pg_surgery` — 對關聯資料執行低階修復 #](appendixes/contrib/pgsurgery.md)
     * [F.37. pg_trgm — 支援以三元組比對文字相似度 #](appendixes/contrib/pgtrgm.md)
       * [F.37.2. 函式與運算子](appendixes/contrib/pgtrgm/pgtrgm-funcs-ops.md)
-    * [F.38. pg\_visibility — 可見性對應表資訊與工具 #](appendixes/contrib/pgvisibility.md)
+    * [F.38. pg_visibility — 可見性對應表資訊與工具 #](appendixes/contrib/pgvisibility.md)
     * [F.39. pg\_walinspect — 低階 WAL 檢視 #](appendixes/contrib/pgwalinspect.md)
     * [F.40. postgres\_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #](appendixes/contrib/postgres-fdw.md)
       * [F.40.2. 函式](appendixes/contrib/postgres-fdw/postgres-fdw-functions.md)
