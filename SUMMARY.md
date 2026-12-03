@@ -1305,7 +1305,7 @@
     * [N.1. 何時使用色彩 #](appendixes/color/color-when.md)
     * [N.2. 設定色彩 #](appendixes/color/color-which.md)
   * [附錄 O. 已淘汰或改名的功能](appendixes/appendix-obsolete/README.md)
-    * [O.1. recovery.conf 檔案已併入 postgresql.conf #](appendixes/appendix-obsolete/recovery-config.md)
+    * [O.1. `recovery.conf` 檔案已併入 `postgresql.conf` #](appendixes/appendix-obsolete/recovery-config.md)
     * [O.2. 預設角色已改名為預先定義角色 #](appendixes/appendix-obsolete/default-roles.md)
     * [O.3. `pg_xlogdump` 已改名為 `pg_waldump` #](appendixes/appendix-obsolete/pgxlogdump.md)
     * [O.4. `pg_resetxlog` 已改名為 `pg_resetwal` #](appendixes/appendix-obsolete/app-pgresetxlog.md)
