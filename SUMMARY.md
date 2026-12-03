@@ -1127,7 +1127,7 @@
     * [65.2. GiST 索引 #](internals/indextypes/gist.md)
       * [65.2.2. 內建運算子類別](internals/indextypes/gist/gist-builtin-opclasses.md)
     * [65.3. SP-GiST 索引 #](internals/indextypes/spgist.md)
-      * [65.3.2. 內建運算子類別](internals/indextypes/spgist/spgist-builtin-opclasses.md)
+      * [65.3.2. 內建運算子類別](internals/indextypes/spgist/spgist-builtin-opclasses.md)
     * [65.4. GIN 索引 #](internals/indextypes/gin.md)
       * [65.4.2. 內建運算子類別](internals/indextypes/gin/gin-builtin-opclasses.md)
     * [65.5. BRIN 索引 #](internals/indextypes/brin.md)
