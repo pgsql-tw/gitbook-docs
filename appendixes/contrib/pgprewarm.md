@@ -1,12 +1,12 @@
 <a id="PGPREWARM"></a>
 
-## F.30. pg_prewarm — 將關聯資料預先載入緩衝區快取 [#](#pgprewarm) <a href="#pgprewarm" id="pgprewarm"></a>
+## F.31. pg_prewarm — 將關聯資料預先載入緩衝區快取 [#](#pgprewarm) <a href="#pgprewarm" id="pgprewarm"></a>
 
-[F.30.1. 函式](pgprewarm.md#pgprewarm-funcs)
+[F.31.1. 函式](pgprewarm.md#pgprewarm-funcs)
 
-[F.30.2. 設定參數](pgprewarm.md#pgprewarm-config-params)
+[F.31.2. 設定參數](pgprewarm.md#pgprewarm-config-params)
 
-[F.30.3. 作者](pgprewarm.md#pgprewarm-author)
+[F.31.3. 作者](pgprewarm.md#pgprewarm-author)
 
 <a id="id-1.11.7.40.2"></a>
 
@@ -15,7 +15,7 @@
 
 <a id="PGPREWARM-FUNCS"></a>
 
-### F.30.1. 函式 [#](#pgprewarm-funcs) <a href="#pgprewarm-funcs" id="pgprewarm-funcs"></a>
+### F.31.1. 函式 [#](#pgprewarm-funcs) <a href="#pgprewarm-funcs" id="pgprewarm-funcs"></a>
 
 ```
 
@@ -52,7 +52,7 @@ autoprewarm_dump_now() RETURNS int8
 
 <a id="PGPREWARM-CONFIG-PARAMS"></a>
 
-### F.30.2. 設定參數 [#](#pgprewarm-config-params) <a href="#pgprewarm-config-params" id="pgprewarm-config-params"></a>
+### F.31.2. 設定參數 [#](#pgprewarm-config-params) <a href="#pgprewarm-config-params" id="pgprewarm-config-params"></a>
 
 `pg_prewarm.autoprewarm` (`boolean`) <a id="id-1.11.7.40.5.2.1.1.3"></a>
 :   控制伺服器是否應該執行 autoprewarm 工作程序。預設為開啟。此參數只能在伺服器啟動時設定。
@@ -75,10 +75,10 @@ pg_prewarm.autoprewarm_interval = 300s
 
 <a id="PGPREWARM-AUTHOR"></a>
 
-### F.30.3. 作者 [#](#pgprewarm-author) <a href="#pgprewarm-author" id="pgprewarm-author"></a>
+### F.31.3. 作者 [#](#pgprewarm-author) <a href="#pgprewarm-author" id="pgprewarm-author"></a>
 
 Robert Haas `<rhaas@postgresql.org>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgprewarm.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgprewarm.html)（原文版本：19.0；核對日期：2026-12-03）

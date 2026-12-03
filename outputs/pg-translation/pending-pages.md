@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1214 頁。
+待譯頁面：1213 頁。
 
 
 ## 前言
@@ -1278,7 +1278,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pglogicalinspect.md` — F.28. pg_logicalinspect — 邏輯解碼元件檢查
 - [x] `appendixes/contrib/pgoverexplain.md` — F.29. pg_overexplain — 允許 EXPLAIN 傾印更多細節
 - [x] `appendixes/contrib/pgplanadvice.md` — F.30. pg_plan_advice — 協助規劃器取得正確的計畫
-- [ ] `appendixes/contrib/pgprewarm.md` — F.31. pg\_prewarm — 將關聯資料預先載入緩衝區快取 #（待核對）
+- [x] `appendixes/contrib/pgprewarm.md` — F.31. pg_prewarm — 將關聯資料預先載入緩衝區快取
 - [ ] `appendixes/contrib/pgrowlocks.md` — F.32. pgrowlocks — 顯示資料表的資料列鎖定資訊 #（待核對）
 - [ ] `appendixes/contrib/pgrowlocks/pgrowlocks-overview.md` — F.32.1. 概觀（待核對）
 - [x] `appendixes/contrib/pgstashadvice.md` — F.33. pg_stash_advice — 儲存並自動套用計畫建議
