@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1250 頁。
+待譯頁面：1249 頁。
 
 
 ## 前言
@@ -1347,4 +1347,4 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 
 ## 參考書目
 
-- [ ] `bibliography.md` — 參考書目（待核對）
+- [x] `bibliography.md` — 參考書目
