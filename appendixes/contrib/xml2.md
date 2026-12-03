@@ -1,6 +1,6 @@
 <a id="XML2"></a>
 
-## F.50. xml2 — XPath 查詢與 XSLT 功能 [#](#xml2) <a href="#xml2" id="xml2"></a>
+## F.52. xml2 — XPath 查詢與 XSLT 功能 [#](#xml2) <a href="#xml2" id="xml2"></a>
 
 [F.50.1. 淘汰通知](xml2.md#xml2-deprecation)
 
@@ -18,27 +18,27 @@
 
 <a id="XML2-DEPRECATION"></a>
 
-### F.50.1. 淘汰通知 [#](#xml2-deprecation) <a href="#xml2-deprecation" id="xml2-deprecation"></a>
+### F.52.1. 淘汰通知 [#](#xml2-deprecation) <a href="#xml2-deprecation" id="xml2-deprecation"></a>
 
 自 PostgreSQL 8.3 起，核心伺服器已具備以 SQL/XML 標準為基礎的 XML 相關功能。這些功能涵蓋 XML 語法檢查與 XPath 查詢（也就是此模組所做的事），而且還有更多功能，但其 API 完全不相容。我們計畫在未來的 PostgreSQL 版本中移除此模組，改用較新的標準 API，因此建議你嘗試轉換你的應用程式。若你發現此模組的某些功能在較新的 API 中沒有以適當的形式提供，請將你的問題說明寄至 `<pgsql-hackers@lists.postgresql.org>`，以便解決這項不足。
 
-### F.50.2. 函式說明 [#](#xml2-functions) <a href="#xml2-functions" id="xml2-functions"></a>
+### F.52.2. 函式說明 [#](#xml2-functions) <a href="#xml2-functions" id="xml2-functions"></a>
 
 完整內容請見 [F.50.2. 函式說明](xml2/xml2-functions.md#xml2-functions)。
 
-### F.50.3. `xpath_table` [#](#xml2-xpath-table) <a href="#xml2-xpath-table" id="xml2-xpath-table"></a>
+### F.52.3. `xpath_table` [#](#xml2-xpath-table) <a href="#xml2-xpath-table" id="xml2-xpath-table"></a>
 
 完整內容請見 [F.50.3. xpath_table](xml2/xml2-xpath-table.md#xml2-xpath-table)。
 
 <a id="XML2-XSLT"></a>
 
-### F.50.4. XSLT 函式 [#](#xml2-xslt) <a href="#xml2-xslt" id="xml2-xslt"></a>
+### F.52.4. XSLT 函式 [#](#xml2-xslt) <a href="#xml2-xslt" id="xml2-xslt"></a>
 
 若已安裝 libxslt，即可使用下列函式：
 
 <a id="XML2-XSLT-XSLT-PROCESS"></a>
 
-#### F.50.4.1. `xslt_process` [#](#XML2-XSLT-XSLT-PROCESS)
+#### F.52.4.1. `xslt_process` [#](#XML2-XSLT-XSLT-PROCESS)
 
 <a id="id-1.11.7.60.7.3.2"></a>
 
@@ -53,7 +53,7 @@ xslt_process(text document, text stylesheet, text paramlist) returns text
 
 <a id="XML2-AUTHOR"></a>
 
-### F.50.5. 作者 [#](#xml2-author) <a href="#xml2-author" id="xml2-author"></a>
+### F.52.5. 作者 [#](#xml2-author) <a href="#xml2-author" id="xml2-author"></a>
 
 John Gray `<jgray@azuli.co.uk>`
 
@@ -61,4 +61,4 @@ John Gray `<jgray@azuli.co.uk>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xml2.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xml2.html)（原文版本：19.0；核對日期：2026-12-03）
