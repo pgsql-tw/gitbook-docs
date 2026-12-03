@@ -1,6 +1,6 @@
 <a id="SSLINFO"></a>
 
-## F.42. sslinfo — 取得用戶端 SSL 資訊 [#](#sslinfo) <a href="#sslinfo" id="sslinfo"></a>
+## F.44. sslinfo — 取得用戶端 SSL 資訊 [#](#sslinfo) <a href="#sslinfo" id="sslinfo"></a>
 
 [F.42.1. 提供的函式](sslinfo.md#sslinfo-functions)
 
@@ -16,7 +16,7 @@
 
 <a id="SSLINFO-FUNCTIONS"></a>
 
-### F.42.1. 提供的函式 [#](#sslinfo-functions) <a href="#sslinfo-functions" id="sslinfo-functions"></a>
+### F.44.1. 提供的函式 [#](#sslinfo-functions) <a href="#sslinfo-functions" id="sslinfo-functions"></a>
 
 `ssl_is_used() returns boolean` <a id="id-1.11.7.52.6.2.1.1.2"></a>
 :   若目前與伺服器的連線使用 SSL 則傳回 true，否則傳回 false。
@@ -91,7 +91,7 @@
 
 <a id="SSLINFO-AUTHOR"></a>
 
-### F.42.2. 作者 [#](#sslinfo-author) <a href="#sslinfo-author" id="sslinfo-author"></a>
+### F.44.2. 作者 [#](#sslinfo-author) <a href="#sslinfo-author" id="sslinfo-author"></a>
 
 Victor Wagner `<vitus@cryptocom.ru>`, Cryptocom LTD
 
@@ -102,4 +102,4 @@ Cryptocom OpenSSL 開發小組的電子郵件：
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sslinfo.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sslinfo.html)（原文版本：19.0；核對日期：2026-12-03）
