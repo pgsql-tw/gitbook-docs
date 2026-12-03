@@ -1186,7 +1186,7 @@
     * [F.2. `auth_delay` — 驗證失敗時暫停 #](appendixes/contrib/auth-delay.md)
     * [F.3. auto\_explain — 記錄慢速查詢的執行計畫](appendixes/contrib/auto-explain.md)
     * [F.4. `basebackup_to_shell` — 「shell」`pg_basebackup` 模組範例 #](appendixes/contrib/basebackup-to-shell.md)
-    * [F.5. basic\_archive — WAL 封存模組範例 #](appendixes/contrib/basic-archive.md)
+    * [F.5. `basic_archive` — WAL 封存模組範例 #](appendixes/contrib/basic-archive.md)
     * [F.6. bloom — Bloom 篩選器索引存取方法](appendixes/contrib/bloom.md)
     * [F.7. btree\_gin — 具有 B-tree 行為的 GIN 運算子類別](appendixes/contrib/btree-gin.md)
     * [F.8. btree\_gist — 具有 B-tree 行為的 GiST 運算子類別](appendixes/contrib/btree-gist.md)
