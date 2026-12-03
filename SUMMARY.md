@@ -1199,7 +1199,7 @@
       * [dblink_connect_u](appendixes/contrib/contrib-dblink-connect-u.md)
       * [dblink_disconnect](appendixes/contrib/contrib-dblink-disconnect.md)
       * [dblink](appendixes/contrib/contrib-dblink-function.md)
-      * [dblink\_exec](appendixes/contrib/contrib-dblink-exec.md)
+      * [dblink_exec](appendixes/contrib/contrib-dblink-exec.md)
       * [dblink\_open](appendixes/contrib/contrib-dblink-open.md)
       * [dblink\_fetch](appendixes/contrib/contrib-dblink-fetch.md)
       * [dblink_close](appendixes/contrib/contrib-dblink-close.md)

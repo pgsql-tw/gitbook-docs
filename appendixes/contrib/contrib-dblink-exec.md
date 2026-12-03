@@ -32,7 +32,7 @@ dblink_exec(text sql [, bool fail_on_error]) returns text
 :   如同先前 `dblink_connect` 所述的連線資訊字串。
 
 *`sql`*
-:   要在遠端資料庫執行的 SQL 指令，例如 `insert into foo values(0, 'a', '{"a0","b0","c0"}')`。
+:   要在遠端資料庫執行的 SQL 指令，例如 `INSERT INTO foo VALUES (0, 'a', '{"a0","b0","c0"}')`。
 
 *`fail_on_error`*
 :   若為 true（省略時的預設值），連線遠端引發的錯誤也會在本機引發錯誤。若為 false，遠端錯誤會在本機回報為 NOTICE，且函式傳回值設為 `ERROR`。
@@ -85,4 +85,4 @@ DETAIL:  ERROR:  null value in column "relnamespace" violates not-null constrain
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-exec.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-exec.html)（原文版本：19.0；核對日期：2026-12-03）
