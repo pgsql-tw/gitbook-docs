@@ -39,9 +39,9 @@
 ```
 
     test=# SELECT * FROM page_header(get_raw_page('pg_class', 0));
-        lsn    | checksum | flags  | lower | upper | special | pagesize | version | prune_xid
-    -----------+----------+--------+-------+-------+---------+----------+---------+-----------
-     0/24A1B50 |        0 |      1 |   232 |   368 |    8192 |     8192 |       4 |         0
+        lsn     | checksum | flags  | lower | upper | special | pagesize | version | prune_xid
+    ------------+----------+--------+-------+-------+---------+----------+---------+-----------
+     0/024A1B50 |        0 |      1 |   232 |   368 |    8192 |     8192 |       4 |         0
 ```
 
 傳回的欄位對應於 `PageHeaderData` 結構中的欄位。詳細資訊請參閱 `src/include/storage/bufpage.h`。
@@ -414,9 +414,9 @@
 ```
 
     test=# SELECT * FROM gist_page_opaque_info(get_raw_page('test_gist_idx', 2));
-     lsn | nsn | rightlink | flags
-    -----+-----+-----------+--------
-     0/1 | 0/0 |         1 | {leaf}
+        lsn     |    nsn     | rightlink | flags
+    ------------+------------+-----------+--------
+     0/0B5FE088 | 0/00000000 |         1 | {leaf}
     (1 row)
 ```
 
@@ -532,8 +532,8 @@
 
     test=# SELECT magic, version, ntuples, ffactor, bsize, bmsize, bmshift,
     test-#     maxbucket, highmask, lowmask, ovflpoint, firstfree, nmaps, procid,
-    test-#     regexp_replace(spares::text, '(,0)*}', '}') as spares,
-    test-#     regexp_replace(mapp::text, '(,0)*}', '}') as mapp
+    test-#     regexp_replace(spares::text, '(,0)*}', '}') AS spares,
+    test-#     regexp_replace(mapp::text, '(,0)*}', '}') AS mapp
     test-# FROM hash_metapage_info(get_raw_page('con_hash_index', 0));
     -[ RECORD 1 ]-------------------------------------------------​------------------------------
     magic     | 105121344
@@ -556,4 +556,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pageinspect.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pageinspect.html)（原文版本：19.0；核對日期：2026-12-03）

@@ -1232,7 +1232,7 @@
     * [F.21. lo — 管理大型物件 #](appendixes/contrib/lo.md)
     * [F.22. ltree — 階層式樹狀資料型別](appendixes/contrib/ltree.md)
       * [F.22.2. 運算子與函式](appendixes/contrib/ltree/ltree-ops-funcs.md)
-    * [F.23. pageinspect — 資料庫頁面的低階檢查 #](appendixes/contrib/pageinspect.md)
+    * [F.23. pageinspect — 資料庫頁面的低階檢查 #](appendixes/contrib/pageinspect.md)
     * [F.24. passwordcheck — 驗證密碼強度 #](appendixes/contrib/passwordcheck.md)
     * [F.25. pg\_buffercache — 檢查 PostgreSQL 緩衝區快取狀態 #](appendixes/contrib/pgbuffercache.md)
       * [F.25.1. pg_buffercache 檢視表](appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md)
