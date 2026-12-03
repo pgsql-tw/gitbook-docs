@@ -73,7 +73,7 @@ const char *GetOAuthHBAOption(const ValidatorModuleState *state,
 
 * 選項名稱僅限 ASCII 英數字元、底線（`_`）及連字號（`-`）。
 * 選項值一律是自由格式的字串（自訂 GUC 則不同，支援數值、布林值及列舉）。
-* 伺服器在重新載入設定時，無法檢查選項名稱與選項值。`pg_hba.conf` 中任何未註冊的選項，會改為導致連線失敗。各模組有責任視需要說明並驗證選項值的語法。[<a id="id-1.8.17.9.5.2.1.3.1.2"></a><sup class="footnote">[18]</sup>](#ftn.id-1.8.17.9.5.2.1.3.1.2)
+* 伺服器在重新載入設定時，無法檢查選項名稱與選項值。`pg_hba.conf` 中任何未註冊的選項，會改為導致連線失敗。各模組有責任視需要說明並驗證選項值的語法。<a id="id-1.8.17.9.5.2.1.3.1.2"></a>[\[18\]](#oauth-validator-hba-footnote-18)
 
 <a id="OAUTH-VALIDATOR-HBA-EXAMPLE-USAGE"></a>
 
@@ -165,6 +165,8 @@ hostssl  postgres   all    0.0.0.0/0  oauth issuer=https://www.example.org \
 ---
 
 <a id="ftn.id-1.8.17.9.5.2.1.3.1.2"></a>
+
+### 註腳 [#](#oauth-validator-hba-footnote-18) <a href="#oauth-validator-hba-footnote-18" id="oauth-validator-hba-footnote-18"></a>
 
 [<sup class="para">[18] </sup>](https://www.postgresql.org/docs/19/oauth-validator-hba.html#id-1.8.17.9.5.2.1.3.1.2) 如果模組在 `validate_cb` 期間發現無效的選項值，建議將 `result->error_detail` 設為問題的說明並回傳 `false`，以[發出內部錯誤](https://www.postgresql.org/docs/19/oauth-validator-callbacks.html#OAUTH-VALIDATOR-CALLBACK-VALIDATE "50.3.2. Validate Callback")。
 
