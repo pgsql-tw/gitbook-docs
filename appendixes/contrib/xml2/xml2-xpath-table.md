@@ -1,8 +1,8 @@
-# F.50.3. xpath_table
+# F.52.3. xpath_table
 
 <a id="XML2-XPATH-TABLE"></a>
 
-## F.50.3. `xpath_table` [#](#xml2-xpath-table) <a href="#xml2-xpath-table" id="xml2-xpath-table"></a>
+## F.52.3. `xpath_table` [#](#xml2-xpath-table) <a href="#xml2-xpath-table" id="xml2-xpath-table"></a>
 
 <a id="id-1.11.7.60.6.2"></a>
 
@@ -11,11 +11,11 @@
 xpath_table(text key, text document, text relation, text xpaths, text criteria) returns setof record
 ```
 
-`xpath_table` 是一個資料表函式，它會對一組文件中的每一份文件執行一組 XPath 查詢，並將結果以資料表形式傳回。原始文件資料表的主鍵欄位會作為結果的第一個欄位傳回，使結果集可以直接用於連接。各參數的說明請參閱[表 F.38](#xml2-xpath-table-parameters)。
+`xpath_table` 是一個資料表函式，它會對一組文件中的每一份文件執行一組 XPath 查詢，並將結果以資料表形式傳回。原始文件資料表的主鍵欄位會作為結果的第一個欄位傳回，使結果集可以直接用於連接。各參數的說明請參閱[表 F.39](#xml2-xpath-table-parameters)。
 
 <a id="XML2-XPATH-TABLE-PARAMETERS"></a>
 
-### 表 F.38. `xpath_table` 參數 [#](#xml2-xpath-table-parameters) <a href="#xml2-xpath-table-parameters" id="xml2-xpath-table-parameters"></a>
+### 表 F.39. `xpath_table` 參數 [#](#xml2-xpath-table-parameters) <a href="#xml2-xpath-table-parameters" id="xml2-xpath-table-parameters"></a>
 
 <table border="1" class="table" summary="xpath_table 參數"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>參數</th><th>說明</th></tr></thead><tbody><tr><td><em class="parameter"><code>key</code></em></td><td>
 <p>
@@ -81,7 +81,7 @@ WHERE t.author_id = p.person_id;
 
 <a id="XML2-XPATH-TABLE-MULTIVALUED-RESULTS"></a>
 
-### F.50.3.1. 多值結果 [#](#xml2-xpath-table-multivalued-results) <a href="#xml2-xpath-table-multivalued-results" id="xml2-xpath-table-multivalued-results"></a>
+### F.52.3.1. 多值結果 [#](#xml2-xpath-table-multivalued-results) <a href="#xml2-xpath-table-multivalued-results" id="xml2-xpath-table-multivalued-results"></a>
 
 `xpath_table` 函式假設每個 XPath 查詢的結果都可能是多值的，因此函式傳回的資料列數可能與輸入文件的數量不同。傳回的第一筆資料列包含各查詢的第一個結果，第二筆資料列包含各查詢的第二個結果。若某個查詢的值比其他查詢少，則會改為傳回 null 值。
 
@@ -142,4 +142,4 @@ ORDER BY doc_num, line_num;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xml2.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xml2.html)（原文版本：19.0；核對日期：2026-12-03）
