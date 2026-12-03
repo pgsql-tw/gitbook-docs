@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1101 頁。
+待譯頁面：1100 頁。
 
 
 ## 前言
@@ -1149,7 +1149,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/indexam/index-locking.md` — 63.4. 索引鎖定的考量
 - [x] `internals/indexam/index-unique-checks.md` — 63.5. 索引唯一性檢查
 - [x] `internals/indexam/index-cost-estimation.md` — 63.6. 索引成本估算函式
-- [ ] `internals/wal-for-extensions/README.md` — 第 64 章 擴充套件的預寫式日誌（待核對）
+- [x] `internals/wal-for-extensions/README.md` — 第 64 章 擴充套件的預寫式日誌
 - [x] `internals/wal-for-extensions/generic-wal.md` — 64.1. 通用 WAL 記錄
 - [x] `internals/wal-for-extensions/custom-rmgr.md` — 64.2. 自訂 WAL 資源管理器
 - [x] `internals/indextypes/README.md` — 第 65 章 內建索引存取方法
