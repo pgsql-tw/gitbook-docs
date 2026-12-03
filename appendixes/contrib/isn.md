@@ -80,7 +80,7 @@ SELECT issn('1436-4522');
 --Casting types:
 -- note that you can only cast from ean13 to another type when the
 -- number would be valid in the realm of the target type;
--- thus, the following will NOT work: select isbn(ean13('0220356483481'));
+-- thus, the following will NOT work: SELECT isbn(ean13('0220356483481'));
 -- but these will:
 SELECT upc(ean13('0220356483481'));
 SELECT ean13(upc('220356483481'));
@@ -142,4 +142,4 @@ Germán Méndez Bravo (Kronuz), 2004–2006
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/isn.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/isn.html)（原文版本：19.0；核對日期：2026-12-03）
