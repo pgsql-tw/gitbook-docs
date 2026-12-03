@@ -45,7 +45,7 @@
     * [5.4. 產生欄位 #](the-sql-language/ddl/ddl-generated-columns.md)
     * [5.5. 限制條件 #](the-sql-language/ddl/ddl-constraints.md)
     * [5.6. 系統欄位 #](the-sql-language/ddl/ddl-system-columns.md)
-    * [5.7. Temporal Tables](the-sql-language/ddl/ddl-temporal-tables.md)
+    * [5.7. 時態資料表](the-sql-language/ddl/ddl-temporal-tables.md)
     * [5.8. 修改資料表 #](the-sql-language/ddl/ddl-alter.md)
     * [5.9. 權限 #](the-sql-language/ddl/ddl-priv.md)
     * [5.10. 資料列安全政策 #](the-sql-language/ddl/ddl-rowsecurity.md)
