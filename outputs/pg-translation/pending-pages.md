@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1264 頁。
+待譯頁面：1263 頁。
 
 
 ## 前言
@@ -1327,7 +1327,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/docguide/README.md` — 附錄 J. 文件（待核對）
 - [ ] `appendixes/docguide/docguide-docbook.md` — J.1. DocBook（待核對）
 - [ ] `appendixes/docguide/docguide-toolsets.md` — J.2. 工具組 #（待核對）
-- [ ] `appendixes/docguide/docguide-build.md` — J.3. 使用 Make 建置文件 #（待核對）
+- [x] `appendixes/docguide/docguide-build.md` — J.3. 使用 Make 建置文件
 - [x] `appendixes/docguide/docguide-build-meson.md` — J.4. 使用 Meson 建置文件
 - [x] `appendixes/docguide/docguide-authoring.md` — J.5. 文件撰寫
 - [ ] `appendixes/docguide/docguide-style.md` — J.6. 風格指南 #（待核對）
