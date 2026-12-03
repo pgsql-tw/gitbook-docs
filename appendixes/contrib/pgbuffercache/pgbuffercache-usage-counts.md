@@ -1,14 +1,14 @@
-# F.25.4. pg_buffercache_usage_counts() 函式
+# F.25.5. pg_buffercache_usage_counts() 函式
 
 <a id="PGBUFFERCACHE-USAGE-COUNTS"></a>
 
-## F.25.4. `pg_buffercache_usage_counts()` 函式 [#](#pgbuffercache-usage-counts) <a href="#pgbuffercache-usage-counts" id="pgbuffercache-usage-counts"></a>
+## F.25.5. `pg_buffercache_usage_counts()` 函式 [#](#pgbuffercache-usage-counts) <a href="#pgbuffercache-usage-counts" id="pgbuffercache-usage-counts"></a>
 
-此函式所提供欄位的定義如[表 F.17](#pgbuffercache_usage_counts-columns)所示。
+此函式所提供欄位的定義如[表 F.18](#pgbuffercache_usage_counts-columns)所示。
 
 <a id="PGBUFFERCACHE_USAGE_COUNTS-COLUMNS"></a>
 
-### 表 F.17. `pg_buffercache_usage_counts()` 輸出欄位 [#](#pgbuffercache_usage_counts-columns) <a href="#pgbuffercache_usage_counts-columns" id="pgbuffercache_usage_counts-columns"></a>
+### 表 F.18. `pg_buffercache_usage_counts()` 輸出欄位 [#](#pgbuffercache_usage_counts-columns) <a href="#pgbuffercache_usage_counts-columns" id="pgbuffercache_usage_counts-columns"></a>
 
 <table border="1" class="table" summary="pg_buffercache_usage_counts() 輸出欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -47,4 +47,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgbuffercache.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgbuffercache.html)（原文版本：19.0；核對日期：2026-12-03）
