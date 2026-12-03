@@ -1,18 +1,18 @@
 <a id="PGSTATSTATEMENTS"></a>
 
-## F.32. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊 [#](#pgstatstatements) <a href="#pgstatstatements" id="pgstatstatements"></a>
+## F.34. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊 [#](#pgstatstatements) <a href="#pgstatstatements" id="pgstatstatements"></a>
 
-[F.32.1. `pg_stat_statements` 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements.md#pgstatstatements-pg-stat-statements)
+[F.34.1. `pg_stat_statements` 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements.md#pgstatstatements-pg-stat-statements)
 
-[F.32.2. `pg_stat_statements_info` 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)
+[F.34.2. `pg_stat_statements_info` 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)
 
-[F.32.3. 函式](pgstatstatements.md#pgstatstatements-funcs)
+[F.34.3. 函式](pgstatstatements.md#pgstatstatements-funcs)
 
-[F.32.4. 設定參數](pgstatstatements.md#pgstatstatements-config-params)
+[F.34.4. 設定參數](pgstatstatements.md#pgstatstatements-config-params)
 
-[F.32.5. 輸出範例](pgstatstatements.md#pgstatstatements-sample-output)
+[F.34.5. 輸出範例](pgstatstatements.md#pgstatstatements-sample-output)
 
-[F.32.6. 作者](pgstatstatements.md#pgstatstatements-authors)
+[F.34.6. 作者](pgstatstatements.md#pgstatstatements-authors)
 
 <a id="id-1.11.7.42.2"></a>
 
@@ -22,17 +22,17 @@
 
 `pg_stat_statements` 啟用時，會追蹤伺服器上所有資料庫的統計資訊。為了存取與操作這些統計資訊，此模組提供檢視表 `pg_stat_statements` 與 `pg_stat_statements_info`，以及公用函式 `pg_stat_statements_reset` 與 `pg_stat_statements`。這些並非全域可用，但可以用 `CREATE EXTENSION pg_stat_statements` 為特定資料庫啟用。
 
-### F.32.1. `pg_stat_statements` 檢視表 [#](#pgstatstatements-pg-stat-statements) <a href="#pgstatstatements-pg-stat-statements" id="pgstatstatements-pg-stat-statements"></a>
+### F.34.1. `pg_stat_statements` 檢視表 [#](#pgstatstatements-pg-stat-statements) <a href="#pgstatstatements-pg-stat-statements" id="pgstatstatements-pg-stat-statements"></a>
 
-完整內容請見 [F.32.1. pg_stat_statements 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements.md#pgstatstatements-pg-stat-statements)。
+完整內容請見 [F.34.1. pg_stat_statements 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements.md#pgstatstatements-pg-stat-statements)。
 
-### F.32.2. `pg_stat_statements_info` 檢視表 [#](#pgstatstatements-pg-stat-statements-info) <a href="#pgstatstatements-pg-stat-statements-info" id="pgstatstatements-pg-stat-statements-info"></a>
+### F.34.2. `pg_stat_statements_info` 檢視表 [#](#pgstatstatements-pg-stat-statements-info) <a href="#pgstatstatements-pg-stat-statements-info" id="pgstatstatements-pg-stat-statements-info"></a>
 
-完整內容請見 [F.32.2. pg_stat_statements_info 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)。
+完整內容請見 [F.34.2. pg_stat_statements_info 檢視表](pgstatstatements/pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)。
 
 <a id="PGSTATSTATEMENTS-FUNCS"></a>
 
-### F.32.3. 函式 [#](#pgstatstatements-funcs) <a href="#pgstatstatements-funcs" id="pgstatstatements-funcs"></a>
+### F.34.3. 函式 [#](#pgstatstatements-funcs) <a href="#pgstatstatements-funcs" id="pgstatstatements-funcs"></a>
 
 `pg_stat_statements_reset(userid Oid, dbid Oid, queryid bigint, minmax_only boolean) returns timestamp with time zone` <a id="id-1.11.7.42.8.2.1.1.2"></a>
 :   `pg_stat_statements_reset` 會捨棄 `pg_stat_statements` 至今所收集、與指定之 `userid`、`dbid` 及 `queryid` 相對應的統計資訊。若有任何參數未指定，這些參數都會使用預設值 `0`（無效），並重設符合其他參數的統計資訊。若未指定任何參數，或所有指定的參數皆為 `0`（無效），則會捨棄所有統計資訊。若 `pg_stat_statements` 檢視表中的所有統計資訊都被捨棄，也會一併重設 `pg_stat_statements_info` 檢視表中的統計資訊。當 `minmax_only` 為 `true` 時，只會重設規劃與執行時間的最小值與最大值（亦即 `min_plan_time`、`max_plan_time`、`min_exec_time` 與 `max_exec_time` 欄位）。`minmax_only` 參數的預設值為 `false`。最後一次執行最小／最大值重設的時間，顯示在 `pg_stat_statements` 檢視表的 `minmax_stats_since` 欄位中。此函式會傳回重設的時間。若確實執行了相對應的重設，此時間會儲存到 `pg_stat_statements_info` 檢視表的 `stats_reset` 欄位，或 `pg_stat_statements` 檢視表的 `minmax_stats_since` 欄位。預設情況下，只有超級使用者可以執行此函式。可以使用 `GRANT` 將存取權授與其他人。
@@ -42,7 +42,7 @@
 
 <a id="PGSTATSTATEMENTS-CONFIG-PARAMS"></a>
 
-### F.32.4. 設定參數 [#](#pgstatstatements-config-params) <a href="#pgstatstatements-config-params" id="pgstatstatements-config-params"></a>
+### F.34.4. 設定參數 [#](#pgstatstatements-config-params) <a href="#pgstatstatements-config-params" id="pgstatstatements-config-params"></a>
 
 `pg_stat_statements.max` (`integer`) <a id="id-1.11.7.42.9.2.1.1.3"></a>
 :   `pg_stat_statements.max` 是此模組所追蹤之陳述式的最大數量（亦即 `pg_stat_statements` 檢視表中資料列的最大數量）。若觀察到的不同陳述式超過此數量，有關執行次數最少之陳述式的資訊就會被捨棄。此類資訊被捨棄的次數，可以在 `pg_stat_statements_info` 檢視表中查看。預設值為 5000。此參數只能在伺服器啟動時設定。
@@ -75,7 +75,7 @@ pg_stat_statements.track = all
 
 <a id="PGSTATSTATEMENTS-SAMPLE-OUTPUT"></a>
 
-### F.32.5. 輸出範例 [#](#pgstatstatements-sample-output) <a href="#pgstatstatements-sample-output" id="pgstatstatements-sample-output"></a>
+### F.34.5. 輸出範例 [#](#pgstatstatements-sample-output) <a href="#pgstatstatements-sample-output" id="pgstatstatements-sample-output"></a>
 
 ```
 
@@ -180,10 +180,10 @@ hit_percent     |
 
 <a id="PGSTATSTATEMENTS-AUTHORS"></a>
 
-### F.32.6. 作者 [#](#pgstatstatements-authors) <a href="#pgstatstatements-authors" id="pgstatstatements-authors"></a>
+### F.34.6. 作者 [#](#pgstatstatements-authors) <a href="#pgstatstatements-authors" id="pgstatstatements-authors"></a>
 
 Takahiro Itagaki `<itagaki.takahiro@oss.ntt.co.jp>`。查詢正規化由 Peter Geoghegan `<peter@2ndquadrant.com>` 加入。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgstatstatements.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgstatstatements.html)（原文版本：19.0；核對日期：2026-12-03）

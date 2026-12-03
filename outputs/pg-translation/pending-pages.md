@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1211 頁。
+待譯頁面：1210 頁。
 
 
 ## 前言
@@ -1282,7 +1282,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgrowlocks.md` — F.32. pgrowlocks — 顯示資料表的資料列鎖定資訊
 - [x] `appendixes/contrib/pgrowlocks/pgrowlocks-overview.md` — F.32.1. 概觀
 - [x] `appendixes/contrib/pgstashadvice.md` — F.33. pg_stash_advice — 儲存並自動套用計畫建議
-- [ ] `appendixes/contrib/pgstatstatements.md` — F.34. pg\_stat\_statements — 追蹤 SQL 規劃與執行的統計資訊 #（待核對）
+- [x] `appendixes/contrib/pgstatstatements.md` — F.34. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊
 - [ ] `appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md` — F.34.1. pg_stat_statements 檢視表（待核對）
 - [ ] `appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements-info.md` — F.34.2. pg_stat_statements_info 檢視表（待核對）
 - [ ] `appendixes/contrib/pgstattuple.md` — F.35. pgstattuple — 取得元組層級的統計資訊 #（待核對）
