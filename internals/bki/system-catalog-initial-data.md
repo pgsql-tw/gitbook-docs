@@ -79,6 +79,7 @@
   （在上面的範例中，`dattablespace`
   就含有這樣的參照。）
   這會在下方的[第 68.2.3 節](system-catalog-initial-data.md#system-catalog-oid-references)中說明。
+* `pg_proc`.`proargdefaults` 欄位的值是一個特例，其型別為 `pg_node_tree`。該型別的實際內容過於複雜，無法以人工撰寫項目，但 `proargdefaults` 需要的通常只是一串 Const 節點。因此，初始建置後端會依文字陣列語法解讀為該欄位提供的值，接著將各陣列元素值交給對應輸入參數資料型別的輸入函式，最後由這些 datum 建立 Const 節點。
 * 由於雜湊是無序的資料結構，欄位順序與行的配置在語意上並不重要。
   不過，為了維持一致的外觀，我們訂定了幾條規則，
   由格式化腳本 `reformat_dat_file.pl` 套用：
@@ -370,4 +371,4 @@ reformat-dat-files`，再次移除多餘的欄位。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/system-catalog-initial-data.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/system-catalog-initial-data.html)（原文版本：19.0；核對日期：2026-12-03）
