@@ -18,10 +18,10 @@
 
 只有使用從其他資料表（主要是 `pg_attribute`）取得的資訊，才能解讀實際的資料。識別欄位位置所需的關鍵值是 `attlen` 與 `attalign`。除非只有固定寬度的欄位而且沒有 null 值，否則無法直接取得特定的屬性。這些技巧全都包裝在函式 *heap_getattr*、*fastgetattr* 與 *heap_getsysattr* 中。
 
-要讀取資料，你需要依序檢查每個屬性。首先根據 null 點陣圖檢查該欄位是否為 NULL。如果是，就前往下一個。接著確認對齊是否正確。若該欄位是固定寬度欄位，那麼所有位元組都是直接放置的。若它是可變長度欄位（attlen = -1），就會稍微複雜一些。所有可變長度資料型別都共用通用的標頭結構 `struct varlena`，其中包含所儲存之值的總長度與一些旗標位元。視旗標而定，資料可能是內嵌（inline）的，也可能位於 TOAST 資料表中；它也可能經過壓縮（請參閱[第 66.2 節](../storage-toast.md)）。
+要讀取資料，你需要依序檢查每個屬性。首先根據 null 點陣圖檢查該欄位是否為 NULL。如果是，就前往下一個。接著確認對齊是否正確。若該欄位是固定寬度欄位，那麼所有位元組都是直接放置的。若它是可變長度欄位（attlen = -1），就會稍微複雜一些。所有可變長度資料型別都共用通用的標頭結構 `varlena`，其中包含所儲存之值的總長度與一些旗標位元。視旗標而定，資料可能是內嵌（inline）的，也可能位於 TOAST 資料表中；它也可能經過壓縮（請參閱[第 66.2 節](../storage-toast.md)）。
 
 [返回 66.6. 資料庫頁面配置](../storage-page-layout.md#storage-page-layout)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/storage-page-layout.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/storage-page-layout.html)（原文版本：19.0；核對日期：2026-12-03）
