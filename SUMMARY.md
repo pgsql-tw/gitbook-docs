@@ -1207,7 +1207,7 @@
       * [dblink_error_message](appendixes/contrib/contrib-dblink-error-message.md)
       * [dblink\_send\_query](appendixes/contrib/contrib-dblink-send-query.md)
       * [dblink\_is\_busy](appendixes/contrib/contrib-dblink-is-busy.md)
-      * [dblink\_get\_notify](appendixes/contrib/contrib-dblink-get-notify.md)
+      * [dblink_get_notify](appendixes/contrib/contrib-dblink-get-notify.md)
       * [dblink\_get\_result](appendixes/contrib/contrib-dblink-get-result.md)
       * [dblink_cancel_query](appendixes/contrib/contrib-dblink-cancel-query.md)
       * [dblink_get_pkey](appendixes/contrib/contrib-dblink-get-pkey.md)

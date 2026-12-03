@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1180 頁。
+待譯頁面：1179 頁。
 
 
 ## 前言
@@ -1240,7 +1240,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/contrib-dblink-error-message.md` — dblink_error_message
 - [ ] `appendixes/contrib/contrib-dblink-send-query.md` — dblink\_send\_query（待核對）
 - [ ] `appendixes/contrib/contrib-dblink-is-busy.md` — dblink\_is\_busy（待核對）
-- [ ] `appendixes/contrib/contrib-dblink-get-notify.md` — dblink\_get\_notify（待核對）
+- [x] `appendixes/contrib/contrib-dblink-get-notify.md` — dblink_get_notify
 - [ ] `appendixes/contrib/contrib-dblink-get-result.md` — dblink\_get\_result（待核對）
 - [x] `appendixes/contrib/contrib-dblink-cancel-query.md` — dblink_cancel_query
 - [x] `appendixes/contrib/contrib-dblink-get-pkey.md` — dblink_get_pkey
