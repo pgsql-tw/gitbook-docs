@@ -1227,7 +1227,7 @@
     * [F.19. intarray — 操作整數陣列 #](appendixes/contrib/intarray.md)
       * [F.19.1. intarray 函式與運算子](appendixes/contrib/intarray/intarray-funcs-ops.md)
     * [F.20. isn — 國際標準號碼的資料型別（ISBN、EAN、UPC 等） #](appendixes/contrib/isn.md)
-      * [F.20.1. 資料型別](appendixes/contrib/isn/isn-data-types.md)
+      * [F.20.1. 資料型別](appendixes/contrib/isn/isn-data-types.md)
       * [F.20.3. 函式與運算子](appendixes/contrib/isn/isn-funcs-ops.md)
     * [F.21. lo — 管理大型物件 #](appendixes/contrib/lo.md)
     * [F.22. ltree — 階層式樹狀資料型別](appendixes/contrib/ltree.md)
