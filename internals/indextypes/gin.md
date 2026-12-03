@@ -90,7 +90,7 @@ GIN 的運算子類別可以選擇性地提供下列方法：
 
 `int comparePartial(Datum partial_key, Datum key, StrategyNumber n, Pointer extra_data)`
 
-將部分比對的查詢鍵與索引鍵進行比較。傳回一個整數，其正負號表示結果：小於零表示索引鍵不符合查詢，但索引掃描應該繼續；零表示索引鍵確實符合查詢；大於零表示索引掃描應該停止，因為不可能再有相符的項目。系統會提供產生該部分比對查詢之運算子的策略編號 `n`，以備需要依其語意判斷何時結束掃描。此外，`extra_data` 是 `extractQuery` 所建立之額外資料陣列中的對應元素，若沒有則為 `NULL`。Null 鍵永遠不會傳給這個函式。
+將部分比對的查詢鍵與索引鍵進行比較。`partial_key` 是由 `extractQuery` 傳回、並標示為需要部分比對的查詢鍵，`key` 則是一個索引項目。傳回一個整數，其正負號表示結果：小於零表示索引鍵不符合查詢，但索引掃描應該繼續；零表示索引鍵確實符合查詢；大於零表示索引掃描應該停止，因為不可能再有相符的項目。系統會提供產生該部分比對查詢之運算子的策略編號 `n`，以備需要依其語意判斷何時結束掃描。此外，`extra_data` 是 `extractQuery` 所建立之額外資料陣列中的對應元素，若沒有則為 `NULL`。Null 鍵永遠不會傳給這個函式。
 
 `void options(local_relopts *relopts)`
 
@@ -198,4 +198,4 @@ PostgreSQL 核心發行版本包含先前[表 65.3](gin/gin-builtin-opclasses.md
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/gin.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/gin.html)（原文版本：19.0；核對日期：2026-12-03）
