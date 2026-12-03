@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1124 頁。
+待譯頁面：1123 頁。
 
 
 ## 前言
@@ -1152,7 +1152,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/wal-for-extensions/README.md` — 第 64 章 擴充套件的預寫式日誌（待核對）
 - [ ] `internals/wal-for-extensions/generic-wal.md` — 64.1. 通用 WAL 記錄 #（待核對）
 - [ ] `internals/wal-for-extensions/custom-rmgr.md` — 64.2. 自訂 WAL 資源管理器 #（待核對）
-- [ ] `internals/indextypes/README.md` — 第 65 章 內建索引存取方法（待核對）
+- [x] `internals/indextypes/README.md` — 第 65 章 內建索引存取方法
 - [x] `internals/indextypes/btree.md` — 65.1. B-Tree 索引
 - [ ] `internals/indextypes/gist.md` — 65.2. GiST 索引 #（待核對）
 - [x] `internals/indextypes/gist/gist-builtin-opclasses.md` — 65.2.2. 內建運算子類別
