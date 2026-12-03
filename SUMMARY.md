@@ -1235,7 +1235,7 @@
     * [F.23. pageinspect — 資料庫頁面的低階檢查 #](appendixes/contrib/pageinspect.md)
     * [F.24. passwordcheck — 驗證密碼強度 #](appendixes/contrib/passwordcheck.md)
     * [F.25. pg_buffercache — 檢查 PostgreSQL 緩衝區快取狀態 #](appendixes/contrib/pgbuffercache.md)
-      * [F.25.1. pg_buffercache 檢視表](appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md)
+      * [F.25.1. pg_buffercache 檢視表](appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md)
       * [F.25.3. pg_buffercache_numa 檢視表](appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache-numa.md)
       * [F.25.4. pg_buffercache_summary() 函式](appendixes/contrib/pgbuffercache/pgbuffercache-summary.md)
       * [F.25.5. pg_buffercache_usage_counts() 函式](appendixes/contrib/pgbuffercache/pgbuffercache-usage-counts.md)

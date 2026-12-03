@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1222 頁。
+待譯頁面：1221 頁。
 
 
 ## 前言
@@ -1268,7 +1268,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pageinspect.md` — F.23. pageinspect — 資料庫頁面的低階檢查
 - [x] `appendixes/contrib/passwordcheck.md` — F.24. passwordcheck — 驗證密碼強度
 - [x] `appendixes/contrib/pgbuffercache.md` — F.25. pg_buffercache — 檢查 PostgreSQL 緩衝區快取狀態
-- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md` — F.25.1. pg_buffercache 檢視表（待核對）
+- [x] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md` — F.25.1. pg_buffercache 檢視表
 - [x] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache-numa.md` — F.25.3. pg_buffercache_numa 檢視表
 - [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-summary.md` — F.25.4. pg_buffercache_summary() 函式（待核對）
 - [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-usage-counts.md` — F.25.5. pg_buffercache_usage_counts() 函式（待核對）
