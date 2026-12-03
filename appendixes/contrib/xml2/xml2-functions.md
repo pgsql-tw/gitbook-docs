@@ -1,14 +1,14 @@
-# F.50.2. 函式說明
+# F.52.2. 函式說明
 
 <a id="XML2-FUNCTIONS"></a>
 
-## F.50.2. 函式說明 [#](#xml2-functions) <a href="#xml2-functions" id="xml2-functions"></a>
+## F.52.2. 函式說明 [#](#xml2-functions) <a href="#xml2-functions" id="xml2-functions"></a>
 
-[表 F.37](#xml2-functions-table) 列出此模組提供的函式。這些函式提供簡單直接的 XML 剖析與 XPath 查詢。
+[表 F.38](#xml2-functions-table) 列出此模組提供的函式。這些函式提供簡單直接的 XML 剖析與 XPath 查詢。
 
 <a id="XML2-FUNCTIONS-TABLE"></a>
 
-### 表 F.37. `xml2` 函式 [#](#xml2-functions-table) <a href="#xml2-functions-table" id="xml2-functions-table"></a>
+### 表 F.38. `xml2` 函式 [#](#xml2-functions-table) <a href="#xml2-functions-table" id="xml2-functions-table"></a>
 
 <table border="1" class="table" summary="xml2 函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -85,4 +85,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xml2.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xml2.html)（原文版本：19.0；核對日期：2026-12-03）

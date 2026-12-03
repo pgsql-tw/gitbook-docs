@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1268 頁。
+待譯頁面：1267 頁。
 
 
 ## 前言
@@ -1310,7 +1310,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/uuid-ossp.md` — F.51. uuid-ossp — UUID 產生器
 - [x] `appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md` — F.51.1. uuid-ossp 函式
 - [x] `appendixes/contrib/xml2.md` — F.52. xml2 — XPath 查詢與 XSLT 功能
-- [ ] `appendixes/contrib/xml2/xml2-functions.md` — F.52.2. 函式說明（待核對）
+- [x] `appendixes/contrib/xml2/xml2-functions.md` — F.52.2. 函式說明
 - [ ] `appendixes/contrib/xml2/xml2-xpath-table.md` — F.52.3. xpath_table（待核對）
 - [x] `appendixes/contrib-prog/README.md` — 附錄 G. 額外提供的程式
 - [x] `appendixes/contrib-prog/contrib-prog-client.md` — G.1. 用戶端應用程式
