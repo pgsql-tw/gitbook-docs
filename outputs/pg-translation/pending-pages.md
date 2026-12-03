@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1159 頁。
+待譯頁面：1158 頁。
 
 
 ## 前言
@@ -1209,7 +1209,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/sql-keywords-appendix/README.md` — 附錄 C. SQL 關鍵字（待核對）
 - [x] `appendixes/features/README.md` — 附錄 D. SQL 符合性
 - [x] `appendixes/features/features-sql-standard.md` — D.1. 支援的特性
-- [ ] `appendixes/features/unsupported-features-sql-standard.md` — D.2. 不支援的特性 #（待核對）
+- [x] `appendixes/features/unsupported-features-sql-standard.md` — D.2. 不支援的特性
 - [ ] `appendixes/features/xml-limits-conformance.md` — D.3. XML 限制與 SQL/XML 符合性 #（待核對）
 - [ ] `appendixes/release/README.md` — 附錄 E. 版本說明（待核對）
 - [x] `appendixes/release/release-19.md` — E.1. 19 版
