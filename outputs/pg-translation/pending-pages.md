@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1120 頁。
+待譯頁面：1119 頁。
 
 
 ## 前言
@@ -1188,7 +1188,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/planner-stats-details/README.md` — 第 69 章 規劃器如何使用統計資訊（待核對）
 - [ ] `internals/planner-stats-details/row-estimation-examples.md` — 69.1. 資料列估計範例 #（待核對）
 - [x] `internals/planner-stats-details/multivariate-statistics-examples.md` — 69.2. 多變量統計資訊範例
-- [ ] `internals/planner-stats-details/planner-stats-security.md` — 69.3. 規劃器統計資訊與安全性 #（待核對）
+- [x] `internals/planner-stats-details/planner-stats-security.md` — 69.3. 規劃器統計資訊與安全性
 - [x] `internals/backup-manifest-format/README.md` — 第 70 章 備份清單格式
 - [x] `internals/backup-manifest-format/backup-manifest-toplevel.md` — 70.1. 備份清單頂層物件
 - [x] `internals/backup-manifest-format/backup-manifest-files.md` — 70.2. 備份清單檔案物件
