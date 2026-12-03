@@ -1,27 +1,18 @@
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-WRITING"></a>
 
-# 47.7. Writing Logical Decoding Output Plugins [#](#id-47.7.-writing-logical-decoding-output-plugins)
+# 47.7. 撰寫邏輯解碼輸出外掛程式 [#](#id-47.7.-writing-logical-decoding-output-plugins) <a href="#id-47.7.-writing-logical-decoding-output-plugins" id="id-47.7.-writing-logical-decoding-output-plugins"></a>
 
-<dl class="toc"><dt><span class="sect2"><a href="#id-47.7.1.-initialization-function">47.7.1. Initialization Function</a></span></dt><dt><span class="sect2"><a href="#id-47.7.2.-capabilities">47.7.2. Capabilities</a></span></dt><dt><span class="sect2"><a href="#id-47.7.3.-output-modes">47.7.3. Output Modes</a></span></dt><dt><span class="sect2"><a href="#id-47.7.4.-output-plugin-callbacks">47.7.4. Output Plugin Callbacks</a></span></dt><dt><span class="sect2"><a href="#id-47.7.5.-functions-for-producing-output">47.7.5. Functions for Producing Output</a></span></dt></dl>
+<dl class="toc"><dt><span class="sect2"><a href="#id-47.7.1.-initialization-function">47.7.1. 初始化函式</a></span></dt><dt><span class="sect2"><a href="#id-47.7.2.-capabilities">47.7.2. 能力</a></span></dt><dt><span class="sect2"><a href="#id-47.7.3.-output-modes">47.7.3. 輸出模式</a></span></dt><dt><span class="sect2"><a href="#id-47.7.4.-output-plugin-callbacks">47.7.4. 輸出外掛程式回呼</a></span></dt><dt><span class="sect2"><a href="#id-47.7.5.-functions-for-producing-output">47.7.5. 產生輸出用的函式</a></span></dt></dl>
 
-An example output plugin can be found in the
-[`contrib/test_decoding`](../../appendixes/contrib/test-decoding.md "F.47. test_decoding — SQL-based test/example module for WAL logical decoding")
-subdirectory of the PostgreSQL source tree.
+在 PostgreSQL 原始碼樹的 [`contrib/test_decoding`](../../appendixes/contrib/test-decoding.md "F.47. test_decoding — SQL-based test/example module for WAL logical decoding") 子目錄中，可以找到輸出外掛程式的範例。
 
 <a id="LOGICALDECODING-OUTPUT-INIT"></a>
 
-### 47.7.1. Initialization Function [#](#id-47.7.1.-initialization-function)
+### 47.7.1. 初始化函式 [#](#id-47.7.1.-initialization-function) <a href="#id-47.7.1.-initialization-function" id="id-47.7.1.-initialization-function"></a>
 
 <a id="id-1.8.14.13.3.2"></a>
 
-An output plugin is loaded by dynamically loading a shared library with
-the output plugin's name as the library base name. The normal library
-search path is used to locate the library. To provide the required output
-plugin callbacks and to indicate that the library is actually an output
-plugin it needs to provide a function named
-`_PG_output_plugin_init`. This function is passed a
-struct that needs to be filled with the callback function pointers for
-individual actions.
+輸出外掛程式的載入方式，是動態載入一個以該輸出外掛程式名稱作為程式庫基底名稱的共享程式庫。系統會使用一般的程式庫搜尋路徑來尋找該程式庫。為了提供所需的輸出外掛程式回呼，並表明該程式庫確實是一個輸出外掛程式，它需要提供一個名為 `_PG_output_plugin_init` 的函式。這個函式會收到一個結構，需要以各個動作的回呼函式指標填入該結構。
 
 ```
 
@@ -53,41 +44,17 @@ typedef struct OutputPluginCallbacks
 typedef void (*LogicalOutputPluginInit) (struct OutputPluginCallbacks *cb);
 ```
 
-The `begin_cb`, `change_cb`
-and `commit_cb` callbacks are required,
-while `startup_cb`, `truncate_cb`,
-`message_cb`, `filter_by_origin_cb`,
-and `shutdown_cb` are optional.
-If `truncate_cb` is not set but a
-`TRUNCATE` is to be decoded, the action will be ignored.
+`begin_cb`、`change_cb` 與 `commit_cb` 這三個回呼是必要的，而 `startup_cb`、`truncate_cb`、`message_cb`、`filter_by_origin_cb` 與 `shutdown_cb` 則是選用的。若未設定 `truncate_cb`，但需要解碼 `TRUNCATE`，則該動作會被忽略。
 
-An output plugin may also define functions to support streaming of large,
-in-progress transactions. The `stream_start_cb`,
-`stream_stop_cb`, `stream_abort_cb`,
-`stream_commit_cb`, and `stream_change_cb`
-are required, while `stream_message_cb` and
-`stream_truncate_cb` are optional. The
-`stream_prepare_cb` is also required if the output
-plugin also support two-phase commits.
+輸出外掛程式也可以定義函式，以支援大型進行中交易的串流傳輸。`stream_start_cb`、`stream_stop_cb`、`stream_abort_cb`、`stream_commit_cb` 與 `stream_change_cb` 是必要的，而 `stream_message_cb` 與 `stream_truncate_cb` 則是選用的。若該輸出外掛程式也支援兩階段提交，則還需要 `stream_prepare_cb`。
 
-An output plugin may also define functions to support two-phase commits,
-which allows actions to be decoded on the `PREPARE TRANSACTION`.
-The `begin_prepare_cb`, `prepare_cb`,
-`commit_prepared_cb` and `rollback_prepared_cb`
-callbacks are required, while `filter_prepare_cb` is optional.
-The `stream_prepare_cb` is also required if the output plugin
-also supports the streaming of large in-progress transactions.
+輸出外掛程式也可以定義函式以支援兩階段提交，讓動作能在 `PREPARE TRANSACTION` 時被解碼。`begin_prepare_cb`、`prepare_cb`、`commit_prepared_cb` 與 `rollback_prepared_cb` 這些回呼是必要的，而 `filter_prepare_cb` 則是選用的。若該輸出外掛程式也支援大型進行中交易的串流傳輸，則還需要 `stream_prepare_cb`。
 
 <a id="LOGICALDECODING-CAPABILITIES"></a>
 
-### 47.7.2. Capabilities [#](#id-47.7.2.-capabilities)
+### 47.7.2. 能力 [#](#id-47.7.2.-capabilities) <a href="#id-47.7.2.-capabilities" id="id-47.7.2.-capabilities"></a>
 
-To decode, format and output changes, output plugins can use most of the
-backend's normal infrastructure, including calling output functions. Read
-only access to relations is permitted as long as only relations are
-accessed that either have been created by `initdb` in
-the `pg_catalog` schema, or have been marked as user
-provided catalog tables using
+為了解碼、格式化並輸出變更，輸出外掛程式可以使用後端大部分的一般基礎架構，包括呼叫輸出函式。只要存取的關係是由 `initdb` 在 `pg_catalog` 綱要中建立的，或是使用以下方式標記為使用者提供的目錄資料表，就允許對關係進行唯讀存取：
 
 ```
 
@@ -95,72 +62,31 @@ ALTER TABLE user_catalog_table SET (user_catalog_table = true);
 CREATE TABLE another_catalog_table(data text) WITH (user_catalog_table = true);
 ```
 
-Note that access to user catalog tables or regular system catalog tables
-in the output plugins has to be done via the `systable_*`
-scan APIs only. Access via the `heap_*` scan APIs will
-error out. Additionally, any actions leading to transaction ID assignment
-are prohibited. That, among others, includes writing to tables, performing
-DDL changes, and calling `pg_current_xact_id()`.
+請注意，輸出外掛程式對使用者目錄資料表或一般系統目錄資料表的存取，都必須僅透過 `systable_*` 掃描 API 進行。透過 `heap_*` 掃描 API 存取會導致錯誤。此外，任何會導致指派交易 ID 的動作都是被禁止的。這包括寫入資料表、執行 DDL 變更，以及呼叫 `pg_current_xact_id()` 等。
 
 <a id="LOGICALDECODING-OUTPUT-MODE"></a>
 
-### 47.7.3. Output Modes [#](#id-47.7.3.-output-modes)
+### 47.7.3. 輸出模式 [#](#id-47.7.3.-output-modes) <a href="#id-47.7.3.-output-modes" id="id-47.7.3.-output-modes"></a>
 
-Output plugin callbacks can pass data to the consumer in nearly arbitrary
-formats. For some use cases, like viewing the changes via SQL, returning
-data in a data type that can contain arbitrary data (e.g., `bytea`) is
-cumbersome. If the output plugin only outputs textual data in the
-server's encoding, it can declare that by
-setting `OutputPluginOptions.output_type`
-to `OUTPUT_PLUGIN_TEXTUAL_OUTPUT` instead
-of `OUTPUT_PLUGIN_BINARY_OUTPUT` in
-the [startup
-callback](#id-47.7.4.1.-startup-callback "47.7.4.1. Startup Callback"). In that case, all the data has to be in the server's encoding
-so that a `text` datum can contain it. This is checked in assertion-enabled
-builds.
+輸出外掛程式回呼可以用幾乎任意的格式將資料傳遞給消費端。對於某些使用情境，例如透過 SQL 檢視變更，以能容納任意資料的資料型別（例如 `bytea`）傳回資料會比較麻煩。若輸出外掛程式只輸出以伺服器編碼表示的文字資料，它可以在[啟動回呼](#id-47.7.4.1.-startup-callback "47.7.4.1. Startup Callback")中將 `OutputPluginOptions.output_type` 設為 `OUTPUT_PLUGIN_TEXTUAL_OUTPUT` 而非 `OUTPUT_PLUGIN_BINARY_OUTPUT`，以宣告這一點。在這種情況下，所有資料都必須以伺服器編碼表示，以便 `text` 資料值能夠容納。這一點會在啟用斷言（assertion）的建置版本中檢查。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS"></a>
 
-### 47.7.4. Output Plugin Callbacks [#](#id-47.7.4.-output-plugin-callbacks)
+### 47.7.4. 輸出外掛程式回呼 [#](#id-47.7.4.-output-plugin-callbacks) <a href="#id-47.7.4.-output-plugin-callbacks" id="id-47.7.4.-output-plugin-callbacks"></a>
 
-An output plugin gets notified about changes that are happening via
-various callbacks it needs to provide.
+輸出外掛程式會透過它需要提供的各種回呼，得知正在發生的變更。
 
-Concurrent transactions are decoded in commit order, and only changes
-belonging to a specific transaction are decoded between
-the `begin` and `commit`
-callbacks. Transactions that were rolled back explicitly or implicitly
-never get
-decoded. Successful savepoints are
-folded into the transaction containing them in the order they were
-executed within that transaction. A transaction that is prepared for
-a two-phase commit using `PREPARE TRANSACTION` will
-also be decoded if the output plugin callbacks needed for decoding
-them are provided. It is possible that the current prepared transaction
-which is being decoded is aborted concurrently via a
-`ROLLBACK PREPARED` command. In that case, the logical
-decoding of this transaction will be aborted too. All the changes of such
-a transaction are skipped once the abort is detected and the
-`prepare_cb` callback is invoked. Thus even in case of
-a concurrent abort, enough information is provided to the output plugin
-for it to properly deal with `ROLLBACK PREPARED` once
-that is decoded.
+並行的交易會依提交順序解碼，且只有屬於特定交易的變更，才會在 `begin` 與 `commit` 回呼之間被解碼。被明確或隱含回復的交易永遠不會被解碼。成功的交易儲存點會依它們在該交易中執行的順序，併入包含它們的交易。使用 `PREPARE TRANSACTION` 為兩階段提交而準備的交易，若提供了解碼它所需的輸出外掛程式回呼，也會被解碼。目前正在解碼的已準備交易，有可能透過 `ROLLBACK PREPARED` 指令被並行中止。在這種情況下，該交易的邏輯解碼也會一併中止。一旦偵測到中止並呼叫了 `prepare_cb` 回呼，這類交易的所有變更都會被跳過。因此，即使發生並行中止，輸出外掛程式仍會獲得足夠的資訊，在解碼到 `ROLLBACK PREPARED` 時正確處理它。
 
-### Note
+### 注意
 
-Only transactions that have already safely been flushed to disk will be
-decoded. That can lead to a `COMMIT` not immediately being decoded in a
-directly following `pg_logical_slot_get_changes()`
-when `synchronous_commit` is set
-to `off`.
+只有已安全刷寫至磁碟的交易才會被解碼。這可能導致在 `synchronous_commit` 設為 `off` 時，緊接在後的 `pg_logical_slot_get_changes()` 呼叫中，`COMMIT` 不會立即被解碼。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STARTUP"></a>
 
-#### 47.7.4.1. Startup Callback [#](#id-47.7.4.1.-startup-callback)
+#### 47.7.4.1. 啟動回呼 [#](#id-47.7.4.1.-startup-callback) <a href="#id-47.7.4.1.-startup-callback" id="id-47.7.4.1.-startup-callback"></a>
 
-The optional `startup_cb` callback is called whenever
-a replication slot is created or asked to stream changes, independent
-of the number of changes that are ready to be put out.
+選用的 `startup_cb` 回呼會在複寫插槽被建立或被要求串流傳輸變更時呼叫，與目前已準備好輸出的變更數量無關。
 
 ```
 
@@ -169,10 +95,7 @@ typedef void (*LogicalDecodeStartupCB) (struct LogicalDecodingContext *ctx,
                                         bool is_init);
 ```
 
-The `is_init` parameter will be true when the
-replication slot is being created and false
-otherwise. *`options`* points to a struct of options
-that output plugins can set:
+當複寫插槽正在被建立時，`is_init` 參數為 true，否則為 false。*`options`* 指向一個選項結構，輸出外掛程式可以設定其中的選項：
 
 ```
 
@@ -183,28 +106,15 @@ typedef struct OutputPluginOptions
 } OutputPluginOptions;
 ```
 
-`output_type` has to either be set to
-`OUTPUT_PLUGIN_TEXTUAL_OUTPUT`
-or `OUTPUT_PLUGIN_BINARY_OUTPUT`. See also
-[Section 47.7.3](#id-47.7.3.-output-modes "47.7.3. Output Modes").
-If `receive_rewrites` is true, the output plugin will
-also be called for changes made by heap rewrites during certain DDL
-operations. These are of interest to plugins that handle DDL
-replication, but they require special handling.
+`output_type` 必須設為 `OUTPUT_PLUGIN_TEXTUAL_OUTPUT` 或 `OUTPUT_PLUGIN_BINARY_OUTPUT` 其中之一。另請參閱[第 47.7.3 節](#id-47.7.3.-output-modes "47.7.3. Output Modes")。若 `receive_rewrites` 為 true，則系統也會針對某些 DDL 操作期間由堆積重寫所產生的變更呼叫輸出外掛程式。處理 DDL 複寫的外掛程式會關注這些變更，但它們需要特殊處理。
 
-The startup callback should validate the options present in
-`ctx->output_plugin_options`. If the output plugin
-needs to have a state, it can
-use `ctx->output_plugin_private` to store it.
+啟動回呼應驗證 `ctx->output_plugin_options` 中的選項。若輸出外掛程式需要保有狀態，可以使用 `ctx->output_plugin_private` 儲存。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN"></a>
 
-#### 47.7.4.2. Shutdown Callback [#](#id-47.7.4.2.-shutdown-callback)
+#### 47.7.4.2. 關閉回呼 [#](#id-47.7.4.2.-shutdown-callback) <a href="#id-47.7.4.2.-shutdown-callback" id="id-47.7.4.2.-shutdown-callback"></a>
 
-The optional `shutdown_cb` callback is called
-whenever a formerly active replication slot is not used anymore and can
-be used to deallocate resources private to the output plugin. The slot
-isn't necessarily being dropped, streaming is just being stopped.
+選用的 `shutdown_cb` 回呼會在先前活躍的複寫插槽不再使用時呼叫，可用於釋放輸出外掛程式私有的資源。此插槽不一定會被刪除，只是串流傳輸被停止而已。
 
 ```
 
@@ -213,11 +123,9 @@ typedef void (*LogicalDecodeShutdownCB) (struct LogicalDecodingContext *ctx);
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN"></a>
 
-#### 47.7.4.3. Transaction Begin Callback [#](#id-47.7.4.3.-transaction-begin-callback)
+#### 47.7.4.3. 交易開始回呼 [#](#id-47.7.4.3.-transaction-begin-callback) <a href="#id-47.7.4.3.-transaction-begin-callback" id="id-47.7.4.3.-transaction-begin-callback"></a>
 
-The required `begin_cb` callback is called whenever a
-start of a committed transaction has been decoded. Aborted transactions
-and their contents never get decoded.
+必要的 `begin_cb` 回呼會在一個已提交交易的開始被解碼時呼叫。已中止的交易及其內容永遠不會被解碼。
 
 ```
 
@@ -225,19 +133,13 @@ typedef void (*LogicalDecodeBeginCB) (struct LogicalDecodingContext *ctx,
                                       ReorderBufferTXN *txn);
 ```
 
-The *`txn`* parameter contains meta information about
-the transaction, like the time stamp at which it has been committed and
-its XID.
+*`txn`* 參數包含該交易的中繼資訊，例如它被提交時的時間戳記及其 XID。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT"></a>
 
-#### 47.7.4.4. Transaction End Callback [#](#id-47.7.4.4.-transaction-end-callback)
+#### 47.7.4.4. 交易結束回呼 [#](#id-47.7.4.4.-transaction-end-callback) <a href="#id-47.7.4.4.-transaction-end-callback" id="id-47.7.4.4.-transaction-end-callback"></a>
 
-The required `commit_cb` callback is called whenever
-a transaction commit has been
-decoded. The `change_cb` callbacks for all modified
-rows will have been called before this, if there have been any modified
-rows.
+必要的 `commit_cb` 回呼會在交易提交被解碼時呼叫。若有任何資料列被修改，所有已修改資料列的 `change_cb` 回呼都會在此之前被呼叫。
 
 ```
 
@@ -248,20 +150,9 @@ typedef void (*LogicalDecodeCommitCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-CHANGE"></a>
 
-#### 47.7.4.5. Change Callback [#](#id-47.7.4.5.-change-callback)
+#### 47.7.4.5. 變更回呼 [#](#id-47.7.4.5.-change-callback) <a href="#id-47.7.4.5.-change-callback" id="id-47.7.4.5.-change-callback"></a>
 
-The required `change_cb` callback is called for every
-individual row modification inside a transaction, may it be
-an `INSERT`, `UPDATE`,
-or `DELETE`. Even if the original command modified
-several rows at once the callback will be called individually for each
-row. The `change_cb` callback may access system or
-user catalog tables to aid in the process of outputting the row
-modification details. In case of decoding a prepared (but yet
-uncommitted) transaction or decoding of an uncommitted transaction, this
-change callback might also error out due to simultaneous rollback of
-this very same transaction. In that case, the logical decoding of this
-aborted transaction is stopped gracefully.
+必要的 `change_cb` 回呼會針對交易內每一筆個別的資料列修改呼叫，無論它是 `INSERT`、`UPDATE` 還是 `DELETE`。即使原始指令一次修改了多筆資料列，該回呼仍會針對每一列個別呼叫。`change_cb` 回呼可以存取系統或使用者目錄資料表，以協助輸出該資料列修改的詳細內容。在解碼已準備（但尚未提交）的交易，或解碼未提交交易的過程中，這個變更回呼也有可能因為這個交易本身同時被回復而發生錯誤。在這種情況下，這個已中止交易的邏輯解碼會被正常停止。
 
 ```
 
@@ -271,27 +162,17 @@ typedef void (*LogicalDecodeChangeCB) (struct LogicalDecodingContext *ctx,
                                        ReorderBufferChange *change);
 ```
 
-The *`ctx`* and *`txn`* parameters
-have the same contents as for the `begin_cb`
-and `commit_cb` callbacks, but additionally the
-relation descriptor *`relation`* points to the
-relation the row belongs to and a struct
-*`change`* describing the row modification are passed
-in.
+*`ctx`* 與 *`txn`* 參數的內容與 `begin_cb` 及 `commit_cb` 回呼相同，但另外還會傳入關係描述子 *`relation`*，指向該資料列所屬的關係，以及描述該資料列修改的結構 *`change`*。
 
-### Note
+### 注意
 
-Only changes in user defined tables that are not unlogged
-(see [`UNLOGGED`](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-UNLOGGED)) and not temporary
-(see [`TEMPORARY` or `TEMP`](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-TEMPORARY)) can be extracted using
-logical decoding.
+只有使用者定義、且既非無日誌（請參閱 [`UNLOGGED`](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-UNLOGGED)）也非暫存（請參閱 [`TEMPORARY` 或 `TEMP`](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-TEMPORARY)）的資料表，其變更才能透過邏輯解碼擷取。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE"></a>
 
-#### 47.7.4.6. Truncate Callback [#](#id-47.7.4.6.-truncate-callback)
+#### 47.7.4.6. TRUNCATE 回呼 [#](#id-47.7.4.6.-truncate-callback) <a href="#id-47.7.4.6.-truncate-callback" id="id-47.7.4.6.-truncate-callback"></a>
 
-The optional `truncate_cb` callback is called for a
-`TRUNCATE` command.
+選用的 `truncate_cb` 回呼會針對 `TRUNCATE` 指令呼叫。
 
 ```
 
@@ -302,21 +183,13 @@ typedef void (*LogicalDecodeTruncateCB) (struct LogicalDecodingContext *ctx,
                                          ReorderBufferChange *change);
 ```
 
-The parameters are analogous to the `change_cb`
-callback. However, because `TRUNCATE` actions on
-tables connected by foreign keys need to be executed together, this
-callback receives an array of relations instead of just a single one.
-See the description of the [TRUNCATE](../../reference/sql-commands/sql-truncate.md "TRUNCATE") statement for
-details.
+參數與 `change_cb` 回呼類似。不過，由於對以外鍵相連的資料表所執行的 `TRUNCATE` 動作必須一起執行，此回呼接收的是一個關係陣列，而不只是單一關係。詳情請參閱 [TRUNCATE](../../reference/sql-commands/sql-truncate.md "TRUNCATE") 陳述式的說明。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN"></a>
 
-#### 47.7.4.7. Origin Filter Callback [#](#id-47.7.4.7.-origin-filter-callback)
+#### 47.7.4.7. 來源篩選回呼 [#](#id-47.7.4.7.-origin-filter-callback) <a href="#id-47.7.4.7.-origin-filter-callback" id="id-47.7.4.7.-origin-filter-callback"></a>
 
-The optional `filter_by_origin_cb` callback
-is called to determine whether data that has been replayed
-from *`origin_id`* is of interest to the
-output plugin.
+選用的 `filter_by_origin_cb` 回呼會被呼叫，以判斷從 *`origin_id`* 重播而來的資料是否為輸出外掛程式所關注。
 
 ```
 
@@ -324,26 +197,15 @@ typedef bool (*LogicalDecodeFilterByOriginCB) (struct LogicalDecodingContext *ct
                                                ReplOriginId origin_id);
 ```
 
-The *`ctx`* parameter has the same contents
-as for the other callbacks. No information but the origin is
-available. To signal that changes originating on the passed in
-node are irrelevant, return true, causing them to be filtered
-away; false otherwise. The other callbacks will not be called
-for transactions and changes that have been filtered away.
+*`ctx`* 參數的內容與其他回呼相同。除了來源之外，沒有其他資訊可用。若要表示源自所傳入節點的變更不相關，請回傳 true，使這些變更被篩除；否則回傳 false。對於已被篩除的交易與變更，不會呼叫其他回呼。
 
-This is useful when implementing cascading or multidirectional
-replication solutions. Filtering by the origin allows to
-prevent replicating the same changes back and forth in such
-setups. While transactions and changes also carry information
-about the origin, filtering via this callback is noticeably
-more efficient.
+這在實作串接或多向複寫方案時很有用。依來源篩選可以避免在這類架構中來回複寫相同的變更。雖然交易與變更本身也帶有來源資訊，但透過此回呼篩選的效率明顯較高。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE"></a>
 
-#### 47.7.4.8. Generic Message Callback [#](#id-47.7.4.8.-generic-message-callback)
+#### 47.7.4.8. 通用訊息回呼 [#](#id-47.7.4.8.-generic-message-callback) <a href="#id-47.7.4.8.-generic-message-callback" id="id-47.7.4.8.-generic-message-callback"></a>
 
-The optional `message_cb` callback is called whenever
-a logical decoding message has been decoded.
+選用的 `message_cb` 回呼會在邏輯解碼訊息被解碼時呼叫。
 
 ```
 
@@ -356,40 +218,15 @@ typedef void (*LogicalDecodeMessageCB) (struct LogicalDecodingContext *ctx,
                                         const char *message);
 ```
 
-The *`txn`* parameter contains meta information about
-the transaction, like the time stamp at which it has been committed and
-its XID. Note however that it can be NULL when the message is
-non-transactional and the XID was not assigned yet in the transaction
-which logged the message. The *`lsn`* has WAL
-location of the message. The *`transactional`* says
-if the message was sent as transactional or not. Similar to the change
-callback, in case of decoding a prepared (but yet uncommitted)
-transaction or decoding of an uncommitted transaction, this message
-callback might also error out due to simultaneous rollback of
-this very same transaction. In that case, the logical decoding of this
-aborted transaction is stopped gracefully.
-The *`prefix`* is arbitrary null-terminated prefix
-which can be used for identifying interesting messages for the current
-plugin. And finally the *`message`* parameter holds
-the actual message of *`message_size`* size.
+*`txn`* 參數包含該交易的中繼資訊，例如它被提交時的時間戳記及其 XID。不過請注意，當訊息不屬於交易、且記錄該訊息的交易尚未指派 XID 時，它可能為 NULL。*`lsn`* 包含該訊息的 WAL 位置。*`transactional`* 表示該訊息是否以交易方式送出。與變更回呼類似，在解碼已準備（但尚未提交）的交易，或解碼未提交交易的過程中，這個訊息回呼也有可能因為這個交易本身同時被回復而發生錯誤。在這種情況下，這個已中止交易的邏輯解碼會被正常停止。*`prefix`* 是以 NUL 字元結尾的任意前綴，可用於識別目前外掛程式所關注的訊息。最後，*`message`* 參數存放實際的訊息，其大小為 *`message_size`*。
 
-Extra care should be taken to ensure that the prefix the output plugin
-considers interesting is unique. Using name of the extension or the
-output plugin itself is often a good choice.
+應特別留意，確保輸出外掛程式所關注的前綴是唯一的。使用擴充功能或輸出外掛程式本身的名稱通常是不錯的選擇。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE"></a>
 
-#### 47.7.4.9. Prepare Filter Callback [#](#id-47.7.4.9.-prepare-filter-callback)
+#### 47.7.4.9. 準備篩選回呼 [#](#id-47.7.4.9.-prepare-filter-callback) <a href="#id-47.7.4.9.-prepare-filter-callback" id="id-47.7.4.9.-prepare-filter-callback"></a>
 
-The optional `filter_prepare_cb` callback
-is called to determine whether data that is part of the current
-two-phase commit transaction should be considered for decoding
-at this prepare stage or later as a regular one-phase transaction at
-`COMMIT PREPARED` time. To signal that
-decoding should be skipped, return `true`;
-`false` otherwise. When the callback is not
-defined, `false` is assumed (i.e. no filtering, all
-transactions using two-phase commit are decoded in two phases as well).
+選用的 `filter_prepare_cb` 回呼會被呼叫，以判斷屬於目前兩階段提交交易的資料，應在此準備階段納入解碼，還是稍後在 `COMMIT PREPARED` 時當作一般的單階段交易解碼。若要表示應略過解碼，請回傳 `true`；否則回傳 `false`。未定義此回呼時，視為 `false`（亦即不篩選，所有使用兩階段提交的交易也都會分兩階段解碼）。
 
 ```
 
@@ -398,29 +235,15 @@ typedef bool (*LogicalDecodeFilterPrepareCB) (struct LogicalDecodingContext *ctx
                                               const char *gid);
 ```
 
-The *`ctx`* parameter has the same contents as for
-the other callbacks. The parameters *`xid`*
-and *`gid`* provide two different ways to identify
-the transaction. The later `COMMIT PREPARED` or
-`ROLLBACK PREPARED` carries both identifiers,
-providing an output plugin the choice of what to use.
+*`ctx`* 參數的內容與其他回呼相同。參數 *`xid`* 與 *`gid`* 提供兩種識別交易的方式。之後的 `COMMIT PREPARED` 或 `ROLLBACK PREPARED` 會同時帶有這兩個識別碼，讓輸出外掛程式自行選擇要使用哪一個。
 
-The callback may be invoked multiple times per transaction to decode
-and must provide the same static answer for a given pair of
-*`xid`* and *`gid`* every time
-it is called.
+對於每個要解碼的交易，此回呼可能被呼叫多次，且對於同一組 *`xid`* 與 *`gid`*，每次呼叫都必須提供相同的固定答案。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE"></a>
 
-#### 47.7.4.10. Transaction Begin Prepare Callback [#](#id-47.7.4.10.-transaction-begin-prepare-callback)
+#### 47.7.4.10. 交易開始準備回呼 [#](#id-47.7.4.10.-transaction-begin-prepare-callback) <a href="#id-47.7.4.10.-transaction-begin-prepare-callback" id="id-47.7.4.10.-transaction-begin-prepare-callback"></a>
 
-The required `begin_prepare_cb` callback is called
-whenever the start of a prepared transaction has been decoded. The
-*`gid`* field, which is part of the
-*`txn`* parameter, can be used in this callback to
-check if the plugin has already received this `PREPARE`
-in which case it can either error out or skip the remaining changes of
-the transaction.
+必要的 `begin_prepare_cb` 回呼會在已準備交易的開始被解碼時呼叫。屬於 *`txn`* 參數一部分的 *`gid`* 欄位，可在此回呼中用來檢查外掛程式是否已經收到這個 `PREPARE`；若已收到，它可以回報錯誤，或略過該交易剩餘的變更。
 
 ```
 
@@ -430,14 +253,9 @@ typedef void (*LogicalDecodeBeginPrepareCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-PREPARE"></a>
 
-#### 47.7.4.11. Transaction Prepare Callback [#](#id-47.7.4.11.-transaction-prepare-callback)
+#### 47.7.4.11. 交易準備回呼 [#](#id-47.7.4.11.-transaction-prepare-callback) <a href="#id-47.7.4.11.-transaction-prepare-callback" id="id-47.7.4.11.-transaction-prepare-callback"></a>
 
-The required `prepare_cb` callback is called whenever
-a transaction which is prepared for two-phase commit has been
-decoded. The `change_cb` callback for all modified
-rows will have been called before this, if there have been any modified
-rows. The *`gid`* field, which is part of the
-*`txn`* parameter, can be used in this callback.
+必要的 `prepare_cb` 回呼會在為兩階段提交而準備的交易被解碼時呼叫。若有任何資料列被修改，所有已修改資料列的 `change_cb` 回呼都會在此之前被呼叫。屬於 *`txn`* 參數一部分的 *`gid`* 欄位可在此回呼中使用。
 
 ```
 
@@ -448,12 +266,9 @@ typedef void (*LogicalDecodePrepareCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED"></a>
 
-#### 47.7.4.12. Transaction Commit Prepared Callback [#](#id-47.7.4.12.-transaction-commit-prepared-callback)
+#### 47.7.4.12. 已準備交易的提交回呼 [#](#id-47.7.4.12.-transaction-commit-prepared-callback) <a href="#id-47.7.4.12.-transaction-commit-prepared-callback" id="id-47.7.4.12.-transaction-commit-prepared-callback"></a>
 
-The required `commit_prepared_cb` callback is called
-whenever a transaction `COMMIT PREPARED` has been decoded.
-The *`gid`* field, which is part of the
-*`txn`* parameter, can be used in this callback.
+必要的 `commit_prepared_cb` 回呼會在交易的 `COMMIT PREPARED` 被解碼時呼叫。屬於 *`txn`* 參數一部分的 *`gid`* 欄位可在此回呼中使用。
 
 ```
 
@@ -464,18 +279,9 @@ typedef void (*LogicalDecodeCommitPreparedCB) (struct LogicalDecodingContext *ct
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED"></a>
 
-#### 47.7.4.13. Transaction Rollback Prepared Callback [#](#id-47.7.4.13.-transaction-rollback-prepared-callback)
+#### 47.7.4.13. 已準備交易的回復回呼 [#](#id-47.7.4.13.-transaction-rollback-prepared-callback) <a href="#id-47.7.4.13.-transaction-rollback-prepared-callback" id="id-47.7.4.13.-transaction-rollback-prepared-callback"></a>
 
-The required `rollback_prepared_cb` callback is called
-whenever a transaction `ROLLBACK PREPARED` has been
-decoded. The *`gid`* field, which is part of the
-*`txn`* parameter, can be used in this callback. The
-parameters *`prepare_end_lsn`* and
-*`prepare_time`* can be used to check if the plugin
-has received this `PREPARE TRANSACTION` in which case
-it can apply the rollback, otherwise, it can skip the rollback operation. The
-*`gid`* alone is not sufficient because the downstream
-node can have a prepared transaction with same identifier.
+必要的 `rollback_prepared_cb` 回呼會在交易的 `ROLLBACK PREPARED` 被解碼時呼叫。屬於 *`txn`* 參數一部分的 *`gid`* 欄位可在此回呼中使用。參數 *`prepare_end_lsn`* 與 *`prepare_time`* 可用來檢查外掛程式是否已收到這個 `PREPARE TRANSACTION`；若已收到，便可套用回復，否則可以略過回復操作。只有 *`gid`* 並不足夠，因為下游節點可能有一個具有相同識別碼的已準備交易。
 
 ```
 
@@ -487,10 +293,9 @@ typedef void (*LogicalDecodeRollbackPreparedCB) (struct LogicalDecodingContext *
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START"></a>
 
-#### 47.7.4.14. Stream Start Callback [#](#id-47.7.4.14.-stream-start-callback)
+#### 47.7.4.14. 串流開始回呼 [#](#id-47.7.4.14.-stream-start-callback) <a href="#id-47.7.4.14.-stream-start-callback" id="id-47.7.4.14.-stream-start-callback"></a>
 
-The required `stream_start_cb` callback is called when
-opening a block of streamed changes from an in-progress transaction.
+必要的 `stream_start_cb` 回呼會在開啟一個來自進行中交易的串流變更區塊時呼叫。
 
 ```
 
@@ -500,10 +305,9 @@ typedef void (*LogicalDecodeStreamStartCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP"></a>
 
-#### 47.7.4.15. Stream Stop Callback [#](#id-47.7.4.15.-stream-stop-callback)
+#### 47.7.4.15. 串流停止回呼 [#](#id-47.7.4.15.-stream-stop-callback) <a href="#id-47.7.4.15.-stream-stop-callback" id="id-47.7.4.15.-stream-stop-callback"></a>
 
-The required `stream_stop_cb` callback is called when
-closing a block of streamed changes from an in-progress transaction.
+必要的 `stream_stop_cb` 回呼會在關閉一個來自進行中交易的串流變更區塊時呼叫。
 
 ```
 
@@ -513,10 +317,9 @@ typedef void (*LogicalDecodeStreamStopCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT"></a>
 
-#### 47.7.4.16. Stream Abort Callback [#](#id-47.7.4.16.-stream-abort-callback)
+#### 47.7.4.16. 串流中止回呼 [#](#id-47.7.4.16.-stream-abort-callback) <a href="#id-47.7.4.16.-stream-abort-callback" id="id-47.7.4.16.-stream-abort-callback"></a>
 
-The required `stream_abort_cb` callback is called to
-abort a previously streamed transaction.
+必要的 `stream_abort_cb` 回呼會被呼叫，以中止先前已串流傳輸的交易。
 
 ```
 
@@ -527,12 +330,9 @@ typedef void (*LogicalDecodeStreamAbortCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE"></a>
 
-#### 47.7.4.17. Stream Prepare Callback [#](#id-47.7.4.17.-stream-prepare-callback)
+#### 47.7.4.17. 串流準備回呼 [#](#id-47.7.4.17.-stream-prepare-callback) <a href="#id-47.7.4.17.-stream-prepare-callback" id="id-47.7.4.17.-stream-prepare-callback"></a>
 
-The `stream_prepare_cb` callback is called to prepare
-a previously streamed transaction as part of a two-phase commit. This
-callback is required when the output plugin supports both the streaming
-of large in-progress transactions and two-phase commits.
+`stream_prepare_cb` 回呼會被呼叫，以在兩階段提交中準備先前已串流傳輸的交易。當輸出外掛程式同時支援大型進行中交易的串流傳輸與兩階段提交時，此回呼是必要的。
 
 ```
 
@@ -543,10 +343,9 @@ typedef void (*LogicalDecodeStreamPrepareCB) (struct LogicalDecodingContext *ctx
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT"></a>
 
-#### 47.7.4.18. Stream Commit Callback [#](#id-47.7.4.18.-stream-commit-callback)
+#### 47.7.4.18. 串流提交回呼 [#](#id-47.7.4.18.-stream-commit-callback) <a href="#id-47.7.4.18.-stream-commit-callback" id="id-47.7.4.18.-stream-commit-callback"></a>
 
-The required `stream_commit_cb` callback is called to
-commit a previously streamed transaction.
+必要的 `stream_commit_cb` 回呼會被呼叫，以提交先前已串流傳輸的交易。
 
 ```
 
@@ -557,13 +356,9 @@ typedef void (*LogicalDecodeStreamCommitCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE"></a>
 
-#### 47.7.4.19. Stream Change Callback [#](#id-47.7.4.19.-stream-change-callback)
+#### 47.7.4.19. 串流變更回呼 [#](#id-47.7.4.19.-stream-change-callback) <a href="#id-47.7.4.19.-stream-change-callback" id="id-47.7.4.19.-stream-change-callback"></a>
 
-The required `stream_change_cb` callback is called
-when sending a change in a block of streamed changes (demarcated by
-`stream_start_cb` and `stream_stop_cb` calls).
-The actual changes are not displayed as the transaction can abort at a later
-point in time and we don't decode changes for aborted transactions.
+必要的 `stream_change_cb` 回呼會在傳送串流變更區塊（以 `stream_start_cb` 與 `stream_stop_cb` 呼叫劃分界限）中的某個變更時呼叫。實際的變更不會顯示，因為該交易可能在之後的某個時間點中止，而我們不會解碼已中止交易的變更。
 
 ```
 
@@ -575,14 +370,9 @@ typedef void (*LogicalDecodeStreamChangeCB) (struct LogicalDecodingContext *ctx,
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE"></a>
 
-#### 47.7.4.20. Stream Message Callback [#](#id-47.7.4.20.-stream-message-callback)
+#### 47.7.4.20. 串流訊息回呼 [#](#id-47.7.4.20.-stream-message-callback) <a href="#id-47.7.4.20.-stream-message-callback" id="id-47.7.4.20.-stream-message-callback"></a>
 
-The optional `stream_message_cb` callback is called when
-sending a generic message in a block of streamed changes (demarcated by
-`stream_start_cb` and `stream_stop_cb` calls).
-The message contents for transactional messages are not displayed as the transaction
-can abort at a later point in time and we don't decode changes for aborted
-transactions.
+選用的 `stream_message_cb` 回呼會在傳送串流變更區塊（以 `stream_start_cb` 與 `stream_stop_cb` 呼叫劃分界限）中的通用訊息時呼叫。交易性訊息的內容不會顯示，因為該交易可能在之後的某個時間點中止，而我們不會解碼已中止交易的變更。
 
 ```
 
@@ -597,12 +387,9 @@ typedef void (*LogicalDecodeStreamMessageCB) (struct LogicalDecodingContext *ctx
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE"></a>
 
-#### 47.7.4.21. Stream Truncate Callback [#](#id-47.7.4.21.-stream-truncate-callback)
+#### 47.7.4.21. 串流 TRUNCATE 回呼 [#](#id-47.7.4.21.-stream-truncate-callback) <a href="#id-47.7.4.21.-stream-truncate-callback" id="id-47.7.4.21.-stream-truncate-callback"></a>
 
-The optional `stream_truncate_cb` callback is called
-for a `TRUNCATE` command in a block of streamed changes
-(demarcated by `stream_start_cb` and
-`stream_stop_cb` calls).
+選用的 `stream_truncate_cb` 回呼會針對串流變更區塊（以 `stream_start_cb` 與 `stream_stop_cb` 呼叫劃分界限）中的 `TRUNCATE` 指令呼叫。
 
 ```
 
@@ -613,30 +400,15 @@ typedef void (*LogicalDecodeStreamTruncateCB) (struct LogicalDecodingContext *ct
                                                ReorderBufferChange *change);
 ```
 
-The parameters are analogous to the `stream_change_cb`
-callback. However, because `TRUNCATE` actions on
-tables connected by foreign keys need to be executed together, this
-callback receives an array of relations instead of just a single one.
-See the description of the [TRUNCATE](../../reference/sql-commands/sql-truncate.md "TRUNCATE") statement for
-details.
+參數與 `stream_change_cb` 回呼類似。不過，由於對以外鍵相連的資料表所執行的 `TRUNCATE` 動作必須一起執行，此回呼接收的是一個關係陣列，而不只是單一關係。詳情請參閱 [TRUNCATE](../../reference/sql-commands/sql-truncate.md "TRUNCATE") 陳述式的說明。
 
 <a id="LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT"></a>
 
-### 47.7.5. Functions for Producing Output [#](#id-47.7.5.-functions-for-producing-output)
+### 47.7.5. 產生輸出用的函式 [#](#id-47.7.5.-functions-for-producing-output) <a href="#id-47.7.5.-functions-for-producing-output" id="id-47.7.5.-functions-for-producing-output"></a>
 
-To actually produce output, output plugins can write data to
-the `StringInfo` output buffer
-in `ctx->out` when inside
-the `begin_cb`, `commit_cb`,
-or `change_cb` callbacks. Before writing to the output
-buffer, `OutputPluginPrepareWrite(ctx, last_write)` has
-to be called, and after finishing writing to the
-buffer, `OutputPluginWrite(ctx, last_write)` has to be
-called to perform the write. The *`last_write`*
-indicates whether a particular write was the callback's last write.
+為了實際產生輸出，輸出外掛程式在 `begin_cb`、`commit_cb` 或 `change_cb` 回呼中，可以將資料寫入 `ctx->out` 中的 `StringInfo` 輸出緩衝區。寫入輸出緩衝區之前必須呼叫 `OutputPluginPrepareWrite(ctx, last_write)`，完成寫入緩衝區之後則必須呼叫 `OutputPluginWrite(ctx, last_write)` 以執行寫入。*`last_write`* 表示某次寫入是否為該回呼的最後一次寫入。
 
-The following example shows how to output data to the consumer of an
-output plugin:
+下列範例示範如何將資料輸出給輸出外掛程式的消費端：
 
 ```
 
@@ -647,4 +419,4 @@ OutputPluginWrite(ctx, true);
 
 ---
 
-原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logicaldecoding-output-plugin-writing.html)（英文原文，待翻譯；擷取日期：2026-12-01）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logicaldecoding-output-plugin-writing.html)（原文版本：19.0；核對日期：2026-12-02）
