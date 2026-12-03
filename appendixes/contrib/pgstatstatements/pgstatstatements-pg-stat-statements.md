@@ -1,14 +1,14 @@
-# F.32.1. pg_stat_statements 檢視表
+# F.34.1. pg_stat_statements 檢視表
 
 <a id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS"></a>
 
-## F.32.1. `pg_stat_statements` 檢視表 [#](#pgstatstatements-pg-stat-statements) <a href="#pgstatstatements-pg-stat-statements" id="pgstatstatements-pg-stat-statements"></a>
+## F.34.1. `pg_stat_statements` 檢視表 [#](#pgstatstatements-pg-stat-statements) <a href="#pgstatstatements-pg-stat-statements" id="pgstatstatements-pg-stat-statements"></a>
 
-此模組所收集的統計資訊，透過名為 `pg_stat_statements` 的檢視表提供。對於資料庫 ID、使用者 ID、查詢 ID 以及是否為頂層陳述式的每一種不同組合，此檢視表各包含一筆資料列（最多到此模組所能追蹤的不同陳述式數量上限）。此檢視表的欄位列於[表 F.22](#pgstatstatements-columns)。
+此模組所收集的統計資訊，透過名為 `pg_stat_statements` 的檢視表提供。對於資料庫 ID、使用者 ID、查詢 ID 以及是否為頂層陳述式的每一種不同組合，此檢視表各包含一筆資料列（最多到此模組所能追蹤的不同陳述式數量上限）。此檢視表的欄位列於[表 F.23](#pgstatstatements-columns)。
 
 <a id="PGSTATSTATEMENTS-COLUMNS"></a>
 
-### 表 F.22. `pg_stat_statements` 欄位 [#](#pgstatstatements-columns) <a href="#pgstatstatements-columns" id="pgstatstatements-columns"></a>
+### 表 F.23. `pg_stat_statements` 欄位 [#](#pgstatstatements-columns) <a href="#pgstatstatements-columns" id="pgstatstatements-columns"></a>
 
 <table border="1" class="table" summary="表 F.22. pg_stat_statements 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -268,6 +268,16 @@
 <p>
        實際啟動的平行工作程序數量
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">generic_plan_calls</code> <code class="type">bigint</code>
+</p>
+<p>
+       使用通用計畫執行該陳述式的次數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">custom_plan_calls</code> <code class="type">bigint</code>
+</p>
+<p>
+       使用自訂計畫執行該陳述式的次數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">stats_since</code> <code class="type">timestamp with time zone</code>
 </p>
 <p>
@@ -291,7 +301,7 @@
 
 當某個常數的值為了將該查詢與其他查詢比對而被忽略時，該常數在 `pg_stat_statements` 的顯示中會以參數符號（例如 `$1`）取代。查詢文字的其餘部分，則取自第一個具有與該 `pg_stat_statements` 項目相關聯之特定 `queryid` 雜湊值的查詢。
 
-可套用正規化的查詢，在 `pg_stat_statements` 中仍可能以帶有常數值的形式出現，尤其是在項目釋放的頻率很高時。為了降低發生這種情況的可能性，請考慮增加 `pg_stat_statements.max`。下文[第 F.32.2 節](pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)所討論的 `pg_stat_statements_info` 檢視表，提供有關項目釋放的統計資訊。
+可套用正規化的查詢，在 `pg_stat_statements` 中仍可能以帶有常數值的形式出現，尤其是在項目釋放的頻率很高時。為了降低發生這種情況的可能性，請考慮增加 `pg_stat_statements.max`。下文[第 F.34.2 節](pgstatstatements-pg-stat-statements-info.md#pgstatstatements-pg-stat-statements-info)所討論的 `pg_stat_statements_info` 檢視表，提供有關項目釋放的統計資訊。
 
 在某些情況下，文字明顯不同的查詢可能會被合併為單一 `pg_stat_statements` 項目；如上所述，對於語意相同的查詢，這是預期中的行為。此外，若查詢之間唯一的差異是常數清單中的元素個數，該清單會被壓縮為單一元素，但會附上一個被註解掉的清單標示來顯示：
 
@@ -327,4 +337,4 @@ calls | 2
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgstatstatements.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgstatstatements.html)（原文版本：19.0；核對日期：2026-12-03）

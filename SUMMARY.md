@@ -1250,7 +1250,7 @@
       * [F.32.1. 概觀](appendixes/contrib/pgrowlocks/pgrowlocks-overview.md)
     * [F.33. pg_stash_advice — 儲存並自動套用計畫建議](appendixes/contrib/pgstashadvice.md)
     * [F.34. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊 #](appendixes/contrib/pgstatstatements.md)
-      * [F.34.1. pg_stat_statements 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md)
+      * [F.34.1. pg_stat_statements 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md)
       * [F.34.2. pg_stat_statements_info 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements-info.md)
     * [F.35. pgstattuple — 取得元組層級的統計資訊 #](appendixes/contrib/pgstattuple.md)
       * [F.35.1. 函式](appendixes/contrib/pgstattuple/pgstattuple-funcs.md)
