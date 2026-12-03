@@ -2,9 +2,9 @@
 
 ## F.44. sslinfo — 取得用戶端 SSL 資訊 [#](#sslinfo) <a href="#sslinfo" id="sslinfo"></a>
 
-[F.42.1. 提供的函式](sslinfo.md#sslinfo-functions)
+[F.44.1. 提供的函式](sslinfo.md#sslinfo-functions)
 
-[F.42.2. 作者](sslinfo.md#sslinfo-author)
+[F.44.2. 作者](sslinfo.md#sslinfo-author)
 
 <a id="id-1.11.7.52.2"></a>
 

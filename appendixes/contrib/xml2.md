@@ -2,15 +2,15 @@
 
 ## F.52. xml2 — XPath 查詢與 XSLT 功能 [#](#xml2) <a href="#xml2" id="xml2"></a>
 
-[F.50.1. 淘汰通知](xml2.md#xml2-deprecation)
+[F.52.1. 淘汰通知](xml2.md#xml2-deprecation)
 
-[F.50.2. 函式說明](xml2/xml2-functions.md#xml2-functions)
+[F.52.2. 函式說明](xml2/xml2-functions.md#xml2-functions)
 
-[F.50.3. `xpath_table`](xml2/xml2-xpath-table.md#xml2-xpath-table)
+[F.52.3. `xpath_table`](xml2/xml2-xpath-table.md#xml2-xpath-table)
 
-[F.50.4. XSLT 函式](xml2.md#xml2-xslt)
+[F.52.4. XSLT 函式](xml2.md#xml2-xslt)
 
-[F.50.5. 作者](xml2.md#xml2-author)
+[F.52.5. 作者](xml2.md#xml2-author)
 
 <a id="id-1.11.7.60.2"></a>
 
@@ -24,11 +24,11 @@
 
 ### F.52.2. 函式說明 [#](#xml2-functions) <a href="#xml2-functions" id="xml2-functions"></a>
 
-完整內容請見 [F.50.2. 函式說明](xml2/xml2-functions.md#xml2-functions)。
+完整內容請見 [F.52.2. 函式說明](xml2/xml2-functions.md#xml2-functions)。
 
 ### F.52.3. `xpath_table` [#](#xml2-xpath-table) <a href="#xml2-xpath-table" id="xml2-xpath-table"></a>
 
-完整內容請見 [F.50.3. xpath_table](xml2/xml2-xpath-table.md#xml2-xpath-table)。
+完整內容請見 [F.52.3. xpath_table](xml2/xml2-xpath-table.md#xml2-xpath-table)。
 
 <a id="XML2-XSLT"></a>
 

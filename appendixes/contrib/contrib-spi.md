@@ -2,13 +2,13 @@
 
 ## F.43. spi — Server Programming Interface 功能與範例 [#](#contrib-spi) <a href="#contrib-spi" id="contrib-spi"></a>
 
-[F.41.1. refint — 實作參考完整性的函式](contrib-spi.md#contrib-spi-refint)
+[F.43.1. refint — 實作參考完整性的函式](contrib-spi.md#contrib-spi-refint)
 
-[F.41.2. autoinc — 自動遞增欄位的函式](contrib-spi.md#contrib-spi-autoinc)
+[F.43.2. autoinc — 自動遞增欄位的函式](contrib-spi.md#contrib-spi-autoinc)
 
-[F.41.3. insert_username — 追蹤誰變更資料表的函式](contrib-spi.md#contrib-spi-insert-username)
+[F.43.3. insert_username — 追蹤誰變更資料表的函式](contrib-spi.md#contrib-spi-insert-username)
 
-[F.41.4. moddatetime — 追蹤最後修改時間的函式](contrib-spi.md#contrib-spi-moddatetime)
+[F.43.4. moddatetime — 追蹤最後修改時間的函式](contrib-spi.md#contrib-spi-moddatetime)
 
 <a id="id-1.11.7.51.2"></a>
 

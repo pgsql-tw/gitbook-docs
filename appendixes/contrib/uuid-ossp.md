@@ -2,11 +2,11 @@
 
 ## F.51. uuid-ossp — UUID 產生器 [#](#uuid-ossp) <a href="#uuid-ossp" id="uuid-ossp"></a>
 
-[F.49.1. `uuid-ossp` 函式](uuid-ossp/uuid-ossp-functions-sect.md#uuid-ossp-functions-sect)
+[F.51.1. `uuid-ossp` 函式](uuid-ossp/uuid-ossp-functions-sect.md#uuid-ossp-functions-sect)
 
-[F.49.2. 建置 `uuid-ossp`](uuid-ossp.md#uuid-ossp-building)
+[F.51.2. 建置 `uuid-ossp`](uuid-ossp.md#uuid-ossp-building)
 
-[F.49.3. 作者](uuid-ossp.md#uuid-ossp-author)
+[F.51.3. 作者](uuid-ossp.md#uuid-ossp-author)
 
 <a id="id-1.11.7.59.2"></a>
 
@@ -16,7 +16,7 @@
 
 ### F.51.1. `uuid-ossp` 函式 [#](#uuid-ossp-functions-sect) <a href="#uuid-ossp-functions-sect" id="uuid-ossp-functions-sect"></a>
 
-完整內容請見 [F.49.1. uuid-ossp 函式](uuid-ossp/uuid-ossp-functions-sect.md#uuid-ossp-functions-sect)。
+完整內容請見 [F.51.1. uuid-ossp 函式](uuid-ossp/uuid-ossp-functions-sect.md#uuid-ossp-functions-sect)。
 
 <a id="UUID-OSSP-BUILDING"></a>
 

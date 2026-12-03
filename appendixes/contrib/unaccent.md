@@ -2,11 +2,11 @@
 
 ## F.50. unaccent — 移除變音符號的文字搜尋字典 [#](#unaccent) <a href="#unaccent" id="unaccent"></a>
 
-[F.48.1. 設定](unaccent.md#unaccent-configuration)
+[F.50.1. 設定](unaccent.md#unaccent-configuration)
 
-[F.48.2. 用法](unaccent.md#unaccent-usage)
+[F.50.2. 用法](unaccent.md#unaccent-usage)
 
-[F.48.3. 函式](unaccent.md#unaccent-functions)
+[F.50.3. 函式](unaccent.md#unaccent-functions)
 
 <a id="id-1.11.7.58.2"></a>
 

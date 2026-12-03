@@ -2,23 +2,23 @@
 
 ## F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 [#](#sepgsql) <a href="#sepgsql" id="sepgsql"></a>
 
-[F.40.1. 概觀](sepgsql.md#sepgsql-overview)
+[F.42.1. 概觀](sepgsql.md#sepgsql-overview)
 
-[F.40.2. 安裝](sepgsql.md#sepgsql-installation)
+[F.42.2. 安裝](sepgsql.md#sepgsql-installation)
 
-[F.40.3. 迴歸測試](sepgsql.md#sepgsql-regression)
+[F.42.3. 迴歸測試](sepgsql.md#sepgsql-regression)
 
-[F.40.4. GUC 參數](sepgsql.md#sepgsql-parameters)
+[F.42.4. GUC 參數](sepgsql.md#sepgsql-parameters)
 
-[F.40.5. 功能](sepgsql.md#sepgsql-features)
+[F.42.5. 功能](sepgsql.md#sepgsql-features)
 
-[F.40.6. sepgsql 函式](sepgsql/sepgsql-functions.md#sepgsql-functions)
+[F.42.6. sepgsql 函式](sepgsql/sepgsql-functions.md#sepgsql-functions)
 
-[F.40.7. 限制](sepgsql.md#sepgsql-limitations)
+[F.42.7. 限制](sepgsql.md#sepgsql-limitations)
 
-[F.40.8. 外部資源](sepgsql.md#sepgsql-resources)
+[F.42.8. 外部資源](sepgsql.md#sepgsql-resources)
 
-[F.40.9. 作者](sepgsql.md#sepgsql-author)
+[F.42.9. 作者](sepgsql.md#sepgsql-author)
 
 <a id="id-1.11.7.50.2"></a>
 
@@ -418,7 +418,7 @@ ERROR:  SELinux: security policy violation
 
 ### F.42.6. sepgsql 函式 [#](#sepgsql-functions) <a href="#sepgsql-functions" id="sepgsql-functions"></a>
 
-完整內容請見 [F.40.6. sepgsql 函式](sepgsql/sepgsql-functions.md#sepgsql-functions)。
+完整內容請見 [F.42.6. sepgsql 函式](sepgsql/sepgsql-functions.md#sepgsql-functions)。
 
 <a id="SEPGSQL-LIMITATIONS"></a>
 

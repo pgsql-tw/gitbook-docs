@@ -2,7 +2,7 @@
 
 ## F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 [#](#tsm-system-time) <a href="#tsm-system-time" id="tsm-system-time"></a>
 
-[F.47.1. 範例](tsm-system-time.md#tsm-system-time-examples)
+[F.49.1. 範例](tsm-system-time.md#tsm-system-time-examples)
 
 <a id="id-1.11.7.57.2"></a>
 

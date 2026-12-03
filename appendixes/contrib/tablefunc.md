@@ -2,9 +2,9 @@
 
 ## F.45. tablefunc — 傳回資料表的函式（`crosstab` 等） [#](#tablefunc) <a href="#tablefunc" id="tablefunc"></a>
 
-[F.43.1. 提供的函式](tablefunc.md#tablefunc-functions-sect)
+[F.45.1. 提供的函式](tablefunc.md#tablefunc-functions-sect)
 
-[F.43.2. 作者](tablefunc.md#tablefunc-author)
+[F.45.2. 作者](tablefunc.md#tablefunc-author)
 
 <a id="id-1.11.7.53.2"></a>
 

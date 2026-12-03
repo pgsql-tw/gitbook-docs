@@ -2,7 +2,7 @@
 
 ## F.48. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法 [#](#tsm-system-rows) <a href="#tsm-system-rows" id="tsm-system-rows"></a>
 
-[F.46.1. 範例](tsm-system-rows.md#tsm-system-rows-examples)
+[F.48.1. 範例](tsm-system-rows.md#tsm-system-rows-examples)
 
 <a id="id-1.11.7.56.2"></a>
 
