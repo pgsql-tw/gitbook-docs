@@ -124,4 +124,4 @@ Also）。參數一節類似選項一節，但
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/docguide-style.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/docguide-style.html)（原文版本：19.0；核對日期：2026-12-03）
