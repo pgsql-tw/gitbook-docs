@@ -1264,7 +1264,7 @@
     * [F.41. seg — 線段或浮點數區間的資料型別 #](appendixes/contrib/seg.md)
       * [F.41.2. 語法](appendixes/contrib/seg/seg-syntax.md)
       * [F.41.4. 用法](appendixes/contrib/seg/seg-usage.md)
-    * [F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 #](appendixes/contrib/sepgsql.md)
+    * [F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 #](appendixes/contrib/sepgsql.md)
       * [F.42.6. sepgsql 函式](appendixes/contrib/sepgsql/sepgsql-functions.md)
     * [F.43. spi — Server Programming Interface 功能與範例 #](appendixes/contrib/contrib-spi.md)
     * [F.44. sslinfo — 取得用戶端 SSL 資訊 #](appendixes/contrib/sslinfo.md)

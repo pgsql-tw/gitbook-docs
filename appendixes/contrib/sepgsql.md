@@ -1,6 +1,6 @@
 <a id="SEPGSQL"></a>
 
-## F.40. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 [#](#sepgsql) <a href="#sepgsql" id="sepgsql"></a>
+## F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組 [#](#sepgsql) <a href="#sepgsql" id="sepgsql"></a>
 
 [F.40.1. 概觀](sepgsql.md#sepgsql-overview)
 
@@ -27,11 +27,11 @@
 ### 警告
 
 目前的實作有重大限制，並未對所有動作強制執行強制存取控制。請參閱
-[第 F.40.7 節](sepgsql.md#sepgsql-limitations)。
+[第 F.42.7 節](sepgsql.md#sepgsql-limitations)。
 
 <a id="SEPGSQL-OVERVIEW"></a>
 
-### F.40.1. 概觀 [#](#sepgsql-overview) <a href="#sepgsql-overview" id="sepgsql-overview"></a>
+### F.42.1. 概觀 [#](#sepgsql-overview) <a href="#sepgsql-overview" id="sepgsql-overview"></a>
 
 此模組與 SELinux 整合，在 PostgreSQL 通常提供的安全檢查之外，再額外提供一層安全檢查。從
 SELinux 的角度來看，此模組讓
@@ -45,7 +45,7 @@ SELinux 的存取控制決策是使用安全標籤做出的，安全標籤以字
 
 <a id="SEPGSQL-INSTALLATION"></a>
 
-### F.40.2. 安裝 [#](#sepgsql-installation) <a href="#sepgsql-installation" id="sepgsql-installation"></a>
+### F.42.2. 安裝 [#](#sepgsql-installation) <a href="#sepgsql-installation" id="sepgsql-installation"></a>
 
 `sepgsql` 只能在已啟用 SELinux 的 Linux
 2.6.28 或更新版本上使用，在其他任何平台上都無法使用。你還需要
@@ -114,11 +114,11 @@ libselinux 與 selinux-policy 版本而定，你可能會看到下列部分或�
 
 <a id="SEPGSQL-REGRESSION"></a>
 
-### F.40.3. 迴歸測試 [#](#sepgsql-regression) <a href="#sepgsql-regression" id="sepgsql-regression"></a>
+### F.42.3. 迴歸測試 [#](#sepgsql-regression) <a href="#sepgsql-regression" id="sepgsql-regression"></a>
 
 若 `PG_TEST_EXTRA` 包含 `sepgsql`，就會執行
 `sepgsql` 測試套件（請參閱
-[第 31.1.3 節](../../server-administration/regress/regress-run.md#regress-additional)）。這種方法適用於
+[第 31.1.4 節](../../server-administration/regress/regress-run.md#regress-additional)）。這種方法適用於
 PostgreSQL 的開發期間。另外，也有一種執行測試的方式，可用來檢查資料庫執行個體是否已為
 `sepgsql` 正確設定。
 
@@ -128,7 +128,7 @@ PostgreSQL 的開發期間。另外，也有一種執行測試的方式，可用
 手動測試必須在已完成組態設定的 PostgreSQL 建置樹之 `contrib/sepgsql` 目錄中執行。雖然需要建置樹，但這些測試是設計為針對已安裝的伺服器執行，也就是說，它們相當於 `make installcheck`，而不是
 `make check`。
 
-首先，依照[第 F.40.2 節](sepgsql.md#sepgsql-installation)的說明，在運作中的資料庫裡設定 `sepgsql`。
+首先，依照[第 F.42.2 節](sepgsql.md#sepgsql-installation)的說明，在運作中的資料庫裡設定 `sepgsql`。
 請注意，目前的作業系統使用者必須能夠不經密碼驗證，以超級使用者身分連線到資料庫。
 
 其次，建置並安裝迴歸測試用的政策套件。
@@ -175,7 +175,7 @@ $ id -Z
 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
 
-若有必要調整你的工作網域，詳細資訊請參閱[第 F.40.8 節](sepgsql.md#sepgsql-resources)。
+若有必要調整你的工作網域，詳細資訊請參閱[第 F.42.8 節](sepgsql.md#sepgsql-resources)。
 
 最後，執行迴歸測試指令稿：
 
@@ -204,7 +204,7 @@ $ sudo semodule -r sepgsql-regtest
 
 <a id="SEPGSQL-PARAMETERS"></a>
 
-### F.40.4. GUC 參數 [#](#sepgsql-parameters) <a href="#sepgsql-parameters" id="sepgsql-parameters"></a>
+### F.42.4. GUC 參數 [#](#sepgsql-parameters) <a href="#sepgsql-parameters" id="sepgsql-parameters"></a>
 
 <a id="GUC-SEPGSQL-PERMISSIVE"></a>
 
@@ -231,11 +231,11 @@ SELinux 的安全政策也有規則，用來控制特定存取是否要記錄。
 
 <a id="SEPGSQL-FEATURES"></a>
 
-### F.40.5. 功能 [#](#sepgsql-features) <a href="#sepgsql-features" id="sepgsql-features"></a>
+### F.42.5. 功能 [#](#sepgsql-features) <a href="#sepgsql-features" id="sepgsql-features"></a>
 
 <a id="SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES"></a>
 
-#### F.40.5.1. 受控制的物件類別 [#](#SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES)
+#### F.42.5.1. 受控制的物件類別 [#](#SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES)
 
 SELinux 的安全模型將所有存取控制規則描述為主體實體（通常是資料庫的用戶端）與客體實體（例如資料庫物件）之間的關係，兩者各自由一個安全標籤識別。若嘗試存取未加標籤的物件，該物件會被視為已被指定標籤
 `unlabeled_t`。
@@ -249,7 +249,7 @@ SELinux 的安全模型將所有存取控制規則描述為主體實體（通常
 
 <a id="SEPGSQL-FEATURES-DML-PERMISSIONS"></a>
 
-#### F.40.5.2. DML 權限 [#](#SEPGSQL-FEATURES-DML-PERMISSIONS)
+#### F.42.5.2. DML 權限 [#](#SEPGSQL-FEATURES-DML-PERMISSIONS)
 
 對資料表而言，會依陳述式的種類，對所有被參照的目標資料表檢查 `db_table:select`、`db_table:insert`、
 `db_table:update` 或 `db_table:delete`；此外，對於所有包含在
@@ -293,7 +293,7 @@ TOAST 資料表。啟用 `sepgsql` 時，這些操作會被禁止。
 
 <a id="SEPGSQL-FEATURES-DDL-PERMISSIONS"></a>
 
-#### F.40.5.3. DDL 權限 [#](#SEPGSQL-FEATURES-DDL-PERMISSIONS)
+#### F.42.5.3. DDL 權限 [#](#SEPGSQL-FEATURES-DDL-PERMISSIONS)
 
 SELinux 為每種物件類型定義了數種權限，用來控制常見的操作，例如建立、修改、刪除，以及重新標記安全標籤。此外，有幾種物件類型具有特殊權限，用來控制其特有的操作，例如在特定綱要內新增或刪除名稱項目。
 
@@ -328,7 +328,7 @@ SELinux 會依據用戶端的安全標籤與新物件的擬定安全標籤，授
 
 <a id="SEPGSQL-FEATURES-TRUSTED-PROCEDURES"></a>
 
-#### F.40.5.4. 受信任程序 [#](#SEPGSQL-FEATURES-TRUSTED-PROCEDURES)
+#### F.42.5.4. 受信任程序 [#](#SEPGSQL-FEATURES-TRUSTED-PROCEDURES)
 
 受信任程序類似於安全性定義者（security definer）函式或 setuid
 命令。SELinux 提供一項功能，允許受信任的程式碼使用與用戶端不同的安全標籤執行，通常是為了對敏感資料提供高度受控的存取（例如，可能省略某些資料列，或降低所儲存值的精確度）。函式是否作為受信任程序運作，由其安全標籤與作業系統安全政策控制。例如：
@@ -373,7 +373,7 @@ postgres=# SELECT cid, cname, show_credit(cid) FROM customer;
 
 <a id="SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS"></a>
 
-#### F.40.5.5. 動態網域轉換 [#](#SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS)
+#### F.42.5.5. 動態網域轉換 [#](#SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS)
 
 若安全政策允許，可以使用 SELinux 的動態網域轉換功能，將用戶端程序的安全標籤（即用戶端網域）切換到新的上下文（context）。
 用戶端網域需要 `setcurrent` 權限，以及從舊網域到新網域的
@@ -384,7 +384,7 @@ postgres=# SELECT cid, cname, show_credit(cid) FROM customer;
 
 ```
 
-regression=# select sepgsql_getcon();
+regression=# SELECT sepgsql_getcon();
                     sepgsql_getcon
 -------------------------------------------------------
  unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
@@ -412,17 +412,17 @@ ERROR:  SELinux: security policy violation
 
 <a id="SEPGSQL-FEATURES-MISC"></a>
 
-#### F.40.5.6. 其他 [#](#SEPGSQL-FEATURES-MISC)
+#### F.42.5.6. 其他 [#](#SEPGSQL-FEATURES-MISC)
 
 我們一律拒絕 [`LOAD`](../../reference/sql-commands/sql-load.md) 命令，因為任何被載入的模組都可以輕易規避安全政策的強制執行。
 
-### F.40.6. sepgsql 函式 [#](#sepgsql-functions) <a href="#sepgsql-functions" id="sepgsql-functions"></a>
+### F.42.6. sepgsql 函式 [#](#sepgsql-functions) <a href="#sepgsql-functions" id="sepgsql-functions"></a>
 
 完整內容請見 [F.40.6. sepgsql 函式](sepgsql/sepgsql-functions.md#sepgsql-functions)。
 
 <a id="SEPGSQL-LIMITATIONS"></a>
 
-### F.40.7. 限制 [#](#sepgsql-limitations) <a href="#sepgsql-limitations" id="sepgsql-limitations"></a>
+### F.42.7. 限制 [#](#sepgsql-limitations) <a href="#sepgsql-limitations" id="sepgsql-limitations"></a>
 
 資料定義語言（DDL）權限
 :   由於實作上的限制，有些 DDL 操作不會檢查權限。
@@ -440,7 +440,7 @@ ERROR:  SELinux: security policy violation
 
 <a id="SEPGSQL-RESOURCES"></a>
 
-### F.40.8. 外部資源 [#](#sepgsql-resources) <a href="#sepgsql-resources" id="sepgsql-resources"></a>
+### F.42.8. 外部資源 [#](#sepgsql-resources) <a href="#sepgsql-resources" id="sepgsql-resources"></a>
 
 [SE-PostgreSQL 簡介](https://wiki.postgresql.org/wiki/SEPostgreSQL_Introduction)
 :   此 wiki 頁面提供簡要概觀，以及安全設計、架構、管理與即將推出的功能。
@@ -455,10 +455,10 @@ ERROR:  SELinux: security policy violation
 
 <a id="SEPGSQL-AUTHOR"></a>
 
-### F.40.9. 作者 [#](#sepgsql-author) <a href="#sepgsql-author" id="sepgsql-author"></a>
+### F.42.9. 作者 [#](#sepgsql-author) <a href="#sepgsql-author" id="sepgsql-author"></a>
 
 KaiGai Kohei `<kaigai@ak.jp.nec.com>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sepgsql.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sepgsql.html)（原文版本：19.0；核對日期：2026-12-03）
