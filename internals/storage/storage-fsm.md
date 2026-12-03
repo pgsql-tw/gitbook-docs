@@ -14,4 +14,4 @@ FSM 的結構、更新與搜尋細節請參閱 `src/backend/storage/freespace/RE
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/storage-fsm.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/storage-fsm.html)（原文版本：19.0；核對日期：2026-12-03）

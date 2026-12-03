@@ -1137,7 +1137,7 @@
   * [第 66 章 資料庫實體儲存](internals/storage/README.md)
     * [66.1. 資料庫檔案配置 #](internals/storage/storage-file-layout.md)
     * [66.2. TOAST #](internals/storage/storage-toast.md)
-    * [66.3. 可用空間對應表 #](internals/storage/storage-fsm.md)
+    * [66.3. 可用空間對應表 #](internals/storage/storage-fsm.md)
     * [66.4. 可見性對應表 #](internals/storage/storage-vm.md)
     * [66.5. 初始化分支檔案](internals/storage/storage-init.md)
     * [66.6. 資料庫頁面配置 #](internals/storage/storage-page-layout.md)
