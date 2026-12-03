@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1277 頁。
+待譯頁面：1276 頁。
 
 
 ## 前言
@@ -1301,7 +1301,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/sepgsql/sepgsql-functions.md` — F.42.6. sepgsql 函式
 - [x] `appendixes/contrib/contrib-spi.md` — F.43. spi — Server Programming Interface 功能與範例
 - [x] `appendixes/contrib/sslinfo.md` — F.44. sslinfo — 取得用戶端 SSL 資訊
-- [ ] `appendixes/contrib/tablefunc.md` — F.45. tablefunc — 傳回資料表的函式（crosstab 等） #（待核對）
+- [x] `appendixes/contrib/tablefunc.md` — F.45. tablefunc — 傳回資料表的函式（`crosstab` 等）
 - [ ] `appendixes/contrib/tcn.md` — F.46. tcn — 通知監聽者資料表內容變更的觸發程序函式 #（待核對）
 - [ ] `appendixes/contrib/test-decoding.md` — F.47. test\_decoding — 以 SQL 為基礎的 WAL 邏輯解碼測試／範例模組 #（待核對）
 - [ ] `appendixes/contrib/tsm-system-rows.md` — F.48. tsm\_system\_rows — TABLESAMPLE 的 SYSTEM\_ROWS 取樣方法 #（待核對）
