@@ -88,7 +88,7 @@
 
 ```
 
-SELECT c FROM test ORDER BY c <-> cube(array[0.5,0.5,0.5]) LIMIT 1;
+SELECT c FROM test ORDER BY c <-> cube(ARRAY[0.5, 0.5, 0.5]) LIMIT 1;
 ```
 
 `~>` 運算子也能以此方式，依選定座標排序並有效擷取前幾個值。例如，若要
@@ -292,4 +292,4 @@ SELECT c FROM test ORDER BY c ~> 3 DESC LIMIT 5;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/cube.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/cube.html)（原文版本：19.0；核對日期：2026-12-03）
