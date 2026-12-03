@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1271 頁。
+待譯頁面：1270 頁。
 
 
 ## 前言
@@ -1307,7 +1307,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/tsm-system-rows.md` — F.48. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法
 - [x] `appendixes/contrib/tsm-system-time.md` — F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法
 - [x] `appendixes/contrib/unaccent.md` — F.50. unaccent — 移除變音符號的文字搜尋字典
-- [ ] `appendixes/contrib/uuid-ossp.md` — F.51. uuid-ossp — UUID 產生器 #（待核對）
+- [x] `appendixes/contrib/uuid-ossp.md` — F.51. uuid-ossp — UUID 產生器
 - [ ] `appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md` — F.51.1. uuid-ossp 函式（待核對）
 - [ ] `appendixes/contrib/xml2.md` — F.52. xml2 — XPath 查詢與 XSLT 功能 #（待核對）
 - [ ] `appendixes/contrib/xml2/xml2-functions.md` — F.52.2. 函式說明（待核對）
