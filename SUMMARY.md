@@ -1210,7 +1210,7 @@
       * [dblink\_get\_notify](appendixes/contrib/contrib-dblink-get-notify.md)
       * [dblink\_get\_result](appendixes/contrib/contrib-dblink-get-result.md)
       * [dblink\_cancel\_query](appendixes/contrib/contrib-dblink-cancel-query.md)
-      * [dblink\_get\_pkey](appendixes/contrib/contrib-dblink-get-pkey.md)
+      * [dblink_get_pkey](appendixes/contrib/contrib-dblink-get-pkey.md)
       * [dblink_build_sql_insert](appendixes/contrib/contrib-dblink-build-sql-insert.md)
       * [dblink_build_sql_delete](appendixes/contrib/contrib-dblink-build-sql-delete.md)
       * [dblink_build_sql_update](appendixes/contrib/contrib-dblink-build-sql-update.md)
