@@ -1,10 +1,10 @@
 <a id="PGWALINSPECT"></a>
 
-## F.37. pg_walinspect — 低階 WAL 檢視 [#](#pgwalinspect) <a href="#pgwalinspect" id="pgwalinspect"></a>
+## F.39. pg_walinspect — 低階 WAL 檢視 [#](#pgwalinspect) <a href="#pgwalinspect" id="pgwalinspect"></a>
 
-[F.37.1. 一般函式](pgwalinspect.md#pgwalinspect-funcs)
+[F.39.1. 一般函式](pgwalinspect.md#pgwalinspect-funcs)
 
-[F.37.2. 作者](pgwalinspect.md#pgwalinspect-author)
+[F.39.2. 作者](pgwalinspect.md#pgwalinspect-author)
 
 <a id="id-1.11.7.47.2"></a>
 
@@ -36,7 +36,7 @@ WAL 紀錄*開始*的位置。然而，有些函式（例如
 
 <a id="PGWALINSPECT-FUNCS"></a>
 
-### F.37.1. 一般函式 [#](#pgwalinspect-funcs) <a href="#pgwalinspect-funcs" id="pgwalinspect-funcs"></a>
+### F.39.1. 一般函式 [#](#pgwalinspect-funcs) <a href="#pgwalinspect-funcs" id="pgwalinspect-funcs"></a>
 
 <a id="PGWALINSPECT-FUNCS-PG-GET-WAL-RECORD-INFO"></a>
 
@@ -48,9 +48,9 @@ WAL 紀錄*開始*的位置。然而，有些函式（例如
 
     postgres=# SELECT * FROM pg_get_wal_record_info('0/E419E28');
     -[ RECORD 1 ]----+-------------------------------------------------
-    start_lsn        | 0/E419E28
-    end_lsn          | 0/E419E68
-    prev_lsn         | 0/E419D78
+    start_lsn        | 0/0E419E28
+    end_lsn          | 0/0E419E68
+    prev_lsn         | 0/0E419D78
     xid              | 0
     resource_manager | Heap2
     record_type      | VACUUM
@@ -101,9 +101,9 @@ WAL 紀錄*開始*的位置。然而，有些函式（例如
 
     postgres=# SELECT * FROM pg_get_wal_block_info('0/1230278', '0/12302B8');
     -[ RECORD 1 ]-----+-----------------------------------
-    start_lsn         | 0/1230278
-    end_lsn           | 0/12302B8
-    prev_lsn          | 0/122FD40
+    start_lsn         | 0/01230278
+    end_lsn           | 0/012302B8
+    prev_lsn          | 0/0122FD40
     block_id          | 0
     reltablespace     | 1663
     reldatabase       | 1
@@ -149,7 +149,7 @@ WAL 紀錄*開始*的位置。然而，有些函式（例如
 ### 提示 [#](#pgwalinspect-pg-get-wal-block-info-tip) <a href="#pgwalinspect-pg-get-wal-block-info-tip" id="pgwalinspect-pg-get-wal-block-info-tip"></a>
 
 `pg_filenode_relation` 函式（請參閱
-[表 9.103](../../the-sql-language/functions/functions-admin/functions-admin-dbobject.md#functions-admin-dblocation)）可以協助你判斷原本執行期間修改的是哪個關聯。
+[表 9.104](../../the-sql-language/functions/functions-admin/functions-admin-dbobject.md#functions-admin-dblocation)）可以協助你判斷原本執行期間修改的是哪個關聯。
 
 用戶端可以避免具體化區塊資料的額外負擔，這可能使函式執行明顯加快。當
 *`show_data`* 設為 `false` 時，會省略 `block_data`
@@ -193,10 +193,10 @@ WAL 紀錄*開始*的位置。然而，有些函式（例如
 
 <a id="PGWALINSPECT-AUTHOR"></a>
 
-### F.37.2. 作者 [#](#pgwalinspect-author) <a href="#pgwalinspect-author" id="pgwalinspect-author"></a>
+### F.39.2. 作者 [#](#pgwalinspect-author) <a href="#pgwalinspect-author" id="pgwalinspect-author"></a>
 
 Bharath Rupireddy `<bharath.rupireddyforpostgres@gmail.com>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgwalinspect.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgwalinspect.html)（原文版本：19.0；核對日期：2026-12-03）
