@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1227 頁。
+待譯頁面：1226 頁。
 
 
 ## 前言
@@ -1264,7 +1264,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/isn/isn-funcs-ops.md` — F.20.3. 函式與運算子
 - [x] `appendixes/contrib/lo.md` — F.21. lo — 管理大型物件
 - [x] `appendixes/contrib/ltree.md` — F.22. ltree — 階層式樹狀資料型別
-- [ ] `appendixes/contrib/ltree/ltree-ops-funcs.md` — F.22.2. 運算子與函式（待核對）
+- [x] `appendixes/contrib/ltree/ltree-ops-funcs.md` — F.22.2. 運算子與函式
 - [ ] `appendixes/contrib/pageinspect.md` — F.23. pageinspect — 資料庫頁面的低階檢查 #（待核對）
 - [ ] `appendixes/contrib/passwordcheck.md` — F.24. passwordcheck — 驗證密碼強度 #（待核對）
 - [ ] `appendixes/contrib/pgbuffercache.md` — F.25. pg\_buffercache — 檢查 PostgreSQL 緩衝區快取狀態 #（待核對）
