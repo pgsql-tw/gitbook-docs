@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1130 頁。
+待譯頁面：1129 頁。
 
 
 ## 前言
@@ -1162,7 +1162,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/indextypes/gin/gin-builtin-opclasses.md` — 65.4.2. 內建運算子類別（待核對）
 - [x] `internals/indextypes/brin.md` — 65.5. BRIN 索引
 - [x] `internals/indextypes/brin/brin-builtin-opclasses.md` — 65.5.2. 內建運算子類別
-- [ ] `internals/indextypes/brin/brin-extensibility.md` — 65.5.3. 擴充性（待核對）
+- [x] `internals/indextypes/brin/brin-extensibility.md` — 65.5.3. 擴充性
 - [ ] `internals/indextypes/hash-index.md` — 65.6. 雜湊索引 #（待核對）
 - [ ] `internals/storage/README.md` — 第 66 章 資料庫實體儲存（待核對）
 - [ ] `internals/storage/storage-file-layout.md` — 66.1. 資料庫檔案配置 #（待核對）
