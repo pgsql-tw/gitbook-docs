@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1150 頁。
+待譯頁面：1149 頁。
 
 
 ## 前言
@@ -1217,7 +1217,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/README.md` — 附錄 F：額外提供的模組與擴充功能
 - [x] `appendixes/contrib/amcheck.md` — F.1. amcheck — 驗證資料表與索引一致性的工具
 - [x] `appendixes/contrib/auth-delay.md` — F.2. `auth_delay` — 驗證失敗時暫停
-- [ ] `appendixes/contrib/auto-explain.md` — F.3. auto\_explain — 記錄慢速查詢的執行計畫（待核對）
+- [x] `appendixes/contrib/auto-explain.md` — F.3. auto_explain — 記錄慢速查詢的執行計畫
 - [x] `appendixes/contrib/basebackup-to-shell.md` — F.4. `basebackup_to_shell` — 「shell」`pg_basebackup` 模組範例
 - [x] `appendixes/contrib/basic-archive.md` — F.5. `basic_archive` — WAL 封存模組範例
 - [x] `appendixes/contrib/bloom.md` — F.6. bloom — Bloom 篩選器索引存取方法
