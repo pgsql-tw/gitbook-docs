@@ -1275,7 +1275,7 @@
     * [F.49. tsm_system_time — `TABLESAMPLE` 的 `SYSTEM_TIME` 取樣方法 #](appendixes/contrib/tsm-system-time.md)
     * [F.50. unaccent — 移除變音符號的文字搜尋字典 #](appendixes/contrib/unaccent.md)
     * [F.51. uuid-ossp — UUID 產生器 #](appendixes/contrib/uuid-ossp.md)
-      * [F.51.1. uuid-ossp 函式](appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md)
+      * [F.51.1. uuid-ossp 函式](appendixes/contrib/uuid-ossp/uuid-ossp-functions-sect.md)
     * [F.52. xml2 — XPath 查詢與 XSLT 功能 #](appendixes/contrib/xml2.md)
       * [F.52.2. 函式說明](appendixes/contrib/xml2/xml2-functions.md)
       * [F.52.3. xpath_table](appendixes/contrib/xml2/xml2-xpath-table.md)

@@ -1,14 +1,14 @@
-# F.49.1. uuid-ossp 函式
+# F.51.1. uuid-ossp 函式
 
 <a id="UUID-OSSP-FUNCTIONS-SECT"></a>
 
-## F.49.1. `uuid-ossp` 函式 [#](#uuid-ossp-functions-sect) <a href="#uuid-ossp-functions-sect" id="uuid-ossp-functions-sect"></a>
+## F.51.1. `uuid-ossp` 函式 [#](#uuid-ossp-functions-sect) <a href="#uuid-ossp-functions-sect" id="uuid-ossp-functions-sect"></a>
 
-[表 F.35](#uuid-ossp-functions) 列出可用於產生 UUID 的函式。相關標準 ITU-T Rec. X.667、ISO/IEC 9834-8:2005 與 [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) 規定了四種產生 UUID 的演算法，分別以版本號碼 1、3、4、5 識別。（沒有第 2 版演算法。）這些演算法各自可能適用於不同類型的應用程式。
+[表 F.36](#uuid-ossp-functions) 列出可用於產生 UUID 的函式。相關標準 ITU-T Rec. X.667、ISO/IEC 9834-8:2005 與 [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) 規定了四種產生 UUID 的演算法，分別以版本號碼 1、3、4、5 識別。（沒有第 2 版演算法。）這些演算法各自可能適用於不同類型的應用程式。
 
 <a id="UUID-OSSP-FUNCTIONS"></a>
 
-### 表 F.35. 產生 UUID 的函式 [#](#uuid-ossp-functions) <a href="#uuid-ossp-functions" id="uuid-ossp-functions"></a>
+### 表 F.36. 產生 UUID 的函式 [#](#uuid-ossp-functions) <a href="#uuid-ossp-functions" id="uuid-ossp-functions"></a>
 
 <table border="1" class="table" summary="產生 UUID 的函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -35,7 +35,7 @@
         → <code class="returnvalue">uuid</code>
 </p>
 <p>
-        使用指定的輸入名稱，在給定的命名空間中產生第 3 版 UUID。命名空間應該是由 <code class="function">uuid_ns_*()</code> 函式（列於<a class="xref" href="#uuid-ossp-constants">表 F.36</a>）所產生的特殊常數之一。（理論上它可以是任何 UUID。）名稱是所選命名空間中的識別碼。
+        使用指定的輸入名稱，在給定的命名空間中產生第 3 版 UUID。命名空間應該是由 <code class="function">uuid_ns_*()</code> 函式（列於<a class="xref" href="#uuid-ossp-constants">表 F.37</a>）所產生的特殊常數之一。（理論上它可以是任何 UUID。）名稱是所選命名空間中的識別碼。
        </p>
 <p>
         例如：
@@ -59,7 +59,7 @@ SELECT uuid_generate_v3(uuid_ns_url(), 'http://www.postgresql.org');
 
 <br><a id="UUID-OSSP-CONSTANTS"></a>
 
-### 表 F.36. 傳回 UUID 常數的函式 [#](#uuid-ossp-constants) <a href="#uuid-ossp-constants" id="uuid-ossp-constants"></a>
+### 表 F.37. 傳回 UUID 常數的函式 [#](#uuid-ossp-constants) <a href="#uuid-ossp-constants" id="uuid-ossp-constants"></a>
 
 <table border="1" class="table" summary="傳回 UUID 常數的函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -104,4 +104,4 @@ SELECT uuid_generate_v3(uuid_ns_url(), 'http://www.postgresql.org');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/uuid-ossp.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/uuid-ossp.html)（原文版本：19.0；核對日期：2026-12-03）
