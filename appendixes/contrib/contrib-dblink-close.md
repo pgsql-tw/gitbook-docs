@@ -55,7 +55,7 @@ SELECT dblink_connect('dbname=postgres options=-csearch_path=');
  OK
 (1 row)
 
-SELECT dblink_open('foo', 'select proname, prosrc from pg_proc');
+SELECT dblink_open('foo', 'SELECT proname, prosrc FROM pg_proc');
  dblink_open
 -------------
  OK
@@ -70,4 +70,4 @@ SELECT dblink_close('foo');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/contrib-dblink-close.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/contrib-dblink-close.html)（原文版本：19.0；核對日期：2026-12-03）
