@@ -1,14 +1,14 @@
-# F.25.3. pg_buffercache_summary() 函式
+# F.25.4. pg_buffercache_summary() 函式
 
 <a id="PGBUFFERCACHE-SUMMARY"></a>
 
-## F.25.3. `pg_buffercache_summary()` 函式 [#](#pgbuffercache-summary) <a href="#pgbuffercache-summary" id="pgbuffercache-summary"></a>
+## F.25.4. `pg_buffercache_summary()` 函式 [#](#pgbuffercache-summary) <a href="#pgbuffercache-summary" id="pgbuffercache-summary"></a>
 
-此函式所提供欄位的定義如[表 F.16](#pgbuffercache-summary-columns)所示。
+此函式所提供欄位的定義如[表 F.17](#pgbuffercache-summary-columns)所示。
 
 <a id="PGBUFFERCACHE-SUMMARY-COLUMNS"></a>
 
-### 表 F.16. `pg_buffercache_summary()` 輸出欄位 [#](#pgbuffercache-summary-columns) <a href="#pgbuffercache-summary-columns" id="pgbuffercache-summary-columns"></a>
+### 表 F.17. `pg_buffercache_summary()` 輸出欄位 [#](#pgbuffercache-summary-columns) <a href="#pgbuffercache-summary-columns" id="pgbuffercache-summary-columns"></a>
 
 <table border="1" class="table" summary="pg_buffercache_summary() 輸出欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -52,4 +52,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgbuffercache.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgbuffercache.html)（原文版本：19.0；核對日期：2026-12-03）

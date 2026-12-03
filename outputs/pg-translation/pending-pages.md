@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1221 頁。
+待譯頁面：1220 頁。
 
 
 ## 前言
@@ -1270,7 +1270,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgbuffercache.md` — F.25. pg_buffercache — 檢查 PostgreSQL 緩衝區快取狀態
 - [x] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache.md` — F.25.1. pg_buffercache 檢視表
 - [x] `appendixes/contrib/pgbuffercache/pgbuffercache-pg-buffercache-numa.md` — F.25.3. pg_buffercache_numa 檢視表
-- [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-summary.md` — F.25.4. pg_buffercache_summary() 函式（待核對）
+- [x] `appendixes/contrib/pgbuffercache/pgbuffercache-summary.md` — F.25.4. pg_buffercache_summary() 函式
 - [ ] `appendixes/contrib/pgbuffercache/pgbuffercache-usage-counts.md` — F.25.5. pg_buffercache_usage_counts() 函式（待核對）
 - [ ] `appendixes/contrib/pgcrypto.md` — F.26. pgcrypto — 密碼學函式 #（待核對）
 - [ ] `appendixes/contrib/pgcrypto/pgcrypto-password-hashing-funcs.md` — F.26.2. 密碼雜湊函式（待核對）
