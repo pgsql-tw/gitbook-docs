@@ -54,12 +54,12 @@ CREATE INDEX bloomidx ON tbloom USING bloom (i1,i2,i3)
 
 =# CREATE TABLE tbloom AS
    SELECT
-     (random() * 1000000)::int as i1,
-     (random() * 1000000)::int as i2,
-     (random() * 1000000)::int as i3,
-     (random() * 1000000)::int as i4,
-     (random() * 1000000)::int as i5,
-     (random() * 1000000)::int as i6
+     (random() * 1000000)::int AS i1,
+     (random() * 1000000)::int AS i2,
+     (random() * 1000000)::int AS i3,
+     (random() * 1000000)::int AS i4,
+     (random() * 1000000)::int AS i5,
+     (random() * 1000000)::int AS i6
    FROM
   generate_series(1,10000000);
 SELECT 10000000
@@ -209,4 +209,4 @@ Oleg Bartunov `<obartunov@postgrespro.ru>`,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/bloom.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/bloom.html)（原文版本：19.0；核對日期：2026-12-03）
