@@ -1,6 +1,6 @@
 <a id="TSM-SYSTEM-ROWS"></a>
 
-## F.46. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法 [#](#tsm-system-rows) <a href="#tsm-system-rows" id="tsm-system-rows"></a>
+## F.48. tsm_system_rows — `TABLESAMPLE` 的 `SYSTEM_ROWS` 取樣方法 [#](#tsm-system-rows) <a href="#tsm-system-rows" id="tsm-system-rows"></a>
 
 [F.46.1. 範例](tsm-system-rows.md#tsm-system-rows-examples)
 
@@ -18,7 +18,7 @@
 
 <a id="TSM-SYSTEM-ROWS-EXAMPLES"></a>
 
-### F.46.1. 範例 [#](#tsm-system-rows-examples) <a href="#tsm-system-rows-examples" id="tsm-system-rows-examples"></a>
+### F.48.1. 範例 [#](#tsm-system-rows-examples) <a href="#tsm-system-rows-examples" id="tsm-system-rows-examples"></a>
 
 以下是使用 `SYSTEM_ROWS` 選取資料表樣本的範例。首先安裝擴充功能：
 
@@ -38,4 +38,4 @@ SELECT * FROM my_table TABLESAMPLE SYSTEM_ROWS(100);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tsm-system-rows.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tsm-system-rows.html)（原文版本：19.0；核對日期：2026-12-03）
