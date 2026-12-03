@@ -23,7 +23,7 @@
 產生單一的輸出值。
 
 更多資訊請參閱
-[第 9.21 節](../../the-sql-language/functions/functions-aggregate.md)。
+[第 9.22 節](../../the-sql-language/functions/functions-aggregate.md)。
 
 另請參閱[視窗函式（常式）](README.md#glossary-window-function)。
 <a id="GLOSSARY-AM"></a>
@@ -57,6 +57,15 @@ PostgreSQL 用來存取資料表與索引中資料的介面。
 
 更多資訊請參閱
 [ANALYZE](../../reference/sql-commands/sql-analyze.md)。
+<a id="GLOSSARY-APPLICATION-TIME"></a>
+
+### 應用程式時間（Application time） [#](#glossary-application-time) <a href="#glossary-application-time" id="glossary-application-time"></a>
+
+
+在[*時態資料表*](README.md#glossary-temporal-table)中，表示該資料表所描述之實體何時變更（而非資料表本身何時變更）的時間維度。
+
+更多資訊請參閱
+[第 5.7 節](../../the-sql-language/ddl/ddl-temporal-tables.md)。
 <a id="GLOSSARY-AIO"></a>
 
 ### 非同步 I/O（Asynchronous I/O，AIO）<a id="id-1.11.14.3.6.3"></a> [#](#glossary-aio) <a href="#glossary-aio" id="glossary-aio"></a>
@@ -172,7 +181,7 @@ PostgreSQL 用來存取資料表與索引中資料的介面。
 避免產生較大的 I/O 尖峰而阻擋其他程序。
 
 更多資訊請參閱
-[第 19.4.4 節](../../server-administration/runtime-config/runtime-config-resource.md#runtime-config-resource-background-writer)。
+[第 19.4.5 節](../../server-administration/runtime-config/runtime-config-resource.md#runtime-config-resource-background-writer)。
 <a id="GLOSSARY-BASEBACKUP"></a>
 
 ### 基礎備份（Base Backup） [#](#glossary-basebackup) <a href="#glossary-basebackup" id="glossary-basebackup"></a>
@@ -661,6 +670,15 @@ PostgreSQL 術語中稱為
 
 更多資訊請參閱
 [GRANT](../../reference/sql-commands/sql-grant.md)。
+<a id="GLOSSARY-GUC"></a>
+
+### GUC [#](#glossary-guc) <a href="#glossary-guc" id="glossary-guc"></a>
+
+
+源自 Grand Unified Configuration（控制伺服器設定的子系統）的簡稱，現在常用來指稱個別的設定參數本身。通常指使用者可以設定的參數，但也可能指內部參數或建置時期的參數。
+
+關於設定參數的使用方式，請參閱
+[第 19.1 節](../../server-administration/runtime-config/config-setting.md)。
 <a id="GLOSSARY-HEAP"></a>
 
 ### 堆積（Heap） [#](#glossary-heap) <a href="#glossary-heap" id="glossary-heap"></a>
@@ -1009,7 +1027,7 @@ PostgreSQL 術語中稱為
 更多資訊請參閱
 [CREATE PROCEDURE](../../reference/sql-commands/sql-createprocedure.md)。
 
-譯註：「不傳回值」是相對於函式的概括說法。PostgreSQL 18 的程序仍可透過 OUT 或 INOUT 參數輸出值，CALL 會傳回一筆包含這些輸出參數的結果列（請參閱 CALL 命令的說明）。
+譯註：「不傳回值」是相對於函式的概括說法。PostgreSQL 19 的程序仍可透過 OUT 或 INOUT 參數輸出值，CALL 會傳回一筆包含這些輸出參數的結果列（請參閱 CALL 命令的說明）。
 <a id="GLOSSARY-QUERY"></a>
 
 ### 查詢（Query） [#](#glossary-query) <a href="#glossary-query" id="glossary-query"></a>
@@ -1051,23 +1069,20 @@ PostgreSQL 中專門負責
 ### 關聯（Relation） [#](#glossary-relation) <a href="#glossary-relation" id="glossary-relation"></a>
 
 
-[*資料庫*](README.md#glossary-database)中
-所有具有名稱、以及依特定順序定義之
-[*屬性*](README.md#glossary-attribute)清單的物件之通稱。
+在數學上，*關聯*（relation）是[*元組*](README.md#glossary-tuple)的集合；「關聯式資料庫」一詞指的就是這個意義。
+
+在 PostgreSQL 中，「關聯」通常用來指具有名稱、以及依特定順序定義之屬性清單的[*SQL 物件*](README.md#glossary-sql-object)。
 [*資料表*](README.md#glossary-table)、
 [*序列*](README.md#glossary-sequence)、
 [*檢視表*](README.md#glossary-view)、
 [*外部資料表*](README.md#glossary-foreign-table)、
 [*具體化檢視表*](README.md#glossary-materialized-view)、
 複合型別與
-[*索引*](README.md#glossary-index)都是關聯。
+[*索引*](README.md#glossary-index)都是關聯。這個意義下的關聯，是一組元組的容器或描述子。
 
-更廣泛地說，關聯是元組的集合；例如，
-查詢的結果也是一個關聯。
-
-在 PostgreSQL 中，
-*類別*（Class）是
-*關聯*的舊式同義詞。
+*類別*（Class）是另一個但已過時的說法。系統目錄
+[`pg_class`](../../internals/catalogs/catalog-pg-class.md)
+為每個 PostgreSQL 關聯保存一筆項目。
 <a id="GLOSSARY-REPLICA"></a>
 
 ### 複本（伺服器）（Replica） [#](#glossary-replica) <a href="#glossary-replica" id="glossary-replica"></a>
@@ -1200,7 +1215,7 @@ SQL 命令完成時，從[*後端程序*](README.md#glossary-backend)
 [*限制條件*](README.md#glossary-constraint)、註解等等）。
 
 更多資訊請參閱
-[第 5.10 節](../../the-sql-language/ddl/ddl-schemas.md)。
+[第 5.11 節](../../the-sql-language/ddl/ddl-schemas.md)。
 
 ### 區段（Segment）
 
@@ -1355,7 +1370,16 @@ SQL 命令完成時，從[*後端程序*](README.md#glossary-backend)
 提供部分相同的資訊以及額外的資訊。
 
 更多資訊請參閱
-[第 5.10 節](../../the-sql-language/ddl/ddl-schemas.md)。
+[第 5.11 節](../../the-sql-language/ddl/ddl-schemas.md)。
+<a id="GLOSSARY-SYSTEM-TIME"></a>
+
+### 系統時間（System time） [#](#glossary-system-time) <a href="#glossary-system-time" id="glossary-system-time"></a>
+
+
+在[*時態資料表*](README.md#glossary-temporal-table)中，表示資料表本身何時變更（而非資料表所描述之實體何時變更）的時間維度。常用於稽核、法規遵循及除錯。
+
+更多資訊請參閱
+[第 5.7 節](../../the-sql-language/ddl/ddl-temporal-tables.md)。
 <a id="GLOSSARY-TABLE"></a>
 
 ### 資料表（Table） [#](#glossary-table) <a href="#glossary-table" id="glossary-table"></a>
@@ -1384,6 +1408,15 @@ SQL 命令完成時，從[*後端程序*](README.md#glossary-backend)
 
 更多資訊請參閱
 [第 22.6 節](../../server-administration/managing-databases/manage-ag-tablespaces.md)。
+<a id="GLOSSARY-TEMPORAL-TABLE"></a>
+
+### 時態資料表（Temporal table） [#](#glossary-temporal-table) <a href="#glossary-temporal-table" id="glossary-temporal-table"></a>
+
+
+追蹤[*應用程式時間*](README.md#glossary-application-time)或[*系統時間*](README.md#glossary-system-time)（或兩者）的[*資料表*](README.md#glossary-table)。請勿與[*暫存資料表*](README.md#glossary-temporary-table)混淆。
+
+更多資訊請參閱
+[第 5.7 節](../../the-sql-language/ddl/ddl-temporal-tables.md)。
 <a id="GLOSSARY-TEMPORARY-TABLE"></a>
 
 ### 暫存資料表（Temporary table） [#](#glossary-temporary-table) <a href="#glossary-temporary-table" id="glossary-temporary-table"></a>
@@ -1711,7 +1744,7 @@ WAL 記錄使用不可列印的二進位格式。
 用來做到其他事，例如為分割區中的每一資料列給定排名。
 也稱為*分析函式*（analytic functions）。
 
-譯註：此處「所有彙總函式」只適用於一般彙總函式；有序集合（ordered-set）與假設集合（hypothetical-set）彙總函式不能作為視窗函式使用（請參閱第 9.22 節）。
+譯註：此處「所有彙總函式」只適用於一般彙總函式；有序集合（ordered-set）與假設集合（hypothetical-set）彙總函式不能作為視窗函式使用（請參閱第 9.23 節）。
 
 更多資訊請參閱
 [第 3.5 節](../../tutorial/tutorial-advanced/tutorial-window.md)。
@@ -1728,4 +1761,4 @@ WAL 記錄使用不可列印的二進位格式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/glossary.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/glossary.html)（原文版本：19.0；核對日期：2026-12-03）
