@@ -1131,7 +1131,7 @@
     * [65.4. GIN 索引 #](internals/indextypes/gin.md)
       * [65.4.2. 內建運算子類別](internals/indextypes/gin/gin-builtin-opclasses.md)
     * [65.5. BRIN 索引 #](internals/indextypes/brin.md)
-      * [65.5.2. 內建運算子類別](internals/indextypes/brin/brin-builtin-opclasses.md)
+      * [65.5.2. 內建運算子類別](internals/indextypes/brin/brin-builtin-opclasses.md)
       * [65.5.3. 擴充性](internals/indextypes/brin/brin-extensibility.md)
     * [65.6. 雜湊索引 #](internals/indextypes/hash-index.md)
   * [第 66 章 資料庫實體儲存](internals/storage/README.md)
