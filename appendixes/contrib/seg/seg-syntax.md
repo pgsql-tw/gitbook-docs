@@ -1,23 +1,23 @@
-# F.39.2. 語法
+# F.41.2. 語法
 
 <a id="SEG-SYNTAX"></a>
 
-## F.39.2. 語法 [#](#seg-syntax) <a href="#seg-syntax" id="seg-syntax"></a>
+## F.41.2. 語法 [#](#seg-syntax) <a href="#seg-syntax" id="seg-syntax"></a>
 
 區間的外部表示法由一個或兩個浮點數組成，兩數之間以範圍運算子（`..`
 或 `...`）連接。另外，也可以指定為中心點加減一個偏差值。
 也可以一併儲存選用的確定性指示符（`<`、
 `>` 或 `~`）。
 （不過，所有內建運算子都會忽略確定性指示符。）
-[表 F.29](#seg-repr-table) 概述允許的表示法；[表 F.30](#seg-input-examples) 列出一些範例。
+[表 F.30](#seg-repr-table) 概述允許的表示法；[表 F.31](#seg-input-examples) 列出一些範例。
 
-在[表 F.29](#seg-repr-table) 中，*`x`*、*`y`* 與
+在[表 F.30](#seg-repr-table) 中，*`x`*、*`y`* 與
 *`delta`* 表示浮點數。*`x`* 與 *`y`* 前面可以加上確定性指示符，但
 *`delta`* 不可以。
 
 <a id="SEG-REPR-TABLE"></a>
 
-### 表 F.29. `seg` 外部表示法 [#](#seg-repr-table) <a href="#seg-repr-table" id="seg-repr-table"></a>
+### 表 F.30. `seg` 外部表示法 [#](#seg-repr-table) <a href="#seg-repr-table" id="seg-repr-table"></a>
 
 <table border="1" class="table" summary="seg 外部表示法"><colgroup><col/><col/></colgroup><tbody><tr><td><code class="literal"><em class="replaceable"><code>x</code></em></code></td><td>單一值（長度為零的區間）
       </td></tr><tr><td><code class="literal"><em class="replaceable"><code>x</code></em> .. <em class="replaceable"><code>y</code></em></code></td><td>從 <em class="replaceable"><code>x</code></em> 到 <em class="replaceable"><code>y</code></em> 的區間
@@ -29,7 +29,7 @@
 
 <br><a id="SEG-INPUT-EXAMPLES"></a>
 
-### 表 F.30. 有效的 `seg` 輸入範例 [#](#seg-input-examples) <a href="#seg-input-examples" id="seg-input-examples"></a>
+### 表 F.31. 有效的 `seg` 輸入範例 [#](#seg-input-examples) <a href="#seg-input-examples" id="seg-input-examples"></a>
 
 <table border="1" class="table" summary="有效的 seg 輸入範例"><colgroup><col class="col1"/><col class="col2"/></colgroup><tbody><tr><td><code class="literal">5.0</code></td><td>
        建立長度為零的線段（也可以說是一個點）
@@ -62,4 +62,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/seg.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/seg.html)（原文版本：19.0；核對日期：2026-12-03）
