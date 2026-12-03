@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1137 頁。
+待譯頁面：1136 頁。
 
 
 ## 前言
@@ -1144,7 +1144,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/tableam/README.md` — 第 62 章 資料表存取方法介面定義（待核對）
 - [ ] `internals/indexam/README.md` — 第 63 章：索引存取方法介面定義（待核對）
 - [x] `internals/indexam/index-api.md` — 63.1. 索引的基本 API 結構
-- [ ] `internals/indexam/index-functions.md` — 63.2. 索引存取方法函式 #（待核對）
+- [x] `internals/indexam/index-functions.md` — 63.2. 索引存取方法函式
 - [ ] `internals/indexam/index-scanning.md` — 63.3. 索引掃描 #（待核對）
 - [ ] `internals/indexam/index-locking.md` — 63.4. 索引鎖定的考量 #（待核對）
 - [ ] `internals/indexam/index-unique-checks.md` — 63.5. 索引唯一性檢查 #（待核對）
