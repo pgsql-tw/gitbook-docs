@@ -22,7 +22,7 @@
 :   指定資料格式，等同於 `COPY` 的 `FORMAT` 選項。
 
 `header`
-:   指定資料是否含有標頭列，等同於 `COPY` 的 `HEADER` 選項。
+:   指定是否略過標頭列，或要略過多少行標頭列，等同於 `COPY` 的 `HEADER` 選項。
 
 `delimiter`
 :   指定資料的分隔字元，等同於 `COPY` 的 `DELIMITER` 選項。
@@ -47,13 +47,13 @@
 
 `reject_limit`
 :   指定將欄位輸入值轉換為其資料型別時可容許的最大錯誤數，等同於 `COPY` 的
-    `REJECT_LIMIT` 選項。
+    `REJECT_LIMIT` 選項。當 `ANALYZE` 從外部資料表抽樣資料列時，不會套用此上限，以便仍能從有效的資料列收集統計資訊。
 
 `log_verbosity`
 :   指定 `file_fdw` 發出的訊息量，等同於 `COPY` 的 `LOG_VERBOSITY` 選項。
 
 請注意，雖然 `COPY` 允許指定如 `HEADER` 這類沒有對應值的選項，外部資料表的選項語法在所有情況下都必須提供值。若要啟用通常不寫值的
-`COPY` 選項，可傳入值 TRUE，因為所有這類選項都是布林值。
+`COPY` 選項，可傳入值 TRUE，因為所有這類選項都接受布林值。
 
 使用此包裝器建立的外部資料表之欄位可設定下列選項：
 
@@ -153,4 +153,4 @@ OPTIONS ( filename 'films/db.csv', format 'csv' );
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/file-fdw.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/file-fdw.html)（原文版本：19.0；核對日期：2026-12-03）
