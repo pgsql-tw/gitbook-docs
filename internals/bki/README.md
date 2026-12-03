@@ -39,4 +39,4 @@ PostgreSQL 使用許多不同的系統目錄來追蹤資料庫物件（例如資
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/bki.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/bki.html)（原文版本：19.0；核對日期：2026-12-03）
