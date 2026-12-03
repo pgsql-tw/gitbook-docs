@@ -1309,6 +1309,6 @@
     * [O.2. 預設角色已改名為預先定義角色 #](appendixes/appendix-obsolete/default-roles.md)
     * [O.3. pg\_xlogdump 已改名為 pg\_waldump #](appendixes/appendix-obsolete/pgxlogdump.md)
     * [O.4. pg\_resetxlog 已改名為 pg\_resetwal #](appendixes/appendix-obsolete/app-pgresetxlog.md)
-    * [O.5. pg\_receivexlog 已改名為 pg\_receivewal #](appendixes/appendix-obsolete/app-pgreceivexlog.md)
+    * [O.5. `pg_receivexlog` 已改名為 `pg_receivewal` #](appendixes/appendix-obsolete/app-pgreceivexlog.md)
     * [O.6. RADIUS 驗證 #](server-administration/client-authentication/auth-radius.md)
 * [參考書目](bibliography.md)
