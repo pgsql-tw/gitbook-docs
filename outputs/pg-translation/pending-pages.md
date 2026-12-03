@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1199 頁。
+待譯頁面：1198 頁。
 
 
 ## 前言
@@ -1292,7 +1292,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgtrgm/pgtrgm-funcs-ops.md` — F.37.2. 函式與運算子
 - [x] `appendixes/contrib/pgvisibility.md` — F.38. pg_visibility — 可見性對應表資訊與工具
 - [x] `appendixes/contrib/pgwalinspect.md` — F.39. pg_walinspect — 低階 WAL 檢視
-- [ ] `appendixes/contrib/postgres-fdw.md` — F.40. postgres\_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #（待核對）
+- [x] `appendixes/contrib/postgres-fdw.md` — F.40. postgres_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料
 - [x] `appendixes/contrib/postgres-fdw/postgres-fdw-functions.md` — F.40.2. 函式
 - [x] `appendixes/contrib/seg.md` — F.41. seg — 線段或浮點數區間的資料型別
 - [x] `appendixes/contrib/seg/seg-syntax.md` — F.41.2. 語法

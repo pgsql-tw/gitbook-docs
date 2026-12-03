@@ -1,28 +1,30 @@
 <a id="POSTGRES-FDW"></a>
 
-## F.38. postgres_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 [#](#postgres-fdw) <a href="#postgres-fdw" id="postgres-fdw"></a>
+## F.40. postgres_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 [#](#postgres-fdw) <a href="#postgres-fdw" id="postgres-fdw"></a>
 
-[F.38.1. postgres_fdw 的 FDW 選項](postgres-fdw.md#postgres-fdw-options)
+[F.40.1. postgres_fdw 的 FDW 選項](postgres-fdw.md#postgres-fdw-options)
 
-[F.38.2. 函式](postgres-fdw/postgres-fdw-functions.md#postgres-fdw-functions)
+[F.40.2. 函式](postgres-fdw/postgres-fdw-functions.md#postgres-fdw-functions)
 
-[F.38.3. 連線管理](postgres-fdw.md#postgres-fdw-connection-management)
+[F.40.3. 連線管理](postgres-fdw.md#postgres-fdw-connection-management)
 
-[F.38.4. 交易管理](postgres-fdw.md#postgres-fdw-transaction-management)
+[F.40.4. 訂閱管理](postgres-fdw.md#postgres-fdw-server-subscription)
 
-[F.38.5. 遠端查詢最佳化](postgres-fdw.md#postgres-fdw-remote-query-optimization)
+[F.40.5. 交易管理](postgres-fdw.md#postgres-fdw-transaction-management)
 
-[F.38.6. 遠端查詢執行環境](postgres-fdw.md#postgres-fdw-remote-query-execution-environment)
+[F.40.6. 遠端查詢最佳化](postgres-fdw.md#postgres-fdw-remote-query-optimization)
 
-[F.38.7. 跨版本相容性](postgres-fdw.md#postgres-fdw-cross-version-compatibility)
+[F.40.7. 遠端查詢執行環境](postgres-fdw.md#postgres-fdw-remote-query-execution-environment)
 
-[F.38.8. 等待事件](postgres-fdw.md#postgres-fdw-wait-events)
+[F.40.8. 跨版本相容性](postgres-fdw.md#postgres-fdw-cross-version-compatibility)
 
-[F.38.9. 設定參數](postgres-fdw.md#postgres-fdw-configuration-parameters)
+[F.40.9. 等待事件](postgres-fdw.md#postgres-fdw-wait-events)
 
-[F.38.10. 範例](postgres-fdw.md#postgres-fdw-examples)
+[F.40.10. 設定參數](postgres-fdw.md#postgres-fdw-configuration-parameters)
 
-[F.38.11. 作者](postgres-fdw.md#postgres-fdw-author)
+[F.40.11. 範例](postgres-fdw.md#postgres-fdw-examples)
+
+[F.40.12. 作者](postgres-fdw.md#postgres-fdw-author)
 
 <a id="id-1.11.7.48.2"></a>
 
@@ -56,8 +58,7 @@
 `DELETE` 或 `TRUNCATE` 中指定的 `ONLY` 選項，
 在存取或修改遠端資料表時沒有作用。
 
-請注意，`postgres_fdw` 目前不支援帶有 `ON CONFLICT DO
-UPDATE` 子句的 `INSERT` 陳述式。不過，只要省略唯一值索引推斷規格，就支援 `ON CONFLICT DO NOTHING`
+請注意，`postgres_fdw` 目前不支援帶有 `ON CONFLICT DO SELECT/UPDATE` 子句的 `INSERT` 陳述式。不過，只要省略唯一值索引推斷規格，就支援 `ON CONFLICT DO NOTHING`
 子句。
 另請注意，`postgres_fdw` 支援在分割資料表上執行的 `UPDATE` 陳述式所引發的資料列移動，但目前無法處理下列情況：被選為插入所移動資料列的遠端分割區，同時也是將在同一命令中其他地方被更新的 `UPDATE`
 目標分割區。
@@ -69,11 +70,11 @@ UPDATE` 子句的 `INSERT` 陳述式。不過，只要省略唯一值索引推�
 
 <a id="POSTGRES-FDW-OPTIONS"></a>
 
-### F.38.1. postgres_fdw 的 FDW 選項 [#](#postgres-fdw-options) <a href="#postgres-fdw-options" id="postgres-fdw-options"></a>
+### F.40.1. postgres_fdw 的 FDW 選項 [#](#postgres-fdw-options) <a href="#postgres-fdw-options" id="postgres-fdw-options"></a>
 
 <a id="POSTGRES-FDW-OPTIONS-CONNECTION"></a>
 
-#### F.38.1.1. 連線選項 [#](#POSTGRES-FDW-OPTIONS-CONNECTION)
+#### F.40.1.1. 連線選項 [#](#POSTGRES-FDW-OPTIONS-CONNECTION)
 
 使用 `postgres_fdw` 外部資料包裝器的外部伺服器，可以具有 libpq 在連線字串中接受的相同選項（如[第 32.1.2 節](../../client-interfaces/libpq/libpq-paramkeywords.md#libpq-paramkeywords)所述），
 但下列選項不允許使用或有特殊處理：
@@ -117,7 +118,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-OBJECT-NAME"></a>
 
-#### F.38.1.2. 物件名稱選項 [#](#POSTGRES-FDW-OPTIONS-OBJECT-NAME)
+#### F.40.1.2. 物件名稱選項 [#](#POSTGRES-FDW-OPTIONS-OBJECT-NAME)
 
 這些選項可用來控制送往遠端 PostgreSQL 伺服器之 SQL 陳述式中所使用的名稱。當建立外部資料表時使用的名稱與底層遠端資料表的名稱不同時，就需要這些選項。
 
@@ -133,7 +134,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-COST-ESTIMATION"></a>
 
-#### F.38.1.3. 成本估算選項 [#](#POSTGRES-FDW-OPTIONS-COST-ESTIMATION)
+#### F.40.1.3. 成本估算選項 [#](#POSTGRES-FDW-OPTIONS-COST-ESTIMATION)
 
 `postgres_fdw` 是透過對遠端伺服器執行查詢來取得遠端資料，因此理想上，掃描外部資料表的估計成本應該等於在遠端伺服器上執行的成本，再加上一些通訊的額外負擔。取得這種估計值最可靠的方式是詢問遠端伺服器，再加上一些額外負擔——但對於簡單的查詢，為了取得成本估計而額外執行一次遠端查詢，可能並不划算。
 因此 `postgres_fdw` 提供下列選項，用來控制如何進行成本估算：
@@ -178,9 +179,16 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
     `auto`（預設值）會自動選擇建議的取樣方法；目前它表示依遠端伺服器版本選擇
     `bernoulli` 或 `random`。
 
+`import_stats` (`boolean`)
+:   此選項可為外部資料表或外部伺服器指定，決定對外部資料表執行 `ANALYZE` 時，是否改為嘗試擷取遠端資料表既有的統計資訊，並將其直接匯入本機伺服器（不套用外部資料表欄位的 `n_distinct` 選項）。若嘗試失敗，則改以對外部資料表進行資料列取樣來收集統計資訊。只有在遠端資料表是能擁有一般統計資訊的物件（資料表，不含繼承；以及具體化檢視表）時，此選項才有用。使用此選項時，*確保遠端資料表的既有統計資訊為最新狀態是使用者的責任*。預設值為 `false`。
+
+若外部資料表是分割資料表的分割區，則無論此設定為何，分析該分割資料表時仍會對這個外部資料表進行資料列取樣；不過若啟用了此選項，直接分析該外部資料表時會先嘗試擷取並匯入遠端統計資訊。
+
+請注意，此選項目前不支援遠端資料表是（或曾經是）繼承資料表的情況。這是實作上的限制，未來的版本可能會修正。
+
 <a id="POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION"></a>
 
-#### F.38.1.4. 遠端執行選項 [#](#POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION)
+#### F.40.1.4. 遠端執行選項 [#](#POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION)
 
 預設情況下，只有使用內建運算子與函式的 `WHERE` 子句，才會被考慮在遠端伺服器上執行。涉及非內建函式的子句，會在擷取資料列之後於本機檢查。若這類函式在遠端伺服器上可用，而且可以信賴它們產生與本機相同的結果，那麼將這類 `WHERE` 子句送往遠端執行就可以提升效能。此行為可以使用下列選項控制：
 
@@ -212,7 +220,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION"></a>
 
-#### F.38.1.5. 非同步執行選項 [#](#POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION)
+#### F.40.1.5. 非同步執行選項 [#](#POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION)
 
 `postgres_fdw` 支援非同步執行，也就是並行而非依序執行 `Append` 節點的多個部分，以提升效能。
 此執行方式可以使用下列選項控制：
@@ -234,7 +242,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT"></a>
 
-#### F.38.1.6. 交易管理選項 [#](#POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT)
+#### F.40.1.6. 交易管理選項 [#](#POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT)
 
 如交易管理一節所述，在
 `postgres_fdw` 中，交易是透過建立對應的遠端交易來管理，子交易則是透過建立對應的遠端子交易來管理。當目前的本機交易涉及多個遠端交易時，預設情況下，
@@ -256,7 +264,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-UPDATABILITY"></a>
 
-#### F.38.1.7. 可更新性選項 [#](#POSTGRES-FDW-OPTIONS-UPDATABILITY)
+#### F.40.1.7. 可更新性選項 [#](#POSTGRES-FDW-OPTIONS-UPDATABILITY)
 
 預設情況下，所有使用 `postgres_fdw` 的外部資料表都被假定為可更新。這可以使用下列選項覆寫：
 
@@ -271,7 +279,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-TRUNCATABILITY"></a>
 
-#### F.38.1.8. 可截斷性選項 [#](#POSTGRES-FDW-OPTIONS-TRUNCATABILITY)
+#### F.40.1.8. 可截斷性選項 [#](#POSTGRES-FDW-OPTIONS-TRUNCATABILITY)
 
 預設情況下，所有使用 `postgres_fdw` 的外部資料表都被假定為可截斷。這可以使用下列選項覆寫：
 
@@ -286,7 +294,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-IMPORTING"></a>
 
-#### F.38.1.9. 匯入選項 [#](#POSTGRES-FDW-OPTIONS-IMPORTING)
+#### F.40.1.9. 匯入選項 [#](#POSTGRES-FDW-OPTIONS-IMPORTING)
 
 `postgres_fdw` 能夠使用 [IMPORT FOREIGN SCHEMA](../../reference/sql-commands/sql-importforeignschema.md) 匯入外部資料表定義。此命令會在本機伺服器上建立與遠端伺服器上現有資料表或檢視表相符的外部資料表定義。若要匯入的遠端資料表具有使用者自訂資料型別的欄位，本機伺服器必須具有同名且相容的型別。
 
@@ -323,7 +331,7 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 
 <a id="POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT"></a>
 
-#### F.38.1.10. 連線管理選項 [#](#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)
+#### F.40.1.10. 連線管理選項 [#](#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)
 
 預設情況下，`postgres_fdw`
 與外部伺服器建立的所有連線，都會在本機工作階段中保持開啟以供重複使用。
@@ -355,14 +363,15 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
   因此，若要建立連到多個主機的 FDW 連線（例如用於分割的外部資料表／分片），則所有主機對於所涉及的使用者都必須具有完全相同的 SCRAM 祕密資料。
 * 在發出對外 FDW 連線的 PostgreSQL 執行個體上，目前的工作階段對其傳入的用戶端連線也必須使用 SCRAM 驗證。（因此稱為「傳遞」：進出都必須使用 SCRAM。）
   這是 SCRAM 協定的技術要求。
+* 該外部伺服器不得用於訂閱連線（請參閱[第 F.40.4 節](postgres-fdw.md#postgres-fdw-server-subscription)）。
 
-### F.38.2. 函式 [#](#postgres-fdw-functions) <a href="#postgres-fdw-functions" id="postgres-fdw-functions"></a>
+### F.40.2. 函式 [#](#postgres-fdw-functions) <a href="#postgres-fdw-functions" id="postgres-fdw-functions"></a>
 
-完整內容請見 [F.38.2. 函式](postgres-fdw/postgres-fdw-functions.md#postgres-fdw-functions)。
+完整內容請見 [F.40.2. 函式](postgres-fdw/postgres-fdw-functions.md#postgres-fdw-functions)。
 
 <a id="POSTGRES-FDW-CONNECTION-MANAGEMENT"></a>
 
-### F.38.3. 連線管理 [#](#postgres-fdw-connection-management) <a href="#postgres-fdw-connection-management" id="postgres-fdw-connection-management"></a>
+### F.40.3. 連線管理 [#](#postgres-fdw-connection-management) <a href="#postgres-fdw-connection-management" id="postgres-fdw-connection-management"></a>
 
 `postgres_fdw` 會在第一個使用與某外部伺服器相關聯之外部資料表的查詢期間，建立與該外部伺服器的連線。預設情況下，此連線會被保留，並在同一工作階段的後續查詢中重複使用。
 此行為可以使用外部伺服器的
@@ -377,9 +386,26 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 `postgres_fdw_disconnect` 與
 `postgres_fdw_disconnect_all` 函式。例如，這些方法可用來關閉不再需要的連線，從而釋放外部伺服器上的連線。
 
+<a id="POSTGRES-FDW-SERVER-SUBSCRIPTION"></a>
+
+### F.40.4. 訂閱管理 [#](#postgres-fdw-server-subscription) <a href="#postgres-fdw-server-subscription" id="postgres-fdw-server-subscription"></a>
+
+`postgres_fdw` 支援訂閱連線，使用的選項與[第 F.40.1.1 節](https://www.postgresql.org/docs/19/postgres-fdw.html#POSTGRES-FDW-OPTIONS-CONNECTION)所述相同。
+
+舉例來說，假設遠端伺服器 `foreign-host` 有一個發佈 `testpub`：
+
+```
+
+CREATE SERVER subscription_server FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'foreign-host', dbname 'foreign_db');
+CREATE USER MAPPING FOR local_user SERVER subscription_server OPTIONS (user 'foreign_user', password 'password');
+CREATE SUBSCRIPTION my_subscription SERVER subscription_server PUBLICATION testpub;
+```
+
+要建立訂閱，使用者必須是 [pg_create_subscription](https://www.postgresql.org/docs/19/predefined-roles.html#PREDEFINED-ROLE-PG-CREATE-SUBSCRIPTION) 角色的成員，並且擁有該伺服器的 `USAGE` 權限。
+
 <a id="POSTGRES-FDW-TRANSACTION-MANAGEMENT"></a>
 
-### F.38.4. 交易管理 [#](#postgres-fdw-transaction-management) <a href="#postgres-fdw-transaction-management" id="postgres-fdw-transaction-management"></a>
+### F.40.5. 交易管理 [#](#postgres-fdw-transaction-management) <a href="#postgres-fdw-transaction-management" id="postgres-fdw-transaction-management"></a>
 
 在參照外部伺服器上任何遠端資料表的查詢期間，若遠端伺服器上尚未開啟與目前本機交易對應的交易，
 `postgres_fdw` 就會在遠端伺服器上開啟一個交易。遠端交易會在本機交易提交或中止時提交或中止。儲存點也以類似方式管理，也就是建立對應的遠端儲存點。
@@ -391,11 +417,15 @@ CVE-2007-3278 與 CVE-2007-6601）。不要在 `public` 角色上設定
 COMMITTED` 的本機交易而言，可能會令人意外。未來的
 PostgreSQL 版本可能會修改這些規則。
 
+本機的 `READ ONLY` 交易會將其唯讀模式傳遞給遠端工作階段。（此規則也適用於本機子交易。）請注意，這並不會阻止在遠端伺服器上執行的登入觸發程序進行寫入。
+
+此外，本機的 `DEFERRABLE` 交易也會將其可延遲模式傳遞給遠端工作階段。（此規則只適用於 9.1 及更新版本的遠端伺服器。）
+
 請注意，`postgres_fdw` 目前不支援為兩階段提交準備遠端交易。
 
 <a id="POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION"></a>
 
-### F.38.5. 遠端查詢最佳化 [#](#postgres-fdw-remote-query-optimization) <a href="#postgres-fdw-remote-query-optimization" id="postgres-fdw-remote-query-optimization"></a>
+### F.40.6. 遠端查詢最佳化 [#](#postgres-fdw-remote-query-optimization) <a href="#postgres-fdw-remote-query-optimization" id="postgres-fdw-remote-query-optimization"></a>
 
 `postgres_fdw` 會嘗試最佳化遠端查詢，以減少從外部伺服器傳輸的資料量。做法是將查詢的 `WHERE` 子句送往遠端伺服器執行，並且不擷取目前查詢不需要的資料表欄位。為了降低查詢被錯誤執行的風險，
 `WHERE` 子句只有在其中使用的每個資料型別、運算子與函式都是內建的，或屬於外部伺服器 `extensions`
@@ -417,7 +447,7 @@ PostgreSQL 版本可能會修改這些規則。
 
 <a id="POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT"></a>
 
-### F.38.6. 遠端查詢執行環境 [#](#postgres-fdw-remote-query-execution-environment) <a href="#postgres-fdw-remote-query-execution-environment" id="postgres-fdw-remote-query-execution-environment"></a>
+### F.40.7. 遠端查詢執行環境 [#](#postgres-fdw-remote-query-execution-environment) <a href="#postgres-fdw-remote-query-execution-environment" id="postgres-fdw-remote-query-execution-environment"></a>
 
 在 `postgres_fdw` 開啟的遠端工作階段中，
 [search_path](../../server-administration/runtime-config/runtime-config-client.md#GUC-SEARCH-PATH) 參數只設為
@@ -438,7 +468,7 @@ PostgreSQL 版本可能會修改這些規則。
 
 <a id="POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY"></a>
 
-### F.38.7. 跨版本相容性 [#](#postgres-fdw-cross-version-compatibility) <a href="#postgres-fdw-cross-version-compatibility" id="postgres-fdw-cross-version-compatibility"></a>
+### F.40.8. 跨版本相容性 [#](#postgres-fdw-cross-version-compatibility) <a href="#postgres-fdw-cross-version-compatibility" id="postgres-fdw-cross-version-compatibility"></a>
 
 `postgres_fdw` 可以搭配最早至 PostgreSQL 8.3 的遠端伺服器使用。唯讀功能則最早可支援到 8.1。
 
@@ -452,7 +482,7 @@ PostgreSQL 9.5 或更新版本，因為較早的版本不支援此功能。
 
 <a id="POSTGRES-FDW-WAIT-EVENTS"></a>
 
-### F.38.8. 等待事件 [#](#postgres-fdw-wait-events) <a href="#postgres-fdw-wait-events" id="postgres-fdw-wait-events"></a>
+### F.40.9. 等待事件 [#](#postgres-fdw-wait-events) <a href="#postgres-fdw-wait-events" id="postgres-fdw-wait-events"></a>
 
 `postgres_fdw` 可以在等待事件類型 `Extension` 下回報下列等待事件：
 
@@ -467,7 +497,7 @@ PostgreSQL 9.5 或更新版本，因為較早的版本不支援此功能。
 
 <a id="POSTGRES-FDW-CONFIGURATION-PARAMETERS"></a>
 
-### F.38.9. 設定參數 [#](#postgres-fdw-configuration-parameters) <a href="#postgres-fdw-configuration-parameters" id="postgres-fdw-configuration-parameters"></a>
+### F.40.10. 設定參數 [#](#postgres-fdw-configuration-parameters) <a href="#postgres-fdw-configuration-parameters" id="postgres-fdw-configuration-parameters"></a>
 
 <a id="GUC-PGFDW-APPLICATION-NAME"></a>
 
@@ -504,7 +534,7 @@ PostgreSQL 9.5 或更新版本，因為較早的版本不支援此功能。
 
 <a id="POSTGRES-FDW-EXAMPLES"></a>
 
-### F.38.10. 範例 [#](#postgres-fdw-examples) <a href="#postgres-fdw-examples" id="postgres-fdw-examples"></a>
+### F.40.11. 範例 [#](#postgres-fdw-examples) <a href="#postgres-fdw-examples" id="postgres-fdw-examples"></a>
 
 以下是使用
 `postgres_fdw` 建立外部資料表的範例。首先安裝擴充功能：
@@ -555,10 +585,10 @@ CREATE FOREIGN TABLE foreign_table (
 
 <a id="POSTGRES-FDW-AUTHOR"></a>
 
-### F.38.11. 作者 [#](#postgres-fdw-author) <a href="#postgres-fdw-author" id="postgres-fdw-author"></a>
+### F.40.12. 作者 [#](#postgres-fdw-author) <a href="#postgres-fdw-author" id="postgres-fdw-author"></a>
 
 Shigeru Hanada `<shigeru.hanada@gmail.com>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/postgres-fdw.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/postgres-fdw.html)（原文版本：19.0；核對日期：2026-12-03）
