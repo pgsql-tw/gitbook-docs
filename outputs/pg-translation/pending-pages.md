@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1200 頁。
+待譯頁面：1199 頁。
 
 
 ## 前言
@@ -1294,7 +1294,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `appendixes/contrib/pgwalinspect.md` — F.39. pg_walinspect — 低階 WAL 檢視
 - [ ] `appendixes/contrib/postgres-fdw.md` — F.40. postgres\_fdw — 存取儲存在外部 PostgreSQL 伺服器中的資料 #（待核對）
 - [x] `appendixes/contrib/postgres-fdw/postgres-fdw-functions.md` — F.40.2. 函式
-- [ ] `appendixes/contrib/seg.md` — F.41. seg — 線段或浮點數區間的資料型別 #（待核對）
+- [x] `appendixes/contrib/seg.md` — F.41. seg — 線段或浮點數區間的資料型別
 - [x] `appendixes/contrib/seg/seg-syntax.md` — F.41.2. 語法
 - [x] `appendixes/contrib/seg/seg-usage.md` — F.41.4. 用法
 - [x] `appendixes/contrib/sepgsql.md` — F.42. sepgsql — 以 SELinux 標籤為基礎的強制存取控制（MAC）安全模組
