@@ -1252,7 +1252,7 @@
     * [F.34. pg_stat_statements — 追蹤 SQL 規劃與執行的統計資訊 #](appendixes/contrib/pgstatstatements.md)
       * [F.34.1. pg_stat_statements 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements.md)
       * [F.34.2. pg_stat_statements_info 檢視表](appendixes/contrib/pgstatstatements/pgstatstatements-pg-stat-statements-info.md)
-    * [F.35. pgstattuple — 取得元組層級的統計資訊 #](appendixes/contrib/pgstattuple.md)
+    * [F.35. pgstattuple — 取得元組層級的統計資訊 #](appendixes/contrib/pgstattuple.md)
       * [F.35.1. 函式](appendixes/contrib/pgstattuple/pgstattuple-funcs.md)
     * [F.36. pg\_surgery — 對關聯資料執行低階修復 #](appendixes/contrib/pgsurgery.md)
     * [F.37. pg\_trgm — 支援以三元組比對文字相似度 #](appendixes/contrib/pgtrgm.md)
