@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1286 頁。
+待譯頁面：1285 頁。
 
 
 ## 前言
@@ -1314,7 +1314,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `appendixes/contrib/xml2/xml2-xpath-table.md` — F.52.3. xpath_table（待核對）
 - [ ] `appendixes/contrib-prog/README.md` — 附錄 G. 額外提供的程式（待核對）
 - [x] `appendixes/contrib-prog/contrib-prog-client.md` — G.1. 用戶端應用程式
-- [ ] `appendixes/contrib-prog/oid2name.md` — oid2name（待核對）
+- [x] `appendixes/contrib-prog/oid2name.md` — oid2name
 - [ ] `appendixes/contrib-prog/vacuumlo.md` — vacuumlo（待核對）
 - [x] `appendixes/contrib-prog/contrib-prog-server.md` — G.2. 伺服器應用程式
 - [ ] `appendixes/external-projects/README.md` — 附錄 H. 外部專案（待核對）

@@ -53,7 +53,7 @@ oid2name 接受下列命令列引數：
 :   顯示 oid2name 版本後結束。
 
 `-x`<br>`--extended`
-:   顯示每個列出物件的更多資訊：資料表空間名稱、schema 名稱與 OID。
+:   顯示每個列出物件的更多資訊：資料表空間名稱、schema 名稱、OID 與路徑。
 
 `-?`<br>`--help`
 :   顯示 oid2name 命令列引數的說明後結束。
@@ -157,10 +157,10 @@ From database "alvherre":
 $ # you can mix the options, and get more details with -x
 $ oid2name -d alvherre -t accounts -f 1155291 -x
 From database "alvherre":
-  Filenode     Table Name      Oid  Schema  Tablespace
-------------------------------------------------------
-    155173       accounts   155173  public  pg_default
-   1155291  accounts_pkey  1155291  public  pg_default
+  Filenode     Table Name      Oid  Schema  Tablespace                Path
+--------------------------------------------------------------------------
+    155173       accounts   155173  public  pg_default   base/17228/155173
+   1155291  accounts_pkey  1155291  public  pg_default  base/17228/1155291
 
 $ # show disk space for every db object
 $ du [0-9]* |
@@ -230,4 +230,4 @@ B. Palmer `<bpalmer@crimelabs.net>`
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/oid2name.html)
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/oid2name.html)（原文版本：19.0；核對日期：2026-12-03）
