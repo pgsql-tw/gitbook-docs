@@ -143,4 +143,4 @@ FOOBAR0` 可以運作，結果系統實際上會使用一個
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datetime-posix-timezone-specs.html)（原文版本：18.6；核對日期：2026-10-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datetime-posix-timezone-specs.html)（原文版本：19.0；核對日期：2026-12-03）
