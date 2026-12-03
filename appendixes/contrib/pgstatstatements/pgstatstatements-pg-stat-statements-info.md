@@ -1,16 +1,16 @@
-# F.32.2. pg_stat_statements_info 檢視表
+# F.34.2. pg_stat_statements_info 檢視表
 
 <a id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO"></a>
 
-## F.32.2. `pg_stat_statements_info` 檢視表 [#](#pgstatstatements-pg-stat-statements-info) <a href="#pgstatstatements-pg-stat-statements-info" id="pgstatstatements-pg-stat-statements-info"></a>
+## F.34.2. `pg_stat_statements_info` 檢視表 [#](#pgstatstatements-pg-stat-statements-info) <a href="#pgstatstatements-pg-stat-statements-info" id="pgstatstatements-pg-stat-statements-info"></a>
 
 <a id="id-1.11.7.42.7.2"></a>
 
-`pg_stat_statements` 模組本身的統計資訊也會被追蹤，並透過名為 `pg_stat_statements_info` 的檢視表提供。此檢視表只包含單一資料列。此檢視表的欄位列於[表 F.23](#pgstatstatementsinfo-columns)。
+`pg_stat_statements` 模組本身的統計資訊也會被追蹤，並透過名為 `pg_stat_statements_info` 的檢視表提供。此檢視表只包含單一資料列。此檢視表的欄位列於[表 F.24](#pgstatstatementsinfo-columns)。
 
 <a id="PGSTATSTATEMENTSINFO-COLUMNS"></a>
 
-### 表 F.23. `pg_stat_statements_info` 欄位 [#](#pgstatstatementsinfo-columns) <a href="#pgstatstatementsinfo-columns" id="pgstatstatementsinfo-columns"></a>
+### 表 F.24. `pg_stat_statements_info` 欄位 [#](#pgstatstatementsinfo-columns) <a href="#pgstatstatementsinfo-columns" id="pgstatstatementsinfo-columns"></a>
 
 <table border="1" class="table" summary="表 F.23. pg_stat_statements_info 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -35,4 +35,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgstatstatements.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgstatstatements.html)（原文版本：19.0；核對日期：2026-12-03）
