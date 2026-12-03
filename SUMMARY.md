@@ -1310,5 +1310,5 @@
     * [O.3. `pg_xlogdump` 已改名為 `pg_waldump` #](appendixes/appendix-obsolete/pgxlogdump.md)
     * [O.4. `pg_resetxlog` 已改名為 `pg_resetwal` #](appendixes/appendix-obsolete/app-pgresetxlog.md)
     * [O.5. `pg_receivexlog` 已改名為 `pg_receivewal` #](appendixes/appendix-obsolete/app-pgreceivexlog.md)
-    * [O.6. RADIUS 驗證 #](server-administration/client-authentication/auth-radius.md)
+    * [O.6. RADIUS 驗證已移除 #](server-administration/client-authentication/auth-radius.md)
 * [參考書目](bibliography.md)
