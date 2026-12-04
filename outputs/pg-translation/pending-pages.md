@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：956 頁。
+待譯頁面：955 頁。
 
 
 ## 前言
@@ -995,7 +995,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/overview/parser-stage.md` — 51.3. 剖析器階段 #（待核對）
 - [ ] `internals/overview/rule-system.md` — 51.4. PostgreSQL 規則系統（待核對）
 - [ ] `internals/overview/planner-optimizer.md` — 51.5. 規劃器／最佳化器 #（待核對）
-- [ ] `internals/overview/executor.md` — 51.6. 執行器 #（待核對）
+- [x] `internals/overview/executor.md` — 51.6. 執行器
 - [x] `internals/catalogs/README.md` — 第 52 章 系統目錄
 - [x] `internals/catalogs/catalogs-overview.md` — 52.1. 概觀
 - [x] `internals/catalogs/catalog-pg-aggregate.md` — 52.2. `pg_aggregate`
