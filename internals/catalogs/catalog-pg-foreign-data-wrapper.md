@@ -44,6 +44,12 @@
 <p>
        參照一個驗證函式，負責檢查提供給此外部資料包裝器之選項的有效性，以及使用此外部資料包裝器之外部伺服器與使用者對應的選項。若未提供驗證函式則為零
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">fdwconnection</code> <code class="type">oid</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       參照一個連線函式；當訂閱使用以此外部資料包裝器為基礎的伺服器時，此函式負責為該訂閱建立連線字串。若此外部資料包裝器不支援訂閱連線，則為零
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">fdwacl</code> <code class="type">aclitem[]</code>
 </p>
 <p>
@@ -59,4 +65,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-foreign-data-wrapper.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-foreign-data-wrapper.html)（原文版本：19.0；核對日期：2026-12-04）
