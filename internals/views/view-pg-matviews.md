@@ -1,6 +1,6 @@
 <a id="VIEW-PG-MATVIEWS"></a>
 
-## 53.14. `pg_matviews` [#](#view-pg-matviews) <a href="#view-pg-matviews" id="view-pg-matviews"></a>
+## 53.15. `pg_matviews` [#](#view-pg-matviews) <a href="#view-pg-matviews" id="view-pg-matviews"></a>
 
 <a id="id-1.10.5.18.2"></a><a id="id-1.10.5.18.3"></a>
 
@@ -8,9 +8,9 @@
 
 <a id="id-1.10.5.18.5"></a>
 
-### 表 53.14. `pg_matviews` 欄位 [#](#view-pg-matviews-columns) <a href="#view-pg-matviews-columns" id="view-pg-matviews-columns"></a>
+### 表 53.15. `pg_matviews` 欄位 [#](#view-pg-matviews-columns) <a href="#view-pg-matviews-columns" id="view-pg-matviews-columns"></a>
 
-<table border="1" class="table" summary="表 53.14. pg_matviews 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.15. pg_matviews 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -60,4 +60,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-matviews.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-matviews.html)（原文版本：19.0；核對日期：2026-12-04）
