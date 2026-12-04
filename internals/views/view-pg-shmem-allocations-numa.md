@@ -1,6 +1,6 @@
 <a id="VIEW-PG-SHMEM-ALLOCATIONS-NUMA"></a>
 
-## 53.28. `pg_shmem_allocations_numa` [#](#view-pg-shmem-allocations-numa) <a href="#view-pg-shmem-allocations-numa" id="view-pg-shmem-allocations-numa"></a>
+## 53.30. `pg_shmem_allocations_numa` [#](#view-pg-shmem-allocations-numa) <a href="#view-pg-shmem-allocations-numa" id="view-pg-shmem-allocations-numa"></a>
 
 <a id="id-1.10.5.32.2"></a>
 
@@ -16,9 +16,9 @@
 
 <a id="id-1.10.5.32.6"></a>
 
-**表 53.28. `pg_shmem_allocations_numa` 欄位**
+**表 53.30. `pg_shmem_allocations_numa` 欄位**
 
-<table border="1" class="table" summary="表 53.28. pg_shmem_allocations_numa 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.30. pg_shmem_allocations_numa 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -46,4 +46,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-shmem-allocations-numa.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-shmem-allocations-numa.html)（原文版本：19.0；核對日期：2026-12-04）
