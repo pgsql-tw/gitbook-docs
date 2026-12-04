@@ -13,6 +13,8 @@
 
   - [54.1.4. 協定版本](protocol-overview/protocol-versions.md#protocol-versions)
 
+  - [54.1.5. 協定擴充](protocol-overview/protocol-versions.md#protocol-extensions)
+
 - [54.2. 訊息流程](protocol-flow.md)
   - [54.2.1. 啟動](protocol-flow.md#protocol-flow-start-up)
 
@@ -70,4 +72,4 @@ PostgreSQL 使用以訊息為基礎的協定，在前端與後端（用戶端與
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/protocol.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/protocol.html)（原文版本：19.0；核對日期：2026-12-04）
