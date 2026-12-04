@@ -984,7 +984,7 @@
     * [52.15. `pg_database` #](internals/catalogs/catalog-pg-database.md)
     * [52.16. `pg_db_role_setting` #](internals/catalogs/catalog-pg-db-role-setting.md)
     * [52.17. `pg_default_acl` #](internals/catalogs/catalog-pg-default-acl.md)
-    * [52.18. pg\_depend #](internals/catalogs/catalog-pg-depend.md)
+    * [52.18. `pg_depend` #](internals/catalogs/catalog-pg-depend.md)
     * [52.19. pg\_description #](internals/catalogs/catalog-pg-description.md)
     * [52.20. pg\_enum #](internals/catalogs/catalog-pg-enum.md)
     * [52.21. pg\_event\_trigger #](internals/catalogs/catalog-pg-event-trigger.md)
