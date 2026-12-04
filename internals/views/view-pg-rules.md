@@ -1,6 +1,6 @@
 <a id="VIEW-PG-RULES"></a>
 
-## 53.22. `pg_rules` [#](#view-pg-rules) <a href="#view-pg-rules" id="view-pg-rules"></a>
+## 53.24. `pg_rules` [#](#view-pg-rules) <a href="#view-pg-rules" id="view-pg-rules"></a>
 
 <a id="id-1.10.5.26.2"></a>
 
@@ -8,9 +8,9 @@
 
 <a id="id-1.10.5.26.4"></a>
 
-### 表 53.22. `pg_rules` 欄位 [#](#view-pg-rules-columns) <a href="#view-pg-rules-columns" id="view-pg-rules-columns"></a>
+### 表 53.24. `pg_rules` 欄位 [#](#view-pg-rules-columns) <a href="#view-pg-rules-columns" id="view-pg-rules-columns"></a>
 
-<table border="1" class="table" summary="表 53.22. pg_rules 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.24. pg_rules 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -46,4 +46,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-rules.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-rules.html)（原文版本：19.0；核對日期：2026-12-04）
