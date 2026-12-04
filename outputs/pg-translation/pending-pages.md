@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：981 頁。
+待譯頁面：980 頁。
 
 
 ## 前言
@@ -1015,7 +1015,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/catalogs/catalog-pg-db-role-setting.md` — 52.16. `pg_db_role_setting`
 - [x] `internals/catalogs/catalog-pg-default-acl.md` — 52.17. `pg_default_acl`
 - [x] `internals/catalogs/catalog-pg-depend.md` — 52.18. `pg_depend`
-- [ ] `internals/catalogs/catalog-pg-description.md` — 52.19. pg\_description #（待核對）
+- [x] `internals/catalogs/catalog-pg-description.md` — 52.19. `pg_description`
 - [ ] `internals/catalogs/catalog-pg-enum.md` — 52.20. pg\_enum #（待核對）
 - [ ] `internals/catalogs/catalog-pg-event-trigger.md` — 52.21. pg\_event\_trigger #（待核對）
 - [ ] `internals/catalogs/catalog-pg-extension.md` — 52.22. pg\_extension #（待核對）
