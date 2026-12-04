@@ -13,7 +13,7 @@
 
   - [54.1.4. 協定版本](protocol-overview/protocol-versions.md#protocol-versions)
 
-  - [54.1.5. 協定擴充](protocol-overview/protocol-versions.md#protocol-extensions)
+  - [54.1.5. 協定擴充](protocol-overview/protocol-extensions.md#protocol-extensions)
 
 - [54.2. 訊息流程](protocol-flow.md)
   - [54.2.1. 啟動](protocol-flow.md#protocol-flow-start-up)

@@ -1041,7 +1041,7 @@
 
       用於以串流複寫模式連線，在此模式下可以發出一小組複寫命令，而非 SQL 陳述式。值可以是 `true`、`false` 或 `database`，預設為 `false`。詳細資訊請參閱[第 54.4 節](protocol-replication.md)。
 
-    除了上述參數之外，也可以列出其他參數。以 `_pq_.` 開頭的參數名稱保留供[協定擴充](protocol-overview/protocol-versions.md#protocol-extensions)使用，其他參數則會被視為在後端啟動時要設定的執行期參數。這些設定會在後端啟動期間套用（若有命令列引數，則在剖析命令列引數之後），並作為工作階段的預設值。
+    除了上述參數之外，也可以列出其他參數。以 `_pq_.` 開頭的參數名稱保留供[協定擴充](protocol-overview/protocol-extensions.md#protocol-extensions)使用，其他參數則會被視為在後端啟動時要設定的執行期參數。這些設定會在後端啟動期間套用（若有命令列引數，則在剖析命令列引數之後），並作為工作階段的預設值。
 
   - String
 

@@ -1076,6 +1076,7 @@
   * [第 54 章 前端／後端協定](internals/protocol/README.md)
     * [54.1. 概觀 #](internals/protocol/protocol-overview.md)
       * [54.1.4. 協定版本](internals/protocol/protocol-overview/protocol-versions.md)
+      * [54.1.5. 協定擴充](internals/protocol/protocol-overview/protocol-extensions.md)
     * [54.2. 訊息流程 #](internals/protocol/protocol-flow.md)
     * [54.3. SASL 身分驗證 #](internals/protocol/sasl-authentication.md)
     * [54.4. 串流複寫協定 #](internals/protocol/protocol-replication.md)
