@@ -86,4 +86,4 @@ FOR UPDATE/SHARE` 命令指定要鎖定的外部資料表，`ForeignScan` 操作
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/fdw-row-locking.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/fdw-row-locking.html)（原文版本：19.0；核對日期：2026-12-04）
