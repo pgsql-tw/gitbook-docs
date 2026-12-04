@@ -1015,7 +1015,7 @@
     * [52.46. `pg_seclabel` #](internals/catalogs/catalog-pg-seclabel.md)
     * [52.47. `pg_sequence` #](internals/catalogs/catalog-pg-sequence.md)
     * [52.48. `pg_shdepend` #](internals/catalogs/catalog-pg-shdepend.md)
-    * [52.49. pg\_shdescription #](internals/catalogs/catalog-pg-shdescription.md)
+    * [52.49. `pg_shdescription` #](internals/catalogs/catalog-pg-shdescription.md)
     * [52.50. pg\_shseclabel #](internals/catalogs/catalog-pg-shseclabel.md)
     * [52.51. pg\_statistic #](internals/catalogs/catalog-pg-statistic.md)
     * [52.52. pg\_statistic\_ext #](internals/catalogs/catalog-pg-statistic-ext.md)
