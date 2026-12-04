@@ -35,7 +35,7 @@
 </p>
 <p>
        若為有效的 LSN，則為其變更將被略過之交易的結束 LSN；
-       否則為 <code class="literal">0/0</code>。
+       否則為 <code class="literal">0/0000000</code>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">subname</code> <code class="type">name</code>
 </p>
@@ -97,10 +97,31 @@
        若為真，上游資料庫中相關聯的複寫插槽（即主插槽與資料表同步插槽）
        已啟用為可同步至備用伺服器
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">subretaindeadtuples</code> <code class="type">bool</code>
+      </p>
+<p>
+       若為 true，則會啟用 <a class="xref" href="https://www.postgresql.org/docs/19/logical-replication-conflicts.html#CONFLICT-UPDATE-DELETED"><code class="literal">update_deleted</code></a> 衝突的偵測，並保留訂閱端上有助於衝突偵測的資訊（例如死亡元組、提交時間戳記與來源）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">submaxretention</code> <code class="type">int4</code>
+      </p>
+<p>
+       可保留有助於衝突偵測的資訊（例如死亡元組、提交時間戳記與來源）的最長時間（以毫秒為單位）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">subretentionactive</code> <code class="type">bool</code>
+      </p>
+<p>
+       有助於衝突偵測的資訊（例如死亡元組、提交時間戳記與來源）的保留狀態。若已啟用 <a class="link" href="https://www.postgresql.org/docs/19/sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-RETAIN-DEAD-TUPLES"><code class="literal">retain_dead_tuples</code></a>，且保留時間未超過 <a class="link" href="https://www.postgresql.org/docs/19/sql-createsubscription.html#SQL-CREATESUBSCRIPTION-PARAMS-WITH-MAX-RETENTION-DURATION"><code class="literal">max_retention_duration</code></a>（若有定義），則為 true。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">subserver</code> <code class="type">oid</code>
+       （參照 <a class="link" href="catalog-pg-foreign-server.md"><code class="structname">pg_foreign_server</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       用於連線字串的外部伺服器。若 <code class="structfield">subconninfo</code> 不為 null，則為零。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">subconninfo</code> <code class="type">text</code>
 </p>
 <p>
-       連線至上游資料庫的連線字串
+       連線至上游資料庫的連線字串。若 <code class="structfield">subserver</code> 不為零，則為 <code class="literal">NULL</code>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">subslotname</code> <code class="type">name</code>
 </p>
@@ -113,6 +134,11 @@
 <p>
        訂閱的工作程序所使用的 <code class="varname">synchronous_commit</code>
        設定
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">subwalrcvtimeout</code> <code class="type">text</code>
+      </p>
+<p>
+       訂閱的工作程序所使用的 <code class="varname">wal_receiver_timeout</code> 設定
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">subpublications</code> <code class="type">text[]</code>
 </p>
@@ -134,4 +160,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-subscription.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-subscription.html)（原文版本：19.0；核對日期：2026-12-04）
