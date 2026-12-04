@@ -10,6 +10,8 @@
 
 [54.1.4. 協定版本](protocol-overview/protocol-versions.md#protocol-versions)
 
+[54.1.5. 協定擴充](protocol-overview/protocol-versions.md#protocol-extensions)
+
 此協定在啟動與正常運作時有不同的階段。在啟動階段，前端開啟與伺服器的連線，並以伺服器滿意的方式驗明自己的身分。（依所使用的認證方法而定，這可能只涉及單一訊息，也可能涉及多個訊息。）若一切順利，伺服器接著會將狀態資訊傳送給前端，最後進入正常運作。除了最初的啟動請求訊息之外，協定的這個部分是由伺服器主導的。
 
 在正常運作期間，前端會將查詢與其他命令傳送給後端，而後端會傳回查詢結果與其他回應。在少數情況下（例如 `NOTIFY`），後端會傳送未經請求的訊息，但工作階段的這個部分大多是由前端的請求所主導。
@@ -54,7 +56,11 @@
 
 完整內容請見 [54.1.4. 協定版本](protocol-overview/protocol-versions.md#protocol-versions)。
 
+### 54.1.5. 協定擴充 [#](#protocol-extensions) <a href="#protocol-extensions" id="protocol-extensions"></a>
+
+完整內容請見 [54.1.5. 協定擴充](protocol-overview/protocol-versions.md#protocol-extensions)。
+
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/protocol-overview.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/protocol-overview.html)（原文版本：19.0；核對日期：2026-12-04）

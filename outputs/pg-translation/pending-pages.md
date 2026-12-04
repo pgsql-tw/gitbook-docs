@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1074 頁。
+待譯頁面：1073 頁。
 
 
 ## 前言
@@ -1104,7 +1104,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/views/view-pg-views.md` — 53.39. pg\_views #（待核對）
 - [ ] `internals/views/view-pg-wait-events.md` — 53.40. pg\_wait\_events（待核對）
 - [ ] `internals/protocol/README.md` — 第 54 章 前端／後端協定（待核對）
-- [ ] `internals/protocol/protocol-overview.md` — 54.1. 概觀 #（待核對）
+- [x] `internals/protocol/protocol-overview.md` — 54.1. 概觀
 - [ ] `internals/protocol/protocol-overview/protocol-versions.md` — 54.1.4. 協定版本（待核對）
 - [x] `internals/protocol/protocol-flow.md` — 54.2. 訊息流程
 - [ ] `internals/protocol/sasl-authentication.md` — 54.3. SASL 身分驗證 #（待核對）
