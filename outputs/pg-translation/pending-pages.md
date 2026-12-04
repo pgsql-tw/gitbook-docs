@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1098 頁。
+待譯頁面：1097 頁。
 
 
 ## 前言
@@ -1135,7 +1135,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/custom-scan/README.md` — 第 60 章 撰寫自訂掃描提供者（待核對）
 - [ ] `internals/custom-scan/custom-scan-path.md` — 60.1. 建立自訂掃描路徑 #（待核對）
 - [ ] `internals/custom-scan/custom-scan-plan.md` — 60.2. 建立自訂掃描計畫 #（待核對）
-- [ ] `internals/custom-scan/custom-scan-execution.md` — 60.3. 執行自訂掃描 #（待核對）
+- [x] `internals/custom-scan/custom-scan-execution.md` — 60.3. 執行自訂掃描
 - [ ] `internals/geqo/README.md` — 第 61 章：遺傳式查詢最佳化器（待核對）
 - [ ] `internals/geqo/geqo-intro.md` — 61.1. 將查詢處理視為複雜最佳化問題 #（待核對）
 - [ ] `internals/geqo/geqo-intro2.md` — 61.2. 遺傳演算法 #（待核對）
