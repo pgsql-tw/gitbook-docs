@@ -1,6 +1,6 @@
 <a id="VIEW-PG-INDEXES"></a>
 
-## 53.12. `pg_indexes` [#](#view-pg-indexes) <a href="#view-pg-indexes" id="view-pg-indexes"></a>
+## 53.13. `pg_indexes` [#](#view-pg-indexes) <a href="#view-pg-indexes" id="view-pg-indexes"></a>
 
 <a id="id-1.10.5.16.2"></a>
 
@@ -8,9 +8,9 @@
 
 <a id="id-1.10.5.16.4"></a>
 
-### 表 53.12. `pg_indexes` 欄位 [#](#view-pg-indexes-columns) <a href="#view-pg-indexes-columns" id="view-pg-indexes-columns"></a>
+### 表 53.13. `pg_indexes` 欄位 [#](#view-pg-indexes-columns) <a href="#view-pg-indexes-columns" id="view-pg-indexes-columns"></a>
 
-<table border="1" class="table" summary="表 53.12. pg_indexes 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.13. pg_indexes 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -50,4 +50,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-indexes.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-indexes.html)（原文版本：19.0；核對日期：2026-12-04）
