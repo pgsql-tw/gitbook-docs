@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1063 頁。
+待譯頁面：1062 頁。
 
 
 ## 前言
@@ -1131,7 +1131,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/fdwhandler/fdw-planning.md` — 58.4. 外部資料包裝器查詢規劃
 - [x] `internals/fdwhandler/fdw-row-locking.md` — 58.5. 外部資料包裝器中的資料列鎖定
 - [x] `internals/tablesample-method/README.md` — 第 59 章 撰寫資料表取樣方法
-- [ ] `internals/tablesample-method/tablesample-support-functions.md` — 59.1. 取樣方法支援函式 #（待核對）
+- [x] `internals/tablesample-method/tablesample-support-functions.md` — 59.1. 取樣方法支援函式
 - [x] `internals/custom-scan/README.md` — 第 60 章 撰寫自訂掃描提供者
 - [x] `internals/custom-scan/custom-scan-path.md` — 60.1. 建立自訂掃描路徑
 - [x] `internals/custom-scan/custom-scan-plan.md` — 60.2. 建立自訂掃描計畫
