@@ -1,6 +1,6 @@
 <a id="VIEW-PG-IDENT-FILE-MAPPINGS"></a>
 
-## 53.11. `pg_ident_file_mappings` [#](#view-pg-ident-file-mappings) <a href="#view-pg-ident-file-mappings" id="view-pg-ident-file-mappings"></a>
+## 53.12. `pg_ident_file_mappings` [#](#view-pg-ident-file-mappings) <a href="#view-pg-ident-file-mappings" id="view-pg-ident-file-mappings"></a>
 
 <a id="id-1.10.5.15.2"></a>
 
@@ -12,9 +12,9 @@
 
 <a id="id-1.10.5.15.6"></a>
 
-### 表 53.11. `pg_ident_file_mappings` 欄位 [#](#view-pg-ident-file-mappings-columns) <a href="#view-pg-ident-file-mappings-columns" id="view-pg-ident-file-mappings-columns"></a>
+### 表 53.12. `pg_ident_file_mappings` 欄位 [#](#view-pg-ident-file-mappings-columns) <a href="#view-pg-ident-file-mappings-columns" id="view-pg-ident-file-mappings-columns"></a>
 
-<table border="1" class="table" summary="表 53.11. pg_ident_file_mappings 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.12. pg_ident_file_mappings 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -64,4 +64,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-ident-file-mappings.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-ident-file-mappings.html)（原文版本：19.0；核對日期：2026-12-04）
