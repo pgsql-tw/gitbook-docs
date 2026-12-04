@@ -1,6 +1,6 @@
 <a id="VIEW-PG-TIMEZONE-NAMES"></a>
 
-## 53.34. `pg_timezone_names` [#](#view-pg-timezone-names) <a href="#view-pg-timezone-names" id="view-pg-timezone-names"></a>
+## 53.36. `pg_timezone_names` [#](#view-pg-timezone-names) <a href="#view-pg-timezone-names" id="view-pg-timezone-names"></a>
 
 <a id="id-1.10.5.38.2"></a>
 
@@ -8,7 +8,7 @@
 
 <a id="id-1.10.5.38.4"></a>
 
-### 表 53.34. `pg_timezone_names` 欄位 [#](#view-pg-timezone-names-columns) <a href="#view-pg-timezone-names-columns" id="view-pg-timezone-names-columns"></a>
+### 表 53.36. `pg_timezone_names` 欄位 [#](#view-pg-timezone-names-columns) <a href="#view-pg-timezone-names-columns" id="view-pg-timezone-names-columns"></a>
 
 <table border="1" class="table" summary="pg_timezone_names Columns"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -41,4 +41,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-timezone-names.html)（原文版本：18.6；核對日期：2026-09-06）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-timezone-names.html)（原文版本：19.0；核對日期：2026-12-04）
