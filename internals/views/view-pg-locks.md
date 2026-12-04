@@ -1,6 +1,6 @@
 <a id="VIEW-PG-LOCKS"></a>
 
-## 53.13. `pg_locks` [#](#view-pg-locks) <a href="#view-pg-locks" id="view-pg-locks"></a>
+## 53.14. `pg_locks` [#](#view-pg-locks) <a href="#view-pg-locks" id="view-pg-locks"></a>
 
 <a id="id-1.10.5.17.2"></a>
 
@@ -12,9 +12,9 @@
 
 <a id="id-1.10.5.17.6"></a>
 
-### 表 53.13. `pg_locks` 欄位 [#](#view-pg-locks-columns) <a href="#view-pg-locks-columns" id="view-pg-locks-columns"></a>
+### 表 53.14. `pg_locks` 欄位 [#](#view-pg-locks-columns) <a href="#view-pg-locks-columns" id="view-pg-locks-columns"></a>
 
-<table border="1" class="table" summary="表 53.13. pg_locks 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.14. pg_locks 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -157,7 +157,7 @@ SELECT * FROM pg_locks pl LEFT JOIN pg_prepared_xacts ppx
     ON pl.virtualtransaction = '-1/' || ppx.transaction;
 ```
 
-雖然可以將 `pg_locks` 與自身連接，來取得哪些程序阻擋了哪些其他程序的資訊，但要在細節上做到完全正確非常困難。這樣的查詢必須編寫「哪些鎖定模式與哪些其他鎖定模式相衝突」的知識。更糟的是，`pg_locks` 檢視表並不會揭露在鎖定等待佇列中哪些程序排在哪些其他程序之前的資訊，也不會揭露哪些程序是代表哪些其他用戶端工作階段執行的平行工作程序。比較好的做法是使用 `pg_blocking_pids()` 函式（請參閱[表 9.71](../../the-sql-language/functions/functions-info/functions-info-session.md#functions-info-session-table)），來識別等待中的程序被哪個（或哪些）程序所阻擋。
+雖然可以將 `pg_locks` 與自身連接，來取得哪些程序阻擋了哪些其他程序的資訊，但要在細節上做到完全正確非常困難。這樣的查詢必須編寫「哪些鎖定模式與哪些其他鎖定模式相衝突」的知識。更糟的是，`pg_locks` 檢視表並不會揭露在鎖定等待佇列中哪些程序排在哪些其他程序之前的資訊，也不會揭露哪些程序是代表哪些其他用戶端工作階段執行的平行工作程序。比較好的做法是使用 `pg_blocking_pids()` 函式（請參閱[表 9.72](../../the-sql-language/functions/functions-info/functions-info-session.md#functions-info-session-table)），來識別等待中的程序被哪個（或哪些）程序所阻擋。
 
 `pg_locks` 檢視表會顯示來自一般鎖定管理器與謂詞鎖管理器的資料，兩者是各自獨立的系統；此外，一般鎖定管理器又將其鎖定細分為一般鎖定與*快速路徑（fast-path）*鎖定。這些資料並不保證完全一致。查詢此檢視表時，快速路徑鎖定（`fastpath` = `true`）的資料是逐一從各個後端收集而來，過程中不會凍結整個鎖定管理器的狀態，因此在收集資訊的期間，可能有鎖定被取得或釋放。不過請注意，已知這些鎖定不會與目前存在的任何其他鎖定相衝突。在向所有後端查詢過快速路徑鎖定之後，一般鎖定管理器的其餘部分會作為一個整體被鎖定，並以一個不可分割的動作，收集所有剩餘鎖定的一致快照。在解除一般鎖定管理器的鎖定之後，謂詞鎖管理器也會以同樣的方式被鎖定，並以一個不可分割的動作收集所有謂詞鎖。因此，除了快速路徑鎖定之外，每個鎖定管理器都會提供一組一致的結果；但由於我們不會同時鎖定兩個鎖定管理器，因此在我們查詢一般鎖定管理器之後、查詢謂詞鎖管理器之前，仍有可能有鎖定被取得或釋放。
 
@@ -165,4 +165,4 @@ SELECT * FROM pg_locks pl LEFT JOIN pg_prepared_xacts ppx
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-locks.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-locks.html)（原文版本：19.0；核對日期：2026-12-04）
