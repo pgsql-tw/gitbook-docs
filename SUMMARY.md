@@ -997,7 +997,7 @@
     * [52.28. `pg_init_privs` #](internals/catalogs/catalog-pg-init-privs.md)
     * [52.29. `pg_language` #](internals/catalogs/catalog-pg-language.md)
     * [52.30. pg\_largeobject #](internals/catalogs/catalog-pg-largeobject.md)
-    * [52.31. pg\_largeobject\_metadata #](internals/catalogs/catalog-pg-largeobject-metadata.md)
+    * [52.31. `pg_largeobject_metadata` #](internals/catalogs/catalog-pg-largeobject-metadata.md)
     * [52.32. pg\_namespace #](internals/catalogs/catalog-pg-namespace.md)
     * [52.33. pg\_opclass #](internals/catalogs/catalog-pg-opclass.md)
     * [52.34. pg\_operator #](internals/catalogs/catalog-pg-operator.md)
