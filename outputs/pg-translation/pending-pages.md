@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1044 頁。
+待譯頁面：1043 頁。
 
 
 ## 前言
@@ -1042,7 +1042,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/catalogs/catalog-pg-range.md` — 52.43. pg\_range #（待核對）
 - [x] `internals/catalogs/catalog-pg-replication-origin.md` — 52.44. `pg_replication_origin`
 - [x] `internals/catalogs/catalog-pg-rewrite.md` — 52.45. `pg_rewrite`
-- [ ] `internals/catalogs/catalog-pg-seclabel.md` — 52.46. pg\_seclabel #（待核對）
+- [x] `internals/catalogs/catalog-pg-seclabel.md` — 52.46. `pg_seclabel`
 - [ ] `internals/catalogs/catalog-pg-sequence.md` — 52.47. pg\_sequence #（待核對）
 - [ ] `internals/catalogs/catalog-pg-shdepend.md` — 52.48. pg\_shdepend #（待核對）
 - [ ] `internals/catalogs/catalog-pg-shdescription.md` — 52.49. pg\_shdescription #（待核對）

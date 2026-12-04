@@ -4,7 +4,7 @@
 
 <a id="id-1.10.4.48.2"></a>
 
-系統目錄 `pg_seclabel` 存放資料庫物件上的安全標籤。安全標籤可以使用 [`SECURITY LABEL`](../../reference/sql-commands/sql-security-label.md) 命令操作。若要以更簡便的方式檢視安全標籤，請參閱[第 53.23 節](../views/view-pg-seclabels.md)。
+系統目錄 `pg_seclabel` 存放資料庫物件上的安全標籤。安全標籤可以使用 [`SECURITY LABEL`](../../reference/sql-commands/sql-security-label.md) 命令操作。若要以更簡便的方式檢視安全標籤，請參閱[第 53.25 節](../views/view-pg-seclabels.md)。
 
 另請參閱 [`pg_shseclabel`](catalog-pg-shseclabel.md)，它對在整個資料庫叢集中共享之資料庫物件的安全標籤執行類似的功能。
 
@@ -50,4 +50,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-seclabel.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-seclabel.html)（原文版本：19.0；核對日期：2026-12-04）
