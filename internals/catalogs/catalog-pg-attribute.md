@@ -177,7 +177,7 @@
 <code class="structfield">attoptions</code> <code class="type">text[]</code>
 </p>
 <p>
-       屬性層級選項，以<span class="quote">“<span class="quote">keyword=value</span>”</span>字串表示
+       屬性層級選項，以<span class="quote">“<span class="quote">keyword=value</span>”</span>字串表示。也可能包含一些以 <code class="literal">pg_</code> 為前綴、無法透過 DDL 設定的內部選項。目前唯一的內部選項是 <code class="literal">pg_attver</code>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">attfdwoptions</code> <code class="type">text[]</code>
 </p>
@@ -205,4 +205,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-attribute.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-attribute.html)（原文版本：19.0；核對日期：2026-12-04）
