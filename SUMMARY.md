@@ -981,7 +981,7 @@
     * [52.12. `pg_collation` #](internals/catalogs/catalog-pg-collation.md)
     * [52.13. `pg_constraint` #](internals/catalogs/catalog-pg-constraint.md)
     * [52.14. `pg_conversion` #](internals/catalogs/catalog-pg-conversion.md)
-    * [52.15. pg\_database #](internals/catalogs/catalog-pg-database.md)
+    * [52.15. `pg_database` #](internals/catalogs/catalog-pg-database.md)
     * [52.16. pg\_db\_role\_setting #](internals/catalogs/catalog-pg-db-role-setting.md)
     * [52.17. pg\_default\_acl #](internals/catalogs/catalog-pg-default-acl.md)
     * [52.18. pg\_depend #](internals/catalogs/catalog-pg-depend.md)
