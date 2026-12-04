@@ -1053,7 +1053,7 @@
     * [53.18. `pg_prepared_xacts` #](internals/views/view-pg-prepared-xacts.md)
     * [53.19. `pg_publication_sequences`](internals/views/view-pg-publication-sequences.md)
     * [53.20. `pg_publication_tables` #](internals/views/view-pg-publication-tables.md)
-    * [53.21. pg\_replication\_origin\_status #](internals/views/view-pg-replication-origin-status.md)
+    * [53.21. `pg_replication_origin_status` #](internals/views/view-pg-replication-origin-status.md)
     * [53.22. pg\_replication\_slots #](internals/views/view-pg-replication-slots.md)
     * [53.23. pg\_roles #](internals/views/view-pg-roles.md)
     * [53.24. pg\_rules #](internals/views/view-pg-rules.md)
