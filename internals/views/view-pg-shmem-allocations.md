@@ -1,6 +1,6 @@
 <a id="VIEW-PG-SHMEM-ALLOCATIONS"></a>
 
-## 53.27. `pg_shmem_allocations` [#](#view-pg-shmem-allocations) <a href="#view-pg-shmem-allocations" id="view-pg-shmem-allocations"></a>
+## 53.29. `pg_shmem_allocations` [#](#view-pg-shmem-allocations) <a href="#view-pg-shmem-allocations" id="view-pg-shmem-allocations"></a>
 
 <a id="id-1.10.5.31.2"></a>
 
@@ -10,9 +10,9 @@
 
 <a id="id-1.10.5.31.5"></a>
 
-### 表 53.27. `pg_shmem_allocations` 欄位 [#](#view-pg-shmem-allocations-columns) <a href="#view-pg-shmem-allocations-columns" id="view-pg-shmem-allocations-columns"></a>
+### 表 53.29. `pg_shmem_allocations` 欄位 [#](#view-pg-shmem-allocations-columns) <a href="#view-pg-shmem-allocations-columns" id="view-pg-shmem-allocations-columns"></a>
 
-<table border="1" class="table" summary="表 53.27. pg_shmem_allocations 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.29. pg_shmem_allocations 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -41,10 +41,10 @@
 
 <br>
 
-匿名配置是指直接以 `ShmemAlloc()` 進行的配置，而不是透過 `ShmemInitStruct()` 或 `ShmemInitHash()` 進行的配置。
+匿名配置是指直接以 `ShmemAlloc()` 進行的配置，而不是透過 `ShmemRequestStruct()` 或 `ShmemRequestHash()` 進行的配置。
 
 預設情況下，只有超級使用者或具有 `pg_read_all_stats` 角色權限的角色可讀取 `pg_shmem_allocations` 檢視表。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-shmem-allocations.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-shmem-allocations.html)（原文版本：19.0；核對日期：2026-12-04）

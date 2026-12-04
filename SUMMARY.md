@@ -1061,7 +1061,7 @@
     * [53.26. pg\_sequences #](internals/views/view-pg-sequences.md)
     * [53.27. `pg_settings` #](internals/views/view-pg-settings.md)
     * [53.28. `pg_shadow` #](internals/views/view-pg-shadow.md)
-    * [53.29. pg\_shmem\_allocations #](internals/views/view-pg-shmem-allocations.md)
+    * [53.29. `pg_shmem_allocations` #](internals/views/view-pg-shmem-allocations.md)
     * [53.30. `pg_shmem_allocations_numa` #](internals/views/view-pg-shmem-allocations-numa.md)
     * [53.31. pg\_stats #](internals/views/view-pg-stats.md)
     * [53.32. pg\_stats\_ext #](internals/views/view-pg-stats-ext.md)
