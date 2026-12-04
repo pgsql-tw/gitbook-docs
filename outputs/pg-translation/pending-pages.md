@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：953 頁。
+待譯頁面：952 頁。
 
 
 ## 前言
@@ -990,7 +990,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 
 - [ ] `internals/README.md` — 第七部分：內部機制（待核對）
 - [ ] `internals/overview/README.md` — 第 51 章 PostgreSQL 內部機制概觀（待核對）
-- [ ] `internals/overview/query-path.md` — 51.1. 查詢的路徑 #（待核對）
+- [x] `internals/overview/query-path.md` — 51.1. 查詢的路徑
 - [x] `internals/overview/connect-estab.md` — 51.2. 如何建立連線
 - [x] `internals/overview/parser-stage.md` — 51.3. 剖析器階段
 - [ ] `internals/overview/rule-system.md` — 51.4. PostgreSQL 規則系統（待核對）
