@@ -522,7 +522,7 @@ ExplainForeignModify(ModifyTableState *mtstate,
                      ResultRelInfo *rinfo,
                      List *fdw_private,
                      int subplan_index,
-                     struct ExplainState *es);
+                     ExplainState *es);
 ```
 
 為外部資料表更新輸出額外的 `EXPLAIN` 輸出內容。此函式可以呼叫 `ExplainPropertyText` 及相關函式，在 `EXPLAIN` 輸出中加入欄位。`es` 中的旗標欄位可用來決定要輸出什麼，而在 `EXPLAIN
@@ -572,6 +572,22 @@ AcquireSampleRowsFunc(Relation relation,
 ```
 
 應該從資料表收集最多 *`targrows`* 個資料列的隨機樣本，並存入呼叫端所提供的 *`rows`* 陣列。必須回傳實際收集到的資料列數。此外，請將資料表中存活資料列與死亡資料列總數的估計值，分別存入輸出參數 *`totalrows`* 與 *`totaldeadrows`*。（若 FDW 沒有死亡資料列的概念，請將 *`totaldeadrows`* 設為零。）
+
+```
+
+bool
+ImportForeignStatistics(Relation relation,
+                        List *va_cols,
+                        int elevel);
+```
+
+對外部資料表執行 [ANALYZE](../../reference/sql-commands/sql-analyze.md) 時，會在 `AnalyzeForeignTable` 回呼函式之前呼叫此函式，用來把遠端計算好的統計資訊（包括資料表層級與欄位層級）直接匯入本地伺服器，作為該外部資料表的統計資訊。`relation` 是描述目標外部資料表的 `Relation` 結構。若 `va_cols` 不為 NIL，則包含 `ANALYZE` 命令中指定的欄位。`elevel` 包含一個旗標，指出要使用的日誌記錄層級。若函式成功匯入統計資訊，應回傳 `true`；否則回傳 `false`，此時若有支援，會改為對該外部資料表呼叫 `AnalyzeForeignTable` 回呼函式，在本地產生統計資訊。
+
+作為參考，PostgreSQL 計算統計資訊的邏輯位於 `src/backend/command/analyze.c`。建議使用 `import_relation_statistics`、`import_attribute_statistics` 與 `delete_attribute_statistics`，為外部資料表匯入資料表層級與欄位層級的統計資訊。
+
+譯註：原文的路徑寫作 src/backend/command/analyze.c，PostgreSQL 原始碼中該檔案實際位於 src/backend/commands/analyze.c。
+
+若 FDW 不支援為任何資料表匯入遠端計算的統計資訊，可以將 `ImportForeignStatistics` 指標設為 `NULL`。
 
 <a id="FDW-CALLBACKS-IMPORT"></a>
 
@@ -709,4 +725,4 @@ ReparameterizeForeignPathByChild(PlannerInfo *root, List *fdw_private,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/fdw-callbacks.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/fdw-callbacks.html)（原文版本：19.0；核對日期：2026-12-04）
