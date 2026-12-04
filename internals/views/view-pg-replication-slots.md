@@ -141,7 +141,7 @@
 <p>
        若這是從主要伺服器同步而來的邏輯插槽則為 true。在熱備援伺服器上，synced 欄位標記為 true 的插槽既不能用於邏輯解碼，也不能手動移除。此欄位的值在主要伺服器上沒有意義；主要伺服器上所有插槽的此欄位值預設為 false，但也可能為 true（若該插槽是從已提升為主要伺服器的待命伺服器遺留下來的）。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
-<code class="structfield">slotsync_skip_reason</code><code class="type">text</code>
+<code class="structfield">slotsync_skip_reason</code> <code class="type">text</code>
 </p>
 <p>
        最近一次略過插槽同步的原因。插槽同步只會在待命伺服器上進行，因此此欄位在主要伺服器上沒有意義。它主要與待命伺服器上 <code class="structfield">synced</code> 欄位為 <code class="literal">true</code> 的邏輯插槽有關。若插槽同步成功，則為 <code class="literal">NULL</code>。可能的值有：
