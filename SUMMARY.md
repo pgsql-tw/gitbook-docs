@@ -1024,7 +1024,7 @@
     * [52.55. pg\_subscription\_rel #](internals/catalogs/catalog-pg-subscription-rel.md)
     * [52.56. `pg_tablespace` #](internals/catalogs/catalog-pg-tablespace.md)
     * [52.57. `pg_transform` #](internals/catalogs/catalog-pg-transform.md)
-    * [52.58. pg\_trigger #](internals/catalogs/catalog-pg-trigger.md)
+    * [52.58. `pg_trigger` #](internals/catalogs/catalog-pg-trigger.md)
     * [52.59. pg\_ts\_config #](internals/catalogs/catalog-pg-ts-config.md)
     * [52.60. pg\_ts\_config\_map #](internals/catalogs/catalog-pg-ts-config-map.md)
     * [52.61. pg\_ts\_dict #](internals/catalogs/catalog-pg-ts-dict.md)
