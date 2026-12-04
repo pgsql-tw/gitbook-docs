@@ -1,6 +1,6 @@
 <a id="VIEW-PG-SECLABELS"></a>
 
-## 53.23. `pg_seclabels` [#](#view-pg-seclabels) <a href="#view-pg-seclabels" id="view-pg-seclabels"></a>
+## 53.25. `pg_seclabels` [#](#view-pg-seclabels) <a href="#view-pg-seclabels" id="view-pg-seclabels"></a>
 
 <a id="id-1.10.5.27.2"></a>
 
@@ -8,9 +8,9 @@
 
 <a id="id-1.10.5.27.4"></a>
 
-### 表 53.23. `pg_seclabels` 欄位 [#](#view-pg-seclabels-columns) <a href="#view-pg-seclabels-columns" id="view-pg-seclabels-columns"></a>
+### 表 53.25. `pg_seclabels` 欄位 [#](#view-pg-seclabels-columns) <a href="#view-pg-seclabels-columns" id="view-pg-seclabels-columns"></a>
 
-<table border="1" class="table" summary="表 53.23. pg_seclabels 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.25. pg_seclabels 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -66,4 +66,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-seclabels.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-seclabels.html)（原文版本：19.0；核對日期：2026-12-04）
