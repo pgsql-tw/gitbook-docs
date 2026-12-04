@@ -49,4 +49,4 @@ less -x4
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/source-format.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/source-format.html)（原文版本：19.0；核對日期：2026-12-04）
