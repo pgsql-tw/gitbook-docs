@@ -1067,7 +1067,7 @@
     * [53.32. `pg_stats_ext` #](internals/views/view-pg-stats-ext.md)
     * [53.33. `pg_stats_ext_exprs` #](internals/views/view-pg-stats-ext-exprs.md)
     * [53.34. `pg_tables` #](internals/views/view-pg-tables.md)
-    * [53.35. pg\_timezone\_abbrevs #](internals/views/view-pg-timezone-abbrevs.md)
+    * [53.35. `pg_timezone_abbrevs` #](internals/views/view-pg-timezone-abbrevs.md)
     * [53.36. pg\_timezone\_names #](internals/views/view-pg-timezone-names.md)
     * [53.37. pg\_user #](internals/views/view-pg-user.md)
     * [53.38. pg\_user\_mappings #](internals/views/view-pg-user-mappings.md)
