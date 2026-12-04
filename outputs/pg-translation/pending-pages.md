@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1072 頁。
+待譯頁面：1071 頁。
 
 
 ## 前言
@@ -1108,7 +1108,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/protocol/protocol-overview/protocol-versions.md` — 54.1.4. 協定版本
 - [x] `internals/protocol/protocol-flow.md` — 54.2. 訊息流程
 - [ ] `internals/protocol/sasl-authentication.md` — 54.3. SASL 身分驗證 #（待核對）
-- [ ] `internals/protocol/protocol-replication.md` — 54.4. 串流複寫協定 #（待核對）
+- [x] `internals/protocol/protocol-replication.md` — 54.4. 串流複寫協定
 - [x] `internals/protocol/protocol-logical-replication.md` — 54.5. 邏輯串流複寫協定
 - [x] `internals/protocol/protocol-message-types.md` — 54.6. 訊息資料型別
 - [x] `internals/protocol/protocol-message-formats.md` — 54.7. 訊息格式

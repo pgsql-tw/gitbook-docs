@@ -79,7 +79,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   - *`slot_name`*
 
-    要建立的插槽名稱。必須是有效的複寫插槽名稱（請參閱[第 26.2.6.1 節](../../server-administration/high-availability/warm-standby.md#STREAMING-REPLICATION-SLOTS-MANIPULATION)）。
+    要建立的插槽名稱。必須是有效的複寫插槽名稱（請參閱[第 26.2.6.1 節](../../server-administration/high-availability/warm-standby.md#STREAMING-REPLICATION-SLOTS-MANIPULATION)）。名稱不能是 `pg_conflict_detection`，因為它保留給衝突偵測使用。
 
   - *`output_plugin`*
 
@@ -189,9 +189,9 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   WAL 資料以一系列 CopyData 訊息送出；詳情請參閱[第 54.6 節](protocol-message-types.md)與[第 54.7 節](protocol-message-formats.md)。（這允許其他資訊穿插其中；特別是，伺服器在開始串流之後若遇到失敗，可以送出 ErrorResponse 訊息。）從伺服器送往用戶端的每則 CopyData 訊息，其酬載都包含下列其中一種格式的訊息：
 
-  <a id="PROTOCOL-REPLICATION-XLOGDATA"></a>
+  <a id="PROTOCOL-REPLICATION-WALDATA"></a>
 
-  - XLogData (B) [#](#PROTOCOL-REPLICATION-XLOGDATA)
+  - WALData (B) [#](https://www.postgresql.org/docs/19/protocol-replication.html#PROTOCOL-REPLICATION-WALDATA)
     - Byte1('w')
 
       將此訊息識別為 WAL 資料。
@@ -212,7 +212,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
       WAL 資料串流的一個片段。
 
-      單一 WAL 記錄絕不會被拆分到兩則 XLogData 訊息中。當一筆 WAL 記錄跨越 WAL 頁面邊界，因而已經使用接續記錄（continuation record）拆分時，它可以在頁面邊界處被拆分。換句話說，第一筆主要 WAL 記錄與它的接續記錄可以在不同的 XLogData 訊息中送出。
+      單一 WAL 記錄絕不會被拆分到兩則 WALData 訊息中。當一筆 WAL 記錄跨越 WAL 頁面邊界，因而已經使用接續記錄（continuation record）拆分時，它可以在頁面邊界處被拆分。換句話說，第一筆主要 WAL 記錄與它的接續記錄可以在不同的 WALData 訊息中送出。
   <a id="PROTOCOL-REPLICATION-PRIMARY-KEEPALIVE-MESSAGE"></a>
 
   - 主要伺服器保活訊息（Primary keepalive message）(B) [#](#PROTOCOL-REPLICATION-PRIMARY-KEEPALIVE-MESSAGE)
@@ -231,6 +231,29 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
     - Byte1
 
       1 表示用戶端應該盡快回覆此訊息，以避免因逾時而斷線。否則為 0。
+
+  <a id="PROTOCOL-REPLICATION-PRIMARY-STATUS-UPDATE"></a>
+
+  - 主要伺服器狀態更新（Primary status update）(B) [#](https://www.postgresql.org/docs/19/protocol-replication.html#PROTOCOL-REPLICATION-PRIMARY-STATUS-UPDATE)
+    - Byte1('s')
+
+      將此訊息識別為主要伺服器狀態更新。
+
+    - Int64
+
+      伺服器上最後一筆已插入之 WAL 記錄的結尾。
+
+    - Int64
+
+      伺服器上目前處於提交階段之最舊交易的交易 ID，連同其 epoch。最高有效 32 位元為 epoch，最低有效 32 位元為交易 ID。若伺服器上沒有作用中的交易，此數值會是下一個要指派的交易 ID。
+
+    - Int64
+
+      伺服器上下一個要指派的交易 ID，連同其 epoch。最高有效 32 位元為 epoch，最低有效 32 位元為交易 ID。
+
+    - Int64
+
+      傳送當下伺服器的系統時鐘，以自 2000-01-01 午夜起算的微秒數表示。
 
   接收端程序可以隨時使用下列其中一種訊息格式（同樣放在 CopyData 訊息的酬載中）回覆傳送端：
 
@@ -287,12 +310,23 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
       待命伺服器上 `catalog_xmin` xid 的 epoch。
 
+  <a id="PROTOCOL-REPLICATION-STANDBY-WAL-STATUS-REQUEST"></a>
+
+  - 請求主要伺服器狀態更新（Request primary status update）(F) [#](https://www.postgresql.org/docs/19/protocol-replication.html#PROTOCOL-REPLICATION-STANDBY-WAL-STATUS-REQUEST)
+    - Byte1('p')
+
+      將此訊息識別為請求主要伺服器狀態更新。
+
+    - Int64
+
+      傳送當下用戶端的系統時鐘，以自 2000-01-01 午夜起算的微秒數表示。
+
 <a id="PROTOCOL-REPLICATION-START-REPLICATION-SLOT-LOGICAL"></a>
 
 - `START_REPLICATION` `SLOT` *`slot_name`* `LOGICAL` *`XXX/XXX`* [ ( *`option_name`* [ *`option_value`* ] [, ...] ) ] [#](#PROTOCOL-REPLICATION-START-REPLICATION-SLOT-LOGICAL)
 
 
-  指示伺服器開始為邏輯複寫串流 WAL，起點為 WAL 位置 *`XXX/XXX`* 或插槽的 `confirmed_flush_lsn`（請參閱[第 53.20 節](../views/view-pg-replication-slots.md)）兩者中較大的一個。這種行為讓用戶端在沒有資料要處理時，更容易避免更新其本機的 LSN 狀態。不過，從與所要求不同的 LSN 開始，可能無法捕捉到某些類型的用戶端錯誤；因此用戶端可能會希望在發出 `START_REPLICATION` 之前，先檢查 `confirmed_flush_lsn` 是否符合其預期。
+  指示伺服器開始為邏輯複寫串流 WAL，起點為 WAL 位置 *`XXX/XXX`* 或插槽的 `confirmed_flush_lsn`（請參閱[第 53.22 節](../views/view-pg-replication-slots.md)）兩者中較大的一個。這種行為讓用戶端在沒有資料要處理時，更容易避免更新其本機的 LSN 狀態。不過，從與所要求不同的 LSN 開始，可能無法捕捉到某些類型的用戶端錯誤；因此用戶端可能會希望在發出 `START_REPLICATION` 之前，先檢查 `confirmed_flush_lsn` 是否符合其預期。
 
   伺服器可能會回覆錯誤，例如插槽不存在的時候。成功時，伺服器會回應 CopyBothResponse 訊息，然後開始向前端串流 WAL。
 
@@ -310,7 +344,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   - *`option_name`*
 
-    傳給插槽之邏輯解碼輸出外掛的選項名稱。標準（`pgoutput`）外掛所接受的選項，請參閱[第 54.5 節](protocol-logical-replication.md)。
+    傳給插槽之邏輯解碼輸出外掛的選項名稱。標準（`pgoutput`）外掛所接受的選項，請參閱[第 47.6.1.1 節](https://www.postgresql.org/docs/19/logicaldecoding-output-plugin.html#LOGICALDECODING-PGOUTPUT-OPTIONS)。
 
   - *`option_value`*
 
@@ -347,7 +381,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   - `LABEL` *`'label'`*
 
-    設定備份的標籤。如果未指定，會使用備份標籤 `base backup`。標籤的引號規則與開啟 [standard_conforming_strings](../../server-administration/runtime-config/runtime-config-compatible.md#GUC-STANDARD-CONFORMING-STRINGS) 時的標準 SQL 字串相同。
+    設定備份的標籤。如果未指定，會使用備份標籤 `base backup`。標籤的引號規則與標準 SQL 字串相同。
 
   - `TARGET` *`'target'`*
 
@@ -363,7 +397,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   - `PROGRESS [ boolean ]`
 
-    若設為 true，則要求產生進度報告所需的資訊。這會在每個資料表空間的標頭中送回一個大約的大小，可用來計算串流已經進行了多少。這是在傳輸開始之前先列舉所有檔案的大小一次來計算的，因此可能會對效能造成負面影響。特別是，第一筆資料開始串流之前可能需要較長的時間。由於資料庫檔案在備份期間可能會變動，此大小只是大約值，在估算時間與實際送出檔案之間，可能會變大也可能會變小。預設值為 false。
+    若設為 true，則要求產生進度報告所需的資訊。這會在每個資料表空間的標頭中送回一個大約的大小，可用來計算串流已經進行了多少。這是在傳輸開始之前先列舉所有檔案的大小一次來計算的，因此可能會對效能造成負面影響。特別是，第一筆資料開始串流之前可能需要較長的時間。對於增量備份，每個檔案會以它在封存檔中將佔用的大小計算，而不是它在磁碟上的大小。由於資料庫檔案在備份期間可能會變動，此大小只是大約值，在估算時間與實際送出檔案之間，可能會變大也可能會變小。預設值為 false。
 
   - `CHECKPOINT { 'fast' | 'spread' }`
 
@@ -431,7 +465,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
   - `size` (`int8`)
 
-    如果有要求進度報告，則為資料表空間的大約大小，以 KB（1024 位元組）為單位；否則為 null。
+    如果有要求進度報告，則為將為此資料表空間產生之封存檔的大約大小，以 KB（1024 位元組）為單位；否則為 null。此大小是在任何伺服器端壓縮之前測得的。對於增量備份，此值可能遠小於資料表空間的大小，因為自前一次備份以來未變更、或只有部分變更的關聯檔案，可以用只包含已變更區塊的較小增量檔案取代。
 
   在第二個一般結果集之後，會送出一個 CopyOutResponse。每則 CopyData 訊息的酬載都會包含下列其中一種格式的訊息：
 
@@ -469,7 +503,7 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
     - Int64
 
-      目前資料表空間中已處理完成的位元組數。
+      自備份開始以來，在所有資料表空間中累計處理的位元組數。此數值計算的是任何伺服器端壓縮之前的封存資料。
 
   在 CopyOutResponse（或所有這類回應）送出之後，會送出最後一個一般結果集，其中包含備份的 WAL 結束位置，格式與起始位置相同。
 
@@ -490,4 +524,4 @@ psql "dbname=postgres replication=database" -c "IDENTIFY_SYSTEM;"
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/protocol-replication.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/protocol-replication.html)（原文版本：19.0；核對日期：2026-12-04）
