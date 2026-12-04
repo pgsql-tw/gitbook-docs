@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：999 頁。
+待譯頁面：998 頁。
 
 
 ## 前言
@@ -1065,7 +1065,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/views/README.md` — 第 53 章 系統檢視表
 - [x] `internals/views/views-overview.md` — 53.1. 概觀
 - [x] `internals/views/view-pg-aios.md` — 53.2. `pg_aios`
-- [ ] `internals/views/view-pg-available-extensions.md` — 53.3. pg\_available\_extensions #（待核對）
+- [x] `internals/views/view-pg-available-extensions.md` — 53.3. `pg_available_extensions`
 - [x] `internals/views/view-pg-available-extension-versions.md` — 53.4. `pg_available_extension_versions`
 - [x] `internals/views/view-pg-backend-memory-contexts.md` — 53.5. `pg_backend_memory_contexts`
 - [x] `internals/views/view-pg-config.md` — 53.6. `pg_config`
