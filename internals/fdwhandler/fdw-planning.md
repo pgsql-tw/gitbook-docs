@@ -182,9 +182,9 @@ FDW 還可以支援直接執行某些位於
 帶有 `ON CONFLICT` 子句的 `INSERT` 不
 支援指定衝突目標，因為遠端資料表上的唯一性限制條件或
 排除限制條件在本地是未知的。這
-進一步表示不支援 `ON CONFLICT DO UPDATE`，
+進一步表示不支援 `ON CONFLICT DO SELECT/UPDATE`，
 因為在那裡必須指定衝突目標。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/fdw-planning.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/fdw-planning.html)（原文版本：19.0；核對日期：2026-12-04）
