@@ -1027,7 +1027,7 @@
     * [52.58. `pg_trigger` #](internals/catalogs/catalog-pg-trigger.md)
     * [52.59. `pg_ts_config` #](internals/catalogs/catalog-pg-ts-config.md)
     * [52.60. `pg_ts_config_map` #](internals/catalogs/catalog-pg-ts-config-map.md)
-    * [52.61. pg\_ts\_dict #](internals/catalogs/catalog-pg-ts-dict.md)
+    * [52.61. `pg_ts_dict` #](internals/catalogs/catalog-pg-ts-dict.md)
     * [52.62. pg\_ts\_parser #](internals/catalogs/catalog-pg-ts-parser.md)
     * [52.63. pg\_ts\_template #](internals/catalogs/catalog-pg-ts-template.md)
     * [52.64. pg\_type #](internals/catalogs/catalog-pg-type.md)
