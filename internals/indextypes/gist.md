@@ -40,7 +40,9 @@ GiST 的一項優點是，它讓具備適當存取方法的自訂資料型別，
 
 要讓 GiST 存取方法開始運作，只需要實作幾個使用者自訂的方法，這些方法定義了樹中鍵值的行為。當然，要支援花俏的查詢，這些方法也必須相當花俏；但對於所有標準查詢（B-tree、R-tree 等）而言，它們相對簡單。簡而言之，GiST 結合了擴充性、通用性、程式碼重複使用以及清晰的介面。
 
-GiST 的索引運算子類別必須提供五個方法，另有七個是選用的。索引的正確性由 `same`、`consistent` 與 `union` 方法的正確實作來確保，而索引的效率（大小與速度）則取決於 `penalty` 與 `picksplit` 方法。兩個選用方法是 `compress` 與 `decompress`，它們允許索引的內部樹狀資料使用與其所索引資料不同的型別。葉節點代表的是被索引資料型別的值，而其他樹節點則可以是任何 C 結構（但你在此仍必須遵循 PostgreSQL 的資料型別規則，關於可變長度資料請參閱 `varlena` 的說明）。（原文此處寫作「葉節點必須是被索引的資料型別」，說法過於絕對：如後文 compress 與 fetch 方法所述，葉項目實際儲存的可以是經 compress 轉換後的型別，需要時再由 fetch 還原為原始的被索引型別。）如果樹的內部資料型別存在於 SQL 層級，可以使用 `CREATE OPERATOR CLASS` 命令的 `STORAGE` 選項。選用的第八個方法是 `distance`，如果運算子類別想要支援有序掃描（最近鄰搜尋），就需要這個方法。選用的第九個方法 `fetch`，在運算子類別想要支援僅索引掃描時需要，除非省略了 `compress` 方法。選用的第十個方法 `options`，在運算子類別具有使用者指定的參數時需要。選用的第十一個方法 `sortsupport` 用來加速建立 GiST 索引。選用的第十二個方法 `stratnum`（原文此處寫作 stratnum，但本節下方的詳細說明與 FUNCTION 12 的註冊範例使用的名稱都是 translate_cmptype；PostgreSQL 18 的第十二個支援方法應為 translate_cmptype）用來將比較類型（來自 `src/include/access/cmptype.h`）轉換為運算子類別所使用的策略編號。這讓核心程式碼可以為時態限制條件索引查找運算子。
+GiST 的索引運算子類別必須提供五個方法，另有七個是選用的。索引的正確性由 `same`、`consistent` 與 `union` 方法的正確實作來確保，而索引的效率（大小與速度）則取決於 `penalty` 與 `picksplit` 方法。
+
+兩個選用方法是 `compress` 與 `decompress`，它們允許索引儲存與其所索引資料型別不同的鍵，或是該型別的壓縮表示形式。選用的第八個方法是 `distance`，如果運算子類別想要支援有序掃描（最近鄰搜尋），就需要這個方法。選用的第九個方法 `fetch`，在運算子類別想要支援僅索引掃描時需要，除非省略了 `compress` 方法。選用的第十個方法 `options`，在運算子類別具有使用者指定的參數時需要。選用的第十一個方法 `sortsupport` 用來加速建立 GiST 索引。選用的第十二個方法 `stratnum`（原文此處寫作 stratnum，但本節下方的詳細說明與 FUNCTION 12 的註冊範例使用的名稱都是 translate_cmptype；PostgreSQL 19 的第十二個支援方法應為 translate_cmptype）用來將比較類型（來自 `src/include/access/cmptype.h`）轉換為運算子類別所使用的策略編號。這讓核心程式碼可以為時態限制條件索引查找運算子。下文會逐一詳細說明所有這些方法。
 
 `consistent`
 
@@ -68,7 +70,9 @@ GiST 的索引運算子類別必須提供五個方法，另有七個是選用的
         GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
         data_type  *query = PG_GETARG_DATA_TYPE_P(1);
         StrategyNumber strategy = (StrategyNumber) PG_GETARG_UINT16(2);
-        /* Oid subtype = PG_GETARG_OID(3); */
+    #ifdef NOT_USED
+        Oid         subtype = PG_GETARG_OID(3);
+    #endif
         bool       *recheck = (bool *) PG_GETARG_POINTER(4);
         data_type  *key = DatumGetDataType(entry->key);
         bool        retval;
@@ -155,6 +159,8 @@ GiST 的索引運算子類別必須提供五個方法，另有七個是選用的
 
 將資料項目轉換為適合實際儲存在索引頁面中的格式。如果省略了 `compress` 方法，資料項目會不經修改地儲存在索引中。
 
+如果儲存在索引中的資料型別與被索引的資料型別不同，請使用 `CREATE OPERATOR CLASS` 命令的 `STORAGE` 選項定義儲存在索引中的資料型別。不過請注意，`STORAGE` 資料型別只用來定義索引項目的實體特性（其 *`typlen`*、*`typbyval`* 與 *`typalign`* 屬性）。索引 datum 中實際存放的內容由 `compress` 與 `decompress` 方法控制，只要儲存的 datum 符合這些特性即可。`compress` 可以為葉鍵與較上層索引頁面上的鍵產生不同的表示形式，只要這兩種表示形式都符合 `STORAGE` 資料型別即可。
+
 此函式的 SQL 宣告必須如下所示：
 
 ```
@@ -180,11 +186,11 @@ GiST 的索引運算子類別必須提供五個方法，另有七個是選用的
         if (entry->leafkey)
         {
             /* replace entry->key with a compressed version */
-            compressed_data_type *compressed_data = palloc(sizeof(compressed_data_type));
+            compressed_data_type *compressed_data = palloc_object(compressed_data_type);
 
             /* fill *compressed_data from entry->key ... */
 
-            retval = palloc(sizeof(GISTENTRY));
+            retval = palloc_object(GISTENTRY);
             gistentryinit(*retval, PointerGetDatum(compressed_data),
                           entry->rel, entry->page, entry->offset, FALSE);
         }
@@ -426,8 +432,10 @@ GiST 的索引運算子類別必須提供五個方法，另有七個是選用的
         GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
         data_type  *query = PG_GETARG_DATA_TYPE_P(1);
         StrategyNumber strategy = (StrategyNumber) PG_GETARG_UINT16(2);
-        /* Oid subtype = PG_GETARG_OID(3); */
-        /* bool *recheck = (bool *) PG_GETARG_POINTER(4); */
+    #ifdef NOT_USED
+        Oid         subtype = PG_GETARG_OID(3);
+        bool       *recheck = (bool *) PG_GETARG_POINTER(4);
+    #endif
         data_type  *key = DatumGetDataType(entry->key);
         double      retval;
 
@@ -475,8 +483,8 @@ C 模組中對應的程式碼可以依循以下骨架：
         fetched_data_type *fetched_data;
         GISTENTRY  *retval;
 
-        retval = palloc(sizeof(GISTENTRY));
-        fetched_data = palloc(sizeof(fetched_data_type));
+        retval = palloc_object(GISTENTRY);
+        fetched_data = palloc_object(fetched_data_type);
 
         /*
          * Convert 'fetched_data' into the a Datum of the original datatype.
@@ -732,7 +740,7 @@ PostgreSQL 提供了一個轉換函式：`gist_translate_cmptype_common` 用於�
 
 <a id="GIST-BUFFERING-BUILD"></a>
 
-#### 65.2.4.1. GiST 索引建立方法 [#](#GIST-BUFFERING-BUILD)
+#### 65.2.4.1. GiST 索引建立方法 [#](#id-65.2.4.1.-gist-suo-yin-jian-li-fang-fa)
 
 建立 GiST 索引最簡單的方式，就是將所有項目逐一插入。對於大型索引來說，這往往很慢，因為如果索引元組散布在整個索引中，而且索引大到無法放入快取，就會需要大量的隨機 I/O。PostgreSQL 支援兩種替代方法來初次建立 GiST 索引：*排序*（sorted）模式與*緩衝*（buffered）模式。
 
@@ -780,4 +788,4 @@ PostgreSQL 原始碼發行版本包含數個使用 GiST 實作之索引方法的
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/gist.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/gist.html)（原文版本：19.0；核對日期：2026-12-03）
