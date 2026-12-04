@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：973 頁。
+待譯頁面：972 頁。
 
 
 ## 前言
@@ -1023,7 +1023,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/catalogs/catalog-pg-foreign-server.md` — 52.24. `pg_foreign_server`
 - [x] `internals/catalogs/catalog-pg-foreign-table.md` — 52.25. `pg_foreign_table`
 - [x] `internals/catalogs/catalog-pg-index.md` — 52.26. `pg_index`
-- [ ] `internals/catalogs/catalog-pg-inherits.md` — 52.27. pg\_inherits #（待核對）
+- [x] `internals/catalogs/catalog-pg-inherits.md` — 52.27. `pg_inherits`
 - [ ] `internals/catalogs/catalog-pg-init-privs.md` — 52.28. pg\_init\_privs #（待核對）
 - [ ] `internals/catalogs/catalog-pg-language.md` — 52.29. pg\_language #（待核對）
 - [ ] `internals/catalogs/catalog-pg-largeobject.md` — 52.30. pg\_largeobject #（待核對）
