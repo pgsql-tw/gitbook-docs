@@ -26,7 +26,7 @@
 
 當查詢涉及超過兩個關聯時，最終結果必須由一棵連接步驟樹建構而成，其中每個連接步驟都有兩個輸入。規劃器會檢查各種可能的連接順序，以找出成本最低的那一個。
 
-若查詢使用的關聯少於 [geqo_threshold](../../server-administration/runtime-config/runtime-config-query.md#GUC-GEQO-THRESHOLD) 個，就會進行近乎窮舉的搜尋，以找出最佳的連接順序。規劃器會優先考慮在 `WHERE` 限定條件中存在對應連接子句的任意兩個關聯之間的連接（也就是存在像 `where rel1.attr1=rel2.attr2` 這類限制條件的關聯）。沒有連接子句的連接配對只有在別無選擇時才會考慮，也就是某個特定關聯與任何其他關聯之間都沒有可用的連接子句時。規劃器會為所考慮的每一個連接配對產生所有可能的計畫，並選出（估計）成本最低的那一個。
+若查詢使用的關聯少於 [geqo_threshold](../../server-administration/runtime-config/runtime-config-query.md#GUC-GEQO-THRESHOLD) 個，就會進行近乎窮舉的搜尋，以找出最佳的連接順序。規劃器會優先考慮在 `WHERE` 限定條件中存在對應連接子句的任意兩個關聯之間的連接（也就是存在像 `WHERE rel1.attr1 = rel2.attr2` 這類限制條件的關聯）。沒有連接子句的連接配對只有在別無選擇時才會考慮，也就是某個特定關聯與任何其他關聯之間都沒有可用的連接子句時。規劃器會為所考慮的每一個連接配對產生所有可能的計畫，並選出（估計）成本最低的那一個。
 
 超過 `geqo_threshold` 時，所考慮的連接順序會由啟發式方法決定，如[第 61 章](../geqo/README.md)所述。除此之外，處理過程都相同。
 
@@ -34,4 +34,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/planner-optimizer.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/planner-optimizer.html)（原文版本：19.0；核對日期：2026-12-04）
