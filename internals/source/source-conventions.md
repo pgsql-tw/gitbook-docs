@@ -6,13 +6,13 @@
 
 ### C 標準 [#](#source-conventions-c-standard) <a href="#source-conventions-c-standard" id="source-conventions-c-standard"></a>
 
-PostgreSQL 中的程式碼應該只依賴 C99 標準中提供的語言功能。也就是說，符合 C99 標準的編譯器必須能夠編譯 postgres，至少除了少數與平台相關的部分之外是如此。
+PostgreSQL 中的程式碼應該只依賴 C11 標準中提供的語言功能。也就是說，符合 C11 標準的編譯器必須能夠編譯 postgres，至少除了少數與平台相關的部分之外是如此。
 
-C99 標準中包含的少數功能，目前不允許在 PostgreSQL 核心程式碼中使用。目前這包括可變長度陣列、宣告與程式碼交錯、`//` 註解、通用字元名稱（universal character names）。原因包括可攜性與歷史慣例。
+C11 標準中包含的少數功能，目前不允許在 PostgreSQL 核心程式碼中使用。目前這包括可變長度陣列、宣告與程式碼交錯、`//` 註解、通用字元名稱（universal character names）。原因包括可攜性與歷史慣例。
 
 C 標準較新修訂版的功能或編譯器特有的功能，若有提供替代方案（fallback），就可以使用。
 
-例如，目前有使用 `_Static_assert()` 與 `__builtin_constant_p`，儘管它們分別來自 C 標準較新的修訂版與 GCC 擴充功能。若無法使用，我們分別會退而使用一個執行相同檢查、但會發出相當晦澀訊息的 C99 相容替代實作，以及不使用 `__builtin_constant_p`。
+例如，目前有使用 `typeof()` 與 `__builtin_constant_p`，儘管它們分別來自 C 標準較新的修訂版與 GCC 擴充功能。若無法使用，我們就不使用它們。
 
 <a id="SOURCE-CONVENTIONS-MACROS-INLINE"></a>
 
@@ -85,4 +85,4 @@ paramInfo->paramFetch(paramInfo, paramId);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/source-conventions.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/source-conventions.html)（原文版本：19.0；核對日期：2026-12-04）
