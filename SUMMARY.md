@@ -1054,7 +1054,7 @@
     * [53.19. `pg_publication_sequences`](internals/views/view-pg-publication-sequences.md)
     * [53.20. `pg_publication_tables` #](internals/views/view-pg-publication-tables.md)
     * [53.21. `pg_replication_origin_status` #](internals/views/view-pg-replication-origin-status.md)
-    * [53.22. pg\_replication\_slots #](internals/views/view-pg-replication-slots.md)
+    * [53.22. `pg_replication_slots` #](internals/views/view-pg-replication-slots.md)
     * [53.23. pg\_roles #](internals/views/view-pg-roles.md)
     * [53.24. pg\_rules #](internals/views/view-pg-rules.md)
     * [53.25. pg\_seclabels #](internals/views/view-pg-seclabels.md)

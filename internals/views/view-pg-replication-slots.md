@@ -1,6 +1,6 @@
 <a id="VIEW-PG-REPLICATION-SLOTS"></a>
 
-## 53.20. `pg_replication_slots` [#](#view-pg-replication-slots) <a href="#view-pg-replication-slots" id="view-pg-replication-slots"></a>
+## 53.22. `pg_replication_slots` [#](#view-pg-replication-slots) <a href="#view-pg-replication-slots" id="view-pg-replication-slots"></a>
 
 <a id="id-1.10.5.24.2"></a>
 
@@ -10,9 +10,9 @@
 
 <a id="id-1.10.5.24.5"></a>
 
-### 表 53.20. `pg_replication_slots` 欄位 [#](#view-pg-replication-slots-columns) <a href="#view-pg-replication-slots-columns" id="view-pg-replication-slots-columns"></a>
+### 表 53.22. `pg_replication_slots` 欄位 [#](#view-pg-replication-slots-columns) <a href="#view-pg-replication-slots-columns" id="view-pg-replication-slots-columns"></a>
 
-<table border="1" class="table" summary="表 53.20. pg_replication_slots 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.22. pg_replication_slots 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -125,7 +125,7 @@
          </p></li><li class="listitem"><p>
 <code class="literal">rows_removed</code> 表示所需的資料列已被移除。只有邏輯插槽會設定此值。
          </p></li><li class="listitem"><p>
-<code class="literal">wal_level_insufficient</code> 表示主要伺服器的 <a class="xref" href="../../server-administration/runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL">wal_level</a> 不足以執行邏輯解碼。只有邏輯插槽會設定此值。
+<code class="literal">wal_level_insufficient</code> 表示主要伺服器的 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-preset.html#GUC-EFFECTIVE-WAL-LEVEL">effective_wal_level</a> 不足以執行邏輯解碼。只有邏輯插槽會設定此值。
          </p></li><li class="listitem"><p>
 <code class="literal">idle_timeout</code> 表示插槽維持非使用中的時間已超過所設定的
           <a class="xref" href="../../server-administration/runtime-config/runtime-config-replication.md#GUC-IDLE-REPLICATION-SLOT-TIMEOUT">idle_replication_slot_timeout</a> 時間長度。
@@ -140,10 +140,24 @@
 </p>
 <p>
        若這是從主要伺服器同步而來的邏輯插槽則為 true。在熱備援伺服器上，synced 欄位標記為 true 的插槽既不能用於邏輯解碼，也不能手動移除。此欄位的值在主要伺服器上沒有意義；主要伺服器上所有插槽的此欄位值預設為 false，但也可能為 true（若該插槽是從已提升為主要伺服器的待命伺服器遺留下來的）。
-      </p></td></tr></tbody></table>
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">slotsync_skip_reason</code><code class="type">text</code>
+</p>
+<p>
+       最近一次略過插槽同步的原因。插槽同步只會在待命伺服器上進行，因此此欄位在主要伺服器上沒有意義。它主要與待命伺服器上 <code class="structfield">synced</code> 欄位為 <code class="literal">true</code> 的邏輯插槽有關。若插槽同步成功，則為 <code class="literal">NULL</code>。可能的值有：
+       </p><div class="itemizedlist"><ul class="itemizedlist compact" style="list-style-type: disc; "><li class="listitem"><p>
+<code class="literal">wal_or_rows_removed</code> 表示所需的 WAL 或系統目錄資料列已從待命伺服器移除，或有被移除的風險。
+         </p></li><li class="listitem"><p>
+<code class="literal">wal_not_flushed</code> 表示待命伺服器尚未刷寫與容錯移轉插槽上所保留位置相對應的 WAL。
+         </p></li><li class="listitem"><p>
+<code class="literal">no_consistent_snapshot</code> 表示待命伺服器無法建立一致的快照，以從 <code class="structfield">restart_lsn</code> 開始解碼 WAL。
+         </p></li><li class="listitem"><p>
+<code class="literal">slot_invalidated</code> 表示已同步的插槽已失效。
+         </p></li></ul></div><p>
+</p></td></tr></tbody></table>
 
 <br>
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-replication-slots.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-replication-slots.html)（原文版本：19.0；核對日期：2026-12-04）
