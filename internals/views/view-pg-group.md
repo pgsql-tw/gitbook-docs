@@ -1,6 +1,6 @@
 <a id="VIEW-PG-GROUP"></a>
 
-## 53.9. `pg_group` [#](#view-pg-group) <a href="#view-pg-group" id="view-pg-group"></a>
+## 53.10. `pg_group` [#](#view-pg-group) <a href="#view-pg-group" id="view-pg-group"></a>
 
 <a id="id-1.10.5.13.2"></a>
 
@@ -8,7 +8,7 @@
 
 <a id="id-1.10.5.13.4"></a>
 
-### 表 53.9. `pg_group` 欄位 [#](#view-pg-group-columns) <a href="#view-pg-group-columns" id="view-pg-group-columns"></a>
+### 表 53.10. `pg_group` 欄位 [#](#view-pg-group-columns) <a href="#view-pg-group-columns" id="view-pg-group-columns"></a>
 
 <table border="1" class="table" summary="pg_group Columns"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -39,4 +39,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-group.html)（原文版本：18.6；核對日期：2026-09-06）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-group.html)（原文版本：19.0；核對日期：2026-12-04）
