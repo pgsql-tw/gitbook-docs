@@ -10,4 +10,4 @@ PostgreSQL 實作的是「每個使用者一個程序」的用戶端／伺服器
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/connect-estab.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/connect-estab.html)（原文版本：19.0；核對日期：2026-12-04）
