@@ -975,7 +975,7 @@
     * [52.6. `pg_attrdef` #](internals/catalogs/catalog-pg-attrdef.md)
     * [52.7. `pg_attribute` #](internals/catalogs/catalog-pg-attribute.md)
     * [52.8. pg\_authid #](internals/catalogs/catalog-pg-authid.md)
-    * [52.9. pg\_auth\_members #](internals/catalogs/catalog-pg-auth-members.md)
+    * [52.9. `pg_auth_members` #](internals/catalogs/catalog-pg-auth-members.md)
     * [52.10. pg\_cast #](internals/catalogs/catalog-pg-cast.md)
     * [52.11. pg\_class #](internals/catalogs/catalog-pg-class.md)
     * [52.12. pg\_collation #](internals/catalogs/catalog-pg-collation.md)
