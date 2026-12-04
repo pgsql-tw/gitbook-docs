@@ -13,7 +13,7 @@ FDW 相關物件的屬性，例如 FDW 選項。
 ```
 
 ForeignDataWrapper *
-GetForeignDataWrapperExtended(Oid fdwid, bits16 flags);
+GetForeignDataWrapperExtended(Oid fdwid, uint16 flags);
 ```
 
 此函式傳回具有給定 OID 之外部資料包裝器的 `ForeignDataWrapper`
@@ -40,7 +40,7 @@ GetForeignDataWrapper(Oid fdwid);
 ```
 
 ForeignServer *
-GetForeignServerExtended(Oid serverid, bits16 flags);
+GetForeignServerExtended(Oid serverid, uint16 flags);
 ```
 
 此函式傳回具有給定 OID 之外部伺服器的 `ForeignServer` 物件。
@@ -119,4 +119,4 @@ GetForeignServerByName(const char *name, bool missing_ok);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/fdw-helpers.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/fdw-helpers.html)（原文版本：19.0；核對日期：2026-12-04）
