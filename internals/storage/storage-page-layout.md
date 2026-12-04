@@ -4,7 +4,7 @@
 
 [66.6.1. 資料表資料列配置](storage-page-layout/storage-tuple-layout.md#storage-tuple-layout)
 
-本節概述 PostgreSQL 資料表與索引中所使用的頁面格式。[<a id="id-1.10.18.8.2.2"></a>[19]](#ftn.id-1.10.18.8.2.2)序列與 TOAST 資料表的格式與一般資料表完全相同。
+本節概述 PostgreSQL 資料表與索引中所使用的頁面格式。<a id="id-1.10.18.8.2.2"></a>[\[20\]](#storage-page-layout-footnote-20)序列與 TOAST 資料表的格式與一般資料表完全相同。
 
 在以下的說明中，假設一個*位元組*包含 8 個位元。此外，*項目（item）*一詞指的是儲存在頁面上的個別資料值。在資料表中，一個項目就是一筆資料列；在索引中，一個項目就是一筆索引項目。
 
@@ -60,9 +60,10 @@
 
 <a id="ftn.id-1.10.18.8.2.2"></a>
 
-[[19]](#id-1.10.18.8.2.2) 
-實際上，無論是資料表存取方法還是索引存取方法，都不一定要使用這種頁面格式。`heap` 資料表存取方法一律使用這種格式。所有現有的索引方法也都使用這種基本格式，但保存在索引中繼頁面上的資料通常不遵循項目配置規則。
+### 註腳 [#](#storage-page-layout-footnote-20) <a href="#storage-page-layout-footnote-20" id="storage-page-layout-footnote-20"></a>
+
+[<sup class="para">[20] </sup>](https://www.postgresql.org/docs/19/storage-page-layout.html#id-1.10.18.8.2.2) 實際上，無論是資料表存取方法還是索引存取方法，都不一定要使用這種頁面格式。`heap` 資料表存取方法一律使用這種格式。所有現有的索引方法也都使用這種基本格式，但保存在索引中繼頁面上的資料通常不遵循項目配置規則。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/storage-page-layout.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/storage-page-layout.html)（原文版本：19.0；核對日期：2026-12-03）
