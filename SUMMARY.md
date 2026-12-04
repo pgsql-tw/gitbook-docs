@@ -1008,7 +1008,7 @@
     * [52.39. pg\_proc #](internals/catalogs/catalog-pg-proc.md)
     * [52.40. pg\_publication #](internals/catalogs/catalog-pg-publication.md)
     * [52.41. `pg_publication_namespace` #](internals/catalogs/catalog-pg-publication-namespace.md)
-    * [52.42. pg\_publication\_rel #](internals/catalogs/catalog-pg-publication-rel.md)
+    * [52.42. `pg_publication_rel` #](internals/catalogs/catalog-pg-publication-rel.md)
     * [52.43. pg\_range #](internals/catalogs/catalog-pg-range.md)
     * [52.44. pg\_replication\_origin #](internals/catalogs/catalog-pg-replication-origin.md)
     * [52.45. pg\_rewrite #](internals/catalogs/catalog-pg-rewrite.md)

@@ -4,7 +4,7 @@
 
 <a id="id-1.10.4.44.2"></a>
 
-系統目錄 `pg_publication_rel` 包含資料庫中關聯與發佈之間的對應。這是多對多的對應。關於這些資訊更易於使用的檢視方式，另請參閱[第 53.18 節](../views/view-pg-publication-tables.md)。
+系統目錄 `pg_publication_rel` 包含資料庫中關聯與發佈之間的對應。這是多對多的對應。關於這些資訊更易於使用的檢視方式，另請參閱[第 53.20 節](../views/view-pg-publication-tables.md)。
 
 <a id="id-1.10.4.44.4"></a>
 
@@ -31,7 +31,12 @@
        （參照 <a class="link" href="catalog-pg-class.md"><code class="structname">pg_class</code></a>.<code class="structfield">oid</code>）
       </p>
 <p>
-       對關聯的參照
+       對資料表的參照
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">prexcept</code> <code class="type">bool</code>
+      </p>
+<p>
+       若為 true，表示此資料表被排除在發佈之外。請參閱 <a class="link" href="https://www.postgresql.org/docs/19/sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-EXCEPT-TABLE"><code class="literal">EXCEPT</code></a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">prqual</code> <code class="type">pg_node_tree</code>
 </p>
@@ -47,4 +52,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-publication-rel.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-publication-rel.html)（原文版本：19.0；核對日期：2026-12-04）
