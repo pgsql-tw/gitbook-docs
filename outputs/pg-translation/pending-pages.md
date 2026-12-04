@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1028 頁。
+待譯頁面：1027 頁。
 
 
 ## 前言
@@ -1059,7 +1059,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/catalogs/catalog-pg-ts-config-map.md` — 52.60. `pg_ts_config_map`
 - [x] `internals/catalogs/catalog-pg-ts-dict.md` — 52.61. `pg_ts_dict`
 - [x] `internals/catalogs/catalog-pg-ts-parser.md` — 52.62. `pg_ts_parser`
-- [ ] `internals/catalogs/catalog-pg-ts-template.md` — 52.63. pg\_ts\_template #（待核對）
+- [x] `internals/catalogs/catalog-pg-ts-template.md` — 52.63. `pg_ts_template`
 - [ ] `internals/catalogs/catalog-pg-type.md` — 52.64. pg\_type #（待核對）
 - [ ] `internals/catalogs/catalog-pg-user-mapping.md` — 52.65. pg\_user\_mapping #（待核對）
 - [ ] `internals/views/README.md` — 第 53 章 系統檢視表（待核對）
