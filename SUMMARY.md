@@ -1059,7 +1059,7 @@
     * [53.24. pg\_rules #](internals/views/view-pg-rules.md)
     * [53.25. pg\_seclabels #](internals/views/view-pg-seclabels.md)
     * [53.26. pg\_sequences #](internals/views/view-pg-sequences.md)
-    * [53.27. pg\_settings #](internals/views/view-pg-settings.md)
+    * [53.27. `pg_settings` #](internals/views/view-pg-settings.md)
     * [53.28. pg\_shadow #](internals/views/view-pg-shadow.md)
     * [53.29. pg\_shmem\_allocations #](internals/views/view-pg-shmem-allocations.md)
     * [53.30. pg\_shmem\_allocations\_numa #](internals/views/view-pg-shmem-allocations-numa.md)

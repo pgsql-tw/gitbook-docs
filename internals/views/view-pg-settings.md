@@ -1,6 +1,6 @@
 <a id="VIEW-PG-SETTINGS"></a>
 
-## 53.25. `pg_settings` [#](#view-pg-settings) <a href="#view-pg-settings" id="view-pg-settings"></a>
+## 53.27. `pg_settings` [#](#view-pg-settings) <a href="#view-pg-settings" id="view-pg-settings"></a>
 
 <a id="id-1.10.5.29.2"></a>
 
@@ -8,9 +8,9 @@
 
 <a id="id-1.10.5.29.4"></a>
 
-### 表 53.25. `pg_settings` 欄位 [#](#view-pg-settings-columns) <a href="#view-pg-settings-columns" id="view-pg-settings-columns"></a>
+### 表 53.27. `pg_settings` 欄位 [#](#view-pg-settings-columns) <a href="#view-pg-settings-columns" id="view-pg-settings-columns"></a>
 
-<table border="1" class="table" summary="表 53.25. pg_settings 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.27. pg_settings 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -135,4 +135,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-settings.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-settings.html)（原文版本：19.0；核對日期：2026-12-04）
