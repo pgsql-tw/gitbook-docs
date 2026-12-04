@@ -1070,7 +1070,7 @@
     * [53.35. `pg_timezone_abbrevs` #](internals/views/view-pg-timezone-abbrevs.md)
     * [53.36. `pg_timezone_names` #](internals/views/view-pg-timezone-names.md)
     * [53.37. pg\_user #](internals/views/view-pg-user.md)
-    * [53.38. pg\_user\_mappings #](internals/views/view-pg-user-mappings.md)
+    * [53.38. `pg_user_mappings` #](internals/views/view-pg-user-mappings.md)
     * [53.39. pg\_views #](internals/views/view-pg-views.md)
     * [53.40. pg\_wait\_events](internals/views/view-pg-wait-events.md)
   * [第 54 章 前端／後端協定](internals/protocol/README.md)

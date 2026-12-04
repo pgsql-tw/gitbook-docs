@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1052 頁。
+待譯頁面：1051 頁。
 
 
 ## 前言
@@ -1100,7 +1100,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/views/view-pg-timezone-abbrevs.md` — 53.35. `pg_timezone_abbrevs`
 - [x] `internals/views/view-pg-timezone-names.md` — 53.36. `pg_timezone_names`
 - [ ] `internals/views/view-pg-user.md` — 53.37. pg\_user #（待核對）
-- [ ] `internals/views/view-pg-user-mappings.md` — 53.38. pg\_user\_mappings #（待核對）
+- [x] `internals/views/view-pg-user-mappings.md` — 53.38. `pg_user_mappings`
 - [ ] `internals/views/view-pg-views.md` — 53.39. pg\_views #（待核對）
 - [ ] `internals/views/view-pg-wait-events.md` — 53.40. pg\_wait\_events（待核對）
 - [x] `internals/protocol/README.md` — 第 54 章 前端／後端協定
