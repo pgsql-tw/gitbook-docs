@@ -68,4 +68,4 @@ PostgreSQL 內部會使用游標來實作某些元件，例如程序語言。因
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-cursors.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-cursors.html)（原文版本：19.0；核對日期：2026-12-04）
