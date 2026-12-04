@@ -963,7 +963,7 @@
     * [51.1. 查詢的路徑 #](internals/overview/query-path.md)
     * [51.2. 如何建立連線 #](internals/overview/connect-estab.md)
     * [51.3. 剖析器階段 #](internals/overview/parser-stage.md)
-    * [51.4. PostgreSQL 規則系統](internals/overview/rule-system.md)
+    * [51.4. PostgreSQL 規則系統](internals/overview/rule-system.md)
     * [51.5. 規劃器／最佳化器 #](internals/overview/planner-optimizer.md)
     * [51.6. 執行器 #](internals/overview/executor.md)
   * [第 52 章 系統目錄](internals/catalogs/README.md)
