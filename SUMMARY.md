@@ -1034,7 +1034,7 @@
     * [52.65. `pg_user_mapping` #](internals/catalogs/catalog-pg-user-mapping.md)
   * [第 53 章 系統檢視表](internals/views/README.md)
     * [53.1. 概觀 #](internals/views/views-overview.md)
-    * [53.2. pg\_aios #](internals/views/view-pg-aios.md)
+    * [53.2. `pg_aios` #](internals/views/view-pg-aios.md)
     * [53.3. pg\_available\_extensions #](internals/views/view-pg-available-extensions.md)
     * [53.4. pg\_available\_extension\_versions #](internals/views/view-pg-available-extension-versions.md)
     * [53.5. pg\_backend\_memory\_contexts #](internals/views/view-pg-backend-memory-contexts.md)
