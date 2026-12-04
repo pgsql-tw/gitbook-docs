@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1087 頁。
+待譯頁面：1086 頁。
 
 
 ## 前言
@@ -1138,7 +1138,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/custom-scan/custom-scan-execution.md` — 60.3. 執行自訂掃描
 - [ ] `internals/geqo/README.md` — 第 61 章：遺傳式查詢最佳化器（待核對）
 - [x] `internals/geqo/geqo-intro.md` — 61.1. 將查詢處理視為複雜最佳化問題
-- [ ] `internals/geqo/geqo-intro2.md` — 61.2. 遺傳演算法 #（待核對）
+- [x] `internals/geqo/geqo-intro2.md` — 61.2. 遺傳演算法
 - [x] `internals/geqo/geqo-pg-intro.md` — 61.3. PostgreSQL 中的遺傳式查詢最佳化（GEQO）
 - [x] `internals/geqo/geqo-biblio.md` — 61.4. 延伸閱讀
 - [x] `internals/tableam/README.md` — 第 62 章 資料表存取方法介面定義
