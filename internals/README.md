@@ -167,67 +167,71 @@
 
   - [53.7. `pg_cursors`](views/view-pg-cursors.md)
 
-  - [53.8. `pg_file_settings`](views/view-pg-file-settings.md)
+  - [53.8. `pg_dsm_registry_allocations`](views/view-pg-dsm-registry-allocations.md)
 
-  - [53.9. `pg_group`](views/view-pg-group.md)
+  - [53.9. `pg_file_settings`](views/view-pg-file-settings.md)
 
-  - [53.10. `pg_hba_file_rules`](views/view-pg-hba-file-rules.md)
+  - [53.10. `pg_group`](views/view-pg-group.md)
 
-  - [53.11. `pg_ident_file_mappings`](views/view-pg-ident-file-mappings.md)
+  - [53.11. `pg_hba_file_rules`](views/view-pg-hba-file-rules.md)
 
-  - [53.12. `pg_indexes`](views/view-pg-indexes.md)
+  - [53.12. `pg_ident_file_mappings`](views/view-pg-ident-file-mappings.md)
 
-  - [53.13. `pg_locks`](views/view-pg-locks.md)
+  - [53.13. `pg_indexes`](views/view-pg-indexes.md)
 
-  - [53.14. `pg_matviews`](views/view-pg-matviews.md)
+  - [53.14. `pg_locks`](views/view-pg-locks.md)
 
-  - [53.15. `pg_policies`](views/view-pg-policies.md)
+  - [53.15. `pg_matviews`](views/view-pg-matviews.md)
 
-  - [53.16. `pg_prepared_statements`](views/view-pg-prepared-statements.md)
+  - [53.16. `pg_policies`](views/view-pg-policies.md)
 
-  - [53.17. `pg_prepared_xacts`](views/view-pg-prepared-xacts.md)
+  - [53.17. `pg_prepared_statements`](views/view-pg-prepared-statements.md)
 
-  - [53.18. `pg_publication_tables`](views/view-pg-publication-tables.md)
+  - [53.18. `pg_prepared_xacts`](views/view-pg-prepared-xacts.md)
 
-  - [53.19. `pg_replication_origin_status`](views/view-pg-replication-origin-status.md)
+  - [53.19. `pg_publication_sequences`](views/view-pg-publication-sequences.md)
 
-  - [53.20. `pg_replication_slots`](views/view-pg-replication-slots.md)
+  - [53.20. `pg_publication_tables`](views/view-pg-publication-tables.md)
 
-  - [53.21. `pg_roles`](views/view-pg-roles.md)
+  - [53.21. `pg_replication_origin_status`](views/view-pg-replication-origin-status.md)
 
-  - [53.22. `pg_rules`](views/view-pg-rules.md)
+  - [53.22. `pg_replication_slots`](views/view-pg-replication-slots.md)
 
-  - [53.23. `pg_seclabels`](views/view-pg-seclabels.md)
+  - [53.23. `pg_roles`](views/view-pg-roles.md)
 
-  - [53.24. `pg_sequences`](views/view-pg-sequences.md)
+  - [53.24. `pg_rules`](views/view-pg-rules.md)
 
-  - [53.25. `pg_settings`](views/view-pg-settings.md)
+  - [53.25. `pg_seclabels`](views/view-pg-seclabels.md)
 
-  - [53.26. `pg_shadow`](views/view-pg-shadow.md)
+  - [53.26. `pg_sequences`](views/view-pg-sequences.md)
 
-  - [53.27. `pg_shmem_allocations`](views/view-pg-shmem-allocations.md)
+  - [53.27. `pg_settings`](views/view-pg-settings.md)
 
-  - [53.28. `pg_shmem_allocations_numa`](views/view-pg-shmem-allocations-numa.md)
+  - [53.28. `pg_shadow`](views/view-pg-shadow.md)
 
-  - [53.29. `pg_stats`](views/view-pg-stats.md)
+  - [53.29. `pg_shmem_allocations`](views/view-pg-shmem-allocations.md)
 
-  - [53.30. `pg_stats_ext`](views/view-pg-stats-ext.md)
+  - [53.30. `pg_shmem_allocations_numa`](views/view-pg-shmem-allocations-numa.md)
 
-  - [53.31. `pg_stats_ext_exprs`](views/view-pg-stats-ext-exprs.md)
+  - [53.31. `pg_stats`](views/view-pg-stats.md)
 
-  - [53.32. `pg_tables`](views/view-pg-tables.md)
+  - [53.32. `pg_stats_ext`](views/view-pg-stats-ext.md)
 
-  - [53.33. `pg_timezone_abbrevs`](views/view-pg-timezone-abbrevs.md)
+  - [53.33. `pg_stats_ext_exprs`](views/view-pg-stats-ext-exprs.md)
 
-  - [53.34. `pg_timezone_names`](views/view-pg-timezone-names.md)
+  - [53.34. `pg_tables`](views/view-pg-tables.md)
 
-  - [53.35. `pg_user`](views/view-pg-user.md)
+  - [53.35. `pg_timezone_abbrevs`](views/view-pg-timezone-abbrevs.md)
 
-  - [53.36. `pg_user_mappings`](views/view-pg-user-mappings.md)
+  - [53.36. `pg_timezone_names`](views/view-pg-timezone-names.md)
 
-  - [53.37. `pg_views`](views/view-pg-views.md)
+  - [53.37. `pg_user`](views/view-pg-user.md)
 
-  - [53.38. `pg_wait_events`](views/view-pg-wait-events.md)
+  - [53.38. `pg_user_mappings`](views/view-pg-user-mappings.md)
+
+  - [53.39. `pg_views`](views/view-pg-views.md)
+
+  - [53.40. `pg_wait_events`](views/view-pg-wait-events.md)
 
 - [54. 前端／後端協定](protocol/README.md)
   - [54.1. 概觀](protocol/protocol-overview.md)
@@ -382,4 +386,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/internals.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/internals.html)（原文版本：19.0；核對日期：2026-12-04）
