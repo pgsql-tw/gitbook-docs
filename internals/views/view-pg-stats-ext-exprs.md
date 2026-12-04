@@ -1,6 +1,6 @@
 <a id="VIEW-PG-STATS-EXT-EXPRS"></a>
 
-## 53.31. `pg_stats_ext_exprs` [#](#view-pg-stats-ext-exprs) <a href="#view-pg-stats-ext-exprs" id="view-pg-stats-ext-exprs"></a>
+## 53.33. `pg_stats_ext_exprs` [#](#view-pg-stats-ext-exprs) <a href="#view-pg-stats-ext-exprs" id="view-pg-stats-ext-exprs"></a>
 
 <a id="id-1.10.5.35.2"></a>
 
@@ -10,9 +10,9 @@
 
 <a id="id-1.10.5.35.5"></a>
 
-### 表 53.31. `pg_stats_ext_exprs` 欄位 [#](#view-pg-stats-ext-exprs-columns) <a href="#view-pg-stats-ext-exprs-columns" id="view-pg-stats-ext-exprs-columns"></a>
+### 表 53.33. `pg_stats_ext_exprs` 欄位 [#](#view-pg-stats-ext-exprs-columns) <a href="#view-pg-stats-ext-exprs-columns" id="view-pg-stats-ext-exprs-columns"></a>
 
-<table border="1" class="table" summary="表 53.31. pg_stats_ext_exprs 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.33. pg_stats_ext_exprs 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -30,6 +30,12 @@
 <p>
        定義此統計資訊物件之資料表的名稱
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">tableid</code> <code class="type">oid</code>
+       （參照 <a class="link" href="../catalogs/catalog-pg-class.md"><code class="structname">pg_class</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       定義此統計物件之資料表的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">statistics_schemaname</code> <code class="type">name</code>
        （參照 <a class="link" href="../catalogs/catalog-pg-namespace.md"><code class="structname">pg_namespace</code></a>.<code class="structfield">nspname</code>）
       </p>
@@ -41,6 +47,12 @@
       </p>
 <p>
        擴充統計資訊物件的名稱
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">statistics_id</code> <code class="type">oid</code>
+       （參照 <a class="link" href="../catalogs/catalog-pg-statistic-ext.md"><code class="structname">pg_statistic_ext</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       擴充統計物件的 OID
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">statistics_owner</code> <code class="type">name</code>
        （參照 <a class="link" href="../catalogs/catalog-pg-authid.md"><code class="structname">pg_authid</code></a>.<code class="structfield">rolname</code>）
@@ -108,6 +120,27 @@
 </p>
 <p>
        運算式各值中相異非 null 元素值個數的直方圖，後面接著相異非 null 元素的平均個數。（純量型別則為 null。）
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">range_length_histogram</code> <code class="type">anyarray</code>
+</p>
+<p>
+       運算式中非空且非 null 之範圍值長度的直方圖。（非範圍型別則為 null。）
+      </p>
+<p>
+       無論範圍的邊界是否包含端點，此直方圖都是使用 <code class="function">subtype_diff</code> 範圍函式計算的。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">range_empty_frac</code> <code class="type">float4</code>
+</p>
+<p>
+       運算式項目中值為空範圍的比例。（非範圍型別則為 null。）
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">range_bounds_histogram</code> <code class="type">anyarray</code>
+</p>
+<p>
+       非空且非 null 之範圍值的下界與上界的直方圖。（非範圍型別則為 null。）
+      </p>
+<p>
+       這兩個直方圖以單一的範圍陣列表示，其中各範圍的下界代表下界的直方圖，上界則代表上界的直方圖。
       </p></td></tr></tbody></table>
 
 <br>
@@ -117,4 +150,4 @@ TABLE SET STATISTICS`](../../reference/sql-commands/sql-altertable.md) 命令逐
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-stats-ext-exprs.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-stats-ext-exprs.html)（原文版本：19.0；核對日期：2026-12-04）
