@@ -1022,7 +1022,7 @@
     * [52.53. `pg_statistic_ext_data` #](internals/catalogs/catalog-pg-statistic-ext-data.md)
     * [52.54. `pg_subscription` #](internals/catalogs/catalog-pg-subscription.md)
     * [52.55. pg\_subscription\_rel #](internals/catalogs/catalog-pg-subscription-rel.md)
-    * [52.56. pg\_tablespace #](internals/catalogs/catalog-pg-tablespace.md)
+    * [52.56. `pg_tablespace` #](internals/catalogs/catalog-pg-tablespace.md)
     * [52.57. pg\_transform #](internals/catalogs/catalog-pg-transform.md)
     * [52.58. pg\_trigger #](internals/catalogs/catalog-pg-trigger.md)
     * [52.59. pg\_ts\_config #](internals/catalogs/catalog-pg-ts-config.md)
