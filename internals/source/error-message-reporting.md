@@ -39,11 +39,11 @@ ereport(ERROR,
         errmsg("function %s is not unique",
                func_signature_string(funcname, nargs,
                                      NIL, actual_arg_types)),
-        errhint("Unable to choose a best candidate function. "
-                "You might need to add explicit typecasts."));
+        errdetail("Could not choose a best candidate function."),
+        errhint("You might need to add explicit type casts."));
 ```
 
-這示範了如何使用格式代碼把執行期的值嵌入訊息文字中。此外，也提供了一則選用的「提示」訊息。輔助函式呼叫可以用任何順序撰寫，但依慣例，`errcode` 與 `errmsg` 會出現在最前面。
+這示範了如何使用格式代碼把執行期的值嵌入訊息文字中。此外，也提供了選用的「詳細」與「提示」訊息。輔助函式呼叫可以用任何順序撰寫，但依慣例，`errcode` 與 `errmsg` 會出現在最前面。
 
 如果嚴重性等級為 `ERROR` 或更高，`ereport` 會中止目前查詢的執行，而且不會回到呼叫者。如果嚴重性等級低於 `ERROR`，`ereport` 會正常返回。
 
@@ -108,4 +108,4 @@ ereport(level, errmsg_internal("format string", ...));
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/error-message-reporting.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/error-message-reporting.html)（原文版本：19.0；核對日期：2026-12-04）

@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1069 頁。
+待譯頁面：1068 頁。
 
 
 ## 前言
@@ -1117,7 +1117,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/protocol/protocol-changes.md` — 54.10. 自協定 2.0 以來的變更摘要
 - [ ] `internals/source/README.md` — 第 55 章 PostgreSQL 程式碼撰寫慣例（待核對）
 - [ ] `internals/source/source-format.md` — 55.1. 格式 #（待核對）
-- [ ] `internals/source/error-message-reporting.md` — 55.2. 在伺服器內回報錯誤 #（待核對）
+- [x] `internals/source/error-message-reporting.md` — 55.2. 在伺服器內回報錯誤
 - [ ] `internals/source/error-style-guide.md` — 55.3. 錯誤訊息風格指南 #（待核對）
 - [ ] `internals/source/source-conventions.md` — 55.4. 其他程式碼撰寫慣例 #（待核對）
 - [x] `internals/nls/README.md` — 第 56 章 母語支援
