@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1089 頁。
+待譯頁面：1088 頁。
 
 
 ## 前言
@@ -1124,7 +1124,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `internals/nls/nls-translator.md` — 56.1. 給翻譯者 #（待核對）
 - [ ] `internals/nls/nls-programmer.md` — 56.2. 給程式設計者 #（待核對）
 - [ ] `internals/plhandler/README.md` — 第 57 章 撰寫程序語言處理常式（待核對）
-- [ ] `internals/fdwhandler/README.md` — 第 58 章 撰寫外部資料包裝器（待核對）
+- [x] `internals/fdwhandler/README.md` — 第 58 章 撰寫外部資料包裝器
 - [x] `internals/fdwhandler/fdw-functions.md` — 58.1. 外部資料包裝器函式
 - [x] `internals/fdwhandler/fdw-callbacks.md` — 58.2. 外部資料包裝器回呼函式
 - [x] `internals/fdwhandler/fdw-helpers.md` — 58.3. 外部資料包裝器輔助函式
