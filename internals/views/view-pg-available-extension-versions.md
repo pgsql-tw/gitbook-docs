@@ -58,6 +58,11 @@
 <p>
        先決擴充功能的名稱；若沒有則為 <code class="literal">NULL</code>
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">location</code> <code class="type">text</code>
+      </p>
+<p>
+       擴充功能的安裝位置。若位於標準的系統位置，值會是 <code class="literal">$system</code>；若是在 <a class="link" href="https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-EXTENSION-CONTROL-PATH"><code class="structname">extension_control_path</code></a> GUC 所指定的路徑中找到，則會顯示完整路徑。只有超級使用者才能看到此資訊。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">comment</code> <code class="type">text</code>
 </p>
 <p>
@@ -70,4 +75,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-available-extension-versions.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-available-extension-versions.html)（原文版本：19.0；核對日期：2026-12-04）
