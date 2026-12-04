@@ -1,6 +1,6 @@
 <a id="VIEW-PG-WAIT-EVENTS"></a>
 
-## 53.38. `pg_wait_events` [#](#view-pg-wait-events) <a href="#view-pg-wait-events" id="view-pg-wait-events"></a>
+## 53.40. `pg_wait_events` [#](#view-pg-wait-events) <a href="#view-pg-wait-events" id="view-pg-wait-events"></a>
 
 <a id="id-1.10.5.42.2"></a>
 
@@ -8,7 +8,7 @@
 
 <a id="id-1.10.5.42.4"></a>
 
-### 表 53.38. `pg_wait_events` 欄位 [#](#view-pg-wait-events-columns) <a href="#view-pg-wait-events-columns" id="view-pg-wait-events-columns"></a>
+### 表 53.40. `pg_wait_events` 欄位 [#](#view-pg-wait-events-columns) <a href="#view-pg-wait-events-columns" id="view-pg-wait-events-columns"></a>
 
 <table border="1" class="table" summary="pg_wait_events Columns"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -36,4 +36,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-wait-events.html)（原文版本：18.6；核對日期：2026-09-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-wait-events.html)（原文版本：19.0；核對日期：2026-12-04）
