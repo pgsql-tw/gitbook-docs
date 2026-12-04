@@ -12,47 +12,11 @@
 
 邏輯串流複寫協定建立在實體串流複寫協定的基本機制之上。
 
-PostgreSQL 的邏輯解碼支援輸出外掛程式。`pgoutput` 是內建邏輯複寫所使用的標準輸出外掛程式。
-
 <a id="PROTOCOL-LOGICAL-REPLICATION-PARAMS"></a>
 
 ### 54.5.1. 邏輯串流複寫參數 [#](#protocol-logical-replication-params) <a href="#protocol-logical-replication-params" id="protocol-logical-replication-params"></a>
 
-使用 `START_REPLICATION` 命令時，`pgoutput` 接受下列選項：
-
-proto_version
-
-協定版本。目前支援版本 `1`、`2`、`3` 與 `4`。必須提供有效的版本。
-
-版本 `2` 僅在伺服器版本 14 以上受支援，它允許串流傳送大型的進行中交易。
-
-版本 `3` 僅在伺服器版本 15 以上受支援，它允許串流傳送兩階段提交。
-
-版本 `4` 僅在伺服器版本 16 以上受支援，它允許平行套用大型進行中交易的串流。
-
-publication_names
-
-要訂閱（接收其變更）的發佈名稱清單，以逗號分隔。個別發佈名稱會被視為標準物件名稱，並可視需要以相同方式加上引號。至少需要一個發佈名稱。
-
-binary
-
-使用二進位傳輸模式的布林選項。二進位模式比文字模式快，但穩健性略差。
-
-messages
-
-啟用傳送由 `pg_logical_emit_message` 寫入之訊息的布林選項。
-
-streaming
-
-啟用串流傳送進行中交易的選項。有效值為 `off`（預設）、`on` 與 `parallel`。設定 `parallel` 會在部分訊息中傳送額外資訊，供平行化使用。要將其設為 `on`，至少需要協定版本 2。`parallel` 值至少需要協定版本 4。
-
-two_phase
-
-啟用兩階段交易的布林選項。要將其開啟，至少需要協定版本 3。
-
-origin
-
-依變更的來源傳送變更的選項。可能的值為 `none`，表示只傳送沒有關聯來源的變更；或 `any`，表示不論來源為何都傳送變更。這可用來避免複寫節點之間產生迴圈（相同資料無限複寫）。
+`START_REPLICATION` 命令可以將選項傳給與指定複寫插槽相關聯的邏輯解碼輸出外掛。標準（`pgoutput`）外掛所接受的選項，請參閱[第 47.6.1.1 節](https://www.postgresql.org/docs/19/logicaldecoding-output-plugin.html#LOGICALDECODING-PGOUTPUT-OPTIONS)。
 
 <a id="PROTOCOL-LOGICAL-MESSAGES"></a>
 
@@ -80,4 +44,4 @@ Relation 訊息以 OID 識別欄位型別。對於內建型別，會假設用戶
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/protocol-logical-replication.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/protocol-logical-replication.html)（原文版本：19.0；核對日期：2026-12-04）
