@@ -969,7 +969,7 @@
   * [第 52 章 系統目錄](internals/catalogs/README.md)
     * [52.1. 概觀 #](internals/catalogs/catalogs-overview.md)
     * [52.2. `pg_aggregate` #](internals/catalogs/catalog-pg-aggregate.md)
-    * [52.3. pg\_am #](internals/catalogs/catalog-pg-am.md)
+    * [52.3. `pg_am` #](internals/catalogs/catalog-pg-am.md)
     * [52.4. pg\_amop #](internals/catalogs/catalog-pg-amop.md)
     * [52.5. pg\_amproc #](internals/catalogs/catalog-pg-amproc.md)
     * [52.6. pg\_attrdef #](internals/catalogs/catalog-pg-attrdef.md)
