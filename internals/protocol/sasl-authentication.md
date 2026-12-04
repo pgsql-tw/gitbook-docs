@@ -55,6 +55,10 @@ SCRAM 規格規定密碼也要使用 UTF-8，並以 *SASLprep* 演算法處理�
 
 此機制與 SCRAM 一樣，由用戶端發起。用戶端初始回應由 SCRAM 所使用的標準「GS2」標頭組成，後面接著一串 `key=value` 配對。伺服器目前唯一支援的鍵是 `auth`，其中包含持有人權杖。`OAUTHBEARER` 另外還規定了用戶端初始回應的三個選用組成部分（GS2 標頭的 `authzid`，以及 `host` 與 `port` 鍵），伺服器目前會忽略它們。
 
+### 注意
+
+持有人權杖會作為用戶端初始回應的一部分透過連線傳送，並且像明文密碼一樣授予資料庫存取權。在未加密的連線上，它可能會被網路竊聽擷取。因此，`OAUTHBEARER` 只應在 SSL 連線上使用。
+
 `OAUTHBEARER` 不支援通道綁定，也沒有「OAUTHBEARER-PLUS」機制。此機制在身分驗證成功時不使用伺服器資料，因此交換過程中不會使用 AuthenticationSASLFinal 訊息。
 
 <a id="id-1.10.6.8.6.6"></a>
@@ -76,4 +80,4 @@ SCRAM 規格規定密碼也要使用 UTF-8，並以 *SASLprep* 演算法處理�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sasl-authentication.html)（原文版本：18.6；核對日期：2026-10-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sasl-authentication.html)（原文版本：19.0；核對日期：2026-12-04）
