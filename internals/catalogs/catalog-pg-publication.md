@@ -37,6 +37,11 @@
 <p>
        若為真，此發佈會自動包含資料庫中的所有資料表，包括未來將建立的任何資料表。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">puballsequences</code> <code class="type">bool</code>
+      </p>
+<p>
+       若為真，此發佈會自動包含資料庫中的所有序列，包括未來將建立的任何序列。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">pubinsert</code> <code class="type">bool</code>
 </p>
 <p>
@@ -72,4 +77,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-publication.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-publication.html)（原文版本：19.0；核對日期：2026-12-04）
