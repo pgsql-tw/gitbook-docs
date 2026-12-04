@@ -1,6 +1,6 @@
 <a id="VIEW-PG-STATS"></a>
 
-## 53.29. `pg_stats` [#](#view-pg-stats) <a href="#view-pg-stats" id="view-pg-stats"></a>
+## 53.31. `pg_stats` [#](#view-pg-stats) <a href="#view-pg-stats" id="view-pg-stats"></a>
 
 <a id="id-1.10.5.33.2"></a>
 
@@ -10,9 +10,9 @@
 
 <a id="id-1.10.5.33.5"></a>
 
-### 表 53.29. `pg_stats` 欄位 [#](#view-pg-stats-columns) <a href="#view-pg-stats-columns" id="view-pg-stats-columns"></a>
+### 表 53.31. `pg_stats` 欄位 [#](#view-pg-stats-columns) <a href="#view-pg-stats-columns" id="view-pg-stats-columns"></a>
 
-<table border="1" class="table" summary="表 53.29. pg_stats 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+<table border="1" class="table" summary="表 53.31. pg_stats 欄位"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
       </p>
 <p>
@@ -30,11 +30,23 @@
 <p>
        資料表名稱
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">tableid</code> <code class="type">oid</code>
+       （參照 <a class="link" href="../catalogs/catalog-pg-class.md"><code class="structname">pg_class</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       資料表的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">attname</code> <code class="type">name</code>
        （參照 <a class="link" href="../catalogs/catalog-pg-attribute.md"><code class="structname">pg_attribute</code></a>.<code class="structfield">attname</code>）
       </p>
 <p>
        此資料列所描述之欄位的名稱
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">attnum</code> <code class="type">int2</code>
+       （參照 <a class="link" href="../catalogs/catalog-pg-attribute.md"><code class="structname">pg_attribute</code></a>.<code class="structfield">attnum</code>）
+      </p>
+<p>
+       此資料列所描述欄位的編號
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">inherited</code> <code class="type">bool</code>
 </p>
@@ -120,4 +132,4 @@ TABLE SET STATISTICS`](../../reference/sql-commands/sql-altertable.md) 命令逐
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/view-pg-stats.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/view-pg-stats.html)（原文版本：19.0；核對日期：2026-12-04）

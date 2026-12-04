@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1056 頁。
+待譯頁面：1055 頁。
 
 
 ## 前言
@@ -1093,7 +1093,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/views/view-pg-shadow.md` — 53.28. `pg_shadow`
 - [x] `internals/views/view-pg-shmem-allocations.md` — 53.29. `pg_shmem_allocations`
 - [x] `internals/views/view-pg-shmem-allocations-numa.md` — 53.30. `pg_shmem_allocations_numa`
-- [ ] `internals/views/view-pg-stats.md` — 53.31. pg\_stats #（待核對）
+- [x] `internals/views/view-pg-stats.md` — 53.31. `pg_stats`
 - [x] `internals/views/view-pg-stats-ext.md` — 53.32. `pg_stats_ext`
 - [x] `internals/views/view-pg-stats-ext-exprs.md` — 53.33. `pg_stats_ext_exprs`
 - [ ] `internals/views/view-pg-tables.md` — 53.34. pg\_tables #（待核對）
