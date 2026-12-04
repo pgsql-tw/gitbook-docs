@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：1039 頁。
+待譯頁面：1038 頁。
 
 
 ## 前言
@@ -1049,7 +1049,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `internals/catalogs/catalog-pg-shseclabel.md` — 52.50. `pg_shseclabel`
 - [ ] `internals/catalogs/catalog-pg-statistic.md` — 52.51. pg\_statistic #（待核對）
 - [ ] `internals/catalogs/catalog-pg-statistic-ext.md` — 52.52. pg\_statistic\_ext #（待核對）
-- [ ] `internals/catalogs/catalog-pg-statistic-ext-data.md` — 52.53. pg\_statistic\_ext\_data #（待核對）
+- [x] `internals/catalogs/catalog-pg-statistic-ext-data.md` — 52.53. `pg_statistic_ext_data`
 - [ ] `internals/catalogs/catalog-pg-subscription.md` — 52.54. pg\_subscription #（待核對）
 - [ ] `internals/catalogs/catalog-pg-subscription-rel.md` — 52.55. pg\_subscription\_rel #（待核對）
 - [ ] `internals/catalogs/catalog-pg-tablespace.md` — 52.56. pg\_tablespace #（待核對）
