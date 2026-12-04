@@ -136,8 +136,8 @@
 <code class="structfield">aggtransspace</code> <code class="type">int4</code>
 </p>
 <p>
-       轉換狀態資料的大約平均大小（以位元組為單位），
-       或為零以使用預設估計值
+       轉換狀態資料的大約平均大小（以位元組為單位）。正值提供估計值；
+       零表示使用預設估計值。負值表示狀態資料的大小可能無限制地成長，例如聚合會累積輸入資料列的情況（例如 array_agg、string_agg）。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">aggmtranstype</code> <code class="type">oid</code>
        （參照 <a class="link" href="catalog-pg-type.md"><code class="structname">pg_type</code></a>.<code class="structfield">oid</code>）
@@ -177,4 +177,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-aggregate.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-aggregate.html)（原文版本：19.0；核對日期：2026-12-04）
