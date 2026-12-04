@@ -1049,7 +1049,7 @@
     * [53.14. `pg_locks` #](internals/views/view-pg-locks.md)
     * [53.15. `pg_matviews` #](internals/views/view-pg-matviews.md)
     * [53.16. `pg_policies` #](internals/views/view-pg-policies.md)
-    * [53.17. pg\_prepared\_statements #](internals/views/view-pg-prepared-statements.md)
+    * [53.17. `pg_prepared_statements` #](internals/views/view-pg-prepared-statements.md)
     * [53.18. pg\_prepared\_xacts #](internals/views/view-pg-prepared-xacts.md)
     * [53.19. `pg_publication_sequences`](internals/views/view-pg-publication-sequences.md)
     * [53.20. pg\_publication\_tables #](internals/views/view-pg-publication-tables.md)
