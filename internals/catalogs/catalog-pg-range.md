@@ -46,6 +46,39 @@
 <p>
        範圍比較所使用之子型別運算子類別的 OID
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">rngconstruct2</code> <code class="type">regproc</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       雙引數範圍建構函式（下界與上界）的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">rngconstruct3</code> <code class="type">regproc</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       三引數範圍建構函式（下界、上界與旗標）的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">rngmltconstruct0</code> <code class="type">regproc</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       零引數多重範圍建構函式（建構空範圍）的 OID
+      </p>
+<p>
+       譯註：原文此處寫作「建構空範圍」，但 PostgreSQL 19.0 的 <code class="function">multirange_constructor0</code>（src/backend/utils/adt/multirangetypes.c）是以 0 個成員建立並回傳多重範圍，因此實際回傳的是空的多重範圍。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">rngmltconstruct1</code> <code class="type">regproc</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       單引數多重範圍建構函式（由單一範圍建構多重範圍，也用作轉型函式）的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">rngmltconstruct2</code> <code class="type">regproc</code>
+       （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
+      </p>
+<p>
+       雙引數多重範圍建構函式（由範圍陣列建構多重範圍）的 OID
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">rngcanonical</code> <code class="type">regproc</code>
        （參照 <a class="link" href="catalog-pg-proc.md"><code class="structname">pg_proc</code></a>.<code class="structfield">oid</code>）
       </p>
@@ -65,4 +98,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/catalog-pg-range.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/catalog-pg-range.html)（原文版本：19.0；核對日期：2026-12-04）
