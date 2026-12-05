@@ -117,7 +117,7 @@ where role_specification can be:
 
 若指定了 `WITH GRANT OPTION`，取得該權限的人可以再將此權限授予其他人。若沒有授予選項，取得者就無法這麼做。授予選項無法授予給 `PUBLIC`。
 
-若指定了 `GRANTED BY`，所指定的授予者必須是目前使用者。這個子句目前僅為了符合 SQL 相容性才存在。
+若指定了 `GRANTED BY`，該次授予會被記錄為由指定的角色所執行。一個角色只有在繼承了另一個角色的權限時，才能將授予歸屬於該角色。
 
 不需要對物件的擁有者（通常是建立該物件的使用者）授予權限，因為擁有者預設就擁有所有權限。（不過，擁有者可以選擇撤銷自己的部分權限以策安全。）
 
@@ -126,7 +126,7 @@ where role_specification can be:
 可能的權限有：
 
 `SELECT`<br>`INSERT`<br>`UPDATE`<br>`DELETE`<br>`TRUNCATE`<br>`REFERENCES`<br>`TRIGGER`<br>`CREATE`<br>`CONNECT`<br>`TEMPORARY`<br>`EXECUTE`<br>`USAGE`<br>`SET`<br>`ALTER SYSTEM`<br>`MAINTAIN`
-:   特定類型的權限，定義於[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)。
+:   特定類型的權限，定義於[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)。
 
 `TEMP`
 :   `TEMPORARY` 的替代拼法。
@@ -154,7 +154,7 @@ where role_specification can be:
 
 若要建立由其他角色擁有的物件，或是將既有物件的擁有權轉移給其他角色，你必須具備 `SET ROLE` 成該角色的能力；否則諸如 `ALTER ... OWNER TO` 或 `CREATE DATABASE ... OWNER` 之類的指令都會失敗。不過，繼承了某角色權限、但不具備 `SET ROLE` 成該角色能力的使用者，仍可能藉由操縱該角色所擁有的既有物件來取得該角色的完整存取權（例如，重新定義既有函式使其如同特洛伊木馬般運作）。因此，若某角色的權限要被繼承、但不應該可以透過 `SET ROLE` 存取，就不應該讓該角色擁有任何 SQL 物件。
 
-若指定了 `GRANTED BY`，該次授予會被記錄為由指定的角色所執行。使用者只有在擁有該角色的權限時，才能將授予歸屬於該角色。被記錄為授予者的角色，除非是啟動超級使用者，否則必須對目標角色具備 `ADMIN OPTION`。當某次授予被記錄為授予者非啟動超級使用者時，此授予會依賴授予者持續對該角色擁有 `ADMIN OPTION`；因此，若 `ADMIN OPTION` 遭撤銷，依賴它的授予也必須一併撤銷。
+若指定了 `GRANTED BY`，該次授予會被記錄為由指定的角色所執行。使用者只有在繼承了該角色的權限時，才能將授予歸屬於該角色。被記錄為授予者的角色，除非是啟動超級使用者，否則必須對目標角色具備 `ADMIN OPTION`。當某次授予被記錄為授予者非啟動超級使用者時，此授予會依賴授予者持續對該角色擁有 `ADMIN OPTION`；因此，若 `ADMIN OPTION` 遭撤銷，依賴它的授予也必須一併撤銷。
 
 與權限的情況不同，角色的成員資格無法授予給 `PUBLIC`。另請注意，這種形式的指令不允許在 *`role_specification`* 中使用贅字 `GROUP`。
 
@@ -180,7 +180,7 @@ where role_specification can be:
 
 對資料表授予權限，並不會自動將權限延伸到該資料表所使用的任何序列，包括與 `SERIAL` 欄位相關聯的序列。序列上的權限必須另外設定。
 
-關於特定權限類型的更多資訊，以及如何檢視物件的權限，請參閱[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)。
+關於特定權限類型的更多資訊，以及如何檢視物件的權限，請參閱[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)。
 
 <a id="SQL-GRANT-EXAMPLES"></a>
 
@@ -235,4 +235,4 @@ SQL 標準對其他種類的物件提供了 `USAGE` 權限：字元集、定序�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-grant.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-grant.html)（原文版本：19.0；核對日期：2026-12-05）
