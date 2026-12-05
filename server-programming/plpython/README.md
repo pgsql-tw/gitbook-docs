@@ -59,4 +59,4 @@ PL/Python 只以「不受信任」語言的形式提供，也就是說它並沒�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpython.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpython.html)（原文版本：19.0；核對日期：2026-12-05）
