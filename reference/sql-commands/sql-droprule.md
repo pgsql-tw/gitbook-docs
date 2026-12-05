@@ -31,7 +31,7 @@ DROP RULE [ IF EXISTS ] name ON table_name [ CASCADE | RESTRICT ]
 :   套用該規則的資料表或檢視表名稱（可選擇以 schema 限定）。
 
 `CASCADE`
-:   自動移除相依於該規則的物件，以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於該規則的物件，以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有物件相依於規則則拒絕移除。這是預設行為。
@@ -61,4 +61,4 @@ DROP RULE newrule ON mytable;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-droprule.html)（原文版本：18.6；核對日期：2026-09-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-droprule.html)（原文版本：19.0；核對日期：2026-12-05）
