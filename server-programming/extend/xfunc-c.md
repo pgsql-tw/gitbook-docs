@@ -299,7 +299,7 @@ makepoint(PG_FUNCTION_ARGS)
     /* Here, the pass-by-reference nature of Point is not hidden. */
     Point     *pointx = PG_GETARG_POINT_P(0);
     Point     *pointy = PG_GETARG_POINT_P(1);
-    Point     *new_point = (Point *) palloc(sizeof(Point));
+    Point     *new_point = palloc_object(Point);
 
     new_point->x = pointx->x;
     new_point->y = pointy->y;
@@ -640,25 +640,14 @@ OpenBSD <a id="id-1.8.3.13.9.6.5.1.2"></a>
 
 Solaris <a id="id-1.8.3.13.9.6.6.1.2"></a>
 
-用來建立 PIC 的編譯器旗標，在 Sun
-編譯器中是 `-KPIC`，在 GCC 中則是
-`-fPIC`。要
-連結共享函式庫，這兩種編譯器的編譯器選項都可以是
-`-G`，若使用 GCC，則也可以
-改用 `-shared`。
-
-```
-
-    cc -KPIC -c foo.c
-    cc -G -o foo.so foo.o
-```
-
-或者
+用來建立 PIC 的編譯器旗標，在 GCC 中是
+`-fPIC`。要連結共享函式庫，GCC 的編譯器選項是
+`-shared`。
 
 ```
 
     gcc -fPIC -c foo.c
-    gcc -G -o foo.so foo.o
+    gcc -shared -o foo.so foo.o
 ```
 
 ### 提示
@@ -1501,104 +1490,106 @@ CREATE FUNCTION make_array(anyelement) RETURNS anyarray
 
 #### 36.10.11.1. 在啟動時要求共享記憶體 [#](#XFUNC-SHARED-ADDIN-AT-STARTUP)
 
-附加元件（add-in）可以在伺服器啟動時保留共享記憶體。要做到
-這一點，該附加元件的共享函式庫，必須透過在
-[shared_preload_libraries](../../server-administration/runtime-config/runtime-config-client.md#GUC-SHARED-PRELOAD-LIBRARIES)<a id="id-1.8.3.13.15.2.2.2"></a>
-中指定它來預先載入。
-此共享函式庫還應該在其
-`_PG_init` 函式中，註冊一個
-`shmem_request_hook`。這個
-`shmem_request_hook` 可以透過呼叫以下函式，
-來保留共享記憶體：
+附加元件（add-in）可以在伺服器啟動時保留共享記憶體。要做到這一點，該附加元件的共享函式庫，必須透過在
+[shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES)<a id="id-1.8.3.13.15.2.2.2"></a>
+中指定它來預先載入。此共享函式庫應該在其 `_PG_init` 函式中註冊回呼函式，系統啟動時會在適當的階段呼叫這些回呼函式來初始化共享記憶體。以下是一個範例：
 
 ```
 
-void RequestAddinShmemSpace(Size size)
-```
+typedef struct MyShmemData {
+    LWLock      lock;    /* protects the fields below */
 
-每個後端程序，都應該透過呼叫以下函式，
-取得指向所保留共享記憶體的指標：
+    ... shared memory contents ...
+} MyShmemData;
 
-```
+static MyShmemData *MyShmem;    /* pointer to the struct in shared memory */
 
-void *ShmemInitStruct(const char *name, Size size, bool *foundPtr)
-```
+static void my_shmem_request(void *arg);
+static void my_shmem_init(void *arg);
 
-若此函式將 `foundPtr` 設為
-`false`，呼叫端就應該接著初始化
-所保留共享記憶體的內容。若 `foundPtr`
-被設為 `true`，就表示這塊共享記憶體
-已經由另一個後端程序初始化過了，呼叫端就不需要
-進一步初始化。
+const ShmemCallbacks my_shmem_callbacks = {
+    .request_fn = my_shmem_request,
+    .init_fn = my_shmem_init,
+};
 
-為了避免競爭情況（race condition），每個後端程序在初始化
-其所配置的共享記憶體時，都應該使用 LWLock
-`AddinShmemInitLock`，如下所示：
-
-```
-
-static mystruct *ptr = NULL;
-bool        found;
-
-LWLockAcquire(AddinShmemInitLock, LW_EXCLUSIVE);
-ptr = ShmemInitStruct("my struct name", size, &found);
-if (!found)
+/*
+ * Module load callback
+ */
+void
+_PG_init(void)
 {
-    ... initialize contents of shared memory ...
-    ptr->locks = GetNamedLWLockTranche("my tranche name");
+    /*
+     * In order to create our shared memory area, we have to be loaded via
+     * shared_preload_libraries.
+     */
+    if (!process_shared_preload_libraries_in_progress)
+        return;
+
+    /* Register our shared memory needs */
+    RegisterShmemCallbacks(&my_shmem_callbacks);
 }
-LWLockRelease(AddinShmemInitLock);
+
+/* callback to request shmem space */
+static void
+my_shmem_request(void *arg)
+{
+    ShmemRequestStruct(.name = "My shmem area",
+                       .size = sizeof(MyShmemData),
+                       .ptr = (void **) &MyShmem,
+        );
+}
+
+/* callback to initialize the contents of the MyShmem area at startup */
+static void
+my_shmem_init(void *arg)
+{
+    int         tranche_id;
+
+    /* Initialize the lock */
+    tranche_id = LWLockNewTrancheId("my tranche name");
+    LWLockInitialize(&MyShmem->lock, tranche_id);
+
+    ... initialize the rest of MyShmem fields ...
+}
+
 ```
 
-`shmem_startup_hook` 為初始化程式碼提供了
-一個方便的位置，但並不是嚴格要求所有這類程式碼
-都必須放在這個掛鉤中。在 Windows（以及任何其他
-有定義 `EXEC_BACKEND` 的環境）上，每個後端程序，
-會在附加到共享記憶體之後不久，執行
-已註冊的 `shmem_startup_hook`，因此附加元件
-仍然應該如上面的範例所示，在這個掛鉤中取得
-`AddinShmemInitLock`。在其他平台上，
-只有 postmaster 程序會執行
-`shmem_startup_hook`，而每個後端程序都會
-自動繼承指向共享記憶體的指標。
+`request_fn` 回呼函式會在系統啟動期間、共享記憶體配置之前被呼叫。它應該呼叫 `ShmemRequestStruct()` 來登記該附加元件所需的共享記憶體。請注意，`ShmemRequestStruct()` 並不會立即配置或初始化記憶體，它只是登記要在稍後的啟動流程中配置的空間。記憶體配置時會被初始化為零。若需要更複雜的初始化，請設定 `init_fn()` 回呼函式；它會在記憶體已配置並初始化為零之後、任何其他程序開始執行之前被呼叫，因此不需要任何鎖定。
+
+在 Windows 上，若有 `attach_fn` 回呼函式，還會在每個後端程序啟動時額外呼叫它。它可用來初始化與該共享記憶體區域相關、而在其他系統上會透過 `fork()` 繼承的各後端程序額外狀態。
 
 在 PostgreSQL 原始碼樹中的
 `contrib/pg_stat_statements/pg_stat_statements.c`，
-可以找到 `shmem_request_hook` 與
-`shmem_startup_hook` 的範例。
+可以找到配置共享記憶體的範例。
 
 <a id="XFUNC-SHARED-ADDIN-AFTER-STARTUP"></a>
 
-#### 36.10.11.2. 在啟動之後要求共享記憶體 [#](#XFUNC-SHARED-ADDIN-AFTER-STARTUP)
+#### 36.10.11.2. 在啟動之後以 `ShmemRequestStruct` 要求共享記憶體 [#](#XFUNC-SHARED-ADDIN-AFTER-STARTUP)
 
-還有另一種更有彈性的方法，可以在伺服器啟動之後、
-且在 `shmem_request_hook` 之外，
-保留共享記憶體。要做到這一點，每個要使用
-此共享記憶體的後端程序，都應該透過呼叫以下函式，
-取得指向它的指標：
+`ShmemRequestStruct()` 也可以在系統啟動之後呼叫，這可讓未列在 [shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) 中的附加元件函式庫進行小量的配置。不過，在啟動之後，若可用的共享記憶體不足，配置就可能失敗。系統會為啟動後的配置保留一些記憶體，但保留量很小。
+
+預設情況下，若在系統啟動之後呼叫 `RegisterShmemCallbacks()`，它會以錯誤失敗。若要在啟動之後使用它，您必須在作為引數的 `ShmemCallbacks` 結構中設定 `SHMEM_CALLBACKS_ALLOW_AFTER_STARTUP` 旗標，以表示您了解這項風險。
+
+在啟動之後呼叫 `RegisterShmemCallbacks()` 時，它會依所要求的記憶體區域是否已由另一個後端程序初始化，立即呼叫對應的回呼函式。這些回呼函式會在持有內部鎖（ShmemIndexLock）的情況下被呼叫，以避免兩個後端程序同時嘗試初始化該記憶體區域的競爭情況。若配置或初始化因任何原因失敗，這些共享記憶體區域會處於被棄置的狀態，在伺服器重新啟動之前，任何附加或重新初始化它們的嘗試都會失敗。
+
+附加到已配置之共享記憶體區域的後端程序，通常必須傳給 `ShmemRequestStruct()` 與配置時相同的 `size`；大小不符會導致錯誤。若附加的後端程序事先不知道大小，可以改傳 `SHMEM_ATTACH_UNKNOWN_SIZE` 以略過這項交叉檢查。`SHMEM_ATTACH_UNKNOWN_SIZE` 只能用來附加到已存在的區域；在配置該區域之前使用它會導致錯誤。
+
+<a id="XFUNC-SHARED-ADDIN-DYNAMIC"></a>
+
+#### 36.10.11.3. 在啟動之後配置動態共享記憶體
+
+還有另一種更有彈性的方法，可以在伺服器啟動之後保留共享記憶體。要做到這一點，每個要使用此共享記憶體的後端程序，都應該透過呼叫以下函式，取得指向它的指標：
 
 ```
 
 void *GetNamedDSMSegment(const char *name, size_t size,
-                         void (*init_callback) (void *ptr),
-                         bool *found)
+                         void (*init_callback) (void *ptr, void *arg),
+                         bool *found, void *arg)
 ```
 
-若具有給定名稱的動態共享記憶體區段尚不存在，
-此函式將會配置它，並使用所提供的
-`init_callback` 回呼函式來初始化它。若此區段
-已由另一個後端程序配置並初始化過，此函式
-只會將現有的動態共享記憶體區段附加到目前的
-後端程序。
+若具有給定名稱的動態共享記憶體區段尚不存在，此函式將會配置它，並使用所提供的 `init_callback` 回呼函式來初始化它。若此區段已由另一個後端程序配置並初始化過，此函式只會將現有的動態共享記憶體區段附加到目前的後端程序。在前一種情況下，`GetNamedDSMSegment` 會將 `void *arg` 引數傳給 `init_callback`。這對於讓多個 DSM 區段重複使用同一個初始化回呼函式特別有用。
 
-與伺服器啟動時所保留的共享記憶體不同，
-使用 `GetNamedDSMSegment` 保留共享記憶體時，
-不需要取得
-`AddinShmemInitLock`，也不需要採取其他動作
-來避免競爭情況。這個函式會確保
-只有一個後端程序會配置並初始化該
-區段，且所有其他後端程序，都會取得指向已完整
-配置並初始化之區段的指標。
+`GetNamedDSMSegment` 會確保只有一個後端程序會配置並初始化該區段，且所有其他後端程序，都會取得指向已完整配置並初始化之區段的指標。
 
 在 PostgreSQL 原始碼樹中的
 `src/test/modules/test_dsm_registry/test_dsm_registry.c`，
@@ -1616,7 +1607,7 @@ void *GetNamedDSMSegment(const char *name, size_t size,
 附加元件可以在伺服器啟動時保留 LWLocks。與
 伺服器啟動時保留共享記憶體的方式相同，此附加元件的
 共享函式庫，必須透過在
-[shared_preload_libraries](../../server-administration/runtime-config/runtime-config-client.md#GUC-SHARED-PRELOAD-LIBRARIES)<a id="id-1.8.3.13.16.2.2.2"></a>
+[shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES)<a id="id-1.8.3.13.16.2.2.2"></a>
 中指定它來預先載入，
 且此共享函式庫，應該在其
 `_PG_init` 函式中，註冊一個
@@ -1650,7 +1641,7 @@ LWLockPadded *GetNamedLWLockTranche(const char *tranche_name)
 
 ```
 
-int LWLockNewTrancheId(void)
+int LWLockNewTrancheId(const char *name)
 ```
 
 接著，初始化每一個 LWLock，並傳入新的
@@ -1671,20 +1662,10 @@ void LWLockInitialize(LWLock *lock, int tranche_id)
 `init_callback` 回呼函式中呼叫這些函式，
 就足以避免競爭情況。
 
-最後，每個使用 `tranche_id` 的後端程序，
-都應該透過呼叫以下函式，將其與
-`tranche_name` 建立關聯：
-
-```
-
-void LWLockRegisterTranche(int tranche_id, const char *tranche_name)
-```
-
 在 PostgreSQL 原始碼樹中的
 `contrib/pg_prewarm/autoprewarm.c`，
-可以找到 `LWLockNewTrancheId`、
-`LWLockInitialize` 與
-`LWLockRegisterTranche` 的完整使用範例。
+可以找到 `LWLockNewTrancheId` 與
+`LWLockInitialize` 的完整使用範例。
 
 <a id="XFUNC-ADDIN-WAIT-EVENTS"></a>
 
@@ -1903,11 +1884,11 @@ extern PgStat_Kind pgstat_register_kind(PgStat_Kind kind,
 
 請將實作此自訂累計統計資訊型別的擴充功能模組，
 放入
-[shared_preload_libraries](../../server-administration/runtime-config/runtime-config-client.md#GUC-SHARED-PRELOAD-LIBRARIES)中，
+[shared_preload_libraries](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES)中，
 以便在 PostgreSQL 啟動期間，
 及早載入它。
 
-在 `src/test/modules/injection_points` 中，
+在 `src/test/modules/test_custom_stats` 中，
 可以找到一個說明如何註冊並使用自訂統計資訊的
 範例。
 
@@ -1924,7 +1905,7 @@ C 撰寫的，但若遵循以下指引，仍然可以用 C++
 * 後端所存取的所有函式，都必須向後端
   提供 C 介面；這些 C 函式接著可以呼叫 C++
   函式。舉例來說，後端所存取的函式，
-  需要使用 `extern C` 連結方式。任何
+  需要使用 `extern "C"` 連結方式。任何
   以指標形式在後端與
   C++ 程式碼之間傳遞的函式，也同樣需要這樣做。
 * 請使用適當的釋放方法，來釋放記憶體。舉例來說，
@@ -1932,7 +1913,7 @@ C 撰寫的，但若遵循以下指引，仍然可以用 C++
   `pfree()` 來釋放它。在這類情況下使用 C++ 的
   `delete`，將會失敗。
 * 防止例外狀況擴散到 C 程式碼中（在所有
-  `extern C` 函式的最上層，使用一個攔截所有例外的
+  `extern "C"` 函式的最上層，使用一個攔截所有例外的
   區塊）。即使 C++ 程式碼並未明確拋出任何
   例外，這也是必要的，因為記憶體不足之類的事件，
   仍然可能拋出例外。任何例外都必須被攔截，
@@ -1950,9 +1931,9 @@ C 撰寫的，但若遵循以下指引，仍然可以用 C++
 
 總而言之，最好的做法是將 C++ 程式碼，
 放在一道與後端介接、以
-`extern C` 函式構成的牆之後，
+`extern "C"` 函式構成的牆之後，
 並避免例外、記憶體以及呼叫堆疊的洩漏。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xfunc-c.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xfunc-c.html)（原文版本：19.0；核對日期：2026-12-05）
