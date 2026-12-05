@@ -11,7 +11,7 @@ SPI_cursor_open — 使用以 `SPI_prepare` 建立的陳述式設定一個游標
 ```
 
 Portal SPI_cursor_open(const char * name, SPIPlanPtr plan,
-                       Datum * values, const char * nulls,
+                       const Datum * values, const char * nulls,
                        bool read_only)
 ```
 
@@ -24,6 +24,8 @@ Portal SPI_cursor_open(const char * name, SPIPlanPtr plan,
 使用游標而不直接執行陳述式有兩項好處。第一，結果資料列可以一次取回少量，避免會回傳大量資料列的查詢耗盡記憶體。第二，portal 的存活時間可以超過目前的 C 函式（事實上它可以一直存活到目前交易結束）。把 portal 名稱回傳給該 C 函式的呼叫端，就提供了一種以資料列集合作為結果回傳的方式。
 
 傳入的參數資料會被複製到該游標的 portal 中，因此即使游標仍然存在，那份資料也可以先行釋放。
+
+在大多數情況下，游標會一直存在到被明確關閉為止，即使函式已經返回也一樣。例外的情況是，若以 `SPI_register_relation` 或 `SPI_register_trigger_data` 在 SPI 連線上註冊了暫時具名關聯或轉換資料表，則函式結束時所有游標都會自動關閉。
 
 <a id="id-1.8.12.8.19.6"></a>
 
@@ -55,4 +57,4 @@ Portal SPI_cursor_open(const char * name, SPIPlanPtr plan,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi-spi-cursor-open.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi-spi-cursor-open.html)（原文版本：19.0；核對日期：2026-12-05）
