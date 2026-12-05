@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：586 頁。
+待譯頁面：585 頁。
 
 
 ## 前言
@@ -580,7 +580,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/extend/xfunc-sql.md` — 36.5. 查詢語言（SQL）函式 #（待核對）
 - [x] `server-programming/extend/xfunc-overload.md` — 36.6. 函式多載
 - [ ] `server-programming/extend/xfunc-volatility.md` — 36.7. 函式揮發性類別 #（待核對）
-- [ ] `server-programming/extend/xfunc-pl.md` — 36.8. 程序語言函式（待核對）
+- [x] `server-programming/extend/xfunc-pl.md` — 36.8. 程序語言函式
 - [x] `server-programming/extend/xfunc-internal.md` — 36.9. 內部函式
 - [ ] `server-programming/extend/xfunc-c.md` — 36.10. C 語言函式 #（待核對）
 - [x] `server-programming/extend/xfunc-c/xfunc-c-basetype.md` — 36.10.2. C 語言函式中的基礎型別
