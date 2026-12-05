@@ -87,7 +87,7 @@
     INSERT INTO test (i, v) VALUES (4, 'immortal');
 
     CREATE OR REPLACE FUNCTION test_munge() RETURNS SETOF test AS $$
-        my $rv = spi_exec_query('select i, v from test;');
+        my $rv = spi_exec_query('SELECT i, v FROM test;');
         my $status = $rv->{status};
         my $nrows = $rv->{processed};
         foreach my $rn (0 .. $nrows - 1) {
@@ -138,7 +138,7 @@
         return;
     $$ LANGUAGE plperlu;
 
-    SELECT * from lotsa_md5(500);
+    SELECT * FROM lotsa_md5(500);
 ```
 
 正常情況下，`spi_fetchrow` 應該反覆呼叫，
@@ -365,4 +365,4 @@ SQL 陳述式字串中的識別字。只有在必要時
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plperl-builtins.html)（原文版本：18.6；核對日期：2026-09-16）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plperl-builtins.html)（原文版本：19.0；核對日期：2026-12-05）
