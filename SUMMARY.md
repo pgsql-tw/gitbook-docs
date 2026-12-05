@@ -696,7 +696,7 @@
       * [SPI_freetuple](server-programming/spi/spi-spi-freetuple.md)
       * [SPI_freetuptable](server-programming/spi/spi-spi-freetupletable.md)
       * [SPI_freeplan](server-programming/spi/spi-spi-freeplan.md)
-    * [45.4. 交易管理](server-programming/spi/spi-transaction.md)
+    * [45.4. 交易管理](server-programming/spi/spi-transaction.md)
       * [SPI_commit](server-programming/spi/spi-spi-commit.md)
       * [SPI_rollback](server-programming/spi/spi-spi-rollback.md)
       * [SPI_start_transaction](server-programming/spi/spi-spi-start-transaction.md)
