@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：874 頁。
+待譯頁面：873 頁。
 
 
 ## 前言
@@ -906,7 +906,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-end.md` — END
 - [x] `reference/sql-commands/sql-execute.md` — EXECUTE
 - [x] `reference/sql-commands/sql-explain.md` — EXPLAIN
-- [ ] `reference/sql-commands/sql-fetch.md` — FETCH（待核對）
+- [x] `reference/sql-commands/sql-fetch.md` — FETCH
 - [ ] `reference/sql-commands/sql-grant.md` — GRANT（待核對）
 - [ ] `reference/sql-commands/sql-importforeignschema.md` — IMPORT FOREIGN SCHEMA（待核對）
 - [ ] `reference/sql-commands/sql-insert.md` — INSERT（待核對）
