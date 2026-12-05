@@ -95,7 +95,7 @@ CREATE [ OR REPLACE ] FUNCTION
 *`lang_name`*
 :   實作該函式所用之語言的名稱。可以是 `sql`、`c`、`internal`，或使用者定義之程序語言的名稱，例如 `plpgsql`。若指定了 *`sql_body`*，預設為 `sql`。以單引號括住名稱的寫法已不建議使用，而且需要大小寫相符。
 
-`TRANSFORM { FOR TYPE type_name } [, ... ] }`
+`TRANSFORM { FOR TYPE type_name } [, ... ]`
 :   列出呼叫此函式時應套用哪些轉換。轉換會在 SQL 型別與語言特定的資料型別之間進行轉換；請參閱 [CREATE TRANSFORM](sql-createtransform.md)。程序語言的實作通常已內建處理內建型別的知識，因此這些型別不需要列在這裡。若程序語言的實作不知道如何處理某個型別，且未提供轉換，它會退回使用預設的資料型別轉換行為，但這取決於實作。
 
 `WINDOW`
@@ -197,7 +197,7 @@ PostgreSQL 允許函式*多載*；也就是說，只要輸入引數型別不同�
 ```
 
 CREATE FUNCTION foo(int) ...
-CREATE FUNCTION foo(int, out text) ...
+CREATE FUNCTION foo(int, OUT text) ...
 ```
 
 引數型別清單不同的函式在建立時不會被視為衝突，但若提供了預設值，在使用時就可能發生衝突。例如，考慮
@@ -229,7 +229,7 @@ CREATE FUNCTION foo(int, int default 42) ...
 ```
 
 CREATE FUNCTION add(integer, integer) RETURNS integer
-    AS 'select $1 + $2;'
+    AS 'SELECT $1 + $2;'
     LANGUAGE SQL
     IMMUTABLE
     RETURNS NULL ON NULL INPUT;
@@ -261,7 +261,7 @@ $$ LANGUAGE plpgsql;
 
 ```
 
-CREATE FUNCTION dup(in int, out f1 int, out f2 text)
+CREATE FUNCTION dup(IN int, OUT f1 int, OUT f2 text)
     AS $$ SELECT $1, CAST($1 AS text) || ' is text' $$
     LANGUAGE SQL;
 
@@ -324,7 +324,7 @@ $$  LANGUAGE plpgsql
 
 若 SECURITY DEFINER 函式打算建立角色，且它是以非超級使用者身分執行，則也應該使用 `SET` 子句將 `createrole_self_grant` 設為已知的值。
 
-另一個要記住的重點是，預設情況下，新建立的函式會將執行權限授予 `PUBLIC`（更多資訊請參閱[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)）。你經常會希望將 SECURITY DEFINER 函式的使用限制為只有部分使用者。若要這麼做，你必須撤銷預設的 `PUBLIC` 權限，然後選擇性地授予執行權限。為了避免出現新函式可被所有人存取的空窗期，請在單一交易中建立它並設定權限。例如：
+另一個要記住的重點是，預設情況下，新建立的函式會將執行權限授予 `PUBLIC`（更多資訊請參閱[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)）。你經常會希望將 SECURITY DEFINER 函式的使用限制為只有部分使用者。若要這麼做，你必須撤銷預設的 `PUBLIC` 權限，然後選擇性地授予執行權限。為了避免出現新函式可被所有人存取的空窗期，請在單一交易中建立它並設定權限。例如：
 
 ```
 
@@ -361,4 +361,4 @@ SQL 標準中定義了 `CREATE FUNCTION` 命令。PostgreSQL 的實作可以用�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createfunction.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createfunction.html)（原文版本：19.0；核對日期：2026-12-05）
