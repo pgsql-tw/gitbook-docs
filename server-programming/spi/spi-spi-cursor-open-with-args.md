@@ -13,7 +13,7 @@ SPI_cursor_open_with_args — 使用一個查詢與參數設定一個 cursor
 Portal SPI_cursor_open_with_args(const char *name,
                                  const char *command,
                                  int nargs, Oid *argtypes,
-                                 Datum *values, const char *nulls,
+                                 const Datum *values, const char *nulls,
                                  bool read_only, int cursorOptions)
 ```
 
@@ -68,4 +68,4 @@ Portal SPI_cursor_open_with_args(const char *name,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi-spi-cursor-open-with-args.html)（原文版本：18.6；核對日期：2026-09-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi-spi-cursor-open-with-args.html)（原文版本：19.0；核對日期：2026-12-05）
