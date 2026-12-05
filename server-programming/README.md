@@ -206,15 +206,17 @@
 
   - [47.5. 與邏輯解碼相關的系統目錄](logicaldecoding/logicaldecoding-catalogs.md)
 
-  - [47.6. 邏輯解碼輸出外掛](logicaldecoding/logicaldecoding-output-plugin.md)
+  - [47.6. 邏輯解碼輸出外掛程式](logicaldecoding/logicaldecoding-output-plugin.md)
 
-  - [47.7. 邏輯解碼輸出寫入器](logicaldecoding/logicaldecoding-writer.md)
+  - [47.7. 撰寫邏輯解碼輸出外掛程式](logicaldecoding/logicaldecoding-output-plugin-writing.md)
 
-  - [47.8. 邏輯解碼的同步複寫支援](logicaldecoding/logicaldecoding-synchronous.md)
+  - [47.8. 邏輯解碼輸出寫入器](logicaldecoding/logicaldecoding-writer.md)
 
-  - [47.9. 邏輯解碼的大型交易串流](logicaldecoding/logicaldecoding-streaming.md)
+  - [47.9. 邏輯解碼的同步複寫支援](logicaldecoding/logicaldecoding-synchronous.md)
 
-  - [47.10. 邏輯解碼的兩階段提交支援](logicaldecoding/logicaldecoding-two-phase-commits.md)
+  - [47.10. 邏輯解碼的大型交易串流](logicaldecoding/logicaldecoding-streaming.md)
+
+  - [47.11. 邏輯解碼的兩階段提交支援](logicaldecoding/logicaldecoding-two-phase-commits.md)
 
 - [48. 複寫進度追蹤](replication-origins/README.md)
 
@@ -229,6 +231,8 @@
   - [50.2. 初始化函式](oauth-validators/oauth-validator-init.md)
 
   - [50.3. OAuth 驗證器回呼](oauth-validators/oauth-validator-callbacks.md)
+
+  - [50.4. 自訂 HBA 選項](oauth-validators/oauth-validator-hba.md)
 
 ---
 
