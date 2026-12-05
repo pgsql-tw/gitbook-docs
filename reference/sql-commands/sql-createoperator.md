@@ -12,7 +12,7 @@ CREATE OPERATOR — 定義新的運算子
 
 CREATE OPERATOR name (
     {FUNCTION|PROCEDURE} = function_name
-    [, LEFTARG = left_type ] [, RIGHTARG = right_type ]
+    [, LEFTARG = left_type ] , RIGHTARG = right_type
     [, COMMUTATOR = com_op ] [, NEGATOR = neg_op ]
     [, RESTRICT = res_proc ] [, JOIN = join_proc ]
     [, HASHES ] [, MERGES ]
@@ -48,7 +48,7 @@ CREATE OPERATOR name (
 
 運算子 `!=` 在輸入時會被對應為 `<>`，因此這兩個名稱永遠是等價的。
 
-對二元運算子而言，`LEFTARG` 與 `RIGHTARG` 都必須定義。對前置運算子而言，只應該定義 `RIGHTARG`。*`function_name`* 函式必須事先使用 `CREATE
+對二元運算子而言，`LEFTARG` 與 `RIGHTARG` 都必須定義。對前置運算子而言，只須定義 `RIGHTARG`。*`function_name`* 函式必須事先使用 `CREATE
 FUNCTION` 定義，而且必須定義為接受正確數量（一個或兩個）、且為指定型別的引數。
 
 在 `CREATE OPERATOR` 的語法中，關鍵字 `FUNCTION` 與 `PROCEDURE` 是等價的，但所參照的函式無論如何都必須是函式，而不是程序。此處使用關鍵字 `PROCEDURE` 是歷史因素，且已不建議使用。
@@ -154,4 +154,4 @@ CREATE OPERATOR === (
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createoperator.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createoperator.html)（原文版本：19.0；核對日期：2026-12-05）
