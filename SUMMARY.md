@@ -953,7 +953,7 @@
     * [pg_resetwal](reference/reference-server/app-pgresetwal.md)
     * [pg_rewind](reference/reference-server/app-pgrewind.md)
     * [pg_test_fsync](reference/reference-server/pgtestfsync.md)
-    * [pg\_test\_timing](reference/reference-server/pgtesttiming.md)
+    * [pg_test_timing](reference/reference-server/pgtesttiming.md)
     * [pg\_upgrade](reference/reference-server/pgupgrade.md)
     * [pg\_waldump](reference/reference-server/pgwaldump.md)
     * [pg_walsummary](reference/reference-server/app-pgwalsummary.md)
