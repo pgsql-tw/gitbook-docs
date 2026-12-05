@@ -650,7 +650,7 @@
       * [SPI_exec](server-programming/spi/spi-spi-exec.md)
       * [SPI_execute_extended](server-programming/spi/spi-spi-execute-extended.md)
       * [SPI\_execute\_with\_args](server-programming/spi/spi-spi-execute-with-args.md)
-      * [SPI\_prepare](server-programming/spi/spi-spi-prepare.md)
+      * [SPI_prepare](server-programming/spi/spi-spi-prepare.md)
       * [SPI_prepare_cursor](server-programming/spi/spi-spi-prepare-cursor.md)
       * [SPI_prepare_extended](server-programming/spi/spi-spi-prepare-extended.md)
       * [SPI_prepare_params](server-programming/spi/spi-spi-prepare-params.md)
