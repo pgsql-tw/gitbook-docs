@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：861 頁。
+待譯頁面：860 頁。
 
 
 ## 前言
@@ -919,7 +919,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-prepare.md` — PREPARE
 - [x] `reference/sql-commands/sql-prepare-transaction.md` — PREPARE TRANSACTION
 - [x] `reference/sql-commands/sql-reassign-owned.md` — REASSIGN OWNED
-- [ ] `reference/sql-commands/sql-refreshmaterializedview.md` — REFRESH MATERIALIZED VIEW（待核對）
+- [x] `reference/sql-commands/sql-refreshmaterializedview.md` — REFRESH MATERIALIZED VIEW
 - [ ] `reference/sql-commands/sql-reindex.md` — REINDEX（待核對）
 - [ ] `reference/sql-commands/sql-release-savepoint.md` — RELEASE SAVEPOINT（待核對）
 - [x] `reference/sql-commands/sql-repack.md` — REPACK
