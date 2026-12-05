@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：791 頁。
+待譯頁面：790 頁。
 
 
 ## 前言
@@ -788,7 +788,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-altertable.md` — ALTER TABLE
 - [x] `reference/sql-commands/sql-altertable-replica-identity.md` — 複寫識別模式
 - [x] `reference/sql-commands/sql-altertablespace.md` — ALTER TABLESPACE
-- [ ] `reference/sql-commands/sql-altertsconfig.md` — ALTER TEXT SEARCH CONFIGURATION（待核對）
+- [x] `reference/sql-commands/sql-altertsconfig.md` — ALTER TEXT SEARCH CONFIGURATION
 - [ ] `reference/sql-commands/sql-altertsdictionary.md` — ALTER TEXT SEARCH DICTIONARY（待核對）
 - [ ] `reference/sql-commands/sql-altertsparser.md` — ALTER TEXT SEARCH PARSER（待核對）
 - [ ] `reference/sql-commands/sql-altertstemplate.md` — ALTER TEXT SEARCH TEMPLATE — 變更文本搜尋模板的定義（待核對）
