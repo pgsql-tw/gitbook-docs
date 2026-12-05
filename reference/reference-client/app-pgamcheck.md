@@ -225,4 +225,4 @@ pg_amcheck 設計為搭配 PostgreSQL 14.0 及以後的版本使用。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgamcheck.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgamcheck.html)（原文版本：19.0；核對日期：2026-12-05）
