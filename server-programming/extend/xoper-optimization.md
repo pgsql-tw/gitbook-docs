@@ -24,7 +24,7 @@ PostgreSQL 的運算子定義可以包含
 是查詢執行速度可能會比原本可以達到的還要慢。
 
 未來版本的 PostgreSQL 中，可能會加入更多的最佳化子句。
-此處所描述的，就是 18.6 版本所能理解的所有子句。
+此處所描述的，就是 19.0 版本所能理解的所有子句。
 
 您也可以為運算子背後所依附的函式附加規劃器支援函式，
 藉此提供另一種方式，讓系統得知該運算子的行為。
@@ -263,4 +263,4 @@ immutable 或 stable。若標記為 volatile，系統將永遠不會
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xoper-optimization.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xoper-optimization.html)（原文版本：19.0；核對日期：2026-12-05）
