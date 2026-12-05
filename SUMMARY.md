@@ -652,7 +652,7 @@
       * [SPI\_execute\_with\_args](server-programming/spi/spi-spi-execute-with-args.md)
       * [SPI\_prepare](server-programming/spi/spi-spi-prepare.md)
       * [SPI_prepare_cursor](server-programming/spi/spi-spi-prepare-cursor.md)
-      * [SPI\_prepare\_extended](server-programming/spi/spi-spi-prepare-extended.md)
+      * [SPI_prepare_extended](server-programming/spi/spi-spi-prepare-extended.md)
       * [SPI_prepare_params](server-programming/spi/spi-spi-prepare-params.md)
       * [SPI_getargcount](server-programming/spi/spi-spi-getargcount.md)
       * [SPI_getargtypeid](server-programming/spi/spi-spi-getargtypeid.md)
