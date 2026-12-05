@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：818 頁。
+待譯頁面：817 頁。
 
 
 ## 前言
@@ -862,7 +862,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-do.md` — DO
 - [x] `reference/sql-commands/sql-drop-access-method.md` — DROP ACCESS METHOD
 - [x] `reference/sql-commands/sql-dropaggregate.md` — DROP AGGREGATE
-- [ ] `reference/sql-commands/sql-dropcast.md` — DROP CAST — 移除型別轉換（待核對）
+- [x] `reference/sql-commands/sql-dropcast.md` — DROP CAST
 - [ ] `reference/sql-commands/sql-dropcollation.md` — DROP COLLATION（待核對）
 - [ ] `reference/sql-commands/sql-dropconversion.md` — DROP CONVERSION — 移除轉換（待核對）
 - [ ] `reference/sql-commands/sql-dropdatabase.md` — DROP DATABASE（待核對）

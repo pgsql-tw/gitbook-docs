@@ -835,7 +835,7 @@
     * [DO](reference/sql-commands/sql-do.md)
     * [DROP ACCESS METHOD](reference/sql-commands/sql-drop-access-method.md)
     * [DROP AGGREGATE](reference/sql-commands/sql-dropaggregate.md)
-    * [DROP CAST — 移除型別轉換](reference/sql-commands/sql-dropcast.md)
+    * [DROP CAST](reference/sql-commands/sql-dropcast.md)
     * [DROP COLLATION](reference/sql-commands/sql-dropcollation.md)
     * [DROP CONVERSION — 移除轉換](reference/sql-commands/sql-dropconversion.md)
     * [DROP DATABASE](reference/sql-commands/sql-dropdatabase.md)
