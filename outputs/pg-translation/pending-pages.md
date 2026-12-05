@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：909 頁。
+待譯頁面：908 頁。
 
 
 ## 前言
@@ -935,7 +935,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `reference/sql-commands/sql-set.md` — SET（待核對）
 - [x] `reference/sql-commands/sql-set-constraints.md` — SET CONSTRAINTS
 - [x] `reference/sql-commands/sql-set-role.md` — SET ROLE
-- [ ] `reference/sql-commands/sql-set-session-authorization.md` — SET SESSION AUTHORIZATION（待核對）
+- [x] `reference/sql-commands/sql-set-session-authorization.md` — SET SESSION AUTHORIZATION
 - [ ] `reference/sql-commands/sql-set-transaction.md` — SET TRANSACTION（待核對）
 - [ ] `reference/sql-commands/sql-show.md` — SHOW（待核對）
 - [ ] `reference/sql-commands/sql-start-transaction.md` — START TRANSACTION（待核對）
