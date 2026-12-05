@@ -682,7 +682,7 @@
       * [SPI\_getvalue](server-programming/spi/spi-spi-getvalue.md)
       * [SPI_getbinval](server-programming/spi/spi-spi-getbinval.md)
       * [SPI_gettype](server-programming/spi/spi-spi-gettype.md)
-      * [SPI\_gettypeid](server-programming/spi/spi-spi-gettypeid.md)
+      * [SPI_gettypeid](server-programming/spi/spi-spi-gettypeid.md)
       * [SPI_getrelname](server-programming/spi/spi-spi-getrelname.md)
       * [SPI_getnspname](server-programming/spi/spi-spi-getnspname.md)
       * [SPI\_result\_code\_string](server-programming/spi/spi-spi-result-code-string.md)
