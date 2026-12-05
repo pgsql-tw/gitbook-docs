@@ -43,7 +43,7 @@
 <p>
        函式名稱（多載時可能重複）
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
-<code class="structfield">schema_catalog</code> <code class="type">sql_identifier</code>
+<code class="structfield">sequence_catalog</code> <code class="type">sql_identifier</code>
 </p>
 <p>
        包含該函式所使用之序列的資料庫名稱（一律為目前資料庫）
@@ -63,4 +63,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/infoschema-routine-sequence-usage.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/infoschema-routine-sequence-usage.html)（原文版本：19.0；核對日期：2026-12-05）
