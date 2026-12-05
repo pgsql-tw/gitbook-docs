@@ -8,7 +8,7 @@
 
 規則系統位於剖析器與規劃器之間。它取得剖析器的輸出，也就是一棵查詢樹，再加上使用者定義的重寫規則（這些規則同樣是查詢樹，只是附帶一些額外資訊），然後產生零棵或多棵查詢樹作為結果。因此它的輸入與輸出永遠都是剖析器本身也能產生的東西，所以它所看到的一切基本上都可以用一個 SQL 陳述式來表示。
 
-那麼查詢樹到底是什麼呢？它是 SQL 陳述式的一種內部表示法，組成陳述式的各個部分會分開儲存。如果你設定組態參數 `debug_print_parse`、`debug_print_rewritten` 或 `debug_print_plan`，這些查詢樹就會顯示在伺服器日誌中。規則動作同樣以查詢樹的形式儲存在系統目錄 `pg_rewrite` 裡。它們的格式和日誌輸出不同，但包含完全相同的資訊。
+那麼查詢樹到底是什麼呢？它是 SQL 陳述式的一種內部表示法，組成陳述式的各個部分會分開儲存。如果你設定組態參數 `debug_print_raw_parse`、`debug_print_parse`、`debug_print_rewritten` 或 `debug_print_plan`，這些查詢樹就會顯示在伺服器日誌中。規則動作同樣以查詢樹的形式儲存在系統目錄 `pg_rewrite` 裡。它們的格式和日誌輸出不同，但包含完全相同的資訊。
 
 閱讀原始的查詢樹需要一些經驗。不過既然查詢樹的 SQL 表示法已經足以理解規則系統，本章就不會教你如何閱讀原始的查詢樹。
 
@@ -56,4 +56,4 @@ column = expression` 部分的運算式。規劃器會透過插入運算式，�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/querytree.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/querytree.html)（原文版本：19.0；核對日期：2026-12-05）
