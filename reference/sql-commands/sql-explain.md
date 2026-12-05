@@ -25,6 +25,7 @@ where option can be one of:
     TIMING [ boolean ]
     SUMMARY [ boolean ]
     MEMORY [ boolean ]
+    IO [ boolean ]
     FORMAT { TEXT | XML | JSON | YAML }
 ```
 
@@ -91,7 +92,7 @@ ROLLBACK;
     本地區塊包含來自暫存資料表與索引的資料；
     而暫存區塊則包含排序、雜湊、Materialize 計畫節點及類似情況中所使用的短期工作資料。
     *弄髒*（dirtied）的區塊數量，表示此查詢所變更之先前未被修改的區塊數量；而*寫入*（written）的區塊數量，表示此後端在查詢處理期間從快取中逐出的先前已被弄髒的區塊數量。
-    上層節點所顯示的區塊數量，包含其所有子節點所使用的區塊。在文字格式中，只會印出非零的值。使用 `ANALYZE` 時，會自動包含緩衝區資訊。
+    上層節點所顯示的區塊數量，包含其所有子節點所使用的區塊。在文字格式中，只會印出非零的值。使用 `ANALYZE` 時預設會包含緩衝區資訊，否則預設不包含。若此參數為 `TRUE` 但未使用 `ANALYZE`，則只會回報查詢規劃階段的緩衝區使用情況。
 
 `SERIALIZE`
 :   包含*序列化*（serializing）查詢輸出資料之成本的相關資訊，也就是將其轉換為文字或二進位格式以傳送給用戶端的成本。
@@ -102,7 +103,7 @@ ROLLBACK;
     只有在同時啟用 `ANALYZE` 時才能啟用序列化。若寫了 `SERIALIZE` 而未加引數，則假定為 `TEXT`。
 
 `WAL`
-:   包含 WAL 紀錄產生的相關資訊。具體而言，包括紀錄數量、完整頁面映像（fpi）的數量、以位元組為單位所產生的 WAL 量，以及 WAL 緩衝區變滿的次數。
+:   包含 WAL 紀錄產生的相關資訊。具體而言，包括紀錄數量、完整頁面映像（fpi）的數量、以位元組為單位所產生的 WAL 量、以位元組為單位所產生的完整頁面映像量，以及 WAL 緩衝區變滿的次數。
     在文字格式中，只會印出非零的值。
     此參數只能在同時啟用 `ANALYZE` 時使用。它預設為 `FALSE`。
 
@@ -119,6 +120,11 @@ ROLLBACK;
 :   包含查詢規劃階段記憶體消耗的相關資訊。
     具體而言，包括規劃器記憶體內結構所使用的精確儲存量，以及考量配置額外負擔後的總記憶體量。
     此參數預設為 `FALSE`。
+
+`IO`
+:   包含由提供此類資訊之掃描節點所執行的 I/O 相關資訊。具體而言，包括預取佇列的資訊（平均與最大距離，以及佇列容量），以及所發出 I/O 請求的資訊（請求總數、平均請求大小、I/O 等待次數，以及平均並行 I/O 請求數）。請求大小以區塊為單位回報。
+    在文字格式中，只會印出非零的值。
+    此參數只能在同時啟用 `ANALYZE` 時使用。它預設為 `FALSE`。
 
 `FORMAT`
 :   指定輸出格式，可以是 TEXT、XML、JSON 或 YAML。
@@ -350,4 +356,4 @@ EXPLAIN [ ANALYZE ] [ VERBOSE ] statement
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-explain.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-explain.html)（原文版本：19.0；核對日期：2026-12-05）
