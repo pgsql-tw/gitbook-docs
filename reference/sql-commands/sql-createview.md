@@ -148,9 +148,9 @@ CREATE VIEW vista AS SELECT text 'Hello World' AS hello;
 可自動更新的檢視表可以混合包含可更新與不可更新的欄位。若某個欄位是對底層基礎關聯中可更新欄位的簡單參照，則該欄位是可更新的；否則該欄位為唯讀，若 `INSERT`、`UPDATE` 或 `MERGE` 陳述式嘗試為其指定值，就會引發錯誤。
 
 若檢視表可自動更新，系統會將對該檢視表執行的任何 `INSERT`、`UPDATE`、`DELETE` 或 `MERGE` 陳述式，轉換為對底層基礎關聯執行的對應陳述式。具有 `ON
-CONFLICT UPDATE` 子句的 `INSERT` 陳述式也完全支援。
+CONFLICT` 子句的 `INSERT` 陳述式也完全支援。
 
-若可自動更新的檢視表包含 `WHERE` 條件，該條件會限制基礎關聯中有哪些資料列可以被對該檢視表執行的 `UPDATE`、`DELETE` 與 `MERGE` 陳述式修改。不過，`UPDATE` 或 `MERGE` 被允許將資料列變更為不再滿足 `WHERE` 條件，因而不再能透過該檢視表看見。同樣地，`INSERT` 或 `MERGE` 命令可能插入不滿足 `WHERE` 條件、因而無法透過該檢視表看見的基礎關聯資料列（`ON CONFLICT UPDATE` 也可能以類似方式影響無法透過該檢視表看見的現有資料列）。可以使用 `CHECK OPTION` 防止 `INSERT`、`UPDATE` 與 `MERGE` 命令建立這類無法透過該檢視表看見的資料列。
+若可自動更新的檢視表包含 `WHERE` 條件，該條件會限制基礎關聯中有哪些資料列可以被對該檢視表執行的 `UPDATE`、`DELETE` 與 `MERGE` 陳述式修改。同樣地，帶有 `ON CONFLICT DO SELECT` 或 `ON CONFLICT DO UPDATE` 子句的 `INSERT`，只能作用於可透過該檢視表看見的衝突基礎關聯資料列：若該資料列不滿足此檢視表的 `WHERE` 條件，或不滿足此檢視表所依據之任何檢視表的條件，就會引發錯誤。不過，`UPDATE`、`MERGE` 或帶有 `ON CONFLICT DO UPDATE` 子句的 `INSERT` 被允許將資料列變更為不再滿足 `WHERE` 條件，因而不再能透過該檢視表看見。同樣地，`INSERT` 或 `MERGE` 命令可能插入不滿足 `WHERE` 條件、因而無法透過該檢視表看見的基礎關聯資料列。可以使用 `CHECK OPTION` 防止 `INSERT`、`UPDATE` 與 `MERGE` 命令建立這類無法透過該檢視表看見的資料列。
 
 若可自動更新的檢視表標記了 `security_barrier` 屬性，則該檢視表所有的 `WHERE` 條件（以及任何使用標記為 `LEAKPROOF` 之運算子的條件）一律會在檢視表使用者所加入的任何條件之前進行求值。完整細節請參閱[第 39.5 節](../../server-programming/rules/rules-privileges.md)。請注意，因此，最終不會被傳回的資料列（因為它們未通過使用者的 `WHERE` 條件）仍可能被鎖定。可以使用 `EXPLAIN` 查看哪些條件是在關聯層級套用（因此不會鎖定資料列），哪些不是。
 
@@ -242,4 +242,4 @@ UNION ALL
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createview.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createview.html)（原文版本：19.0；核對日期：2026-12-05）
