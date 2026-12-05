@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：904 頁。
+待譯頁面：903 頁。
 
 
 ## 前言
@@ -940,7 +940,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-show.md` — SHOW
 - [x] `reference/sql-commands/sql-start-transaction.md` — START TRANSACTION
 - [x] `reference/sql-commands/sql-truncate.md` — TRUNCATE
-- [ ] `reference/sql-commands/sql-unlisten.md` — UNLISTEN（待核對）
+- [x] `reference/sql-commands/sql-unlisten.md` — UNLISTEN
 - [ ] `reference/sql-commands/sql-update.md` — UPDATE（待核對）
 - [ ] `reference/sql-commands/sql-vacuum.md` — VACUUM（待核對）
 - [ ] `reference/sql-commands/sql-values.md` — VALUES（待核對）
