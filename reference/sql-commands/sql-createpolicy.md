@@ -129,7 +129,7 @@ AND
 
 `MERGE` 沒有獨立的政策。相反地，執行 `MERGE` 時，會依據所執行的動作，套用為 `SELECT`、`INSERT`、`UPDATE` 與 `DELETE` 定義的政策。
 
-更多討論與實際範例請參閱[第 5.9 節](../../the-sql-language/ddl/ddl-rowsecurity.md)。
+更多討論與實際範例請參閱[第 5.10 節](../../the-sql-language/ddl/ddl-rowsecurity.md)。
 
 <a id="id-1.9.3.75.8"></a>
 
@@ -145,4 +145,4 @@ AND
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createpolicy.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createpolicy.html)（原文版本：19.0；核對日期：2026-12-05）
