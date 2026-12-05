@@ -68,6 +68,9 @@ vacuumdb 接受下列命令列引數：
 `--disable-page-skipping`
 :   停用依據可見性對應表（visibility map）內容略過頁面的功能。
 
+`--dry-run`
+:   印出（但不執行）原本會送到伺服器的清理與分析命令。
+
 `-e`<br>`--echo`
 :   回顯 vacuumdb 產生並送往伺服器的命令。
 
@@ -138,6 +141,8 @@ vacuumdb 會開啟 *`njobs`* 個資料庫連線，因此請確認你的 [max_con
 `-t table [ (column [,...]) ]`<br>`--table=table [ (column [,...]) ]`
 
 只清理或分析 *`table`*。只有與 `--analyze` 或 `--analyze-only` 選項一起使用時，才能指定欄位名稱。寫多個 `-t` 參數即可清理多個資料表。
+
+若未以 `--table` 選項指定任何資料表，vacuumdb 會清理所連線資料庫中的所有一般資料表與具體化檢視表。若同時指定了 `--analyze-only` 或 `--analyze-in-stages`，則會分析所有一般資料表、分割資料表與具體化檢視表（但不包括外部資料表）。
 
 <a id="id-1.9.4.23.6.3.22.2.2"></a>
 
@@ -247,4 +252,4 @@ $ vacuumdb --schema='foo' --schema='bar' xyzzy
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-vacuumdb.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-vacuumdb.html)（原文版本：19.0；核對日期：2026-12-05）
