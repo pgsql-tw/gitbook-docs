@@ -74,30 +74,46 @@ myschema.mytable ...`），資料表會建立在指定的綱要中；否則會�
 
 要建立外部資料表，你必須在外部伺服器上具有 `USAGE` 權限，並且在資料表中使用的所有欄位型別上具有 `USAGE` 權限。
 
-<a id="id-1.9.3.66.6"></a>
+<a id="SQL-CREATEFOREIGNTABLE-PARAMETERS"></a><a id="id-1.9.3.66.6"></a>
 
 ## 參數
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-IF-NOT-EXISTS"></a>
 
 `IF NOT EXISTS`
 :   若已存在同名的關聯，不擲出錯誤；此情況會發出 notice。請注意，並不保證現有的關聯與原本會建立的關聯有任何相似之處。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-TABLE-NAME"></a>
+
 *`table_name`*
 :   要建立之資料表的名稱（可選擇以綱要限定）。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-COLUMN-NAME"></a>
 
 *`column_name`*
 :   要在新資料表中建立之欄位的名稱。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-DATA-TYPE"></a>
+
 *`data_type`*
 :   欄位的資料型別。這可以包含陣列指定符。關於 PostgreSQL 所支援之資料型別的更多資訊，請參閱[第 8 章](../../the-sql-language/datatype/README.md)。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-COLLATE"></a>
 
 `COLLATE collation`
 :   `COLLATE` 子句會為欄位指定定序（該欄位必須是可定序的資料型別）。若未指定，則使用欄位資料型別的預設定序。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-INHERIT"></a>
+
 `INHERITS ( parent_table [, ... ] )`
 :   選用的 `INHERITS` 子句指定一份資料表清單，新的外部資料表會自動繼承這些資料表的所有欄位。父資料表可以是一般資料表或外部資料表。更多細節請參閱 [`CREATE TABLE`](sql-createtable.md) 的類似形式。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARTITION"></a>
+
 `PARTITION OF parent_table { FOR VALUES partition_bound_spec | DEFAULT }`
 :   此形式可用來將外部資料表建立為指定父資料表的分割區，並具有指定的分割區邊界值。更多細節請參閱 [`CREATE TABLE`](sql-createtable.md) 的類似形式。請注意，若父資料表上有 `UNIQUE` 索引，目前不允許將外部資料表建立為該父資料表的分割區。（另請參閱 [`ALTER TABLE ATTACH PARTITION`](sql-altertable.md)。）
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE"></a>
 
 `LIKE source_table [ like_option ... ]`
 
@@ -109,32 +125,36 @@ myschema.mytable ...`），資料表會建立在指定的綱要中；否則會�
 
 選用的 *`like_option`* 子句指定要複製原始資料表的哪些額外屬性。指定 `INCLUDING` 會複製該屬性，指定 `EXCLUDING` 則會略過該屬性。`EXCLUDING` 是預設值。若對同一種物件做了多個指定，則使用最後一個。可用的選項有：
 
-- `INCLUDING COMMENTS`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-COMMENTS"></a>`INCLUDING COMMENTS`
 
   複製之欄位、限制條件與擴充統計資訊的註解會被複製。預設行為是排除註解，使新資料表中對應的物件沒有註解。
 
-- `INCLUDING CONSTRAINTS`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-CONSTRAINTS"></a>`INCLUDING CONSTRAINTS`
 
   會複製 `CHECK` 限制條件。欄位限制條件與資料表限制條件之間不做區分。非 NULL 限制條件一律會複製到新資料表。
 
-- `INCLUDING DEFAULTS`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-DEFAULT"></a>`INCLUDING DEFAULTS`
 
   會複製所複製之欄位定義的預設值運算式。否則不會複製預設值運算式，使新資料表中所複製的欄位以 NULL 為預設值。請注意，複製呼叫資料庫修改函式（例如 `nextval`）的預設值，可能會在原始資料表與新資料表之間建立功能上的連結。
 
-- `INCLUDING GENERATED`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-GENERATED"></a>`INCLUDING GENERATED`
 
   會複製所複製之欄位定義的任何產生運算式。預設情況下，新欄位會是一般的基本欄位。
 
-- `INCLUDING STATISTICS`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-STATISTICS"></a>`INCLUDING STATISTICS`
 
   擴充統計資訊會複製到新資料表。
 
-- `INCLUDING ALL`
+- <a id="SQL-CREATEFOREIGNTABLE-PARMS-LIKE-OPT-ALL"></a>`INCLUDING ALL`
 
   `INCLUDING ALL` 是選取所有可用個別選項的簡寫形式。（在 `INCLUDING ALL` 之後撰寫個別的 `EXCLUDING` 子句，以選取除了某些特定選項以外的所有選項，可能會很有用。）
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-CONSTRAINT"></a>
+
 `CONSTRAINT constraint_name`
 :   欄位限制條件或資料表限制條件的選用名稱。若違反限制條件，限制條件名稱會出現在錯誤訊息中，因此可以使用像 `col must be positive` 這樣的限制條件名稱，向用戶端應用程式傳達有用的限制條件資訊。（要指定包含空格的限制條件名稱，需要使用雙引號。）若未指定限制條件名稱，系統會產生一個名稱。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-NOT-NULL"></a>
 
 `NOT NULL` [ NO INHERIT ]
 
@@ -142,11 +162,15 @@ myschema.mytable ...`），資料表會建立在指定的綱要中；否則會�
 
 標記為 `NO INHERIT` 的限制條件不會傳播到子資料表。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-NULL"></a>
+
 `NULL`
 
 該欄位允許包含 NULL 值。這是預設行為。
 
 提供此子句只是為了與非標準的 SQL 資料庫相容。不建議在新的應用程式中使用它。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-CHECK"></a>
 
 `CHECK ( expression ) [ NO INHERIT ]`
 
@@ -156,11 +180,15 @@ myschema.mytable ...`），資料表會建立在指定的綱要中；否則會�
 
 標記為 `NO INHERIT` 的限制條件不會傳播到子資料表。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-DEFAULT"></a>
+
 `DEFAULT default_expr`
 
 `DEFAULT` 子句會為其所在欄位定義的欄位指定預設資料值。該值可以是任何不含變數的運算式（不允許子查詢，也不允許交互參照目前資料表中的其他欄位）。預設值運算式的資料型別必須與欄位的資料型別相符。
 
 任何未對該欄位指定值的插入操作，都會使用預設值運算式。若欄位沒有預設值，則預設值為 NULL。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-GENERATED-STORED"></a>
 
 `GENERATED ALWAYS AS ( generation_expr ) [ STORED | VIRTUAL ]`<a id="id-1.9.3.66.6.2.14.1.2"></a>
 
@@ -170,13 +198,17 @@ myschema.mytable ...`），資料表會建立在指定的綱要中；否則會�
 
 產生運算式可以參照資料表中的其他欄位，但不能參照其他產生欄位。所使用的任何函式與運算子都必須是不可變的（immutable）。不允許參照其他資料表。
 
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-SERVER"></a>
+
 *`server_name`*
 :   外部資料表所要使用之現有外部伺服器的名稱。關於定義伺服器的細節，請參閱 [CREATE SERVER](sql-createserver.md)。
+
+<a id="SQL-CREATEFOREIGNTABLE-PARMS-OPTION"></a>
 
 `OPTIONS ( option 'value' [, ...] )`
 :   要與新外部資料表或其某個欄位相關聯的選項。允許的選項名稱與值是各個外部資料包裝器專屬的，並由該外部資料包裝器的驗證函式進行驗證。不允許重複的選項名稱（不過資料表選項與欄位選項同名是可以的）。
 
-<a id="id-1.9.3.66.7"></a>
+<a id="SQL-CREATEFOREIGNTABLE-NOTES"></a><a id="id-1.9.3.66.7"></a>
 
 ## 注意事項
 
@@ -240,4 +272,4 @@ CREATE FOREIGN TABLE measurement_y2016m07
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createforeigntable.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createforeigntable.html)（原文版本：19.0；核對日期：2026-12-05）
