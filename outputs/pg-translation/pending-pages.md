@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：621 頁。
+待譯頁面：620 頁。
 
 
 ## 前言
@@ -634,7 +634,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/pltcl/README.md` — 第 42 章 PL/Tcl — Tcl 程序語言（待核對）
 - [ ] `server-programming/pltcl/pltcl-overview.md` — 42.1. 概觀 #（待核對）
 - [ ] `server-programming/pltcl/pltcl-functions.md` — 42.2. PL/Tcl 函式與引數 #（待核對）
-- [ ] `server-programming/pltcl/pltcl-data.md` — 42.3. PL/Tcl 中的資料值（待核對）
+- [x] `server-programming/pltcl/pltcl-data.md` — 42.3. PL/Tcl 中的資料值
 - [ ] `server-programming/pltcl/pltcl-global.md` — 42.4. PL/Tcl 中的全域資料 #（待核對）
 - [ ] `server-programming/pltcl/pltcl-dbaccess.md` — 42.5. 從 PL/Tcl 存取資料庫 #（待核對）
 - [ ] `server-programming/pltcl/pltcl-trigger.md` — 42.6. PL/Tcl 中的觸發程序函式 #（待核對）
