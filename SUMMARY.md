@@ -645,7 +645,7 @@
   * [第 45 章 伺服器程式設計介面](server-programming/spi/README.md)
     * [45.1. 介面函式 #](server-programming/spi/spi-interface.md)
       * [SPI_connect](server-programming/spi/spi-spi-connect.md)
-      * [SPI\_finish](server-programming/spi/spi-spi-finish.md)
+      * [SPI_finish](server-programming/spi/spi-spi-finish.md)
       * [SPI_execute](server-programming/spi/spi-spi-execute.md)
       * [SPI_exec](server-programming/spi/spi-spi-exec.md)
       * [SPI_execute_extended](server-programming/spi/spi-spi-execute-extended.md)
