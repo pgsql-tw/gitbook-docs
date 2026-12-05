@@ -10,7 +10,7 @@ pg_waldump — 以人類可讀的形式顯示 PostgreSQL 資料庫叢集的預�
 
 <a id="id-1.9.5.14.4.1"></a>
 
-`pg_waldump` [`option`...] [`startseg` [`endseg`]]
+`pg_waldump` [*`option`*...] [*`startseg`* [*`endseg`*]]
 
 <a id="R1-APP-PGWALDUMP-1"></a>
 
@@ -51,7 +51,7 @@ pg_waldump — 以人類可讀的形式顯示 PostgreSQL 資料庫叢集的預�
 :   顯示指定數量的記錄後停止。
 
 `-p path`<br>`--path=path`
-:   指定要在其中搜尋 WAL 區段檔案的目錄，或包含存放這類檔案之 `pg_wal` 子目錄的目錄。預設會在目前目錄、目前目錄的 `pg_wal` 子目錄，以及 `PGDATA` 的 `pg_wal` 子目錄中搜尋。
+:   指定要在其中搜尋 WAL 區段檔案的 tar 封存檔或目錄，或包含存放這類檔案之 `pg_wal` 子目錄的目錄。預設會在目前目錄、目前目錄的 `pg_wal` 子目錄，以及 `PGDATA` 的 `pg_wal` 子目錄中搜尋。若提供的是 tar 封存檔，且其中的 WAL 區段檔案並非依序排列，這些檔案會被寫入一個名稱以 `waldump_tmp` 開頭的暫存目錄。若設定了 `TMPDIR` 環境變數，此目錄會建立在它所指定的目錄中；否則會建立在 tar 封存檔所在的同一目錄中。
 
 `-q`<br>`--quiet`
 :   除錯誤外不印出任何輸出。當你想知道某個範圍的 WAL 記錄能否成功剖析，但不在意記錄內容時，此選項可能很有用。
@@ -113,6 +113,9 @@ pg_waldump — 以人類可讀的形式顯示 PostgreSQL 資料庫叢集的預�
 `PG_COLOR`
 :   指定診斷訊息是否使用色彩。可能的值為 `always`、`auto` 與 `never`。
 
+`TMPDIR`
+:   從含有未依序排列之區段檔案的 tar 封存檔讀取 WAL 時，用來建立暫存檔案的目錄。若未設定，暫存目錄會建立在 tar 封存檔所在的同一目錄中。
+
 <a id="id-1.9.5.14.8"></a>
 
 ## 注意事項
@@ -131,4 +134,4 @@ pg_waldump 無法讀取副檔名為 `.partial` 的 WAL 檔案。若需要讀取�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgwaldump.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgwaldump.html)（原文版本：19.0；核對日期：2026-12-05）
