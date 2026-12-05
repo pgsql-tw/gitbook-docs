@@ -11,7 +11,7 @@ SPI_modifytuple — 以取代指定資料列中某些欄位的方式建立一個
 ```
 
 HeapTuple SPI_modifytuple(Relation rel, HeapTuple row, int ncols,
-                          int * colnum, Datum * values, const char * nulls)
+                          int * colnum, const Datum * values, const char * nulls)
 ```
 
 <a id="id-1.8.12.10.11.5"></a>
@@ -66,4 +66,4 @@ HeapTuple SPI_modifytuple(Relation rel, HeapTuple row, int ncols,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi-spi-modifytuple.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi-spi-modifytuple.html)（原文版本：19.0；核對日期：2026-12-05）

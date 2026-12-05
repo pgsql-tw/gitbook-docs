@@ -692,7 +692,7 @@
       * [SPI\_pfree](server-programming/spi/spi-spi-pfree.md)
       * [SPI_copytuple](server-programming/spi/spi-spi-copytuple.md)
       * [SPI\_returntuple](server-programming/spi/spi-spi-returntuple.md)
-      * [SPI\_modifytuple](server-programming/spi/spi-spi-modifytuple.md)
+      * [SPI_modifytuple](server-programming/spi/spi-spi-modifytuple.md)
       * [SPI_freetuple](server-programming/spi/spi-spi-freetuple.md)
       * [SPI_freetuptable](server-programming/spi/spi-spi-freetupletable.md)
       * [SPI_freeplan](server-programming/spi/spi-spi-freeplan.md)
