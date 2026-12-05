@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：799 頁。
+待譯頁面：798 頁。
 
 
 ## 前言
@@ -839,7 +839,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-createstatistics.md` — CREATE STATISTICS
 - [x] `reference/sql-commands/sql-createsubscription.md` — CREATE SUBSCRIPTION
 - [x] `reference/sql-commands/sql-createsubscription-parameters.md` — CREATE SUBSCRIPTION 訂閱參數
-- [ ] `reference/sql-commands/sql-createtable.md` — CREATE TABLE（待核對）
+- [x] `reference/sql-commands/sql-createtable.md` — CREATE TABLE
 - [x] `reference/sql-commands/sql-createtable-like-options.md` — CREATE TABLE：LIKE 複製選項
 - [x] `reference/sql-commands/sql-createtable-on-commit-options.md` — CREATE TABLE：ON COMMIT 選項
 - [x] `reference/sql-commands/sql-createtable-referential-actions.md` — CREATE TABLE：外鍵參照動作

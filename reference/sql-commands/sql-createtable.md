@@ -10,8 +10,8 @@ CREATE TABLE — 定義新的資料表
 
 ```
 
-CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] table_name ( [
-  { column_name data_type [ STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT } ] [ COMPRESSION compression_method ] [ COLLATE collation ] [ column_constraint [ ... ] ]
+CREATE [ persistence_mode ] TABLE [ IF NOT EXISTS ] table_name ( [
+  { column_name data_type [ column_storage ] [ column_compression ] [ COLLATE collation ] [ column_constraint [ ... ] ]
     | table_constraint
     | LIKE source_table [ like_option ... ] }
     [, ... ]
@@ -23,7 +23,7 @@ CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXI
 [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ]
 [ TABLESPACE tablespace_name ]
 
-CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] table_name
+CREATE [ persistence_mode ] TABLE [ IF NOT EXISTS ] table_name
     OF type_name [ (
   { column_name [ WITH OPTIONS ] [ column_constraint [ ... ] ]
     | table_constraint }
@@ -35,7 +35,7 @@ CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXI
 [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ]
 [ TABLESPACE tablespace_name ]
 
-CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] table_name
+CREATE [ persistence_mode ] TABLE [ IF NOT EXISTS ] table_name
     PARTITION OF parent_table [ (
   { column_name [ WITH OPTIONS ] [ column_constraint [ ... ] ]
     | table_constraint }
@@ -47,7 +47,19 @@ CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXI
 [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ]
 [ TABLESPACE tablespace_name ]
 
-where column_constraint is:
+where persistence_mode is:
+
+{ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } } | UNLOGGED
+
+and column_storage is:
+
+STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT }
+
+and column_compression is:
+
+COMPRESSION compression_method
+
+and column_constraint is:
 
 [ CONSTRAINT constraint_name ]
 { NOT NULL [ NO INHERIT ]  |
@@ -85,17 +97,17 @@ FROM ( { partition_bound_expr | MINVALUE | MAXVALUE } [, ...] )
   TO ( { partition_bound_expr | MINVALUE | MAXVALUE } [, ...] ) |
 WITH ( MODULUS numeric_literal, REMAINDER numeric_literal )
 
-index_parameters in UNIQUE, PRIMARY KEY, and EXCLUDE constraints are:
+and index_parameters in UNIQUE, PRIMARY KEY, and EXCLUDE constraints are:
 
 [ INCLUDE ( column_name [, ... ] ) ]
 [ WITH ( storage_parameter [= value] [, ... ] ) ]
 [ USING INDEX TABLESPACE tablespace_name ]
 
-exclude_element in an EXCLUDE constraint is:
+and exclude_element in an EXCLUDE constraint is:
 
 { column_name | ( expression ) } [ COLLATE collation ] [ opclass [ ( opclass_parameter = value [, ... ] ) ] ] [ ASC | DESC ] [ NULLS { FIRST | LAST } ]
 
-referential_action in a FOREIGN KEY/REFERENCES constraint is:
+and referential_action in a FOREIGN KEY/REFERENCES constraint is:
 
 { NO ACTION | RESTRICT | CASCADE | SET NULL [ ( column_name [, ... ] ) ] | SET DEFAULT [ ( column_name [, ... ] ) ] }
 ```
@@ -105,6 +117,8 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 ## 說明
 
 `CREATE TABLE` 會在目前的資料庫中建立一個新的、初始為空的資料表。該資料表的擁有者是發出此命令的使用者。
+
+資料表的持久性特性由其持久性模式決定。預設情況下，資料是持久且能在當機後保全的。若要求較寬鬆並希望有更好的效能，可以將資料表指定為[暫存](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-TEMPORARY)或[不記錄日誌](https://www.postgresql.org/docs/19/sql-createtable.html#SQL-CREATETABLE-UNLOGGED)。
 
 若指定了綱要名稱（例如 `CREATE TABLE
 myschema.mytable ...`），資料表就會建立在指定的綱要中；否則會建立在目前的綱要中。暫存資料表存在於一個特殊的綱要中，因此建立暫存資料表時不能指定綱要名稱。資料表的名稱必須與同一綱要中任何其他關聯（資料表、序列、索引、檢視表、具體化檢視表或外部資料表）的名稱不同。
@@ -169,7 +183,7 @@ myschema.mytable ...`），資料表就會建立在指定的綱要中；否則�
 <a id="SQL-CREATETABLE-PARMS-STORAGE"></a>
 
 `STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT }` <a id="id-1.9.3.85.6.2.9.1.2"></a> [#](#SQL-CREATETABLE-PARMS-STORAGE)
-:   此形式設定欄位的儲存模式。它控制此欄位是以內嵌方式保存，還是保存在次要的 TOAST 資料表中，以及資料是否要壓縮。`PLAIN` 必須用於固定長度的值，例如 `integer`，它是內嵌、不壓縮的。`MAIN` 用於內嵌、可壓縮的資料。`EXTERNAL` 用於外部、不壓縮的資料，而 `EXTENDED` 用於外部、壓縮的資料。寫 `DEFAULT` 會將儲存模式設為該欄位資料型別的預設模式。對大多數支援非 `PLAIN` 儲存的資料型別而言，`EXTENDED` 是預設值。使用 `EXTERNAL` 會讓對非常大的 `text` 與 `bytea` 值所做的子字串操作執行得更快，代價是增加儲存空間。更多資訊請參閱[第 66.2 節](../../internals/storage/storage-toast.md)。
+:   此子句設定欄位的儲存模式。它控制此欄位是以內嵌方式保存，還是保存在次要的 TOAST 資料表中，以及資料是否要壓縮。`PLAIN` 必須用於固定長度的值，例如 `integer`，它是內嵌、不壓縮的。`MAIN` 用於內嵌、可壓縮的資料。`EXTERNAL` 用於外部、不壓縮的資料，而 `EXTENDED` 用於外部、壓縮的資料。寫 `DEFAULT` 會將儲存模式設為該欄位資料型別的預設模式。對大多數支援非 `PLAIN` 儲存的資料型別而言，`EXTENDED` 是預設值。使用 `EXTERNAL` 會讓對非常大的 `text` 與 `bytea` 值所做的子字串操作執行得更快，代價是增加儲存空間。更多資訊請參閱[第 66.2 節](../../internals/storage/storage-toast.md)。
 <a id="SQL-CREATETABLE-PARMS-COMPRESSION"></a>
 
 `COMPRESSION compression_method` [#](#SQL-CREATETABLE-PARMS-COMPRESSION)
@@ -199,7 +213,7 @@ myschema.mytable ...`），資料表就會建立在指定的綱要中；否則�
 
 分割資料表會被劃分為子資料表（稱為分割區），這些子資料表是使用個別的 `CREATE TABLE` 命令建立的。分割資料表本身是空的。插入資料表的資料列會根據分割鍵中欄位或運算式的值，被導向某個分割區。若沒有任何現有分割區符合新資料列中的值，就會回報錯誤。
 
-關於資料表分割的更多討論，請參閱[第 5.12 節](../../the-sql-language/ddl/ddl-partitioning.md)。
+關於資料表分割的更多討論，請參閱[第 5.13 節](../../the-sql-language/ddl/ddl-partitioning.md)。
 <a id="SQL-CREATETABLE-PARTITION"></a>
 
 `PARTITION OF parent_table { FOR VALUES partition_bound_spec | DEFAULT }` [#](#SQL-CREATETABLE-PARTITION)
@@ -212,7 +226,7 @@ myschema.mytable ...`），資料表就會建立在指定的綱要中；否則�
 
 建立清單分割區時，可以指定 `NULL`，表示該分割區允許分割鍵欄位為 null。不過，對於給定的父資料表，這樣的清單分割區不能超過一個。範圍分割區不能指定 `NULL`。
 
-建立範圍分割區時，以 `FROM` 指定的下界是包含性界限，而以 `TO` 指定的上界是排除性界限。也就是說，`FROM` 清單中指定的值是此分割區對應分割鍵欄位的有效值，而 `TO` 清單中的值則不是。請注意，這段敘述必須依照逐列比較的規則（[第 9.25.5 節](../../the-sql-language/functions/functions-comparisons.md#row-wise-comparison)）來理解。例如，給定 `PARTITION BY RANGE (x,y)`，分割區界限 `FROM (1, 2) TO (3, 4)` 允許 `x=1` 搭配任何 `y>=2`、`x=2` 搭配任何非 null 的 `y`，以及 `x=3` 搭配任何 `y<4`。
+建立範圍分割區時，以 `FROM` 指定的下界是包含性界限，而以 `TO` 指定的上界是排除性界限。也就是說，`FROM` 清單中指定的值是此分割區對應分割鍵欄位的有效值，而 `TO` 清單中的值則不是。請注意，這段敘述必須依照逐列比較的規則（[第 9.26.5 節](../../the-sql-language/functions/functions-comparisons.md#row-wise-comparison)）來理解。例如，給定 `PARTITION BY RANGE (x,y)`，分割區界限 `FROM (1, 2) TO (3, 4)` 允許 `x=1` 搭配任何 `y>=2`、`x=2` 搭配任何非 null 的 `y`，以及 `x=3` 搭配任何 `y<4`。
 
 建立範圍分割區時，可以使用特殊值 `MINVALUE` 與 `MAXVALUE`，表示該欄位的值沒有下界或上界。例如，使用 `FROM (MINVALUE) TO (10)` 定義的分割區允許任何小於 10 的值，而使用 `FROM (10) TO (MAXVALUE)` 定義的分割區允許任何大於或等於 10 的值。
 
@@ -468,6 +482,10 @@ FULL` 不允許多欄位外鍵的其中一個欄位為 null，除非所有外鍵
 
 `vacuum_truncate`, `toast.vacuum_truncate` (`boolean`) <a id="id-1.9.3.85.6.3.4.6.1.4"></a> [#](#RELOPTION-VACUUM-TRUNCATE)
 :   個別資料表的 [vacuum_truncate](../../server-administration/runtime-config/runtime-config-vacuum.md#GUC-VACUUM-TRUNCATE) 參數值。若有指定 [`VACUUM`](sql-vacuum.md) 的 `TRUNCATE` 參數，它會覆寫此選項的值。
+<a id="RELOPTION-AUTOVACUUM-PARALLEL-WORKERS"></a>
+
+`autovacuum_parallel_workers` (`integer`)
+:   個別資料表的 [autovacuum_max_parallel_workers](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS) 參數值。若指定為 -1，會使用 `autovacuum_max_parallel_workers` 的值。若設為 0，則此資料表停用平行清理。預設值為 -1。
 <a id="RELOPTION-AUTOVACUUM-VACUUM-THRESHOLD"></a>
 
 `autovacuum_vacuum_threshold`, `toast.autovacuum_vacuum_threshold` (`integer`) <a id="id-1.9.3.85.6.3.4.7.1.4"></a> [#](#RELOPTION-AUTOVACUUM-VACUUM-THRESHOLD)
@@ -532,6 +550,10 @@ FULL` 不允許多欄位外鍵的其中一個欄位為 null，除非所有外鍵
 
 `log_autovacuum_min_duration`, `toast.log_autovacuum_min_duration` (`integer`) <a id="id-1.9.3.85.6.3.4.22.1.4"></a> [#](#RELOPTION-LOG-AUTOVACUUM-MIN-DURATION)
 :   個別資料表的 [log_autovacuum_min_duration](../../server-administration/runtime-config/runtime-config-logging.md#GUC-LOG-AUTOVACUUM-MIN-DURATION) 參數值。
+<a id="RELOPTION-LOG-AUTOANALYZE-MIN-DURATION"></a>
+
+`log_autoanalyze_min_duration` (`integer`)
+:   個別資料表的 [log_autoanalyze_min_duration](https://www.postgresql.org/docs/19/runtime-config-logging.html#GUC-LOG-AUTOANALYZE-MIN-DURATION) 參數值。
 <a id="RELOPTION-VACUUM-MAX-EAGER-FREEZE-FAILURE-RATE"></a>
 
 `vacuum_max_eager_freeze_failure_rate`, `toast.vacuum_max_eager_freeze_failure_rate` (`floating point`) <a id="id-1.9.3.85.6.3.4.23.1.4"></a> [#](#RELOPTION-VACUUM-MAX-EAGER-FREEZE-FAILURE-RATE)
@@ -539,7 +561,7 @@ FULL` 不允許多欄位外鍵的其中一個欄位為 null，除非所有外鍵
 <a id="RELOPTION-USER-CATALOG-TABLE"></a>
 
 `user_catalog_table` (`boolean`) <a id="id-1.9.3.85.6.3.4.24.1.3"></a> [#](#RELOPTION-USER-CATALOG-TABLE)
-:   將此資料表宣告為額外的目錄資料表，以供邏輯複寫使用。詳細資訊請參閱[第 47.6.2 節](../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md#logicaldecoding-capabilities)。TOAST 資料表不能設定此參數。
+:   將此資料表宣告為額外的目錄資料表，以供邏輯複寫使用。詳細資訊請參閱[第 47.7.2 節](../../server-programming/logicaldecoding/logicaldecoding-output-plugin-writing.md#id-47.7.2.-capabilities)。TOAST 資料表不能設定此參數。
 
 <a id="SQL-CREATETABLE-NOTES"></a>
 
@@ -742,7 +764,7 @@ CREATE TABLE employees OF employee_type (
 ```
 
 CREATE TABLE measurement (
-    logdate         date not null,
+    logdate         date NOT NULL,
     peaktemp        int,
     unitsales       int
 ) PARTITION BY RANGE (logdate);
@@ -753,7 +775,7 @@ CREATE TABLE measurement (
 ```
 
 CREATE TABLE measurement_year_month (
-    logdate         date not null,
+    logdate         date NOT NULL,
     peaktemp        int,
     unitsales       int
 ) PARTITION BY RANGE (EXTRACT(YEAR FROM logdate), EXTRACT(MONTH FROM logdate));
@@ -764,8 +786,8 @@ CREATE TABLE measurement_year_month (
 ```
 
 CREATE TABLE cities (
-    city_id      bigserial not null,
-    name         text not null,
+    city_id      bigserial NOT NULL,
+    name         text NOT NULL,
     population   bigint
 ) PARTITION BY LIST (left(lower(name), 1));
 ```
@@ -775,8 +797,8 @@ CREATE TABLE cities (
 ```
 
 CREATE TABLE orders (
-    order_id     bigint not null,
-    cust_id      bigint not null,
+    order_id     bigint NOT NULL,
+    cust_id      bigint NOT NULL,
     status       text
 ) PARTITION BY HASH (order_id);
 ```
@@ -988,4 +1010,4 @@ PostgreSQL 的資料表空間概念並不屬於標準的一部分。因此，`TA
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createtable.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createtable.html)（原文版本：19.0；核對日期：2026-12-05）
