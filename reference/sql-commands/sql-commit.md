@@ -19,6 +19,12 @@ COMMIT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 
 `COMMIT` 會提交目前的交易。該交易所做的所有變更都會變得對其他人可見，並保證在發生當機時仍能持久保存。
 
+若交易處於已中止狀態，則不會做任何變更，而 `COMMIT` 的效果會與 `ROLLBACK` 完全相同，包括所輸出的命令標籤。
+
+無論哪一種情況，若指定了 `AND CHAIN` 參數，都會啟動一個設定相同的新交易。
+
+關於交易的更多資訊，請參閱[第 3.4 節](../../tutorial/tutorial-advanced/tutorial-transactions.md)。
+
 <a id="id-1.9.3.53.6"></a>
 
 ## 參數
@@ -33,6 +39,22 @@ COMMIT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 
 `AND CHAIN` [#](#SQL-COMMIT-CHAIN)
 :   若指定了 `AND CHAIN`，會立即啟動一個新交易，其交易特性（請參閱 [SET TRANSACTION](sql-set-transaction.md)）與剛結束的交易相同。否則，不會啟動新交易。
+
+## 輸出
+
+非中止的交易成功完成時，`COMMIT` 命令會傳回如下形式的命令標籤：
+
+```
+
+COMMIT
+```
+
+不過，在已中止的交易中，`COMMIT` 命令會傳回如下形式的命令標籤：
+
+```
+
+ROLLBACK
+```
 
 <a id="id-1.9.3.53.7"></a>
 
@@ -58,14 +80,16 @@ COMMIT;
 
 ## 相容性
 
-`COMMIT` 命令符合 SQL 標準。`COMMIT TRANSACTION` 這種形式是 PostgreSQL 的擴充語法。
+`COMMIT` 命令符合 SQL 標準，但交易已中止時不會引發例外狀況這一點除外。
+
+`COMMIT TRANSACTION` 這種形式是 PostgreSQL 的擴充語法。
 
 <a id="id-1.9.3.53.10"></a>
 
 ## 另請參閱
 
-[BEGIN](sql-begin.md), [ROLLBACK](sql-rollback.md)
+[BEGIN](sql-begin.md), [ROLLBACK](sql-rollback.md), [第 3.4 節](../../tutorial/tutorial-advanced/tutorial-transactions.md)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-commit.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-commit.html)（原文版本：19.0；核對日期：2026-12-05）
