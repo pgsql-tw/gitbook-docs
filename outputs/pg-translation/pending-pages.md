@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：758 頁。
+待譯頁面：757 頁。
 
 
 ## 前言
@@ -822,7 +822,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-creategroup.md` — CREATE GROUP
 - [x] `reference/sql-commands/sql-createindex.md` — CREATE INDEX
 - [x] `reference/sql-commands/sql-createlanguage.md` — CREATE LANGUAGE
-- [ ] `reference/sql-commands/sql-creatematerializedview.md` — CREATE MATERIALIZED VIEW（待核對）
+- [x] `reference/sql-commands/sql-creatematerializedview.md` — CREATE MATERIALIZED VIEW
 - [ ] `reference/sql-commands/sql-createoperator.md` — CREATE OPERATOR（待核對）
 - [ ] `reference/sql-commands/sql-createopclass.md` — CREATE OPERATOR CLASS（待核對）
 - [ ] `reference/sql-commands/sql-createopfamily.md` — CREATE OPERATOR FAMILY（待核對）
