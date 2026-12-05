@@ -934,7 +934,7 @@
     * [pg_dump](reference/reference-client/app-pgdump.md)
     * [pg_dumpall](reference/reference-client/app-pg-dumpall.md)
     * [pg_isready](reference/reference-client/app-pg-isready.md)
-    * [pg\_receivewal](reference/reference-client/app-pgreceivewal.md)
+    * [pg_receivewal](reference/reference-client/app-pgreceivewal.md)
     * [pg\_recvlogical](reference/reference-client/app-pgrecvlogical.md)
     * [pg\_restore](reference/reference-client/app-pgrestore.md)
     * [pg\_verifybackup](reference/reference-client/app-pgverifybackup.md)
