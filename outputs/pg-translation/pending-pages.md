@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：768 頁。
+待譯頁面：767 頁。
 
 
 ## 前言
@@ -812,7 +812,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-createcast.md` — CREATE CAST
 - [x] `reference/sql-commands/sql-createcollation.md` — CREATE COLLATION
 - [x] `reference/sql-commands/sql-createconversion.md` — CREATE CONVERSION
-- [ ] `reference/sql-commands/sql-createdatabase.md` — CREATE DATABASE（待核對）
+- [x] `reference/sql-commands/sql-createdatabase.md` — CREATE DATABASE
 - [ ] `reference/sql-commands/sql-createdomain.md` — CREATE DOMAIN（待核對）
 - [ ] `reference/sql-commands/sql-createeventtrigger.md` — CREATE EVENT TRIGGER（待核對）
 - [ ] `reference/sql-commands/sql-createextension.md` — CREATE EXTENSION（待核對）
