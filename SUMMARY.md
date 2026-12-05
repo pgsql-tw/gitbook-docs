@@ -926,7 +926,7 @@
     * [dropuser](reference/reference-client/app-dropuser.md)
     * [ecpg](reference/reference-client/app-ecpg.md)
     * [pg_amcheck](reference/reference-client/app-pgamcheck.md)
-    * [pg\_basebackup](reference/reference-client/app-pgbasebackup.md)
+    * [pg_basebackup](reference/reference-client/app-pgbasebackup.md)
     * [pgbench](reference/reference-client/pgbench.md)
       * [pgbench 初始化步驟](reference/reference-client/pgbench-init-steps.md)
     * [pg\_combinebackup](reference/reference-client/app-pgcombinebackup.md)

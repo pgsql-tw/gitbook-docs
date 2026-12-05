@@ -35,7 +35,7 @@ pg_basebackup 不僅可以從主要伺服器製作基礎備份，也可以從待
 * 若待命伺服器在備份期間被提升為主要伺服器，備份會失敗。
 * 備份所需的所有 WAL 紀錄都必須包含足夠的全頁寫入（full-page write），這需要你在主要伺服器上啟用 `full_page_writes`。
 
-每當 pg_basebackup 正在製作基礎備份時，伺服器的 `pg_stat_progress_basebackup` 檢視表會回報備份的進度。詳細資訊請參閱[第 27.4.6 節](../../server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting)。
+每當 pg_basebackup 正在製作基礎備份時，伺服器的 `pg_stat_progress_basebackup` 檢視表會回報備份的進度。詳細資訊請參閱[第 27.4.7 節](../../server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting)。
 
 <a id="id-1.9.4.10.6"></a>
 
@@ -137,7 +137,7 @@ pg_basebackup 不僅可以從主要伺服器製作基礎備份，也可以從待
 下列命令列選項控制備份的產生方式與程式的呼叫方式：
 
 `-c {fast|spread}`<br>`--checkpoint={fast|spread}`
-:   將檢查點模式設為 fast（立即）或 spread（預設）（請參閱[第 25.3.4 節](../../server-administration/backup/continuous-archiving.md#backup-lowlevel-base-backup)）。
+:   將檢查點模式設為 fast 或 spread（請參閱[第 25.3.4 節](../../server-administration/backup/continuous-archiving.md#backup-lowlevel-base-backup)）。預設為 spread。
 
 `-C`<br>`--create-slot`
 :   指定應該在開始備份之前，建立由 `--slot` 選項命名的複寫插槽。若該插槽已存在，會引發錯誤。
@@ -200,7 +200,7 @@ stream` 一起使用。它使 WAL 串流使用指定的複寫插槽。若基礎�
 
 防止伺服器估計將要串流傳送的備份資料總量，結果是 `pg_stat_progress_basebackup` 檢視表中的 `backup_total` 欄位一律為 `NULL`。
 
-若不使用此選項，備份一開始會先計算整個資料庫的大小，然後再回頭傳送實際內容。這可能使備份花費稍長的時間，特別是送出第一筆資料之前會花較久的時間。若這段估計時間太長，此選項可用來避免它。
+若不使用此選項，備份一開始會先估計將要串流傳送的資料總量，然後再回頭傳送實際內容。這可能使備份花費稍長的時間，特別是送出第一筆資料之前會花較久的時間。若這段估計時間太長，此選項可用來避免它。
 
 使用 `--progress` 時不允許此選項。
 
@@ -328,8 +328,8 @@ $ pg_basebackup -D backup -Ft --compress=gzip:9
 
 ## 另請參閱
 
-[pg_dump](app-pgdump.md), [第 27.4.6 節](../../server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting)
+[pg_dump](app-pgdump.md), [第 27.4.7 節](../../server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgbasebackup.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgbasebackup.html)（原文版本：19.0；核對日期：2026-12-05）
