@@ -689,7 +689,7 @@
     * [45.3. 記憶體管理 #](server-programming/spi/spi-memory.md)
       * [SPI_palloc](server-programming/spi/spi-spi-palloc.md)
       * [SPI_repalloc](server-programming/spi/spi-realloc.md)
-      * [SPI\_pfree](server-programming/spi/spi-spi-pfree.md)
+      * [SPI_pfree](server-programming/spi/spi-spi-pfree.md)
       * [SPI_copytuple](server-programming/spi/spi-spi-copytuple.md)
       * [SPI\_returntuple](server-programming/spi/spi-spi-returntuple.md)
       * [SPI_modifytuple](server-programming/spi/spi-spi-modifytuple.md)
