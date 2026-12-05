@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：834 頁。
+待譯頁面：833 頁。
 
 
 ## 前言
@@ -845,7 +845,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-createtable-referential-actions.md` — CREATE TABLE：外鍵參照動作
 - [x] `reference/sql-commands/sql-createtableas.md` — CREATE TABLE AS
 - [x] `reference/sql-commands/sql-createtablespace.md` — CREATE TABLESPACE
-- [ ] `reference/sql-commands/sql-createtsconfig.md` — CREATE TEXT SEARCH CONFIGURATION（待核對）
+- [x] `reference/sql-commands/sql-createtsconfig.md` — CREATE TEXT SEARCH CONFIGURATION
 - [ ] `reference/sql-commands/sql-createtsdictionary.md` — CREATE TEXT SEARCH DICTIONARY（待核對）
 - [ ] `reference/sql-commands/sql-createtsparser.md` — CREATE TEXT SEARCH PARSER（待核對）
 - [ ] `reference/sql-commands/sql-createtstemplate.md` — CREATE TEXT SEARCH TEMPLATE（待核對）
