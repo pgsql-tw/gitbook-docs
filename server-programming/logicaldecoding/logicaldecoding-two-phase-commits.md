@@ -1,5 +1,5 @@
 <a id="LOGICALDECODING-TWO-PHASE-COMMITS"></a>
-## 47.10. 邏輯解碼的兩階段提交支援 [#](#logicaldecoding-two-phase-commits) <a href="#logicaldecoding-two-phase-commits" id="logicaldecoding-two-phase-commits"></a>
+## 47.11. 邏輯解碼的兩階段提交支援 [#](#logicaldecoding-two-phase-commits) <a href="#logicaldecoding-two-phase-commits" id="logicaldecoding-two-phase-commits"></a>
 
 若只使用基本的輸出外掛程式回呼函式（例如 `begin_cb`、`change_cb`、`commit_cb` 與 `message_cb`），則不會解碼像 `PREPARE TRANSACTION`、`COMMIT PREPARED` 與 `ROLLBACK PREPARED` 這樣的兩階段提交命令。`PREPARE TRANSACTION` 會被忽略，而 `COMMIT PREPARED` 會被解碼為 `COMMIT`，`ROLLBACK PREPARED` 則會被解碼為 `ROLLBACK`。
 
@@ -14,8 +14,8 @@
 想要解碼已備妥交易的使用者，需要注意以下幾點：
 
 * 如果已備妥的交易以互斥方式鎖定了［使用者的］目錄資料表，那麼解碼備妥動作可能會被阻塞，直到主交易提交為止。
-* 使用這項功能來建構分散式兩階段提交的邏輯複寫解決方案，如果已備妥的交易以互斥方式鎖定了［使用者的］目錄資料表，就可能發生死結。為了避免這種情況，使用者必須避免在這類交易中對目錄資料表加鎖（例如明確的 `LOCK` 命令）。詳情請參閱[第 47.8.2 節](logicaldecoding-synchronous.md#logicaldecoding-synchronous-caveats)。
+* 使用這項功能來建構分散式兩階段提交的邏輯複寫解決方案，如果已備妥的交易以互斥方式鎖定了［使用者的］目錄資料表，就可能發生死結。為了避免這種情況，使用者必須避免在這類交易中對目錄資料表加鎖（例如明確的 `LOCK` 命令）。詳情請參閱[第 47.9.2 節](logicaldecoding-synchronous.md#logicaldecoding-synchronous-caveats)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logicaldecoding-two-phase-commits.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logicaldecoding-two-phase-commits.html)（原文版本：19.0；核對日期：2026-12-05）

@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：708 頁。
+待譯頁面：707 頁。
 
 
 ## 前言
@@ -738,7 +738,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/logicaldecoding/logicaldecoding-writer.md` — 47.8. 邏輯解碼輸出寫入器 #（待核對）
 - [x] `server-programming/logicaldecoding/logicaldecoding-synchronous.md` — 47.9. 邏輯解碼的同步複寫支援
 - [x] `server-programming/logicaldecoding/logicaldecoding-streaming.md` — 47.10. 邏輯解碼的大型交易串流
-- [ ] `server-programming/logicaldecoding/logicaldecoding-two-phase-commits.md` — 47.11. 邏輯解碼的兩階段提交支援 #（待核對）
+- [x] `server-programming/logicaldecoding/logicaldecoding-two-phase-commits.md` — 47.11. 邏輯解碼的兩階段提交支援
 - [ ] `server-programming/replication-origins/README.md` — 第 48 章 複寫進度追蹤（待核對）
 - [x] `server-programming/archive-modules/README.md` — 第 49 章 封存模組
 - [x] `server-programming/archive-modules/archive-module-init.md` — 49.1. 初始化函式
