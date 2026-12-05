@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：750 頁。
+待譯頁面：749 頁。
 
 
 ## 前言
@@ -829,7 +829,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-createpolicy.md` — CREATE POLICY
 - [x] `reference/sql-commands/sql-createpolicy/policy-by-command.md` — 各命令的政策
 - [x] `reference/sql-commands/sql-createprocedure.md` — CREATE PROCEDURE
-- [ ] `reference/sql-commands/sql-createpublication.md` — CREATE PUBLICATION（待核對）
+- [x] `reference/sql-commands/sql-createpublication.md` — CREATE PUBLICATION
 - [x] `reference/sql-commands/sql-createpublication-parameters.md` — CREATE PUBLICATION 發佈參數
 - [ ] `reference/sql-commands/sql-createrole.md` — CREATE ROLE（待核對）
 - [x] `reference/sql-commands/sql-createrule.md` — CREATE RULE

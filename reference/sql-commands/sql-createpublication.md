@@ -11,8 +11,7 @@ CREATE PUBLICATION — 定義新的發佈
 ```
 
 CREATE PUBLICATION name
-    [ FOR ALL TABLES
-      | FOR publication_object [, ... ] ]
+    [ FOR { publication_object [, ... ] | publication_all_object [, ... ] } ]
     [ WITH ( publication_parameter [= value] [, ... ] ) ]
 
 where publication_object is one of:
@@ -20,9 +19,22 @@ where publication_object is one of:
     TABLE table_and_columns [, ... ]
     TABLES IN SCHEMA { schema_name | CURRENT_SCHEMA } [, ... ]
 
+and publication_all_object is one of:
+
+    ALL TABLES [ EXCEPT ( except_table_object [, ... ] ) ]
+    ALL SEQUENCES
+
 and table_and_columns is:
 
-    [ ONLY ] table_name [ * ] [ ( column_name [, ... ] ) ] [ WHERE ( expression ) ]
+    table_object [ ( column_name [, ... ] ) ] [ WHERE ( expression ) ]
+
+and except_table_object is:
+
+    TABLE table_object [, ... ]
+
+and table_object is:
+
+   [ ONLY ] table_name [ * ]
 ```
 
 <a id="id-1.9.3.77.5"></a>
@@ -71,10 +83,6 @@ and table_and_columns is:
 `FOR TABLES IN SCHEMA` 時，不支援指定欄位清單。
 
 當分割資料表被加入發佈時，其所有現有及未來的分割區都會被隱含地視為該發佈的一部分。因此，即使是直接在分割區上執行的操作，也會透過其祖先資料表所屬的發佈來發佈。
-<a id="SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-TABLES"></a>
-
-`FOR ALL TABLES` [#](#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-TABLES)
-:   將該發佈標記為會複寫資料庫中所有資料表（包括未來建立的資料表）之變更的發佈。
 <a id="SQL-CREATEPUBLICATION-PARAMS-FOR-TABLES-IN-SCHEMA"></a>
 
 `FOR TABLES IN SCHEMA` [#](#SQL-CREATEPUBLICATION-PARAMS-FOR-TABLES-IN-SCHEMA)
@@ -87,11 +95,35 @@ and table_and_columns is:
 
 當分割資料表透過綱要層級的發佈來發佈時，其所有現有及未來的分割區都會被隱含地視為該發佈的一部分，不論它們是否來自該發佈的綱要。
 因此，即使是直接在分割區上執行的操作，也會透過其祖先資料表所屬的發佈來發佈。
+<a id="SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-TABLES"></a>
+
+`FOR ALL TABLES` [#](#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-TABLES)
+:   將該發佈標記為會複寫資料庫中所有資料表（包括未來建立的資料表）之變更的發佈。列在 `EXCEPT` 子句中的資料表會被排除在發佈之外。
+<a id="SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-SEQUENCES"></a>
+
+`FOR ALL SEQUENCES`
+
+將該發佈標記為會同步資料庫中所有序列（包括未來建立的序列）之變更的發佈。
+
+只有持久性序列會被納入發佈。暫存序列與無日誌序列會被排除在發佈之外。
+<a id="SQL-CREATEPUBLICATION-PARAMS-FOR-EXCEPT-TABLE"></a>
+
+`EXCEPT`
+
+此子句指定要排除在發佈之外的資料表清單。
+
+資料表一旦被排除，不論其名稱或綱要為何，排除都會持續套用於該資料表。重新命名資料表，或使用 `ALTER TABLE ... SET SCHEMA` 將它移到另一個綱要，都不會解除排除。
+
+對於繼承的資料表，若在資料表名稱前指定 `ONLY`，則只有該資料表會被排除在發佈之外。若未指定 `ONLY`，則會排除該資料表及其所有後代資料表（若有的話）。也可以選擇在資料表名稱後指定 `*`，以明確表示要排除後代資料表。
+
+對於分割資料表，`EXCEPT` 中只能指定根分割資料表。這樣做會將根資料表及其所有分割區排除在複寫之外。選擇性的 `ONLY` 與 `*` 對分割資料表沒有作用。
+
+有時一個訂閱會包含多個發佈。在這種情況下，若某個資料表或分割區被一個發佈納入，卻被另一個發佈的 `EXCEPT` 子句（明確或隱含地）排除，則會被視為納入複寫。
 <a id="SQL-CREATEPUBLICATION-PARAMS-WITH"></a>
 
 `WITH ( publication_parameter [= value] [, ... ] )` [#](#SQL-CREATEPUBLICATION-PARAMS-WITH)
 
-此子句指定發佈的選擇性參數。支援下列參數：
+此子句指定發佈資料表時的選擇性參數。此子句不適用於序列。支援下列參數：
 
 [CREATE PUBLICATION 發佈參數](sql-createpublication-parameters.md)。
 
@@ -103,8 +135,8 @@ and table_and_columns is:
 
 ## 注意事項
 
-若未指定 `FOR TABLE`、`FOR ALL TABLES` 或
-`FOR TABLES IN SCHEMA`，則該發佈一開始的資料表集合是空的。若資料表或綱要要在之後才加入，這會很有用。
+若未指定 `FOR TABLE`、`FOR TABLES IN SCHEMA`、`FOR ALL TABLES` 或
+`FOR ALL SEQUENCES`，則該發佈一開始的資料表集合是空的。若資料表或綱要要在之後才加入，這會很有用。
 
 建立發佈並不會開始複寫。它只是為未來的訂閱者定義分組與篩選的邏輯。
 
@@ -112,8 +144,8 @@ and table_and_columns is:
 `CREATE` 權限。
 （當然，超級使用者會略過此檢查。）
 
-要將資料表加入發佈，執行命令的使用者必須擁有該資料表的擁有權。`FOR ALL TABLES` 與
-`FOR TABLES IN SCHEMA` 子句要求執行命令的使用者必須是超級使用者。
+要將資料表加入發佈，執行命令的使用者必須擁有該資料表的擁有權。`FOR TABLES IN SCHEMA`、`FOR ALL TABLES` 與
+`FOR ALL SEQUENCES` 子句要求執行命令的使用者必須是超級使用者。
 
 加入會發佈 `UPDATE`
 和／或 `DELETE` 操作之發佈的資料表，必須定義
@@ -217,6 +249,34 @@ CREATE PUBLICATION sales_publication FOR TABLES IN SCHEMA marketing, sales;
 CREATE PUBLICATION users_filtered FOR TABLE users (user_id, firstname);
 ```
 
+建立一個發佈所有序列以進行同步的發佈：
+
+```
+
+CREATE PUBLICATION all_sequences FOR ALL SEQUENCES;
+```
+
+建立一個發佈所有資料表中所有變更，以及所有序列以進行同步的發佈：
+
+```
+
+CREATE PUBLICATION all_tables_sequences FOR ALL TABLES, ALL SEQUENCES;
+```
+
+建立一個發佈所有資料表中所有變更，但排除 `users` 與 `departments` 的發佈：
+
+```
+
+CREATE PUBLICATION all_tables_except FOR ALL TABLES EXCEPT (TABLE users, departments);
+```
+
+建立一個發佈所有序列以進行同步，以及所有資料表中所有變更但排除 `users` 與 `departments` 的發佈：
+
+```
+
+CREATE PUBLICATION all_sequences_tables_except FOR ALL SEQUENCES, ALL TABLES EXCEPT (TABLE users, departments);
+```
+
 <a id="id-1.9.3.77.9"></a>
 
 ## 相容性
@@ -232,4 +292,4 @@ CREATE PUBLICATION users_filtered FOR TABLE users (user_id, firstname);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createpublication.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createpublication.html)（原文版本：19.0；核對日期：2026-12-05）
