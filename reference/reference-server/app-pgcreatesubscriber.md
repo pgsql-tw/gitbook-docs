@@ -34,8 +34,11 @@ pg_createsubscriber 接受下列命令列引數：
 `-d dbname`<br>`--database=dbname`
 :   要在其中建立訂閱的資料庫名稱。寫出多個 `-d` 選項即可選取多個資料庫。此選項不能與 `-a` 一起使用。若未提供 `-d` 選項，資料庫名稱會從 `-P` 選項取得。若 `-d` 選項與 `-P` 選項都沒有指定資料庫名稱，且未指定 `-a` 選項，則會回報錯誤。
 
-`-D directory`<br>`--pgdata=directory`
+`-D datadir`<br>`--pgdata=datadir`
 :   包含實體複本之叢集目錄的目標目錄。
+
+`-l directory`<br>`--logdir=directory`
+:   指定日誌目錄的名稱。若此名稱的目錄不存在，會建立一個新目錄。其中會建立一個以時間戳記標示 pg_createsubscriber 執行時間的子目錄，並在該子目錄中建立下列兩個日誌檔：`pg_createsubscriber_server.log`，記錄與停止及啟動待命伺服器相關的日誌；`pg_createsubscriber_internal.log`，記錄內部診斷輸出（驗證、檢查等）。預設情況下，`umask` 會設為 077，讓日誌檔只有執行此命令的使用者能讀取。不過，若目標資料目錄設定為允許群組讀取，pg_createsubscriber 會調整日誌檔的權限以與之一致。這可確保日誌檔的安全性與資料庫叢集本身保持一致。
 
 `-n`<br>`--dry-run`
 :   執行所有動作，但不實際修改目標目錄。
@@ -74,7 +77,7 @@ pg_createsubscriber 接受下列命令列引數：
 :   對目標資料目錄使用指定的主要伺服器設定檔。pg_createsubscriber 內部使用 pg_ctl 命令來啟動與停止目標伺服器。若實際的 `postgresql.conf` 設定檔存放在資料目錄之外，此選項讓你能夠指定它。
 
 `--publication=name`
-:   用來設定邏輯複寫的發佈名稱。寫出多個 `--publication` 選項即可指定多個發佈。發佈名稱的數量必須與指定的資料庫數量相符，否則會回報錯誤。多個發佈名稱選項的順序必須與資料庫選項的順序相符。若未指定此選項，會為發佈名稱指派產生的名稱。此選項不能與 `--all` 一起使用。
+:   用來設定邏輯複寫的發佈名稱。寫出多個 `--publication` 選項即可指定多個發佈。發佈名稱的數量必須與指定的資料庫數量相符，否則會回報錯誤。多個發佈名稱選項的順序必須與資料庫選項的順序相符。若未指定此選項，會為發佈名稱指派產生的名稱。此選項不能與 `--all` 一起使用。若指定的發佈已存在於發佈端，就會重複使用它。若指定的發佈包含資料表清單，這有助於只複寫資料庫的一部分。若發佈不存在，則會自動以 `FOR ALL TABLES` 建立。使用 `--dry-run` 選項可預覽哪些發佈會被重複使用、哪些會被建立。
 
 `--replication-slot=name`
 :   用來設定邏輯複寫的複寫插槽名稱。寫出多個 `--replication-slot` 選項即可指定多個複寫插槽。複寫插槽名稱的數量必須與指定的資料庫數量相符，否則會回報錯誤。多個複寫插槽名稱選項的順序必須與資料庫選項的順序相符。若未指定此選項，會以訂閱名稱作為複寫插槽名稱。此選項不能與 `--all` 一起使用。
@@ -100,7 +103,7 @@ pg_createsubscriber 要將目標伺服器轉換為邏輯複本，有一些先決
 
 目標伺服器必須作為實體待命伺服器使用。目標伺服器的 [max_active_replication_origins](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-ACTIVE-REPLICATION-ORIGINS) 與 [max_logical_replication_workers](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-LOGICAL-REPLICATION-WORKERS) 必須設定為大於或等於指定資料庫數量的值。目標伺服器的 [max_worker_processes](../../server-administration/runtime-config/runtime-config-resource.md#GUC-MAX-WORKER-PROCESSES) 必須設定為大於指定資料庫數量的值。目標伺服器必須接受本機連線。若你打算使用 `--enable-two-phase` 選項，則還需要適當設定 [max_prepared_transactions](../../server-administration/runtime-config/runtime-config-resource.md#GUC-MAX-PREPARED-TRANSACTIONS)。
 
-來源伺服器必須接受來自目標伺服器的連線。來源伺服器不得處於復原狀態。來源伺服器的 [wal_level](../../server-administration/runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL) 必須為 `logical`。來源伺服器的 [max_replication_slots](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-REPLICATION-SLOTS) 必須設定為大於或等於指定資料庫數量加上現有複寫插槽數量的值。來源伺服器的 [max_wal_senders](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-WAL-SENDERS) 必須設定為大於或等於「指定資料庫數量加上現有 WAL 傳送程序數量」的值。
+來源伺服器必須接受來自目標伺服器的連線。來源伺服器不得處於復原狀態。來源伺服器的 [wal_level](../../server-administration/runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL) 必須為 `replica` 或 `logical`。來源伺服器的 [max_replication_slots](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-REPLICATION-SLOTS) 必須設定為大於或等於指定資料庫數量加上現有複寫插槽數量的值。來源伺服器的 [max_wal_senders](../../server-administration/runtime-config/runtime-config-replication.md#GUC-MAX-WAL-SENDERS) 必須設定為大於或等於「指定資料庫數量加上現有 WAL 傳送程序數量」的值。
 
 <a id="id-1.9.5.7.7.3"></a>
 
@@ -134,7 +137,7 @@ pg_createsubscriber 會使用 pg_resetwal 變更系統識別碼。這可以避�
 2. 檢查目標伺服器是否可以轉換。也會對來源伺服器進行一些檢查。若有任何先決條件不符合，pg_createsubscriber 會以錯誤終止。
 3. 在來源伺服器上為每個指定的資料庫建立一個發佈與複寫插槽。每個發佈都以 [`FOR ALL
    TABLES`](../sql-commands/sql-createpublication.md#SQL-CREATEPUBLICATION-PARAMS-FOR-ALL-TABLES) 建立。若未指定 `--publication` 選項，發佈名稱採用下列模式：「`pg_createsubscriber_%u_%x`」（參數：資料庫 *`oid`*、隨機 *`int`*）。若未指定 `--replication-slot` 選項，複寫插槽名稱採用下列模式：「`pg_createsubscriber_%u_%x`」（參數：資料庫 *`oid`*、隨機 *`int`*）。這些複寫插槽會在後續步驟中供訂閱使用。最後一個複寫插槽的 LSN 會在 [recovery_target_lsn](../../server-administration/runtime-config/runtime-config-wal.md#GUC-RECOVERY-TARGET-LSN) 參數中作為停止點，並供訂閱作為複寫起點。這可確保不會遺失任何交易。
-4. 將復原參數寫入目標資料目錄，並重新啟動目標伺服器。它會指定一個 LSN（[recovery_target_lsn](../../server-administration/runtime-config/runtime-config-wal.md#GUC-RECOVERY-TARGET-LSN)），即復原要進行到的預寫日誌位置。它也會指定 `promote` 作為到達復原目標後伺服器應採取的動作。另外還會加入其他[復原參數](../../server-administration/runtime-config/runtime-config-wal.md#runtime-config-wal-recovery-target)，以避免復原過程中出現非預期的行為，例如一達到一致狀態就結束復原（WAL 應該要套用到複寫起始位置為止），以及可能導致失敗的多個復原目標。當伺服器結束待命模式並開始接受讀寫交易時，此步驟即完成。若設定了 `--recovery-timeout` 選項，而復原未在指定的秒數內結束，pg_createsubscriber 會終止。
+4. 將復原參數寫入目標資料目錄中的獨立設定檔 `pg_createsubscriber.conf`（由 `postgresql.auto.conf` 以 `include_if_exists` 引入），然後重新啟動目標伺服器。它會指定一個 LSN（[recovery_target_lsn](../../server-administration/runtime-config/runtime-config-wal.md#GUC-RECOVERY-TARGET-LSN)），即復原要進行到的預寫日誌位置。它也會指定 `promote` 作為到達復原目標後伺服器應採取的動作。另外還會加入其他[復原參數](../../server-administration/runtime-config/runtime-config-wal.md#runtime-config-wal-recovery-target)，以避免復原過程中出現非預期的行為，例如一達到一致狀態就結束復原（WAL 應該要套用到複寫起始位置為止），以及可能導致失敗的多個復原目標。當伺服器結束待命模式並開始接受讀寫交易時，此步驟即完成。若設定了 `--recovery-timeout` 選項，而復原未在指定的秒數內結束，pg_createsubscriber 會終止。完成之後，這個被引入的設定檔會重新命名為 `pg_createsubscriber.conf.disabled`，使之後重新啟動時不再載入它。
 5. 在目標伺服器上為每個指定的資料庫建立一個訂閱。若未指定 `--subscription` 選項，訂閱名稱採用下列模式：「`pg_createsubscriber_%u_%x`」（參數：資料庫 *`oid`*、隨機 *`int`*）。它不會從來源伺服器複製現有資料，也不會建立複寫插槽，而是使用在先前步驟中建立的複寫插槽。訂閱會被建立，但尚未啟用。原因是在開始複寫之前，必須先將複寫進度設定到複寫起點。
 6. 移除目標伺服器上那些因為建立於複寫起始位置之前而被複寫過來的發佈。它們在訂閱者上沒有用處。
 7. 為每個訂閱將複寫進度設定到複寫起點。當目標伺服器開始復原程序時，它會追上複寫起點。這正是每個訂閱要作為初始複寫位置使用的確切 LSN。由於訂閱已建立，可以取得複寫來源（replication origin）名稱。複寫來源名稱與複寫起點會用於 [`pg_replication_origin_advance()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 來設定初始複寫位置。
@@ -162,4 +165,4 @@ $ pg_createsubscriber -D /usr/local/pgsql/data -P "host=foo" -d hr -d finance
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgcreatesubscriber.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgcreatesubscriber.html)（原文版本：19.0；核對日期：2026-12-05）
