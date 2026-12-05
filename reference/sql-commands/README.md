@@ -344,6 +344,8 @@
 
 [RELEASE SAVEPOINT](sql-release-savepoint.md) — 釋放先前定義的一個儲存點
 
+[REPACK](sql-repack.md) — 重寫資料表以回收磁碟空間
+
 [RESET](sql-reset.md) — 將某個執行期參數的值還原為預設值
 
 [REVOKE](sql-revoke.md) — 移除存取權限
@@ -386,6 +388,8 @@
 
 [VALUES](sql-values.md) — 計算一組資料列
 
+[WAIT](sql-wait.md) — 等待 WAL 到達目標 LSN
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-commands.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-commands.html)（原文版本：19.0；核對日期：2026-12-05）
