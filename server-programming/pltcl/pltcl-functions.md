@@ -69,7 +69,7 @@ PL/Tcl 函式也可以回傳複合型別的結果。要做到這一點，Tcl 程
 
 ```
 
-CREATE FUNCTION square_cube(in int, out squared int, out cubed int) AS $$
+CREATE FUNCTION square_cube(IN int, OUT squared int, OUT cubed int) AS $$
     return [list squared [expr {$1 * $1}] cubed [expr {$1 * $1 * $1}]]
 $$ LANGUAGE pltcl;
 ```
@@ -121,4 +121,4 @@ $$ LANGUAGE pltcl;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pltcl-functions.html)（原文版本：18.6；核對日期：2026-09-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pltcl-functions.html)（原文版本：19.0；核對日期：2026-12-05）
