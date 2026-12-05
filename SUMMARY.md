@@ -646,7 +646,7 @@
     * [45.1. 介面函式 #](server-programming/spi/spi-interface.md)
       * [SPI_connect](server-programming/spi/spi-spi-connect.md)
       * [SPI\_finish](server-programming/spi/spi-spi-finish.md)
-      * [SPI\_execute](server-programming/spi/spi-spi-execute.md)
+      * [SPI_execute](server-programming/spi/spi-spi-execute.md)
       * [SPI_exec](server-programming/spi/spi-spi-exec.md)
       * [SPI_execute_extended](server-programming/spi/spi-spi-execute-extended.md)
       * [SPI\_execute\_with\_args](server-programming/spi/spi-spi-execute-with-args.md)
