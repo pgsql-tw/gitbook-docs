@@ -516,7 +516,7 @@
     * [35.34. `referential_constraints` #](client-interfaces/information-schema/infoschema-referential-constraints.md)
     * [35.35. `role_column_grants` #](client-interfaces/information-schema/infoschema-role-column-grants.md)
     * [35.36. `role_routine_grants` #](client-interfaces/information-schema/infoschema-role-routine-grants.md)
-    * [35.37. role\_table\_grants #](client-interfaces/information-schema/infoschema-role-table-grants.md)
+    * [35.37. `role_table_grants` #](client-interfaces/information-schema/infoschema-role-table-grants.md)
     * [35.38. role\_udt\_grants #](client-interfaces/information-schema/infoschema-role-udt-grants.md)
     * [35.39. role\_usage\_grants #](client-interfaces/information-schema/infoschema-role-usage-grants.md)
     * [35.40. routine\_column\_usage #](client-interfaces/information-schema/infoschema-routine-column-usage.md)
