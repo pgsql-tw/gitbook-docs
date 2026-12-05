@@ -4,6 +4,8 @@
 
 <a id="id-1.8.11.13.2"></a>
 
+PL/Python 可用來定義觸發程序函式。PostgreSQL 要求，要作為觸發程序呼叫的函式，必須宣告為沒有引數、回傳型別為 `trigger` 的函式。
+
 當某個函式被用作觸發程序時，字典 `TD` 會包含與觸發程序相關的值：
 
 `TD["event"]`
@@ -37,4 +39,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpython-trigger.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpython-trigger.html)（原文版本：19.0；核對日期：2026-12-05）
