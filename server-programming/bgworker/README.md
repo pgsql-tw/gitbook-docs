@@ -81,6 +81,9 @@ typedef struct BackgroundWorker
     `BGWORKER_SHMEM_ACCESS` 附著共享記憶體，否則
     工作程序啟動將會失敗。
 
+`BGWORKER_INTERRUPTIBLE`
+:   請求在背景工作程序所連線的資料庫被刪除、重新命名、移到其他資料表空間，或被用作 `CREATE DATABASE` 的範本時，終止該背景工作程序。具體來說，當下列任一命令影響到該工作程序的資料庫時，就會送出終止訊號：`DROP DATABASE`、`ALTER DATABASE RENAME TO`、`ALTER DATABASE SET TABLESPACE`、`CREATE DATABASE`。之後，該工作程序會像其他任何結束情況一樣，依其結束碼與 `bgw_restart_time` 重新啟動或被取消註冊。此旗標需要同時指定 `BGWORKER_SHMEM_ACCESS` 與 `BGWORKER_BACKEND_DATABASE_CONNECTION`。
+
 `bgw_start_time` 是 `postgres`
 應該啟動該程序時所處的伺服器狀態；其值可以是
 `BgWorkerStart_PostmasterStart`（在
@@ -153,11 +156,13 @@ typedef struct BackgroundWorker
 一個背景工作程序只能呼叫這兩個函式中的其中一個，且只能呼叫一次。無法
 切換資料庫。
 
-當控制權到達背景工作程序的主函式時，訊號一開始會被
+行為良好的背景工作程序，必須迅速回應 postmaster 用來控制其子程序的標準訊號。當控制權到達背景工作程序的主函式時，訊號一開始會被
 封鎖，且必須由該函式自行解除封鎖；這是為了
 讓該程序在必要時，能夠自訂其訊號處理常式。
 可以透過呼叫 `BackgroundWorkerUnblockSignals` 在新的程序中解除封鎖訊號，
 並透過呼叫 `BackgroundWorkerBlockSignals` 加以封鎖。
+
+預設的訊號處理常式只會設定中斷旗標，之後再由 `CHECK_FOR_INTERRUPTS()` 處理。任何長時間執行的迴圈都應呼叫 `CHECK_FOR_INTERRUPTS()`，以確保背景工作程序不會妨礙系統及時關閉。
 
 若某個背景工作程序的 `bgw_restart_time`
 設定為 `BGW_NEVER_RESTART`，或是它以結束碼 0
@@ -231,4 +236,4 @@ PID 將被寫入所提供的位址。否則，傳回
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/bgworker.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/bgworker.html)（原文版本：19.0；核對日期：2026-12-05）

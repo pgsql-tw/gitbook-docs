@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：698 頁。
+待譯頁面：697 頁。
 
 
 ## 前言
@@ -726,7 +726,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/spi/spi-spi-start-transaction.md` — SPI\_start\_transaction（待核對）
 - [ ] `server-programming/spi/spi-visibility.md` — 45.5. 資料變更的可見性 #（待核對）
 - [ ] `server-programming/spi/spi-examples.md` — 45.6. 範例 #（待核對）
-- [ ] `server-programming/bgworker/README.md` — 第 46 章 背景工作程序（待核對）
+- [x] `server-programming/bgworker/README.md` — 第 46 章 背景工作程序
 - [x] `server-programming/logicaldecoding/README.md` — 第 47 章 邏輯解碼
 - [x] `server-programming/logicaldecoding/logicaldecoding-example.md` — 47.1. 邏輯解碼範例
 - [x] `server-programming/logicaldecoding/logicaldecoding-explanation.md` — 47.2. 邏輯解碼概念
