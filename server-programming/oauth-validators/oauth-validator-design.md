@@ -65,9 +65,9 @@
 透過網路傳送權杖的實作（例如，為了向提供者執行線上權杖驗證），必須驗證對方身分，並確保使用了強固的傳輸層安全機制。
 
 日誌記錄
-:   模組可以使用與標準擴充功能相同的[日誌記錄
+:   若只是要記錄驗證失敗的原因，模組可以在[驗證回呼](oauth-validator-callbacks.md#oauth-validator-callback-validate)期間設定自由格式的 `error_detail` 欄位。（撰寫良好 `DETAIL` 訊息的準則，請參閱[第 55.3 節](../../internals/source/error-style-guide.md)。）`error_detail` 只會作為最終身分驗證失敗訊息的一部分寫入伺服器日誌，不會提供給用戶端。模組也可以使用與標準擴充功能相同的[日誌記錄
     機制](../../internals/source/error-message-reporting.md)；不過，在連線的驗證階段，向用戶端發出日誌項目的規則會有些微不同。一般而言，模組應以 `COMMERROR`
-    層級記錄驗證上的問題，並正常返回，而不要使用 `ERROR`／`FATAL`
+    層級記錄問題，並正常返回，而不要使用 `ERROR`／`FATAL`
     來展開堆疊，以避免將資訊洩漏給尚未通過驗證的用戶端。
 
 可中斷性
@@ -81,7 +81,7 @@
 
 文件撰寫
 :   驗證器的實作應記載其針對每位終端使用者、回報給伺服器之已驗證 ID 的內容與格式，因為資料庫管理員可能需要用這項資訊來建構 pg_ident 對應表。（舉例來說，它是電子郵件地址嗎？組織 ID 編號嗎？UUID 嗎？）也應記載該模組是否可安全用於
-    `delegate_ident_mapping=1` 模式，以及若要如此使用，還需要哪些額外的組態設定。
+    `delegate_ident_mapping=1` 模式，以及若要如此使用，還需要哪些額外的組態設定。若實作提供了[自訂 HBA 選項](oauth-validator-hba.md)，也應記載這些選項的名稱與語法。
 
 <a id="OAUTH-VALIDATOR-DESIGN-USERMAP-DELEGATION"></a>
 
@@ -110,4 +110,4 @@ PostgreSQL 伺服器由同一個
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/oauth-validator-design.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/oauth-validator-design.html)（原文版本：19.0；核對日期：2026-12-05）
