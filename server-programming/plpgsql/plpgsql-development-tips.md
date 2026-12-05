@@ -132,28 +132,28 @@ $PROC$ LANGUAGE plpgsql;
 
 ```
 
-    a_output := a_output || '' if v_'' ||
-        referrer_keys.kind || '' like ''''''''''
+    a_output := a_output || '' IF v_'' ||
+        referrer_keys.kind || '' LIKE ''''''''''
         || referrer_keys.key_string || ''''''''''
-        then return ''''''  || referrer_keys.referrer_type
-        || ''''''; end if;'';
+        THEN RETURN '''''' || referrer_keys.referrer_type
+        || ''''''; END IF;'';
 ```
 
 此時 `a_output` 的值會是：
 
 ```
 
-    if v_... like ''...'' then return ''...''; end if;
+    IF v_... LIKE ''...'' THEN RETURN ''...''; END IF;
 ```
 
 在錢字號引用的做法中，這會變成：
 
 ```
 
-    a_output := a_output || $$ if v_$$ || referrer_keys.kind || $$ like '$$
+    a_output := a_output || $$ IF v_$$ || referrer_keys.kind || $$ LIKE '$$
         || referrer_keys.key_string || $$'
-        then return '$$  || referrer_keys.referrer_type
-        || $$'; end if;$$;
+        THEN RETURN '$$ || referrer_keys.referrer_type
+        || $$'; END IF;$$;
 ```
 
 這裡我們假設只需要把單引號放進 `a_output` 中，因為它在使用前還會再被重新加上引號。
@@ -241,4 +241,4 @@ HINT:  Make sure the query returns the exact list of columns.
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpgsql-development-tips.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpgsql-development-tips.html)（原文版本：19.0；核對日期：2026-12-05）
