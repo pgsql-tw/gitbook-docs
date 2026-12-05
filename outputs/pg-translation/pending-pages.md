@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：501 頁。
+待譯頁面：500 頁。
 
 
 ## 前言
@@ -571,7 +571,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 ## 第五部分：伺服器程式設計
 
 - [ ] `server-programming/README.md` — 第五部分：伺服器程式設計（待核對）
-- [ ] `server-programming/extend/README.md` — 第 36 章 擴充 SQL（待核對）
+- [x] `server-programming/extend/README.md` — 第 36 章 擴充 SQL
 - [x] `server-programming/extend/extend-how.md` — 36.1. 擴充性的運作方式
 - [x] `server-programming/extend/extend-type-system.md` — 36.2. PostgreSQL 型別系統
 - [x] `server-programming/extend/extend-type-system/extend-types-polymorphic.md` — 36.2.5. 多型型別
