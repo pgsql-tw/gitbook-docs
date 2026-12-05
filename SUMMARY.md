@@ -518,7 +518,7 @@
     * [35.36. `role_routine_grants` #](client-interfaces/information-schema/infoschema-role-routine-grants.md)
     * [35.37. `role_table_grants` #](client-interfaces/information-schema/infoschema-role-table-grants.md)
     * [35.38. `role_udt_grants` #](client-interfaces/information-schema/infoschema-role-udt-grants.md)
-    * [35.39. role\_usage\_grants #](client-interfaces/information-schema/infoschema-role-usage-grants.md)
+    * [35.39. `role_usage_grants` #](client-interfaces/information-schema/infoschema-role-usage-grants.md)
     * [35.40. routine\_column\_usage #](client-interfaces/information-schema/infoschema-routine-column-usage.md)
     * [35.41. routine\_privileges #](client-interfaces/information-schema/infoschema-routine-privileges.md)
     * [35.42. routine\_routine\_usage #](client-interfaces/information-schema/infoschema-routine-routine-usage.md)
