@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：761 頁。
+待譯頁面：760 頁。
 
 
 ## 前言
@@ -819,7 +819,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-createforeigndatawrapper.md` — CREATE FOREIGN DATA WRAPPER
 - [x] `reference/sql-commands/sql-createforeigntable.md` — CREATE FOREIGN TABLE
 - [x] `reference/sql-commands/sql-createfunction.md` — CREATE FUNCTION
-- [ ] `reference/sql-commands/sql-creategroup.md` — CREATE GROUP（待核對）
+- [x] `reference/sql-commands/sql-creategroup.md` — CREATE GROUP
 - [ ] `reference/sql-commands/sql-createindex.md` — CREATE INDEX（待核對）
 - [ ] `reference/sql-commands/sql-createlanguage.md` — CREATE LANGUAGE（待核對）
 - [ ] `reference/sql-commands/sql-creatematerializedview.md` — CREATE MATERIALIZED VIEW（待核對）
