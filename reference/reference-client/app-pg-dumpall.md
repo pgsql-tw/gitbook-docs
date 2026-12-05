@@ -251,7 +251,7 @@ pg_dumpall 需要多次連線到 PostgreSQL 伺服器（每個資料庫一次）
 
 即使你打算將傾印腳本還原到全新的叢集，`--clean` 選項也可能有用。使用 `--clean` 會授權腳本移除並重新建立內建的 `postgres` 與 `template1` 資料庫，確保這些資料庫保有它們在來源叢集中相同的屬性（例如區域設定與編碼）。若不使用此選項，這些資料庫會保留它們現有的資料庫層級屬性，以及任何既有的內容。
 
-指定 `--statistics` 時，`pg_dumpall` 會在產生的傾印檔案中包含大部分的最佳化器統計資訊。這並不包含所有統計資訊，例如以 [CREATE STATISTICS](../sql-commands/sql-createstatistics.md) 明確建立的統計資訊、由擴充功能加入的自訂統計資訊，或由累計統計系統收集的統計資訊。因此，從傾印檔案還原之後，對每個資料庫執行 `ANALYZE` 以確保最佳效能，可能仍然有用。你也可以執行 `vacuumdb -a
+指定 `--statistics` 時，`pg_dumpall` 會在產生的傾印檔案中包含大部分的最佳化器統計資訊。這並不包含所有統計資訊，例如由擴充功能加入的自訂統計資訊，或由累計統計系統收集的統計資訊。因此，從傾印檔案還原之後，對每個資料庫執行 `ANALYZE` 以確保最佳效能，可能仍然有用。你也可以執行 `vacuumdb -a
 -z` 來分析所有資料庫。
 
 不應該期望傾印腳本能完全無錯誤地執行。特別是，由於腳本會為來源叢集中存在的每個角色發出 `CREATE ROLE`，因此一定會對引導超級使用者（bootstrap superuser）得到「role already exists」錯誤，除非目的端叢集是以不同的引導超級使用者名稱初始化的。這個錯誤無害，應該忽略。使用 `--clean` 選項很可能會產生額外的、關於不存在物件的無害錯誤訊息，不過你可以加上 `--if-exists` 來將它們減到最少。
@@ -288,4 +288,4 @@ $ psql -X -f db.out -d postgres
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pg-dumpall.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pg-dumpall.html)（原文版本：19.0；核對日期：2026-12-05）

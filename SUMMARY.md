@@ -932,7 +932,7 @@
     * [pg\_combinebackup](reference/reference-client/app-pgcombinebackup.md)
     * [pg\_config](reference/reference-client/app-pgconfig.md)
     * [pg\_dump](reference/reference-client/app-pgdump.md)
-    * [pg\_dumpall](reference/reference-client/app-pg-dumpall.md)
+    * [pg_dumpall](reference/reference-client/app-pg-dumpall.md)
     * [pg\_isready](reference/reference-client/app-pg-isready.md)
     * [pg\_receivewal](reference/reference-client/app-pgreceivewal.md)
     * [pg\_recvlogical](reference/reference-client/app-pgrecvlogical.md)
