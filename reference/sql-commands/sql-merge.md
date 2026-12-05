@@ -218,7 +218,7 @@ MERGE total_count
 
 依預設，資料來源產生資料列的順序是不確定的。若有需要，可以使用 *`source_query`* 來指定一致的順序，這可能是避免並行交易之間發生死結所需要的。
 
-當 `MERGE` 與其他修改目標資料表的指令並行執行時，適用一般的交易隔離規則；關於各隔離等級下的行為說明，請參閱[第 13.2 節](../../the-sql-language/mvcc/transaction-iso.md)。你也可以考慮改用 `INSERT ... ON CONFLICT` 作為替代陳述式，它提供了在發生並行 `INSERT` 時執行 `UPDATE` 的能力。這兩種陳述式類型之間存在許多差異與限制，並不能互相替換。
+當 `MERGE` 與其他修改目標資料表的指令並行執行時，適用一般的交易隔離規則；關於各隔離等級下的行為說明，請參閱[第 13.2 節](../../the-sql-language/mvcc/transaction-iso.md)。你也可以考慮改用 `INSERT ... ON CONFLICT` 作為替代陳述式，它提供了在發生並行 `INSERT` 時執行 `UPDATE`，或（使用 `DO SELECT`）傳回既有資料列的能力。這兩種陳述式類型之間存在許多差異與限制，並不能互相替換。
 
 <a id="id-1.9.3.156.9"></a>
 
@@ -281,4 +281,4 @@ WHEN NOT MATCHED BY SOURCE THEN
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-merge.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-merge.html)（原文版本：19.0；核對日期：2026-12-05）
