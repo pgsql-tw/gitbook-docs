@@ -76,9 +76,9 @@ pg_combinebackup 會嘗試驗證你所指定的備份是否構成合法的備份
 
 `--sync-method=method`
 
-設為預設值 `fsync` 時，`pg_combinebackup` 會遞迴地開啟並同步備份目錄中的所有檔案。使用 plain 格式時，搜尋檔案會跟隨 WAL 目錄與每個已設定之資料表空間的符號連結。
+設為預設值 `fsync` 時，`pg_combinebackup` 會遞迴地開啟並同步輸出目錄中的所有檔案。搜尋檔案會跟隨 WAL 目錄與每個已設定之資料表空間的符號連結。
 
-在 Linux 上，可以改用 `syncfs`，要求作業系統同步包含備份目錄的整個檔案系統。使用 plain 格式時，`pg_combinebackup` 也會同步包含 WAL 檔案與每個資料表空間的檔案系統。關於使用 `syncfs` 時需要注意的事項，請參閱 [recovery_init_sync_method](../../server-administration/runtime-config/runtime-config-error-handling.md#GUC-RECOVERY-INIT-SYNC-METHOD)。
+在 Linux 上，可以改用 `syncfs`，要求作業系統同步包含輸出目錄的整個檔案系統。`pg_combinebackup` 也會同步包含 WAL 檔案與每個資料表空間的檔案系統。關於使用 `syncfs` 時需要注意的事項，請參閱 [recovery_init_sync_method](../../server-administration/runtime-config/runtime-config-error-handling.md#GUC-RECOVERY-INIT-SYNC-METHOD)。
 
 使用 `--no-sync` 時，此選項沒有作用。
 
@@ -100,8 +100,6 @@ pg_combinebackup 會嘗試驗證你所指定的備份是否構成合法的備份
 
 ## 環境
 
-此工具程式與大多數其他 PostgreSQL 工具程式一樣，會使用 libpq 所支援的環境變數（請參閱[第 32.15 節](../../client-interfaces/libpq/libpq-envars.md)）。
-
 環境變數 `PG_COLOR` 指定診斷訊息是否使用色彩。可用值為 `always`、`auto` 與 `never`。
 
 <a id="id-1.9.4.12.9"></a>
@@ -112,4 +110,4 @@ pg_combinebackup 會嘗試驗證你所指定的備份是否構成合法的備份
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgcombinebackup.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgcombinebackup.html)（原文版本：19.0；核對日期：2026-12-05）
