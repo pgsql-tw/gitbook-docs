@@ -335,6 +335,8 @@
 
   - [RELEASE SAVEPOINT](sql-commands/sql-release-savepoint.md) — 釋放先前定義的一個儲存點
 
+  - [REPACK](sql-commands/sql-repack.md) — 重寫資料表以回收磁碟空間
+
   - [RESET](sql-commands/sql-reset.md) — 將某個執行期參數的值還原為預設值
 
   - [REVOKE](sql-commands/sql-revoke.md) — 移除存取權限
@@ -376,6 +378,8 @@
   - [VACUUM](sql-commands/sql-vacuum.md) — 資料庫的垃圾回收，並可選擇進行分析
 
   - [VALUES](sql-commands/sql-values.md) — 計算一組資料列
+
+  - [WAIT](sql-commands/sql-wait.md) — 等待 WAL 到達目標 LSN
 
 - [II. PostgreSQL 用戶端應用程式](reference-client/README.md)
   - [clusterdb](reference-client/app-clusterdb.md) — 將 PostgreSQL 資料庫叢集化
@@ -451,4 +455,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/reference.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/reference.html)（原文版本：19.0；核對日期：2026-12-05）
