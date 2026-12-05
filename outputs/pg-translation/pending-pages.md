@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：612 頁。
+待譯頁面：611 頁。
 
 
 ## 前言
@@ -641,7 +641,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/pltcl/pltcl-event-trigger.md` — 42.7. PL/Tcl 中的事件觸發器函式
 - [x] `server-programming/pltcl/pltcl-error-handling.md` — 42.8. PL/Tcl 中的錯誤處理
 - [x] `server-programming/pltcl/pltcl-subtransactions.md` — 42.9. PL/Tcl 中的明確子交易
-- [ ] `server-programming/pltcl/pltcl-transactions.md` — 42.10. 交易管理（待核對）
+- [x] `server-programming/pltcl/pltcl-transactions.md` — 42.10. 交易管理
 - [x] `server-programming/pltcl/pltcl-config.md` — 42.11. PL/Tcl 組態設定
 - [x] `server-programming/pltcl/pltcl-procnames.md` — 42.12. Tcl 程序名稱
 - [x] `server-programming/plperl/README.md` — 第 43 章 PL/Perl — Perl 程序語言
