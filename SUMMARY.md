@@ -671,7 +671,7 @@
       * [SPI\_scroll\_cursor\_fetch](server-programming/spi/spi-spi-scroll-cursor-fetch.md)
       * [SPI\_scroll\_cursor\_move](server-programming/spi/spi-spi-scroll-cursor-move.md)
       * [SPI_cursor_close](server-programming/spi/spi-spi-cursor-close.md)
-      * [SPI\_keepplan](server-programming/spi/spi-spi-keepplan.md)
+      * [SPI_keepplan](server-programming/spi/spi-spi-keepplan.md)
       * [SPI\_saveplan](server-programming/spi/spi-spi-saveplan.md)
       * [SPI\_register\_relation](server-programming/spi/spi-spi-register-relation.md)
       * [SPI\_unregister\_relation](server-programming/spi/spi-spi-unregister-relation.md)
