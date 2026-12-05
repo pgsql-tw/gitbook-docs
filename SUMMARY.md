@@ -676,7 +676,7 @@
       * [SPI\_register\_relation](server-programming/spi/spi-spi-register-relation.md)
       * [SPI\_unregister\_relation](server-programming/spi/spi-spi-unregister-relation.md)
       * [SPI\_register\_trigger\_data](server-programming/spi/spi-spi-register-trigger-data.md)
-    * [45.2. 介面支援函式](server-programming/spi/spi-interface-support.md)
+    * [45.2. 介面支援函式](server-programming/spi/spi-interface-support.md)
       * [SPI\_fname](server-programming/spi/spi-spi-fname.md)
       * [SPI\_fnumber](server-programming/spi/spi-spi-fnumber.md)
       * [SPI\_getvalue](server-programming/spi/spi-spi-getvalue.md)
