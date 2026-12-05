@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：670 頁。
+待譯頁面：669 頁。
 
 
 ## 前言
@@ -707,7 +707,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/spi/spi-spi-getbinval.md` — SPI_getbinval
 - [ ] `server-programming/spi/spi-spi-gettype.md` — SPI\_gettype（待核對）
 - [ ] `server-programming/spi/spi-spi-gettypeid.md` — SPI\_gettypeid（待核對）
-- [ ] `server-programming/spi/spi-spi-getrelname.md` — SPI\_getrelname（待核對）
+- [x] `server-programming/spi/spi-spi-getrelname.md` — SPI_getrelname
 - [x] `server-programming/spi/spi-spi-getnspname.md` — SPI_getnspname
 - [ ] `server-programming/spi/spi-spi-result-code-string.md` — SPI\_result\_code\_string（待核對）
 - [x] `server-programming/spi/spi-memory.md` — 45.3. 記憶體管理
