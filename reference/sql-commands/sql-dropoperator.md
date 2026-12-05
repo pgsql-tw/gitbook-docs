@@ -36,7 +36,7 @@ DROP OPERATOR [ IF EXISTS ] name ( { left_type | NONE } , right_type ) [, ...] [
 :   運算子右運算元的資料型別。
 
 `CASCADE`
-:   自動移除相依於該運算子的物件（例如使用它的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於該運算子的物件（例如使用它的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有任何物件相依於該運算子則拒絕移除。這是預設行為。
@@ -80,4 +80,4 @@ SQL 標準中沒有 `DROP OPERATOR` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-dropoperator.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-dropoperator.html)（原文版本：19.0；核對日期：2026-12-05）
