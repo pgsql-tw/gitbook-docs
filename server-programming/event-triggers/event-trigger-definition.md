@@ -72,7 +72,7 @@
 `ddl_command_end` 事件會在執行與
 `ddl_command_start` 相同的一組命令之後緊接著發生。若要取得所發生 DDL
 操作的更多細節，可在 `ddl_command_end` 事件觸發程序程式碼中，使用傳回集合函式
-`pg_event_trigger_ddl_commands()`（見[9.30 節](../../the-sql-language/functions/functions-event-triggers.md)）。請注意，此觸發程序是在相關動作已經發生之後（但交易尚未提交之前）才觸發，因此讀取系統目錄時，會看到已經變更後的內容。
+`pg_event_trigger_ddl_commands()`（見[9.31 節](../../the-sql-language/functions/functions-event-triggers.md)）。請注意，此觸發程序是在相關動作已經發生之後（但交易尚未提交之前）才觸發，因此讀取系統目錄時，會看到已經變更後的內容。
 
 <a id="EVENT-TRIGGER-SQL_DROP"></a>
 
@@ -85,7 +85,7 @@
 
 若要列出已被刪除的物件，可在 `sql_drop`
 事件觸發程序程式碼中，使用傳回集合函式
-`pg_event_trigger_dropped_objects()`（見[9.30 節](../../the-sql-language/functions/functions-event-triggers.md)）。請注意，此觸發程序是在物件已從系統目錄中刪除之後才會執行，因此屆時已無法再查詢這些物件。
+`pg_event_trigger_dropped_objects()`（見[9.31 節](../../the-sql-language/functions/functions-event-triggers.md)）。請注意，此觸發程序是在物件已從系統目錄中刪除之後才會執行，因此屆時已無法再查詢這些物件。
 
 <a id="EVENT-TRIGGER-TABLE_REWRITE"></a>
 
@@ -98,7 +98,7 @@
 `table_rewrite` 事件並不會被這些命令觸發。
 若要找出被重寫資料表的 OID，可使用函式
 `pg_event_trigger_table_rewrite_oid()`；若要得知重寫的原因，可使用函式
-`pg_event_trigger_table_rewrite_reason()`（見[9.30 節](../../the-sql-language/functions/functions-event-triggers.md)）。
+`pg_event_trigger_table_rewrite_reason()`（見[9.31 節](../../the-sql-language/functions/functions-event-triggers.md)）。
 
 <a id="EVENT-TRIGGER-ABORTED-TRANSACTIONS"></a>
 
@@ -124,4 +124,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/event-trigger-definition.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/event-trigger-definition.html)（原文版本：19.0；核對日期：2026-12-05）
