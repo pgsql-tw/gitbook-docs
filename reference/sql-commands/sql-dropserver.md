@@ -28,7 +28,7 @@ DROP SERVER [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
 :   現有伺服器名稱。
 
 `CASCADE`
-:   自動移除相依於伺服器的物件（例如使用者對應），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於伺服器的物件（例如使用者對應），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。不過，使用此伺服器的訂閱永遠不會被自動移除；必須先以 [`DROP SUBSCRIPTION`](sql-dropsubscription.md) 移除它，才能移除該伺服器。
 
 `RESTRICT`
 :   若有物件相依於伺服器則拒絕移除。這是預設行為。
@@ -58,4 +58,4 @@ DROP SERVER IF EXISTS foo;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-dropserver.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-dropserver.html)（原文版本：19.0；核對日期：2026-12-05）
