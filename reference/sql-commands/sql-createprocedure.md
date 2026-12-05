@@ -67,7 +67,7 @@ CREATE [ OR REPLACE ] PROCEDURE
 *`lang_name`*
 :   實作此程序所用語言的名稱。它可以是 `sql`、`c`、`internal`，或使用者定義之程序語言的名稱，例如 `plpgsql`。若指定了 *`sql_body`*，預設為 `sql`。以單引號括住名稱的寫法已不建議使用，且大小寫必須相符。
 
-`TRANSFORM { FOR TYPE type_name } [, ... ] }`
+`TRANSFORM { FOR TYPE type_name } [, ... ]`
 :   列出呼叫此程序時應套用哪些轉換（transform）。轉換會在 SQL 型別與語言特定的資料型別之間進行轉換；請參閱 [CREATE TRANSFORM](sql-createtransform.md)。程序語言的實作通常已將內建型別的相關知識寫死在程式中，因此這些型別不需要列在這裡。若程序語言的實作不知道如何處理某個型別，且未提供轉換，它會改用預設的資料型別轉換行為，但這取決於實作。
 
 `[EXTERNAL] SECURITY INVOKER`<br>`[EXTERNAL] SECURITY DEFINER`
@@ -174,4 +174,4 @@ CALL insert_data(1, 2);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createprocedure.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createprocedure.html)（原文版本：19.0；核對日期：2026-12-05）
