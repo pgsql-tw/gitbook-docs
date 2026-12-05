@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：693 頁。
+待譯頁面：692 頁。
 
 
 ## 前言
@@ -721,7 +721,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/spi/spi-spi-freetupletable.md` — SPI\_freetuptable（待核對）
 - [ ] `server-programming/spi/spi-spi-freeplan.md` — SPI\_freeplan（待核對）
 - [ ] `server-programming/spi/spi-transaction.md` — 45.4. 交易管理（待核對）
-- [ ] `server-programming/spi/spi-spi-commit.md` — SPI\_commit（待核對）
+- [x] `server-programming/spi/spi-spi-commit.md` — SPI_commit
 - [ ] `server-programming/spi/spi-spi-rollback.md` — SPI\_rollback（待核對）
 - [ ] `server-programming/spi/spi-spi-start-transaction.md` — SPI\_start\_transaction（待核對）
 - [ ] `server-programming/spi/spi-visibility.md` — 45.5. 資料變更的可見性 #（待核對）
