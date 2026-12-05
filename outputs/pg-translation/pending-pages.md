@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：552 頁。
+待譯頁面：551 頁。
 
 
 ## 前言
@@ -614,7 +614,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/rules/rules-status.md` — 39.6. 規則與指令狀態
 - [x] `server-programming/rules/rules-triggers.md` — 39.7. 規則與觸發程序的比較
 - [x] `server-programming/xplang/README.md` — 第 40 章 程序語言
-- [ ] `server-programming/xplang/xplang-install.md` — 40.1. 安裝程序語言 #（待核對）
+- [x] `server-programming/xplang/xplang-install.md` — 40.1. 安裝程序語言
 - [x] `server-programming/plpgsql/README.md` — 第 41 章 PL/pgSQL — SQL 程序語言
 - [x] `server-programming/plpgsql/plpgsql-overview.md` — 41.1. 概觀
 - [x] `server-programming/plpgsql/plpgsql-structure.md` — 41.2. PL/pgSQL 的結構
