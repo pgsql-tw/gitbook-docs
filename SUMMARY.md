@@ -665,7 +665,7 @@
       * [SPI\_cursor\_open\_with\_args](server-programming/spi/spi-spi-cursor-open-with-args.md)
       * [SPI\_cursor\_open\_with\_paramlist](server-programming/spi/spi-spi-cursor-open-with-paramlist.md)
       * [SPI\_cursor\_parse\_open](server-programming/spi/spi-spi-cursor-parse-open.md)
-      * [SPI\_cursor\_find](server-programming/spi/spi-spi-cursor-find.md)
+      * [SPI_cursor_find](server-programming/spi/spi-spi-cursor-find.md)
       * [SPI_cursor_fetch](server-programming/spi/spi-spi-cursor-fetch.md)
       * [SPI\_cursor\_move](server-programming/spi/spi-spi-cursor-move.md)
       * [SPI\_scroll\_cursor\_fetch](server-programming/spi/spi-spi-scroll-cursor-fetch.md)
