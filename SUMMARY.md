@@ -644,7 +644,7 @@
     * [44.12. 環境變數](server-programming/plpython/plpython-envar.md)
   * [第 45 章 伺服器程式設計介面](server-programming/spi/README.md)
     * [45.1. 介面函式 #](server-programming/spi/spi-interface.md)
-      * [SPI\_connect](server-programming/spi/spi-spi-connect.md)
+      * [SPI_connect](server-programming/spi/spi-spi-connect.md)
       * [SPI\_finish](server-programming/spi/spi-spi-finish.md)
       * [SPI\_execute](server-programming/spi/spi-spi-execute.md)
       * [SPI\_exec](server-programming/spi/spi-spi-exec.md)
