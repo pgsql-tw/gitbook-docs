@@ -27,7 +27,7 @@ DROP OWNED BY { name | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [, ...] [ CA
 :   某個角色的名稱；該角色的物件將被移除，其權限也將被撤銷。
 
 `CASCADE`
-:   自動移除相依於受影響物件的物件，以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於受影響物件的物件，以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有任何其他資料庫物件相依於任一受影響物件，則拒絕移除該角色所擁有的物件。這是預設行為。
@@ -60,4 +60,4 @@ DROP OWNED BY { name | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [, ...] [ CA
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-drop-owned.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-drop-owned.html)（原文版本：19.0；核對日期：2026-12-05）
