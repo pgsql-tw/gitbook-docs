@@ -65,4 +65,4 @@ SQL 標準要求在連續的 *`transaction_modes`* 之間使用逗號，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-start-transaction.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-start-transaction.html)（原文版本：19.0；核對日期：2026-12-05）
