@@ -693,7 +693,7 @@
       * [SPI_copytuple](server-programming/spi/spi-spi-copytuple.md)
       * [SPI\_returntuple](server-programming/spi/spi-spi-returntuple.md)
       * [SPI\_modifytuple](server-programming/spi/spi-spi-modifytuple.md)
-      * [SPI\_freetuple](server-programming/spi/spi-spi-freetuple.md)
+      * [SPI_freetuple](server-programming/spi/spi-spi-freetuple.md)
       * [SPI\_freetuptable](server-programming/spi/spi-spi-freetupletable.md)
       * [SPI_freeplan](server-programming/spi/spi-spi-freeplan.md)
     * [45.4. 交易管理](server-programming/spi/spi-transaction.md)
