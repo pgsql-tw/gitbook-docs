@@ -673,7 +673,7 @@
       * [SPI_cursor_close](server-programming/spi/spi-spi-cursor-close.md)
       * [SPI_keepplan](server-programming/spi/spi-spi-keepplan.md)
       * [SPI\_saveplan](server-programming/spi/spi-spi-saveplan.md)
-      * [SPI\_register\_relation](server-programming/spi/spi-spi-register-relation.md)
+      * [SPI_register_relation](server-programming/spi/spi-spi-register-relation.md)
       * [SPI\_unregister\_relation](server-programming/spi/spi-spi-unregister-relation.md)
       * [SPI\_register\_trigger\_data](server-programming/spi/spi-spi-register-trigger-data.md)
     * [45.2. 介面支援函式](server-programming/spi/spi-interface-support.md)
