@@ -10,14 +10,18 @@ CREATE TABLE AS — 以查詢的結果定義新的資料表
 
 ```
 
-CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] table_name
-    [ (column_name [, ...] ) ]
+CREATE [ persistence_mode ] TABLE [ IF NOT EXISTS ] table_name
+    [ ( column_name [, ...] ) ]
     [ USING method ]
     [ WITH ( storage_parameter [= value] [, ... ] ) | WITHOUT OIDS ]
     [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ]
     [ TABLESPACE tablespace_name ]
     AS query
     [ WITH [ NO ] DATA ]
+
+where persistence_mode is:
+
+{ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } } | UNLOGGED
 ```
 
 <a id="id-1.9.3.86.5"></a>
@@ -144,4 +148,4 @@ CREATE TEMP TABLE films_recent ON COMMIT DROP AS
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createtableas.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createtableas.html)（原文版本：19.0；核對日期：2026-12-05）
