@@ -668,7 +668,7 @@
       * [SPI_cursor_find](server-programming/spi/spi-spi-cursor-find.md)
       * [SPI_cursor_fetch](server-programming/spi/spi-spi-cursor-fetch.md)
       * [SPI_cursor_move](server-programming/spi/spi-spi-cursor-move.md)
-      * [SPI\_scroll\_cursor\_fetch](server-programming/spi/spi-spi-scroll-cursor-fetch.md)
+      * [SPI_scroll_cursor_fetch](server-programming/spi/spi-spi-scroll-cursor-fetch.md)
       * [SPI\_scroll\_cursor\_move](server-programming/spi/spi-spi-scroll-cursor-move.md)
       * [SPI_cursor_close](server-programming/spi/spi-spi-cursor-close.md)
       * [SPI_keepplan](server-programming/spi/spi-spi-keepplan.md)
