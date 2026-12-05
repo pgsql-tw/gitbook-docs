@@ -659,7 +659,7 @@
       * [SPI\_is\_cursor\_plan](server-programming/spi/spi-spi-is-cursor-plan.md)
       * [SPI\_execute\_plan](server-programming/spi/spi-spi-execute-plan.md)
       * [SPI_execute_plan_extended](server-programming/spi/spi-spi-execute-plan-extended.md)
-      * [SPI\_execute\_plan\_with\_paramlist](server-programming/spi/spi-spi-execute-plan-with-paramlist.md)
+      * [SPI_execute_plan_with_paramlist](server-programming/spi/spi-spi-execute-plan-with-paramlist.md)
       * [SPI_execp](server-programming/spi/spi-spi-execp.md)
       * [SPI_cursor_open](server-programming/spi/spi-spi-cursor-open.md)
       * [SPI_cursor_open_with_args](server-programming/spi/spi-spi-cursor-open-with-args.md)
