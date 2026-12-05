@@ -930,7 +930,7 @@
     * [pgbench](reference/reference-client/pgbench.md)
       * [pgbench 初始化步驟](reference/reference-client/pgbench-init-steps.md)
     * [pg_combinebackup](reference/reference-client/app-pgcombinebackup.md)
-    * [pg\_config](reference/reference-client/app-pgconfig.md)
+    * [pg_config](reference/reference-client/app-pgconfig.md)
     * [pg\_dump](reference/reference-client/app-pgdump.md)
     * [pg_dumpall](reference/reference-client/app-pg-dumpall.md)
     * [pg_isready](reference/reference-client/app-pg-isready.md)

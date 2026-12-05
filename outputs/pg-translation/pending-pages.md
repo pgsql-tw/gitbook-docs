@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：937 頁。
+待譯頁面：936 頁。
 
 
 ## 前言
@@ -957,7 +957,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `reference/reference-client/pgbench.md` — pgbench（待核對）
 - [ ] `reference/reference-client/pgbench-init-steps.md` — pgbench 初始化步驟（待核對）
 - [x] `reference/reference-client/app-pgcombinebackup.md` — pg_combinebackup
-- [ ] `reference/reference-client/app-pgconfig.md` — pg\_config（待核對）
+- [x] `reference/reference-client/app-pgconfig.md` — pg_config
 - [ ] `reference/reference-client/app-pgdump.md` — pg\_dump（待核對）
 - [x] `reference/reference-client/app-pg-dumpall.md` — pg_dumpall
 - [x] `reference/reference-client/app-pg-isready.md` — pg_isready
