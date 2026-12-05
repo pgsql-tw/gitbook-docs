@@ -10,11 +10,13 @@ ALTER SUBSCRIPTION — 變更訂閱的定義
 
 ```
 
+ALTER SUBSCRIPTION name SERVER server_name
 ALTER SUBSCRIPTION name CONNECTION 'conninfo'
 ALTER SUBSCRIPTION name SET PUBLICATION publication_name [, ...] [ WITH ( publication_option [= value] [, ... ] ) ]
 ALTER SUBSCRIPTION name ADD PUBLICATION publication_name [, ...] [ WITH ( publication_option [= value] [, ... ] ) ]
 ALTER SUBSCRIPTION name DROP PUBLICATION publication_name [, ...] [ WITH ( publication_option [= value] [, ... ] ) ]
 ALTER SUBSCRIPTION name REFRESH PUBLICATION [ WITH ( refresh_option [= value] [, ... ] ) ]
+ALTER SUBSCRIPTION name REFRESH SEQUENCES
 ALTER SUBSCRIPTION name ENABLE
 ALTER SUBSCRIPTION name DISABLE
 ALTER SUBSCRIPTION name SET ( subscription_parameter [= value] [, ... ] )
@@ -64,11 +66,15 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 
 *`name`* [#](#SQL-ALTERSUBSCRIPTION-PARAMS-NAME)
 :   要變更其屬性之訂閱的名稱。
+<a id="SQL-ALTERSUBSCRIPTION-PARAMS-SERVER"></a>
+
+`SERVER server_name`
+:   此子句會以外部伺服器 *`server_name`*，取代原先由 [CREATE SUBSCRIPTION](sql-createsubscription.md) 設定的外部伺服器或連線字串。
 <a id="SQL-ALTERSUBSCRIPTION-PARAMS-CONNECTION"></a>
 
 `CONNECTION 'conninfo'` [#](#SQL-ALTERSUBSCRIPTION-PARAMS-CONNECTION)
-:   此子句會取代原先由
-    [CREATE SUBSCRIPTION](sql-createsubscription.md) 設定的連線字串。更多資訊請參閱該處。
+:   此子句會以連線字串 *`conninfo`*，取代原先由
+    [CREATE SUBSCRIPTION](sql-createsubscription.md) 設定的外部伺服器或連線字串。
 <a id="SQL-ALTERSUBSCRIPTION-PARAMS-SETADDDROP-PUBLICATION"></a>
 
 `SET PUBLICATION publication_name`<br>`ADD PUBLICATION publication_name`<br>`DROP PUBLICATION publication_name` [#](#SQL-ALTERSUBSCRIPTION-PARAMS-SETADDDROP-PUBLICATION)
@@ -83,7 +89,7 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 
 - `refresh` (`boolean`)
 
-  設為 false 時，此命令不會嘗試重新整理資料表資訊。
+  設為 `false` 時，此命令不會嘗試重新整理資料表與序列資訊。
   之後應該另外執行 `REFRESH PUBLICATION`。
   預設值為 `true`。
 
@@ -93,18 +99,25 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 
 `REFRESH PUBLICATION` [#](#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-PUBLICATION)
 
-從發佈者擷取缺少的資料表資訊。這會開始複寫自 [`CREATE SUBSCRIPTION`](sql-createsubscription.md) 或上一次呼叫
+從發佈者擷取缺少的資料表與序列資訊。這會開始複寫自 [`CREATE SUBSCRIPTION`](sql-createsubscription.md) 或上一次呼叫
 `REFRESH PUBLICATION` 以來，新加入所訂閱之發佈的資料表。
+
+系統目錄 [pg_subscription_rel](../../internals/catalogs/catalog-pg-subscription-rel.md) 會更新，以記錄訂閱所知道、且仍屬於該發佈的所有資料表與序列。
 
 *`refresh_option`* 指定重新整理操作的額外選項。支援的選項有：
 
 - `copy_data` (`boolean`)
 
-  指定複寫開始時，是否要複製所訂閱之發佈中既有的資料。
+  指定複寫開始時，是否要複製所訂閱之發佈中資料表的既有資料並同步序列。
   預設值為 `true`。
 
   先前已訂閱的資料表不會被複製，即使某個資料表的資料列篩選器
   `WHERE` 子句在那之後已被修改。
+
+  先前已訂閱的序列不會重新同步。若要重新同步，請使用
+  [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES)。
+
+  關於如何處理在 `copy_data = true` 時，可能出現的發佈者與訂閱者之間序列定義差異的警告，建議做法請參閱[第 29.7.1 節](../../server-administration/logical-replication/logical-replication-sequences.md#id-29.7.1.-sequence-definition-mismatches)。
 
   關於 `copy_data = true` 如何與
   [`origin`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-origin)
@@ -114,6 +127,19 @@ ALTER SUBSCRIPTION name RENAME TO new_name
   `CREATE SUBSCRIPTION` 的
   [`binary`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-binary)
   參數。
+<a id="SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES"></a>
+
+`REFRESH SEQUENCES`
+
+與發佈者重新同步序列資料。[`ALTER SUBSCRIPTION ... REFRESH PUBLICATION`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-PUBLICATION) 會讓訂閱的序列集合與發佈同步（加入新的序列、移除已刪除的序列），而 `REFRESH SEQUENCES` 則不同，它會重新同步目前所有已訂閱序列的資料，但不改變訂閱了哪些序列。若發佈的序列集合已有變動，請先執行 `REFRESH PUBLICATION`。
+
+### 注意
+
+序列複寫要求發佈者執行 PostgreSQL 19 或更新的版本。
+
+關於如何處理發佈者與訂閱者之間序列定義差異的警告，建議做法請參閱[第 29.7.1 節](../../server-administration/logical-replication/logical-replication-sequences.md#id-29.7.1.-sequence-definition-mismatches)。
+
+關於如何找出並處理不同步的序列，建議做法請參閱[第 29.7.2 節](../../server-administration/logical-replication/logical-replication-sequences.md#id-29.7.2.-refreshing-out-of-sync-sequences)。
 <a id="SQL-ALTERSUBSCRIPTION-PARAMS-ENABLE"></a>
 
 `ENABLE` [#](#SQL-ALTERSUBSCRIPTION-PARAMS-ENABLE)
@@ -136,8 +162,11 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 [`password_required`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-password-required)、
 [`run_as_owner`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-run-as-owner)、
 [`origin`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-origin)、
-[`failover`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-failover) 與
-[`two_phase`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-two-phase)。
+[`failover`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-failover)、
+[`two_phase`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-two-phase)、
+[`retain_dead_tuples`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples)、
+[`max_retention_duration`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-max-retention-duration) 與
+[`wal_receiver_timeout`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-wal-receiver-timeout)。
 只有超級使用者可以設定 `password_required = false`。
 
 變更
@@ -153,8 +182,9 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 [`failover`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-failover)
 選項已啟用，該插槽仍可能被停用同步。
 
-[`failover`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-failover)
-與 [`two_phase`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-two-phase)
+[`failover`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-failover)、
+[`two_phase`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-two-phase) 與
+[`retain_dead_tuples`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples)
 參數只能在訂閱停用時變更。
 
 將 [`two_phase`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-two-phase)
@@ -166,6 +196,8 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 來找出所需的預備交易。將 `two_phase`
 選項從 `true` 變更為 `false` 之後，
 發佈者會在這些交易提交時再次複寫它們。
+
+若將 [`retain_dead_tuples`](sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples) 選項變更為 `false`，且沒有其他訂閱啟用此選項，則為了保留死亡元組以供衝突偵測而建立的複寫插槽「`pg_conflict_detection`」會被移除。
 <a id="SQL-ALTERSUBSCRIPTION-PARAMS-SKIP"></a>
 
 `SKIP ( skip_option = value )` [#](#SQL-ALTERSUBSCRIPTION-PARAMS-SKIP)
@@ -176,7 +208,7 @@ ALTER SUBSCRIPTION name RENAME TO new_name
 而已預備的交易，此選項沒有作用。
 在邏輯複寫工作程序成功略過該交易或完成某個交易之後，LSN（儲存於
 `pg_subscription`.`subskiplsn`）
-會被清除。關於邏輯複寫衝突的細節，請參閱[第 29.7 節](../../server-administration/logical-replication/logical-replication-conflicts.md)。
+會被清除。關於邏輯複寫衝突的細節，請參閱[第 29.8 節](../../server-administration/logical-replication/logical-replication-conflicts.md)。
 
 *`skip_option`* 指定此操作的選項。
 支援的選項有：
@@ -234,4 +266,4 @@ ALTER SUBSCRIPTION mysub DISABLE;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-altersubscription.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-altersubscription.html)（原文版本：19.0；核對日期：2026-12-05）
