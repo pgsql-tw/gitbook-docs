@@ -647,7 +647,7 @@
       * [SPI_connect](server-programming/spi/spi-spi-connect.md)
       * [SPI\_finish](server-programming/spi/spi-spi-finish.md)
       * [SPI\_execute](server-programming/spi/spi-spi-execute.md)
-      * [SPI\_exec](server-programming/spi/spi-spi-exec.md)
+      * [SPI_exec](server-programming/spi/spi-spi-exec.md)
       * [SPI\_execute\_extended](server-programming/spi/spi-spi-execute-extended.md)
       * [SPI\_execute\_with\_args](server-programming/spi/spi-spi-execute-with-args.md)
       * [SPI\_prepare](server-programming/spi/spi-spi-prepare.md)
