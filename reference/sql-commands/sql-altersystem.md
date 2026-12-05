@@ -36,7 +36,7 @@ ALL` 可移除所有這類設定項目。
 
 *`value`*
 
-參數的新值。依特定參數的需要，值可以指定為字串常數、識別字、數字，或以逗號分隔的上述項目清單。既不是數字也不是有效識別字的值必須加上引號。可以寫成 `DEFAULT`，以指定從 `postgresql.auto.conf` 中移除該參數及其值。
+參數的新值。依特定參數的需要，值可以指定為字串常數、識別字、數字，或以逗號分隔的上述項目清單。既不是數字也不是有效識別字的值必須加上引號。若參數接受值的清單，可以寫成 `NULL` 來指定空清單。可以寫成 `DEFAULT`，以指定從 `postgresql.auto.conf` 中移除該參數及其值。
 
 對於某些接受清單的參數，加上引號的值會產生以雙引號括住的輸出，以保留空白與逗號；對於其他參數，則必須在單引號字串內使用雙引號才能達到此效果。
 
@@ -68,6 +68,13 @@ ALTER SYSTEM SET wal_level = replica;
 ALTER SYSTEM RESET wal_level;
 ```
 
+將預先載入的擴充模組清單設為空：
+
+```
+
+ALTER SYSTEM SET shared_preload_libraries TO NULL;
+```
+
 <a id="id-1.9.3.34.9"></a>
 
 ## 相容性
@@ -82,4 +89,4 @@ ALTER SYSTEM RESET wal_level;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-altersystem.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-altersystem.html)（原文版本：19.0；核對日期：2026-12-05）
