@@ -17,6 +17,16 @@
 ## `csv_fieldsep` [#](#app-psql-meta-command-pset-csv-fieldsep) <a href="#app-psql-meta-command-pset-csv-fieldsep" id="app-psql-meta-command-pset-csv-fieldsep"></a>
 
 指定 CSV 輸出格式所使用的欄位分隔字元。若分隔字元出現在某個欄位的值中，該欄位會依標準 CSV 規則以雙引號括住輸出。預設為逗號。
+<a id="APP-PSQL-META-COMMAND-PSET-DISPLAY-FALSE"></a>
+
+## `display_false` [#](#app-psql-meta-command-pset-display-false) <a href="#app-psql-meta-command-pset-display-false" id="app-psql-meta-command-pset-display-false"></a>
+
+設定在 false 值的位置所要印出的字串。預設為印出 `f`。
+<a id="APP-PSQL-META-COMMAND-PSET-DISPLAY-TRUE"></a>
+
+## `display_true` [#](#app-psql-meta-command-pset-display-true) <a href="#app-psql-meta-command-pset-display-true" id="app-psql-meta-command-pset-display-true"></a>
+
+設定在 true 值的位置所要印出的字串。預設為印出 `t`。
 <a id="APP-PSQL-META-COMMAND-PSET-EXPANDED"></a>
 
 ## `expanded`（或 `x`） [#](#app-psql-meta-command-pset-expanded) <a href="#app-psql-meta-command-pset-expanded" id="app-psql-meta-command-pset-expanded"></a>
@@ -161,4 +171,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-psql.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-psql.html)（原文版本：19.0；核對日期：2026-12-05）
