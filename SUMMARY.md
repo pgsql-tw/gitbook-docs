@@ -503,7 +503,7 @@
     * [35.21. domain\_constraints #](client-interfaces/information-schema/infoschema-domain-constraints.md)
     * [35.22. domain\_udt\_usage #](client-interfaces/information-schema/infoschema-domain-udt-usage.md)
     * [35.23. `domains` #](client-interfaces/information-schema/infoschema-domains.md)
-    * [35.24. element\_types #](client-interfaces/information-schema/infoschema-element-types.md)
+    * [35.24. `element_types` #](client-interfaces/information-schema/infoschema-element-types.md)
     * [35.25. enabled\_roles](client-interfaces/information-schema/infoschema-enabled-roles.md)
     * [35.26. foreign\_data\_wrapper\_options #](client-interfaces/information-schema/infoschema-foreign-data-wrapper-options.md)
     * [35.27. foreign\_data\_wrappers #](client-interfaces/information-schema/infoschema-foreign-data-wrappers.md)

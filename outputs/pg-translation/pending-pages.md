@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：547 頁。
+待譯頁面：546 頁。
 
 
 ## 前言
@@ -524,7 +524,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/information-schema/infoschema-domain-constraints.md` — 35.21. domain\_constraints #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-domain-udt-usage.md` — 35.22. domain\_udt\_usage #（待核對）
 - [x] `client-interfaces/information-schema/infoschema-domains.md` — 35.23. `domains`
-- [ ] `client-interfaces/information-schema/infoschema-element-types.md` — 35.24. element\_types #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-element-types.md` — 35.24. `element_types`
 - [ ] `client-interfaces/information-schema/infoschema-enabled-roles.md` — 35.25. enabled\_roles（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-foreign-data-wrapper-options.md` — 35.26. foreign\_data\_wrapper\_options #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-foreign-data-wrappers.md` — 35.27. foreign\_data\_wrappers #（待核對）
