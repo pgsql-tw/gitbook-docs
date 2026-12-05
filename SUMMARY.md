@@ -540,7 +540,7 @@
     * [35.58. `udt_privileges` #](client-interfaces/information-schema/infoschema-udt-privileges.md)
     * [35.59. `usage_privileges` #](client-interfaces/information-schema/infoschema-usage-privileges.md)
     * [35.60. `user_defined_types` #](client-interfaces/information-schema/infoschema-user-defined-types.md)
-    * [35.61. user\_mapping\_options #](client-interfaces/information-schema/infoschema-user-mapping-options.md)
+    * [35.61. `user_mapping_options` #](client-interfaces/information-schema/infoschema-user-mapping-options.md)
     * [35.62. user\_mappings #](client-interfaces/information-schema/infoschema-user-mappings.md)
     * [35.63. view\_column\_usage #](client-interfaces/information-schema/infoschema-view-column-usage.md)
     * [35.64. view\_routine\_usage #](client-interfaces/information-schema/infoschema-view-routine-usage.md)
