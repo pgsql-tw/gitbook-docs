@@ -936,7 +936,7 @@
     * [pg_isready](reference/reference-client/app-pg-isready.md)
     * [pg_receivewal](reference/reference-client/app-pgreceivewal.md)
     * [pg_recvlogical](reference/reference-client/app-pgrecvlogical.md)
-    * [pg\_restore](reference/reference-client/app-pgrestore.md)
+    * [pg_restore](reference/reference-client/app-pgrestore.md)
     * [pg\_verifybackup](reference/reference-client/app-pgverifybackup.md)
     * [psql](reference/reference-client/app-psql.md)
       * [psql：\pset 列印選項](reference/reference-client/app-psql-print-options.md)

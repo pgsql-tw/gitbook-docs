@@ -54,6 +54,8 @@ pg_restore 接受下列命令列引數。
 
 使用此選項時，以 `-d` 指定的資料庫只用來發出最初的 `DROP DATABASE` 與 `CREATE DATABASE` 命令。所有資料都會還原到封存檔中所記載的資料庫名稱中。
 
+此選項不能與 `--single-transaction` 一起使用。
+
 `-d dbname`<br>`--dbname=dbname`
 :   連線到資料庫 *`dbname`*，並直接還原到該資料庫中。*`dbname`* 可以是[連線字串](../../client-interfaces/libpq/libpq-connstring.md#libpq-connstring)。若是如此，連線字串參數會覆寫任何衝突的命令列選項。
 
@@ -82,9 +84,9 @@ pg_restore 接受下列命令列引數。
 `-I index`<br>`--index=index`
 :   只還原指定索引的定義。可以使用多個 `-I` 選項指定多個索引。
 
-`-j number-of-jobs`<br>`--jobs=number-of-jobs`
+`-j njobs`<br>`--jobs=njobs`
 
-以並行方式執行 pg_restore 中最耗時的步驟（載入資料、建立索引或建立限制條件的步驟），最多使用 *`number-of-jobs`* 個並行工作階段。此選項可以大幅縮短將大型資料庫還原到在多處理器機器上執行之伺服器所需的時間。輸出指令稿而非直接連線到資料庫伺服器時，此選項會被忽略。
+以並行方式執行 pg_restore 中最耗時的步驟（載入資料、建立索引或建立限制條件的步驟），最多使用 *`njobs`* 個並行工作階段。此選項可以大幅縮短將大型資料庫還原到在多處理器機器上執行之伺服器所需的時間。輸出指令稿而非直接連線到資料庫伺服器時，此選項會被忽略。
 
 每個工作是一個程序或一個執行緒（取決於作業系統），並使用各自獨立的伺服器連線。
 
@@ -134,12 +136,6 @@ pg_restore 接受下列命令列引數。
 
 只還原指定資料表的定義和／或資料。就此目的而言，「資料表」包含檢視表、具體化檢視表、序列與外部資料表。寫出多個 `-t` 選項即可選取多個資料表。此選項可以與 `-n` 選項合併使用，以指定特定綱要中的資料表。
 
-<a id="id-1.9.4.19.6.3.20.2.2"></a>
-
-### 注意 [#](#app-pgrestore-restored-note-1) <a href="#app-pgrestore-restored-note-1" id="app-pgrestore-restored-note-1"></a>
-
-指定 `-t` 時，pg_restore 不會嘗試還原所選資料表可能相依的任何其他資料庫物件。因此，無法保證將特定資料表還原到乾淨的資料庫中一定會成功。
-
 <a id="id-1.9.4.19.6.3.20.2.3"></a>
 
 ### 注意 [#](#app-pgrestore-restored-note-2) <a href="#app-pgrestore-restored-note-2" id="app-pgrestore-restored-note-2"></a>
@@ -165,7 +161,7 @@ pg_restore 接受下列命令列引數。
 :   不還原存取權限（grant／revoke 命令）。
 
 `-1`<br>`--single-transaction`
-:   以單一交易執行還原（也就是將發出的命令包在 `BEGIN`/`COMMIT` 中）。這可確保要嘛所有命令都成功完成，要嘛不套用任何變更。此選項隱含 `--exit-on-error`。
+:   以單一交易執行還原（也就是將發出的命令包在 `BEGIN`/`COMMIT` 中）。這可確保要嘛所有命令都成功完成，要嘛不套用任何變更。此選項隱含 `--exit-on-error`。它不能與 `--create` 一起使用，也不能搭配多個工作（`--jobs`）使用。
 
 `--disable-triggers`
 
@@ -193,7 +189,7 @@ pg_restore 接受下列命令列引數。
 第一個關鍵字指定符合該模式的物件要被納入還是排除。第二個關鍵字指定要使用該模式過濾的物件類型：
 
 * `function`：函式，作用如同 `-P`/`--function` 選項。此關鍵字只能與 `include` 關鍵字一起使用。
-* `index`：索引，作用如同 -I/--index 選項（原文此處誤植為 `-I`/`--indexes`）。此關鍵字只能與 `include` 關鍵字一起使用。
+* `index`：索引，作用如同 `-I`/`--index` 選項。此關鍵字只能與 `include` 關鍵字一起使用。
 * `schema`：綱要，作用如同 `-n`/`--schema` 與 `-N`/`--exclude-schema` 選項。
 * `table`：資料表，作用如同 `-t`/`--table` 選項。此關鍵字只能與 `include` 關鍵字一起使用。
 * `trigger`：觸發程序，作用如同 `-T`/`--trigger` 選項。此關鍵字只能與 `include` 關鍵字一起使用。
@@ -317,6 +313,8 @@ pg_restore 也接受下列用於連線參數的命令列引數：
 
 ## 注意事項
 
+指定 `-n` 或 `-t` 選項時，pg_restore 不會嘗試還原所選資料表或綱要可能相依的任何其他資料庫物件。因此，無法保證將特定資料表還原到乾淨的資料庫中一定會成功。例如，若指定要還原的資料表其定義包含外鍵，該外鍵所參照的資料表並不會自動還原。
+
 若你的安裝環境對 `template1` 資料庫有任何本地新增的內容，請小心將 pg_restore 的輸出載入真正空白的資料庫；否則，你很可能會因為新增物件的重複定義而遇到錯誤。若要建立不含任何本地新增內容的空白資料庫，請從 `template0` 而非 `template1` 複製，例如：
 
 ```
@@ -327,6 +325,7 @@ CREATE DATABASE foo WITH TEMPLATE template0;
 pg_restore 的限制詳述如下。
 
 * 將資料還原到既有的資料表並使用 `--disable-triggers` 選項時，pg_restore 會在插入資料之前發出停用使用者資料表上觸發程序的命令，並在資料插入之後發出重新啟用它們的命令。若還原在中途停止，系統目錄可能會停留在錯誤的狀態。
+* 平行還原（`--jobs` 大於 1）需要套用封存檔中的相依性資訊，以確保物件不會在它所相依的其他物件之前被還原。若封存檔不包含物件定義（`pre-data` 區段），這項資訊就會不完整，導致非預期的還原失敗。因此，建立想要平行還原的封存檔時，請避免使用 pg_dump 的 `--no-schema`、`-a/--data-only` 等選項，或不含 `pre-data` 的 `--section` 選項。你可以改為將這類選項提供給 pg_restore。
 * pg_restore 無法選擇性地還原大型物件；例如，只還原特定資料表的大型物件。若封存檔包含大型物件，則會還原所有大型物件；若透過 `-L`、`-t` 或其他選項排除它們，則一個也不會還原。
 
 關於 pg_dump 的限制詳情，另請參閱 [pg_dump](app-pgdump.md) 文件。
@@ -425,4 +424,4 @@ $ pg_restore -L db.list db.dump
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgrestore.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgrestore.html)（原文版本：19.0；核對日期：2026-12-05）
