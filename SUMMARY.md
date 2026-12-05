@@ -681,7 +681,7 @@
       * [SPI_fnumber](server-programming/spi/spi-spi-fnumber.md)
       * [SPI\_getvalue](server-programming/spi/spi-spi-getvalue.md)
       * [SPI_getbinval](server-programming/spi/spi-spi-getbinval.md)
-      * [SPI\_gettype](server-programming/spi/spi-spi-gettype.md)
+      * [SPI_gettype](server-programming/spi/spi-spi-gettype.md)
       * [SPI\_gettypeid](server-programming/spi/spi-spi-gettypeid.md)
       * [SPI_getrelname](server-programming/spi/spi-spi-getrelname.md)
       * [SPI_getnspname](server-programming/spi/spi-spi-getnspname.md)
