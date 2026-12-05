@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：544 頁。
+待譯頁面：543 頁。
 
 
 ## 前言
@@ -527,7 +527,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/information-schema/infoschema-element-types.md` — 35.24. `element_types`
 - [x] `client-interfaces/information-schema/infoschema-enabled-roles.md` — 35.25. `enabled_roles`
 - [x] `client-interfaces/information-schema/infoschema-foreign-data-wrapper-options.md` — 35.26. `foreign_data_wrapper_options`
-- [ ] `client-interfaces/information-schema/infoschema-foreign-data-wrappers.md` — 35.27. foreign\_data\_wrappers #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-foreign-data-wrappers.md` — 35.27. `foreign_data_wrappers`
 - [ ] `client-interfaces/information-schema/infoschema-foreign-server-options.md` — 35.28. foreign\_server\_options #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-foreign-servers.md` — 35.29. foreign\_servers #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-foreign-table-options.md` — 35.30. foreign\_table\_options #（待核對）
