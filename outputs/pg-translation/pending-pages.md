@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：578 頁。
+待譯頁面：577 頁。
 
 
 ## 前言
@@ -586,7 +586,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/extend/xfunc-c/xfunc-c-basetype.md` — 36.10.2. C 語言函式中的基礎型別
 - [x] `server-programming/extend/xfunc-optimization.md` — 36.11. 函式最佳化資訊
 - [x] `server-programming/extend/xaggr.md` — 36.12. 使用者自訂聚合
-- [ ] `server-programming/extend/xtypes.md` — 36.13. 使用者自訂型別 #（待核對）
+- [x] `server-programming/extend/xtypes.md` — 36.13. 使用者自訂型別
 - [x] `server-programming/extend/xoper.md` — 36.14. 使用者自訂運算子
 - [ ] `server-programming/extend/xoper-optimization.md` — 36.15. 運算子最佳化資訊 #（待核對）
 - [x] `server-programming/extend/xindex.md` — 36.16. 將擴充功能與索引介接

@@ -70,7 +70,7 @@ complex_in(PG_FUNCTION_ARGS)
                  errmsg("invalid input syntax for type %s: \"%s\"",
                         "complex", str)));
 
-    result = (Complex *) palloc(sizeof(Complex));
+    result = palloc_object(Complex);
     result->x = x;
     result->y = y;
     PG_RETURN_POINTER(result);
@@ -316,4 +316,4 @@ C 函式，若收到的是可讀寫指標，則可以就地修改
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xtypes.html)（原文版本：18.6；核對日期：2026-09-16）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xtypes.html)（原文版本：19.0；核對日期：2026-12-05）
