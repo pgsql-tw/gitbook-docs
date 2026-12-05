@@ -23,8 +23,7 @@ PostgreSQL 能夠如何操作該型別。也就
 * 依參照傳遞，固定長度
 * 依參照傳遞，可變長度
 
-依值傳遞的型別，長度只能是 1、2 或 4 個位元組
-（若您機器上 `sizeof(Datum)` 為 8，則也可以是 8 個位元組）。
+依值傳遞的型別，長度只能是 1、2、4 或 8 個位元組。
 您應該小心地定義您的型別，讓它們在所有架構上
 的（位元組）大小都相同。舉例來說，
 `long` 型別就相當危險，因為它在某些機器上是 4 個位元組，
@@ -130,7 +129,7 @@ memcpy(destination->data, buffer, 40);
 使用巨集 `VARHDRSZ` 來表示可變長度型別的額外開銷大小，
 被視為是比較好的寫法。
 此外，長度欄位*必須*使用
-`SET_VARSIZE` 巨集來設定，而不能用簡單的賦值。
+`SET_VARSIZE` 函式來設定，而不能用簡單的賦值。
 
 [表 36.2](#xfunc-c-type-table)顯示了 PostgreSQL
 許多內建 SQL 資料型別
@@ -165,4 +164,4 @@ memcpy(destination->data, buffer, 40);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xfunc-c.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xfunc-c.html)（原文版本：19.0；核對日期：2026-12-05）
