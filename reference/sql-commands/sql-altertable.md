@@ -153,7 +153,7 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 
 此形式會變更資料表中某個欄位的型別。涉及該欄位的索引與簡單資料表限制條件，會透過重新剖析原先提供的運算式，自動轉換為使用新的欄位型別。選擇性的 `COLLATE` 子句為新欄位指定定序；若省略，則定序為新欄位型別的預設定序。選擇性的 `USING` 子句指定如何從舊值計算新的欄位值；若省略，預設的轉換方式與從舊資料型別到新資料型別的指派轉換相同。若舊型別到新型別之間沒有隱含轉換或指派轉換，就必須提供 `USING` 子句。
 
-使用此形式時，該欄位的統計資訊會被移除，因此建議之後對該資料表執行 [`ANALYZE`](sql-analyze.md)。對於虛擬產生欄位，不需要執行 `ANALYZE`，因為這類欄位永遠不會有統計資訊。
+使用此形式時，該欄位的統計資訊會被移除，因此建議之後對該資料表執行 [`ANALYZE`](sql-analyze.md)。對於虛擬產生欄位，除非在其上定義了擴充統計資訊，否則不需要執行 `ANALYZE`，因為這類欄位預設沒有統計資訊。
 <a id="SQL-ALTERTABLE-DESC-SET-DROP-DEFAULT"></a>
 
 `SET`/`DROP DEFAULT` [#](#SQL-ALTERTABLE-DESC-SET-DROP-DEFAULT)
@@ -171,9 +171,9 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 
 `SET EXPRESSION AS` [#](#SQL-ALTERTABLE-DESC-SET-EXPRESSION)
 
-此形式會取代產生欄位的運算式。儲存式產生欄位中的既有資料會被重寫，而之後的所有變更都會套用新的產生運算式。
+此形式會取代產生欄位的運算式。儲存式產生欄位中的既有資料會被重寫，而之後的所有變更都會套用新的產生運算式。取代虛擬產生欄位的運算式不需要重寫資料表，但若該欄位用於某個限制條件中，就會掃描資料表，以檢查既有資料列是否滿足該限制條件。
 
-對儲存式產生欄位使用此形式時，其統計資訊會被移除，因此建議之後對該資料表執行 [`ANALYZE`](sql-analyze.md)。對於虛擬產生欄位，不需要執行 `ANALYZE`，因為這類欄位永遠不會有統計資訊。
+對儲存式產生欄位使用此形式時，其統計資訊會被移除，因此建議之後對該資料表執行 [`ANALYZE`](sql-analyze.md)。對於虛擬產生欄位，除非在其上定義了擴充統計資訊，否則不需要執行 `ANALYZE`，因為這類欄位預設沒有統計資訊。
 <a id="SQL-ALTERTABLE-DESC-DROP-EXPRESSION"></a>
 
 `DROP EXPRESSION [ IF EXISTS ]` [#](#SQL-ALTERTABLE-DESC-DROP-EXPRESSION)
@@ -199,6 +199,8 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 `SET STATISTICS` [#](#SQL-ALTERTABLE-DESC-SET-STATISTICS)
 
 此形式會為後續的 [`ANALYZE`](sql-analyze.md) 操作設定各欄位的統計資訊收集目標。目標可設定的範圍為 0 到 10000。將它設為 `DEFAULT` 可恢復使用系統預設的統計目標（[default_statistics_target](../../server-administration/runtime-config/runtime-config-query.md#GUC-DEFAULT-STATISTICS-TARGET)）。（將值設為 -1 是達成相同結果的過時寫法。）關於 PostgreSQL 查詢規劃器如何使用統計資訊的詳細資訊，請參閱[第 14.2 節](../../the-sql-language/performance-tips/planner-stats.md)。
+
+此形式不支援虛擬產生欄位，因為這類欄位預設沒有統計資訊。若在這類欄位上定義了擴充統計資訊，可以使用 [ALTER STATISTICS](sql-alterstatistics.md) 在擴充統計資訊物件上設定統計資訊收集目標。
 
 `SET STATISTICS` 會取得 `SHARE UPDATE EXCLUSIVE` 鎖定。
 <a id="SQL-ALTERTABLE-DESC-SET-ATTRIBUTE-OPTION"></a>
@@ -251,7 +253,7 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 <a id="SQL-ALTERTABLE-DESC-ALTER-CONSTRAINT"></a>
 
 `ALTER CONSTRAINT` [#](#SQL-ALTERTABLE-DESC-ALTER-CONSTRAINT)
-:   此形式會變更先前所建立之限制條件的屬性。目前只有外鍵限制條件可以用這種方式變更，但請參閱下文。
+:   此形式會變更先前所建立之限制條件的屬性。目前，只有 `FOREIGN KEY` 限制條件可以變更其可延遲屬性。`FOREIGN KEY` 與 `CHECK` 限制條件則可以變更其強制屬性。將限制條件設為 `NOT ENFORCED`，會使資料庫系統停止對新增或更新的資料列進行檢查。將限制條件設為 `ENFORCED`，會使資料庫系統驗證既有資料列是否滿足該限制條件，並對新增或更新的資料列進行檢查。
 <a id="SQL-ALTERTABLE-DESC-ALTER-CONSTRAINT-INHERIT"></a>
 
 `ALTER CONSTRAINT ... INHERIT`<br>`ALTER CONSTRAINT ... NO INHERIT` [#](#SQL-ALTERTABLE-DESC-ALTER-CONSTRAINT-INHERIT)
@@ -403,14 +405,14 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 
 附加分割區時，除了在被附加的資料表與預設分割區（若有的話）上取得 `ACCESS EXCLUSIVE` 鎖定之外，還會在父資料表上取得 `SHARE UPDATE EXCLUSIVE` 鎖定。
 
-若被附加的資料表本身是分割資料表，則還必須在其所有子分割區上持有更多鎖定。若預設分割區本身是分割資料表，情況也一樣。如[第 5.12.2.2 節](../../the-sql-language/ddl/ddl-partitioning.md#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE)所述，可以透過新增 `CHECK` 限制條件來避免鎖定子分割區。
+若被附加的資料表本身是分割資料表，則還必須在其所有子分割區上持有更多鎖定。若預設分割區本身是分割資料表，情況也一樣。如[第 5.13.2.2 節](../../the-sql-language/ddl/ddl-partitioning.md#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE)所述，可以透過新增 `CHECK` 限制條件來避免鎖定子分割區。
 <a id="SQL-ALTERTABLE-DETACH-PARTITION"></a>
 
 `DETACH PARTITION partition_name [ CONCURRENTLY | FINALIZE ]` [#](#SQL-ALTERTABLE-DETACH-PARTITION)
 
 此形式會卸離目標資料表的指定分割區。被卸離的分割區會繼續以獨立資料表的形式存在，但與它被卸離前所屬的資料表不再有任何關聯。任何已附加到目標資料表之索引的索引都會被卸離。任何作為目標資料表中觸發程序之複製品而建立的觸發程序都會被移除。在外鍵限制條件中參照此分割資料表的任何資料表上，都會取得 `SHARE` 鎖定。
 
-若指定了 `CONCURRENTLY`，它會以較低的鎖定層級執行，以避免阻擋可能正在存取該分割資料表的其他工作階段。在此模式下，內部會使用兩個交易。在第一個交易期間，會在父資料表與分割區上都取得 `SHARE UPDATE EXCLUSIVE` 鎖定，並將分割區標記為正在卸離；此時，該交易會被提交，並等待所有其他正在使用該分割資料表的交易。一旦這些交易全部完成，第二個交易會在分割資料表上取得 `SHARE UPDATE EXCLUSIVE`，並在分割區上取得 `ACCESS EXCLUSIVE`，然後完成卸離作業。系統會在分割區上新增一個與分割區限制條件重複的 `CHECK` 限制條件。`CONCURRENTLY` 不能在交易區塊中執行，且若分割資料表包含預設分割區，則不允許使用。
+若指定了 `CONCURRENTLY`，它會以較低的鎖定層級執行，以避免阻擋可能正在存取該分割資料表的其他工作階段。在此模式下，內部會使用兩個交易。在第一個交易期間，會在父資料表與分割區上都取得 `SHARE UPDATE EXCLUSIVE` 鎖定，並將分割區標記為正在卸離；此時，該交易會被提交，並等待所有其他正在使用該分割資料表的交易。一旦這些交易全部完成，第二個交易會在分割資料表上取得 `SHARE UPDATE EXCLUSIVE`，並在分割區上取得 `ACCESS EXCLUSIVE`，然後完成卸離作業。`CONCURRENTLY` 不能在交易區塊中執行，且若分割資料表包含預設分割區，則不允許使用。
 
 若指定了 `FINALIZE`，則會完成先前被取消或中斷的 `DETACH CONCURRENTLY` 呼叫。一個分割資料表中，同一時間最多只能有一個分割區處於等待卸離的狀態。
 
@@ -457,7 +459,7 @@ referential_action in a FOREIGN KEY/REFERENCES constraint is:
 <a id="SQL-ALTERTABLE-PARMS-CASCADE"></a>
 
 `CASCADE` [#](#SQL-ALTERTABLE-PARMS-CASCADE)
-:   自動移除相依於被移除之欄位或限制條件的物件（例如參照該欄位的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於被移除之欄位或限制條件的物件（例如參照該欄位的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 <a id="SQL-ALTERTABLE-PARMS-RESTRICT"></a>
 
 `RESTRICT` [#](#SQL-ALTERTABLE-PARMS-RESTRICT)
@@ -584,7 +586,7 @@ ALTER TABLE measurements
 
 ALTER TABLE transactions
   ADD COLUMN status varchar(30) DEFAULT 'old',
-  ALTER COLUMN status SET default 'current';
+  ALTER COLUMN status SET DEFAULT 'current';
 ```
 
 既有資料列會填入 `old`，但之後命令的預設值會是 `current`。效果與在兩個獨立的 `ALTER TABLE` 命令中分別下達這兩個子命令相同。
@@ -802,4 +804,4 @@ ALTER TABLE measurement
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-altertable.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-altertable.html)（原文版本：19.0；核對日期：2026-12-05）
