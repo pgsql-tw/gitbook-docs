@@ -22,6 +22,21 @@
 在 PostgreSQL 中，邏輯解碼是透過將
 [先寫式日誌（write-ahead log）](../../server-administration/wal/README.md)（描述儲存層級上的變更）的內容，解碼為特定應用程式所需的形式（例如資料列串流或 SQL 陳述式）來實作的。
 
+在下列兩種情況下，邏輯解碼即可使用：
+
+- 當 [wal_level](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-LEVEL) 設為 `logical` 時。
+- 當 [wal_level](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-LEVEL) 設為 `replica`，且系統上至少存在一個有效的邏輯複寫插槽時。
+
+只要符合其中任一條件，實際運作的 WAL 層級就等同於 `logical`，這可以透過 [effective_wal_level](https://www.postgresql.org/docs/19/runtime-config-preset.html#GUC-EFFECTIVE-WAL-LEVEL) 參數來監看。
+
+當 `wal_level` 設為 `replica` 時，建立第一個邏輯複寫插槽就會自動啟用邏輯解碼。這個啟用過程包含數個步驟，並需要在各程序之間進行同步，以確保整個系統的一致性。反之，若 `wal_level` 設為 `replica`，而最後一個邏輯複寫插槽被刪除或失效，邏輯解碼就會自動停用。請注意，停用邏輯解碼可能需要一些時間，因為這是由檢查點程序（checkpointer）以非同步方式執行的。
+
+### 注意
+
+{% hint style="warning" %}
+當 `wal_level` 設為 `replica` 時，刪除最後一個邏輯插槽或使其失效，會停用主要伺服器上的邏輯解碼，進而導致備援伺服器上的插槽失效。
+{% endhint %}
+
 <a id="LOGICALDECODING-REPLICATION-SLOTS"></a>
 
 ### 47.2.2. 複寫插槽 [#](#logicaldecoding-replication-slots) <a href="#logicaldecoding-replication-slots" id="logicaldecoding-replication-slots"></a>
@@ -32,8 +47,8 @@
 
 ### 注意 [#](#zhu-yi) <a href="#zhu-yi" id="zhu-yi"></a>
 
-PostgreSQL 也有串流複寫插槽
-（見[26.2.5 節](../../server-administration/high-availability/warm-standby.md#streaming-replication)），但其用法略有不同。
+PostgreSQL 也可以使用串流複寫插槽來維護備援伺服器
+（見[26.2.5 節](../../server-administration/high-availability/warm-standby.md#streaming-replication)），但這類插槽通常使用的是實體複寫，而非邏輯複寫。
 
 複寫插槽有一個識別碼，在一個 PostgreSQL 叢集中的
 所有資料庫間皆為唯一。插槽的存續與使用它的連線無關，且具備當機安全性。
@@ -49,7 +64,7 @@ PostgreSQL 也有串流複寫插槽
 備援伺服器上設定 `hot_standby_feedback`。儘管如此，若任何所需的資料列仍遭移除，該插槽就會失效。強烈建議在主要伺服器與備援伺服器之間使用實體插槽。否則，`hot_standby_feedback`
 雖然仍會運作，但僅在連線存續期間有效（舉例來說，節點重新啟動便會使其失效）。如此一來，主要伺服器可能會刪除備援伺服器上的邏輯解碼所需的系統目錄資料列（因為它不知道備援伺服器上的
 `catalog_xmin`）。
-若主要伺服器上的 `wal_level` 被降低至低於
+若主要伺服器上的 `effective_wal_level` 被降低至低於
 `logical`，備援伺服器上既有的邏輯插槽也會失效。
 一旦備援伺服器在 WAL 串流中偵測到此類變更，便會立即執行此動作。
 這意味著，對於（若有）落後的 walsender 而言，某些直到主要伺服器上
@@ -108,9 +123,7 @@ PostgreSQL 也有串流複寫插槽
 [`sync_replication_slots`](../../server-administration/runtime-config/runtime-config-replication.md#GUC-SYNC-REPLICATION-SLOTS) 可讓
 容錯移轉插槽自動定期同步，但也可以在備援伺服器上使用
 [`pg_sync_replication_slots`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 函式手動同步。
-不過，此函式主要是為了測試與除錯而設計，應謹慎使用。與自動同步不同的是，它
-不具備週期性重試機制，因此更容易發生同步失敗，尤其是在初始同步情境下，此時插槽所需的 WAL 檔案
-或目錄資料列，可能已在備援伺服器上被移除，或有被移除的風險。相對地，透過
+不過，與自動同步不同的是，它不會進行增量更新。它會週期性地重試，直到函式呼叫開始時主要伺服器上已存在的所有容錯移轉插槽都完成同步為止。函式開始執行後才建立的插槽不會被同步。相對地，透過
 `sync_replication_slots` 進行的自動同步，可提供
 持續性的插槽更新，實現無縫的容錯移轉，並支援高可用性。
 因此，這是建議採用的插槽同步方式。
@@ -128,7 +141,7 @@ PostgreSQL 也有串流複寫插槽
 ```
 
 LOG:  could not synchronize replication slot "failover_slot"
-DETAIL:  Synchronization could lead to data loss, because the remote slot needs WAL at LSN 0/3003F28 and catalog xmin 754, but the standby has LSN 0/3003F28 and catalog xmin 756.
+DETAIL:  Synchronization could lead to data loss, because the remote slot needs WAL at LSN 0/03003F28 and catalog xmin 754, but the standby has LSN 0/03003F28 and catalog xmin 756.
 ```
 
 若該邏輯複寫插槽正被消費者主動使用，則不需要任何
@@ -189,4 +202,4 @@ SNAPSHOT`](../../reference/sql-commands/sql-set-transaction.md) 來讀取該插�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logicaldecoding-explanation.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logicaldecoding-explanation.html)（原文版本：19.0；核對日期：2026-12-05）

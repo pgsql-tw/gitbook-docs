@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：699 頁。
+待譯頁面：698 頁。
 
 
 ## 前言
@@ -729,7 +729,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/bgworker/README.md` — 第 46 章 背景工作程序（待核對）
 - [x] `server-programming/logicaldecoding/README.md` — 第 47 章 邏輯解碼
 - [x] `server-programming/logicaldecoding/logicaldecoding-example.md` — 47.1. 邏輯解碼範例
-- [ ] `server-programming/logicaldecoding/logicaldecoding-explanation.md` — 47.2. 邏輯解碼概念 #（待核對）
+- [x] `server-programming/logicaldecoding/logicaldecoding-explanation.md` — 47.2. 邏輯解碼概念
 - [x] `server-programming/logicaldecoding/logicaldecoding-walsender.md` — 47.3. 串流複寫協定介面
 - [x] `server-programming/logicaldecoding/logicaldecoding-sql.md` — 47.4. 邏輯解碼 SQL 介面
 - [x] `server-programming/logicaldecoding/logicaldecoding-catalogs.md` — 47.5. 與邏輯解碼相關的系統目錄
