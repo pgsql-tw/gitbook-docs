@@ -1215,7 +1215,7 @@ DETAIL:  A result of type anyelement requires at least one input of type anyelem
 ```
 
 CREATE FUNCTION dup (f1 anyelement, OUT f2 anyelement, OUT f3 anyarray)
-AS 'select $1, array[$1,$1]' LANGUAGE SQL;
+AS 'SELECT $1, ARRAY[$1, $1]' LANGUAGE SQL;
 
 SELECT * FROM dup(22);
  f2 |   f3
@@ -1312,4 +1312,4 @@ $$ LANGUAGE SQL;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xfunc-sql.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xfunc-sql.html)（原文版本：19.0；核對日期：2026-12-05）
