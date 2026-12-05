@@ -10,8 +10,8 @@ SET — 變更一個執行期參數
 
 ```
 
-SET [ SESSION | LOCAL ] configuration_parameter { TO | = } { value | 'value' | DEFAULT }
-SET [ SESSION | LOCAL ] TIME ZONE { value | 'value' | LOCAL | DEFAULT }
+SET [ SESSION | LOCAL ] configuration_parameter { TO | = } { value [, ...] | DEFAULT }
+SET [ SESSION | LOCAL ] TIME ZONE { value | LOCAL | DEFAULT }
 ```
 
 <a id="id-1.9.3.174.5"></a>
@@ -75,12 +75,14 @@ SET [ SESSION | LOCAL ] TIME ZONE { value | 'value' | LOCAL | DEFAULT }
     且不會產生其他任何效果。
 
 *`configuration_parameter`*
-:   可設定之執行期參數的名稱。可用的參數記載於
+:   可設定之組態參數的名稱。可用的參數記載於
     [第 19 章](../../server-administration/runtime-config/README.md)以及下文中。
 
 *`value`*
 :   參數的新值。依照個別參數的適用情況，值可以指定為
     字串常數、識別字、數字，或以逗號分隔的這些值清單。
+    既不是數字、也不是有效識別字的值必須加上引號。
+    若參數接受值的清單，可以寫 `NULL` 來指定空清單。
     可以寫 `DEFAULT` 來指定將參數重設為其預設值
     （也就是說，若目前工作階段中未執行過 `SET`，
     該參數原本會有的值）。
@@ -170,6 +172,22 @@ SET [ SESSION | LOCAL ] TIME ZONE { value | 'value' | LOCAL | DEFAULT }
 SET search_path TO my_schema, public;
 ```
 
+請注意，這與下列寫法不同：
+
+```
+
+SET search_path TO 'my_schema, public';
+```
+
+後者的效果是把 `search_path` 設為只包含單一個、很可能不存在的綱要名稱。
+
+將暫存資料表空間名稱的清單設為空：
+
+```
+
+SET temp_tablespaces TO NULL;
+```
+
 將日期的顯示樣式設為傳統的
 POSTGRES 格式，並採用「日先於月」的輸入慣例：
 
@@ -210,4 +228,4 @@ PostgreSQL 則允許更有彈性的
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-set.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-set.html)（原文版本：19.0；核對日期：2026-12-05）
