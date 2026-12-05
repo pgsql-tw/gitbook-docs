@@ -42,7 +42,7 @@ where option can be:
 
 這會終止背景工作程序的連線，以及目前使用者有權限以
 `pg_terminate_backend` 終止的連線；該函式說明於
-[第 9.28.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。若仍有連線殘留，
+[第 9.29.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。若仍有連線殘留，
 此命令將會失敗。
 
 <a id="id-1.9.3.108.7"></a>
@@ -67,4 +67,4 @@ SQL 標準中沒有 `DROP DATABASE` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-dropdatabase.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-dropdatabase.html)（原文版本：19.0；核對日期：2026-12-05）
