@@ -11,7 +11,7 @@ CREATE SUBSCRIPTION — 定義新的訂閱
 ```
 
 CREATE SUBSCRIPTION subscription_name
-    CONNECTION 'conninfo'
+    { SERVER server_name | CONNECTION 'conninfo' }
     PUBLICATION publication_name [, ...]
     [ WITH ( subscription_parameter [= value] [, ... ] ) ]
 ```
@@ -38,6 +38,10 @@ CREATE SUBSCRIPTION subscription_name
 
 *`subscription_name`* [#](#SQL-CREATESUBSCRIPTION-PARAMS-NAME)
 :   新訂閱的名稱。
+<a id="SQL-CREATESUBSCRIPTION-PARAMS-SERVER"></a>
+
+`SERVER server_name`
+:   用於連線的外部伺服器。該伺服器的外部資料包裝器必須已註冊 *`connection_function`*，且伺服器上必須存在訂閱擁有者的使用者對應。此外，訂閱擁有者必須具有 *`server_name`* 的 `USAGE` 權限。
 <a id="SQL-CREATESUBSCRIPTION-PARAMS-CONNECTION"></a>
 
 `CONNECTION 'conninfo'` [#](#SQL-CREATESUBSCRIPTION-PARAMS-CONNECTION)
@@ -60,7 +64,7 @@ CREATE SUBSCRIPTION subscription_name
 
 ## 注意事項 [#](#zhu-yi-shi-xiang) <a href="#zhu-yi-shi-xiang" id="zhu-yi-shi-xiang"></a>
 
-關於如何設定訂閱與發佈執行個體之間的存取控制，詳情請參閱[第 29.11 節](../../server-administration/logical-replication/logical-replication-security.md)。
+關於如何設定訂閱與發佈執行個體之間的存取控制，詳情請參閱[第 29.12 節](../../server-administration/logical-replication/logical-replication-security.md)。
 
 建立複寫插槽時（預設行為），`CREATE SUBSCRIPTION` 不能在交易區塊內執行。
 
@@ -128,4 +132,4 @@ CREATE SUBSCRIPTION mysub
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createsubscription.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createsubscription.html)（原文版本：19.0；核對日期：2026-12-05）
