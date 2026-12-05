@@ -82,13 +82,13 @@ pg_dump 只會傾印單一資料庫。若要匯出整個叢集，或匯出叢集
 
 ### 注意 [#](#app-pgdump-restored-note-1) <a href="#app-pgdump-restored-note-1" id="app-pgdump-restored-note-1"></a>
 
-指定 `-e` 時，pg_dump 不會嘗試傾印所選擴充功能可能相依的任何其他資料庫物件。因此，無法保證特定擴充功能傾印的結果能單獨成功還原到乾淨的資料庫中。
+pg_dump 不會傾印擴充功能底層的安裝檔案（例如共享函式庫或控制檔）。這些檔案必須存在於目的地系統上，還原才能成功。
 
 `-E encoding`<br>`--encoding=encoding`
 :   以指定的字元集編碼建立傾印。預設情況下，傾印會以資料庫編碼建立。（取得相同結果的另一種方式，是將環境變數 `PGCLIENTENCODING` 設為所要的傾印編碼。）支援的編碼說明於[第 23.3.1 節](../../server-administration/charset/multibyte/multibyte-charset-supported.md#multibyte-charset-supported)。
 
 `-f file`<br>`--file=file`
-:   將輸出送到指定的檔案。對於以檔案為基礎的輸出格式，可以省略此參數，此時會使用標準輸出。不過對於 directory 輸出格式則必須指定此參數，此時它指定的是目標目錄而不是檔案。在這種情況下，目錄由 `pg_dump` 建立，而且事先必須不存在。
+:   將輸出送到指定的檔案。對於以檔案為基礎的輸出格式，可以省略此參數，此時會使用標準輸出。不過對於 directory 輸出格式則必須指定此參數，此時它指定的是目標目錄而不是檔案。在這種情況下，除非該目錄已存在且為空，否則目錄會由 `pg_dump` 建立。
 
 `-F format`<br>`--format=format`
 
@@ -123,12 +123,6 @@ pg_dump 會開啟 *`njobs`* + 1 個資料庫連線，因此請確認你的 [max_
 `-n pattern`<br>`--schema=pattern`
 
 只傾印符合 *`pattern`* 的綱要；這會同時選擇綱要本身及其包含的所有物件。未指定此選項時，會傾印目標資料庫中所有的非系統綱要。可以寫多個 `-n` 選項來選擇多個綱要。*`pattern`* 參數會依照 psql 的 `\d` 命令所使用的相同規則解譯為模式（請參閱[模式](app-psql-patterns.md#app-psql-patterns)），因此也可以在模式中寫入萬用字元來選擇多個綱要。使用萬用字元時，必要時請小心為模式加上引號，以免 shell 展開萬用字元；請參閱下文的[範例](app-pgdump.md#fan-li)。
-
-<a id="id-1.9.4.14.6.3.12.2.2"></a>
-
-### 注意 [#](#app-pgdump-restored-note-2) <a href="#app-pgdump-restored-note-2" id="app-pgdump-restored-note-2"></a>
-
-指定 `-n` 時，pg_dump 不會嘗試傾印所選綱要可能相依的任何其他資料庫物件。因此，無法保證特定綱要傾印的結果能單獨成功還原到乾淨的資料庫中。
 
 <a id="id-1.9.4.14.6.3.12.2.3"></a>
 
@@ -171,12 +165,6 @@ pg_dump 會開啟 *`njobs`* + 1 個資料庫連線，因此請確認你的 [max_
 除了資料表之外，此選項也可以用來傾印符合之檢視表、具體化檢視表、外部資料表與序列的定義。它不會傾印檢視表或具體化檢視表的內容，而外部資料表的內容只有在以 `--include-foreign-data` 指定了對應的外部伺服器時才會被傾印。
 
 使用 `-t` 時，`-n` 與 `-N` 選項沒有作用，因為無論這些選項為何，以 `-t` 選擇的資料表都會被傾印，而非資料表物件則不會被傾印。
-
-<a id="id-1.9.4.14.6.3.18.2.4"></a>
-
-### 注意 [#](#app-pgdump-restored-note-4) <a href="#app-pgdump-restored-note-4" id="app-pgdump-restored-note-4"></a>
-
-指定 `-t` 時，pg_dump 不會嘗試傾印所選資料表可能相依的任何其他資料庫物件。因此，無法保證特定資料表傾印的結果能單獨成功還原到乾淨的資料庫中。
 
 `-T pattern`<br>`--exclude-table=pattern`
 
@@ -357,7 +345,7 @@ tar 封存格式目前完全不支援壓縮。
 
 `--restrict-key=restrict_key`
 
-在傾印輸出中使用所提供的字串作為 psql 的 `\restrict` 金鑰。只有純文字傾印才能指定此選項，也就是 `--format` 設為 `plain` 或省略 `--format` 選項時。若未指定 restrict 金鑰，pg_dump 會視需要產生一個隨機金鑰。金鑰只能包含英數字元。
+在傾印輸出中使用所提供的字串作為 psql 的 `\restrict` 金鑰。若未指定 restrict 金鑰，pg_dump 會視需要產生一個隨機金鑰。金鑰只能包含英數字元。
 
 此選項主要用於測試目的，以及其他需要可重現輸出的情境（例如比較傾印檔案）。不建議一般使用，因為事先知道金鑰的惡意伺服器，可能可以注入任意程式碼，並在以 psql 執行該傾印輸出的機器上執行。
 
@@ -383,7 +371,7 @@ data 區段包含實際的資料表資料、大型物件內容、序列值，以
 
 `--snapshot=snapshotname`
 
-對資料庫進行傾印時使用指定的同步快照（更多細節請參閱[表 9.100](../../the-sql-language/functions/functions-admin/functions-snapshot-synchronization.md#functions-snapshot-synchronization-table)）。
+對資料庫進行傾印時使用指定的同步快照（更多細節請參閱[表 9.101](../../the-sql-language/functions/functions-admin/functions-snapshot-synchronization.md#functions-snapshot-synchronization-table)）。
 
 當需要讓傾印與邏輯複寫槽（請參閱[第 47 章](../../server-programming/logicaldecoding/README.md)）或某個並行的工作階段同步時，此選項很有用。
 
@@ -476,9 +464,13 @@ USER` 命令將參數 `track_counts` 設為 false。
 CREATE DATABASE foo WITH TEMPLATE template0;
 ```
 
+指定 `-e`、`-n` 或 `-t` 選項時，pg_dump 不會嘗試傾印所選物件可能相依的任何其他資料庫物件。因此，無法保證如此產生的傾印結果能單獨成功還原到乾淨的資料庫中。例如，若指定要還原的資料表其定義包含外鍵，該外鍵所參照的資料表並不會自動還原。
+
 當選擇不含綱要的傾印並使用 `--disable-triggers` 選項時，pg_dump 會發出命令，在插入資料之前停用使用者資料表上的觸發程序，然後在資料插入之後發出重新啟用它們的命令。若還原在中途停止，系統目錄可能會停留在錯誤的狀態。
 
-指定 `--statistics` 時，`pg_dump` 會在產生的傾印檔案中包含大部分的最佳化器統計資訊。這並不包括所有的統計資訊，例如以 [CREATE STATISTICS](../sql-commands/sql-createstatistics.md) 明確建立的統計資訊、由擴充功能加入的自訂統計資訊，或由累計統計系統收集的統計資訊。因此，從傾印檔案還原之後，執行 `ANALYZE` 以確保最佳效能可能仍然有用；更多資訊請參閱[第 24.1.3 節](../../server-administration/maintenance/routine-vacuuming.md#vacuum-for-statistics)與[第 24.1.6 節](../../server-administration/maintenance/routine-vacuuming.md#autovacuum)。
+建立封存（非文字）輸出檔時，建議不要限制所傾印的資料庫物件集合，而是規劃在以 pg_restore 讀取封存檔時再套用所需的物件過濾。這樣可以保有彈性，並可能避免還原時發生問題；詳情請參閱 [pg_restore](app-pgrestore.md) 的文件。特別是，不建議只傾印資料表資料而不傾印對應的資料表定義（透過 `--no-schema` 及相關選項）。
+
+指定 `--statistics` 時，`pg_dump` 會在產生的傾印檔案中包含大部分的最佳化器統計資訊。這並不包括所有的統計資訊，例如由擴充功能加入的自訂統計資訊，或由累計統計系統收集的統計資訊。因此，從傾印檔案還原之後，執行 `ANALYZE` 以確保最佳效能可能仍然有用；更多資訊請參閱[第 24.1.3 節](../../server-administration/maintenance/routine-vacuuming.md#vacuum-for-statistics)與[第 24.1.6 節](../../server-administration/maintenance/routine-vacuuming.md#autovacuum)。
 
 由於 pg_dump 被用來將資料轉移到較新版本的 PostgreSQL，可以預期 pg_dump 的輸出能載入比 pg_dump 版本更新的 PostgreSQL 伺服器版本。pg_dump 也可以從比它自身版本更舊的 PostgreSQL 伺服器傾印。（目前支援回溯到 9.2 版的伺服器。）不過，pg_dump 無法從比它自身主要版本更新的 PostgreSQL 伺服器傾印；它甚至會拒絕嘗試，而不是冒著產生無效傾印的風險。此外，並不保證 pg_dump 的輸出能載入到較舊主要版本的伺服器中——即使傾印是從該版本的伺服器取得的也一樣。將傾印檔案載入較舊的伺服器，可能需要手動編輯傾印檔案，移除較舊伺服器無法理解的語法。在跨版本的情況下，建議使用 `--quote-all-identifiers` 選項，因為它可以避免因不同 PostgreSQL 版本的保留字清單不同而產生的問題。
 
@@ -603,4 +595,4 @@ $ pg_dump --filter=filter.txt mydb > db.sql
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgdump.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgdump.html)（原文版本：19.0；核對日期：2026-12-05）
