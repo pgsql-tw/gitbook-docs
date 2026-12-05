@@ -314,7 +314,7 @@ $ psql postgresql://dbmaster:5433/mydb?sslmode=require
 ```
 
 $ psql testdb
-psql (18.6)
+psql (19.0)
 Type "help" for help.
 
 testdb=>
@@ -578,12 +578,12 @@ psql 測試延伸查詢協定。
 
 對於每個符合
 *`pattern`* 的關聯（資料表、檢視表、具體化檢視表、索引、序列或外部資料表）或複合型別，顯示其所有欄位、欄位的型別、資料表空間（若不是預設值）以及任何特殊屬性，例如 `NOT NULL` 或預設值。
-相關的索引、限制條件、規則與觸發程序也會一併顯示。對於外部資料表，也會顯示相關的外部伺服器。
+相關聯的物件，例如索引、限制條件、規則、觸發程序與發布，也會一併顯示。對於外部資料表，也會顯示相關的外部伺服器。
 （「符合模式」的定義請參閱下方的[模式](app-psql-patterns.md#app-psql-patterns)。）
 
 對於某些種類的關聯，`\d` 會為每個欄位顯示額外資訊：序列的欄位值、索引的索引運算式，以及外部資料表的外部資料包裝器選項。
 
-命令形式 `\d+` 完全相同，差別在於會顯示更多資訊：會顯示與資料表欄位相關聯的任何註解、資料表中是否有 OID、若關聯是檢視表則顯示檢視表定義、非預設的
+命令形式 `\d+` 完全相同，差別在於會顯示更多資訊：例如與資料表欄位相關聯的任何註解、資料表中是否有 OID、若關聯是檢視表則顯示檢視表定義、非預設的
 [replica
 identity](../sql-commands/sql-altertable.md#SQL-ALTERTABLE-REPLICA-IDENTITY) 設定，以及若關聯具有存取方法則顯示[存取方法](../sql-commands/sql-create-access-method.md)名稱。
 
@@ -597,8 +597,8 @@ identity](../sql-commands/sql-altertable.md#SQL-ALTERTABLE-REPLICA-IDENTITY) 設
 *`pattern`* 引數，它等同於 `\dtvmsE`，會顯示所有可見的資料表、檢視表、具體化檢視表、序列與外部資料表的清單。
 這純粹是為了方便。
 
-與許多其他命令一樣，若在命令名稱後附加 `x`，結果會以展開模式顯示，但請注意，這只適用於使用 `\d` 時沒有
-*`pattern`* 引數的情況，而且
+與許多其他命令一樣，若在命令名稱後附加 `x`，結果只會在此命令中以展開模式顯示，但請注意，這只適用於使用 `\d` 時沒有
+*`pattern`* 引數，或用來描述序列的情況。`\x on` 與 `\x auto` 的展開輸出也有相同的限制。
 `x` 修飾字不能緊接在
 `\d` 之後（因為 `\dx` 是另一個命令）；`x` 修飾字只能出現在
 `S` 或 `+` 修飾字之後。例如，
@@ -729,7 +729,7 @@ SQL 命令建立。
 
 [`ALTER DEFAULT
 PRIVILEGES`](../sql-commands/sql-alterdefaultprivileges.md) 命令用來設定預設存取權限。權限顯示的意義說明於
-[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)。
+[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)。
 <a id="APP-PSQL-META-COMMAND-DE"></a>
 
 `\dE[Sx+] [ pattern ]`<br>`\di[Sx+] [ pattern ]`<br>`\dm[Sx+] [ pattern ]`<br>`\ds[Sx+] [ pattern ]`<br>`\dt[Sx+] [ pattern ]`<br>`\dv[Sx+] [ pattern ]` [#](#APP-PSQL-META-COMMAND-DE)
@@ -900,7 +900,7 @@ users」）。
 [`GRANT`](../sql-commands/sql-grant.md) 與
 [`REVOKE`](../sql-commands/sql-revoke.md)
 命令用來設定存取權限。權限顯示的意義說明於
-[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)。
+[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)。
 <a id="APP-PSQL-META-COMMAND-DP-UC"></a>
 
 `\dP[itnx+] [ pattern ]` [#](#APP-PSQL-META-COMMAND-DP-UC)
@@ -951,7 +951,7 @@ users」）。
     若指定了 *`pattern`*，
     則只列出名稱符合該模式的發布。
     若在命令名稱後附加 `x`，結果會以展開模式顯示。
-    若在命令名稱後附加 `+`，則也會顯示與每個發布相關聯的資料表與綱要。
+    若在命令名稱後附加 `+`，則也會顯示與每個發布相關聯的資料表、被排除的資料表與綱要。
 <a id="APP-PSQL-META-COMMAND-DRS"></a>
 
 `\dRs[x+] [ pattern ]` [#](#APP-PSQL-META-COMMAND-DRS)
@@ -991,12 +991,13 @@ users」）。
     若在命令名稱後附加 `+`，則會列出屬於每個符合之擴充功能的所有物件。
 <a id="APP-PSQL-META-COMMAND-DX-UC"></a>
 
-`\dX[x] [ pattern ]` [#](#APP-PSQL-META-COMMAND-DX-UC)
+`\dX[x+] [ pattern ]` [#](#APP-PSQL-META-COMMAND-DX-UC)
 
 列出擴充統計資訊。
 若指定了 *`pattern`*，
 則只列出名稱符合該模式的擴充統計資訊。
 若在命令名稱後附加 `x`，結果會以展開模式顯示。
+若在命令名稱後附加 `+`，則每個物件都會連同其相關聯的描述一併列出。
 
 每一種擴充統計資訊的狀態，會顯示在以其統計種類命名的欄位中（例如 Ndistinct）。
 `defined` 表示建立統計資訊時有要求此種類，而 NULL 表示未要求。
@@ -1152,7 +1153,7 @@ psql 會假設它是行號，而不是檔案名稱。
 
 ```
 
-    => SELECT format('create index on my_table(%I)', attname)
+    => SELECT format('CREATE INDEX ON my_table (%I)', attname)
     -> FROM pg_attribute
     -> WHERE attrelid = 'my_table'::regclass AND attnum > 0
     -> ORDER BY attnum
@@ -1253,8 +1254,8 @@ alter table`** 是可以的。
     -- check for the existence of two separate records in the database and store
     -- the results in separate psql variables
     SELECT
-        EXISTS(SELECT 1 FROM customer WHERE customer_id = 123) as is_customer,
-        EXISTS(SELECT 1 FROM employee WHERE employee_id = 456) as is_employee
+        EXISTS (SELECT 1 FROM customer WHERE customer_id = 123) AS is_customer,
+        EXISTS (SELECT 1 FROM employee WHERE employee_id = 456) AS is_employee
     \gset
     \if :is_customer
         SELECT * FROM customer WHERE customer_id = 123;
@@ -1552,14 +1553,14 @@ alter table`** 是可以的。
 
 ```
 
-    select 1; select 2; select 3;
+    SELECT 1; SELECT 2; SELECT 3;
 ```
 
 會使這三個 SQL 命令個別送到伺服器，並在繼續下一個命令之前顯示每個命令的結果。然而，以 `\;` 輸入的分號不會觸發命令處理，因此它前面的命令與後面的命令實際上會合併，並以單一請求送到伺服器。所以舉例來說，
 
 ```
 
-    select 1\; select 2\; select 3;
+    SELECT 1\; SELECT 2\; SELECT 3;
 ```
 
 會在遇到沒有反斜線的分號時，以單一請求將這三個 SQL 命令送到伺服器。除非字串中包含明確的 `BEGIN`/`COMMIT` 命令將其分成多個交易，否則伺服器會將這樣的請求當作單一交易執行。（關於伺服器如何處理多查詢字串的詳細資訊，請參閱[第 54.2.2.1 節](../../internals/protocol/protocol-flow.md#PROTOCOL-FLOW-MULTI-STATEMENT)。）
@@ -1978,6 +1979,10 @@ psql 要求輸入新命令時發出的一般提示字串。提示字串 2 會在
 `%n` [#](#APP-PSQL-PROMPTING-N)
 :   資料庫工作階段使用者名稱。（此值的展開結果可能會在資料庫工作階段期間，因命令 `SET SESSION
     AUTHORIZATION` 而改變。）
+<a id="app-psql-prompting-S"></a>
+
+`%S`
+:   [search_path](https://www.postgresql.org/docs/19/runtime-config-client.html#GUC-SEARCH-PATH) 的目前值；若連線到執行 PostgreSQL 17 或更舊版本的伺服器，則為 `?`。
 <a id="APP-PSQL-PROMPTING-S"></a>
 
 `%s` [#](#APP-PSQL-PROMPTING-S)
@@ -2024,6 +2029,10 @@ psql 要求輸入新命令時發出的一般提示字串。提示字串 2 會在
     若有尚未結束的錢字號引用字串則為錢字號，
     若有不成對的左括號則為 `(`。
     在提示字串 3 中，`%R` 不會產生任何內容。
+<a id="APP-PSQL-PROMPTING-I"></a>
+
+`%i`
+:   指出所連線的伺服器是否以熱待命模式執行。若伺服器目前處於熱待命狀態，且回報 [in_hot_standby](https://www.postgresql.org/docs/19/runtime-config-preset.html#GUC-IN-HOT-STANDBY) 為 `on`，則顯示為 `standby`；否則顯示為 `primary`。連線到多台伺服器時，這有助於快速判斷每個連線的角色。若連線到執行 PostgreSQL 13 或更舊版本的伺服器，則顯示為 `?`。
 <a id="APP-PSQL-PROMPTING-X"></a>
 
 `%x` [#](#APP-PSQL-PROMPTING-X)
@@ -2236,8 +2245,8 @@ PostgreSQL 執行檔所在目錄的 `../etc/`。
 系統層級啟動檔案與使用者個人啟動檔案，
 都可以藉由在檔案名稱後加上一個連字號與 PostgreSQL
 主要或次要版本識別碼，使其專屬於特定 psql 版本，
-例如 `~/.psqlrc-18` 或
-`~/.psqlrc-18.6`。
+例如 `~/.psqlrc-19` 或
+`~/.psqlrc-19.0`。
 版本最相符的檔案會優先於不分版本的檔案被讀取。
 這些版本後綴是在依上述方式決定檔案路徑之後才加上的。
 <a id="APP-PSQL-FILES-PSQL-HISTORY"></a>
@@ -2288,7 +2297,7 @@ psql 被建置為「主控台應用程式」。由於 Windows 主控台視窗使
 ```
 
 testdb=> CREATE TABLE my_table (
-testdb(>  first integer not null default 0,
+testdb(>  first integer NOT NULL DEFAULT 0,
 testdb(>  second text)
 testdb-> ;
 CREATE TABLE
@@ -2491,8 +2500,8 @@ testdb=> \crosstabview first second
 
 ```
 
-testdb=> SELECT t1.first as "A", t2.first+100 AS "B", t1.first*(t2.first+100) as "AxB",
-testdb-> row_number() over(order by t2.first) AS ord
+testdb=> SELECT t1.first AS "A", t2.first+100 AS "B", t1.first*(t2.first+100) AS "AxB",
+testdb-> row_number() OVER (ORDER BY t2.first) AS ord
 testdb-> FROM my_table t1 CROSS JOIN my_table t2 ORDER BY 1 DESC
 testdb-> \crosstabview "A" "B" "AxB" ord
  A | 101 | 102 | 103 | 104
@@ -2506,4 +2515,4 @@ testdb-> \crosstabview "A" "B" "AxB" ord
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-psql.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-psql.html)（原文版本：19.0；核對日期：2026-12-05）
