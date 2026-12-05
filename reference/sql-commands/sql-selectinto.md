@@ -16,15 +16,15 @@ SELECT [ ALL | DISTINCT [ ON ( expression [, ...] ) ] ]
     INTO [ TEMPORARY | TEMP | UNLOGGED ] [ TABLE ] new_table
     [ FROM from_item [, ...] ]
     [ WHERE condition ]
-    [ GROUP BY expression [, ...] ]
+    [ GROUP BY [ ALL | DISTINCT ] grouping_element [, ...] ]
     [ HAVING condition ]
     [ WINDOW window_name AS ( window_definition ) [, ...] ]
     [ { UNION | INTERSECT | EXCEPT } [ ALL | DISTINCT ] select ]
     [ ORDER BY expression [ ASC | DESC | USING operator ] [ NULLS { FIRST | LAST } ] [, ...] ]
     [ LIMIT { count | ALL } ]
     [ OFFSET start [ ROW | ROWS ] ]
-    [ FETCH { FIRST | NEXT } [ count ] { ROW | ROWS } ONLY ]
-    [ FOR { UPDATE | SHARE } [ OF table_name [, ...] ] [ NOWAIT ] [...] ]
+    [ FETCH { FIRST | NEXT } [ count ] { ROW | ROWS } { ONLY | WITH TIES } ]
+    [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF from_reference [, ...] ] [ NOWAIT | SKIP LOCKED ] [...] ]
 ```
 
 <a id="id-1.9.3.173.5"></a>
@@ -108,4 +108,4 @@ INTO` 來表示建立資料表，是歷史沿革所致。其他一些 SQL
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-selectinto.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-selectinto.html)（原文版本：19.0；核對日期：2026-12-05）
