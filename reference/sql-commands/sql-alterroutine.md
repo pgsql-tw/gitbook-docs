@@ -71,4 +71,4 @@ ROUTINE` 陳述式部分相容。更多細節請參閱 [ALTER FUNCTION](sql-alte
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-alterroutine.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-alterroutine.html)（原文版本：19.0；核對日期：2026-12-05）
