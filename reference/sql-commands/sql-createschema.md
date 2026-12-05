@@ -111,8 +111,8 @@ CREATE VIEW hollywood.winners AS
 
 SQL 標準允許在 `CREATE SCHEMA` 中使用 `DEFAULT CHARACTER SET` 子句，也允許比 PostgreSQL 目前所接受更多種類的子命令。
 
-SQL 標準規定 `CREATE
-SCHEMA` 中的子命令可以依任意順序出現。目前的 PostgreSQL 實作並未處理子命令中所有前向參照的情況；有時可能需要重新排列子命令的順序，以避免前向參照。
+SQL 標準雖未明說，但暗示 `CREATE
+SCHEMA` 中的子命令可以依任意順序出現；不過它實際給出的唯一要求，是應該接受參照出現在後續 `CREATE SCHEMA` 子命令中之資料表定義的外鍵。目前的 PostgreSQL 實作能處理這種情況，但並未處理子命令中所有其他前向參照的情況；有時可能需要重新排列子命令的順序，以避免前向參照。
 
 依據 SQL 標準，綱要的擁有者一律擁有其中的所有物件。PostgreSQL 允許綱要包含由綱要擁有者以外的使用者所擁有的物件。只有在綱要擁有者將其綱要的 `CREATE` 權限授予他人，或超級使用者選擇在其中建立物件時，才會發生這種情況。
 
@@ -126,4 +126,4 @@ SCHEMA` 中的子命令可以依任意順序出現。目前的 PostgreSQL 實作
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createschema.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createschema.html)（原文版本：19.0；核對日期：2026-12-05）
