@@ -77,7 +77,7 @@ pg_resetwal — 重設 PostgreSQL 資料庫叢集的預寫式日誌及其他控�
 
 手動設定下一個與最舊的多重交易 ID。
 
-下一個多重交易 ID（第一部分）的安全值，可透過在資料目錄下的 `pg_multixact/offsets` 目錄中找出數值最大的檔案名稱，將其加一，再乘以 65536（0x10000）來判定。反之，最舊多重交易 ID（`-m` 的第二部分）的安全值，可透過在同一目錄中找出數值最小的檔案名稱，再乘以 65536 來判定。這些檔案名稱是十六進位的，因此最簡單的做法是以十六進位指定選項值，並在後面加上四個零。
+下一個多重交易 ID（第一部分）的安全值，可透過在資料目錄下的 `pg_multixact/offsets` 目錄中找出數值最大的檔案名稱，將其加一，再乘以 32768（0x8000）來判定。反之，最舊多重交易 ID（`-m` 的第二部分）的安全值，可透過在同一目錄中找出數值最小的檔案名稱，再乘以 32768（0x8000）來判定。請注意，這些檔案名稱是十六進位的。通常最簡單的做法也是以十六進位指定選項值。例如，若 `000F` 與 `0007` 是 `pg_multixact/offsets` 中最大與最小的項目，`-m 0x80000,0x38000` 就可以運作。
 
 `-o oid`<br>`--next-oid=oid`
 
@@ -144,4 +144,4 @@ pg_resetwal — 重設 PostgreSQL 資料庫叢集的預寫式日誌及其他控�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgresetwal.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgresetwal.html)（原文版本：19.0；核對日期：2026-12-05）
