@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：786 頁。
+待譯頁面：785 頁。
 
 
 ## 前言
@@ -794,7 +794,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-altertstemplate.md` — ALTER TEXT SEARCH TEMPLATE
 - [x] `reference/sql-commands/sql-altertrigger.md` — ALTER TRIGGER
 - [x] `reference/sql-commands/sql-altertype.md` — ALTER TYPE
-- [ ] `reference/sql-commands/sql-alteruser.md` — ALTER USER（待核對）
+- [x] `reference/sql-commands/sql-alteruser.md` — ALTER USER
 - [ ] `reference/sql-commands/sql-alterusermapping.md` — ALTER USER MAPPING（待核對）
 - [ ] `reference/sql-commands/sql-alterview.md` — ALTER VIEW（待核對）
 - [ ] `reference/sql-commands/sql-analyze.md` — ANALYZE（待核對）
