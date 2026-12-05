@@ -137,8 +137,8 @@ UPDATE employees SET salary = salary * v.increase
 ```
 
 請注意，當 `VALUES` 用在 `FROM` 子句中時，
-必須有一個 `AS` 子句，這點與 `SELECT` 的
-情況相同。並不要求 `AS` 子句為所有欄位都指定名稱，
+資料表別名是選用的。為 `VALUES` 清單的欄位
+指定別名也是選用的，
 但這麼做是良好的做法。（在 PostgreSQL 中，
 `VALUES` 的預設欄位名稱為 `column1`、
 `column2` 等，但在其他資料庫系統中，這些名稱
@@ -181,4 +181,4 @@ PostgreSQL 的擴充功能；另請參閱
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-values.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-values.html)（原文版本：19.0；核對日期：2026-12-05）
