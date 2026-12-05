@@ -45,7 +45,7 @@ where aggregate_signature is:
 :   彙總函式所處理的輸入資料型別。若要引用零引數的彙總函式，請以 `*` 代替引數規格列表。若要引用有序集合彙總函式，請在直接引數與彙總引數的規格之間寫上 `ORDER BY`。
 
 `CASCADE`
-:   自動移除相依於彙總函式的物件（例如使用它的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於彙總函式的物件（例如使用它的檢視表），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有任何物件相依於彙總函式則拒絕移除。這是預設行為。
@@ -95,4 +95,4 @@ SQL 標準中沒有 `DROP AGGREGATE` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-dropaggregate.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-dropaggregate.html)（原文版本：19.0；核對日期：2026-12-05）
