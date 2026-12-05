@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：774 頁。
+待譯頁面：773 頁。
 
 
 ## 前言
@@ -806,7 +806,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-comment.md` — COMMENT
 - [x] `reference/sql-commands/sql-commit.md` — COMMIT
 - [x] `reference/sql-commands/sql-commit-prepared.md` — COMMIT PREPARED
-- [ ] `reference/sql-commands/sql-copy.md` — COPY（待核對）
+- [x] `reference/sql-commands/sql-copy.md` — COPY
 - [ ] `reference/sql-commands/sql-create-access-method.md` — CREATE ACCESS METHOD（待核對）
 - [ ] `reference/sql-commands/sql-createaggregate.md` — CREATE AGGREGATE（待核對）
 - [ ] `reference/sql-commands/sql-createcast.md` — CREATE CAST（待核對）

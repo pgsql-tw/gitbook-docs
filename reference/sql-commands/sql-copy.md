@@ -26,9 +26,10 @@ where option can be one of:
     DELIMITER 'delimiter_character'
     NULL 'null_string'
     DEFAULT 'default_string'
-    HEADER [ boolean | MATCH ]
+    HEADER [ boolean | integer | MATCH ]
     QUOTE 'quote_character'
     ESCAPE 'escape_character'
+    FORCE_ARRAY [ boolean ]
     FORCE_QUOTE { ( column_name [, ...] ) | * }
     FORCE_NOT_NULL { ( column_name [, ...] ) | * }
     FORCE_NULL { ( column_name [, ...] ) | * }
@@ -38,7 +39,7 @@ where option can be one of:
     LOG_VERBOSITY verbosity
 ```
 
-<a id="id-1.9.3.55.5"></a>
+<a id="SQL-COPY-DESCRIPTION"></a><a id="id-1.9.3.55.5"></a>
 
 ## 說明
 
@@ -78,16 +79,22 @@ PostgreSQL 使用者執行。指定
 整個檔案的使用情境，可以使用 `ON_ERROR` 子句
 來指定其他行為。
 
-<a id="id-1.9.3.55.6"></a>
+<a id="SQL-COPY-PARAMETERS"></a><a id="id-1.9.3.55.6"></a>
 
 ## 參數
+
+<a id="SQL-COPY-PARAMS-TABLE-NAME"></a>
 
 *`table_name`*
 :   現有資料表的名稱（可選擇以綱要限定）。
 
+<a id="SQL-COPY-PARAMS-COLUMN-NAME"></a>
+
 *`column_name`*
 :   選用的要複製的欄位清單。若未指定
     欄位清單，則會複製資料表中除了產生欄位以外的所有欄位。
+
+<a id="SQL-COPY-PARAMS-QUERY"></a>
 
 *`query`*
 
@@ -107,11 +114,15 @@ PostgreSQL 使用者執行。指定
 `ALSO` 規則，也不得有會展開成多個陳述式的
 `INSTEAD` 規則。
 
+<a id="SQL-COPY-PARAMS-FILENAME"></a>
+
 *`filename`*
 :   輸入或輸出檔案的路徑名稱。輸入檔案名稱可以是
     絕對或相對路徑，但輸出檔案名稱必須是絕對
     路徑。Windows 使用者可能需要使用 `E''` 字串，並將
     路徑名稱中使用的所有反斜線加倍。
+
+<a id="SQL-COPY-PARAMS-PROGRAM"></a>
 
 `PROGRAM`
 
@@ -125,11 +136,17 @@ PostgreSQL 使用者執行。指定
 對 shell 具有特殊意義的特殊字元。基於安全理由，最好
 使用固定的命令字串，或者至少避免在其中包含任何使用者輸入。
 
+<a id="SQL-COPY-PARAMS-STDIN"></a>
+
 `STDIN`
 :   指定輸入來自用戶端應用程式。
 
+<a id="SQL-COPY-PARAMS-STDOUT"></a>
+
 `STDOUT`
 :   指定輸出送往用戶端應用程式。
+
+<a id="SQL-COPY-PARAMS-BOOLEAN"></a>
 
 *`boolean`*
 :   指定所選的選項應該開啟還是關閉。
@@ -139,13 +156,36 @@ PostgreSQL 使用者執行。指定
     *`boolean`* 值也可以
     省略，此時視為 `TRUE`。
 
+<a id="SQL-COPY-PARAMS-INTEGER"></a>
+
+*`integer`*
+:   指定傳給所選選項的非負整數值。
+
+<a id="SQL-COPY-PARAMS-FORMAT"></a>
+
 `FORMAT`
 :   選擇要讀取或寫入的資料格式：
     `text`、
-    `csv`（逗號分隔值，Comma Separated Values）
+    `csv`（逗號分隔值，Comma Separated Values）、
+    `json`（JavaScript 物件表示法，JavaScript Object Notation）
     或 `binary`。
     預設為 `text`。
     詳情請參閱下方的[檔案格式](sql-copy.md#dang-an-ge-shi)。
+    `json` 選項只允許用於 `COPY TO`。
+
+### 注意
+
+在 JSON 格式中，SQL 的 `NULL` 值會輸出為 JSON 的 `null`。不過，值為 JSON 字面值 `null` 的 JSON 或 JSONB 欄位也會輸出為 `null`，使這兩種情況在 `COPY` 的輸出中無法區分。例如：
+
+```
+
+COPY (SELECT j FROM (VALUES ('null'::json), (NULL::json)) v(j))
+     TO stdout (FORMAT JSON);
+{"j":null}
+{"j":null}
+```
+
+<a id="SQL-COPY-PARAMS-FREEZE"></a>
 
 `FREEZE`
 
@@ -163,12 +203,16 @@ PostgreSQL 使用者執行。指定
 這違反了 MVCC 可見性的一般規則，使用者應該留意
 這可能造成的潛在問題。
 
+<a id="SQL-COPY-PARAMS-DELIMITER"></a>
+
 `DELIMITER`
 :   指定在檔案的每一資料列（行）中分隔欄位的字元。
     在文字格式中預設為 tab 字元，
     在 `CSV` 格式中預設為逗號。
     這必須是單一個單位元組字元。
-    使用 `binary` 格式時不允許此選項。
+    使用 `binary` 或 `json` 格式時不允許此選項。
+
+<a id="SQL-COPY-PARAMS-NULL"></a>
 
 `NULL`
 
@@ -176,7 +220,7 @@ PostgreSQL 使用者執行。指定
 `\N`（反斜線-N），在 `CSV` 格式中則為未加引號的空
 字串。若你不想
 區分空值與空字串，即使在文字格式中，你可能也會偏好使用空字串。
-使用 `binary` 格式時不允許此選項。
+使用 `binary` 或 `json` 格式時不允許此選項。
 
 <a id="id-1.9.3.55.6.2.12.2.2"></a>
 
@@ -187,29 +231,28 @@ PostgreSQL 使用者執行。指定
 確定使用的字串與你在
 `COPY TO` 中使用的字串相同。
 
+<a id="SQL-COPY-PARAMS-DEFAULT"></a>
+
 `DEFAULT`
 :   指定代表預設值的字串。每當在輸入檔案中找到該字串時，
     就會使用對應欄位的預設值。
     此選項只允許用於 `COPY FROM`，且只有在
-    不使用 `binary` 格式時才允許。
+    不使用 `binary` 或 `json` 格式時才允許。
+
+<a id="SQL-COPY-PARAMS-HEADER"></a>
 
 `HEADER`
-:   指定檔案包含一個標頭行，內有檔案中每個
-    欄位的名稱。輸出時，第一行包含資料表的欄位
-    名稱。輸入時，若此
-    選項設為 `true`（或等效的布林值），第一行會被捨棄。
-    若此選項設為 `MATCH`，則標頭行中欄位的數量與名稱
-    必須依序與資料表實際的欄位名稱
-    相符；否則會引發錯誤。
-    使用 `binary` 格式時不允許此選項。
-    `MATCH` 選項只對 `COPY
-    FROM` 命令有效。
+:   輸出時，若此選項設為 `true`（或等效的布林值），輸出的第一行會包含資料表的欄位名稱。整數值 `0` 與 `1` 會被當作布林值接受，但 `COPY TO` 命令不允許其他整數。輸入時，若此選項設為 `true`（或等效的布林值），輸入的第一行會被捨棄。若設為非負整數，就會捨棄該數量的行。若設為 `MATCH`，第一行會被捨棄，且其中的欄位名稱必須在數量與順序上都與資料表的欄位完全相符；否則會引發錯誤。`MATCH` 值只對 `COPY FROM` 命令有效。使用 `binary` 或 `json` 格式時不允許此選項。
+
+<a id="SQL-COPY-PARAMS-QUOTE"></a>
 
 `QUOTE`
 :   指定當資料值加上引號時所使用的引號字元。
     預設為雙引號。
     這必須是單一個單位元組字元。
     此選項只允許在使用 `CSV` 格式時使用。
+
+<a id="SQL-COPY-PARAMS-ESCAPE"></a>
 
 `ESCAPE`
 :   指定應該出現在與 `QUOTE` 值相符的
@@ -219,6 +262,13 @@ PostgreSQL 使用者執行。指定
     這必須是單一個單位元組字元。
     此選項只允許在使用 `CSV` 格式時使用。
 
+<a id="SQL-COPY-PARAMS-FORCE-ARRAY"></a>
+
+`FORCE_ARRAY`
+:   強制在輸出的開頭與結尾輸出作為陣列標記的方括號，並在資料列之間輸出逗號。此選項只允許用於 `COPY TO`，且只有在使用 `json` 格式時才允許。預設為 `false`。
+
+<a id="SQL-COPY-PARAMS-FORCE-QUOTE"></a>
+
 `FORCE_QUOTE`
 :   強制對每個指定欄位中所有非 `NULL` 的值
     加上引號。
@@ -226,6 +276,8 @@ PostgreSQL 使用者執行。指定
     則所有欄位中非 `NULL` 的值都會加上引號。
     此選項只允許用於 `COPY TO`，且只有在
     使用 `CSV` 格式時才允許。
+
+<a id="SQL-COPY-PARAMS-FORCE-NOT-NULL"></a>
 
 `FORCE_NOT_NULL`
 :   不將指定欄位的值與空值字串進行比對。
@@ -236,6 +288,8 @@ PostgreSQL 使用者執行。指定
     此選項只允許用於 `COPY FROM`，且只有在
     使用 `CSV` 格式時才允許。
 
+<a id="SQL-COPY-PARAMS-FORCE-NULL"></a>
+
 `FORCE_NULL`
 :   將指定欄位的值與空值字串進行比對，即使
     該值已加上引號也一樣；若找到相符者，就將該值設為
@@ -245,26 +299,33 @@ PostgreSQL 使用者執行。指定
     此選項只允許用於 `COPY FROM`，且只有在
     使用 `CSV` 格式時才允許。
 
+<a id="SQL-COPY-PARAMS-ON-ERROR"></a>
+
 `ON_ERROR`
 
 指定在將欄位的輸入值轉換為其資料型別時遇到錯誤時，
 應如何處理。
 *`error_action`* 值為
 `stop` 表示讓命令失敗，而
-`ignore` 表示捨棄該輸入資料列並繼續處理下一筆。
+`ignore` 表示捨棄該輸入資料列並繼續處理下一筆，
+`set_null` 則表示以空值取代含有無效輸入值的欄位，並繼續處理下一個欄位。
 預設為 `stop`。
 
-`ignore` 選項只適用於 `COPY FROM`，
+`ignore` 與 `set_null` 選項只適用於 `COPY FROM`，
 且 `FORMAT` 為 `text` 或 `csv` 的情況。
 
-若至少有一筆
-資料列被捨棄，則會在 `COPY FROM` 結束時發出一則包含被忽略資料列數量的
-`NOTICE` 訊息。當 `LOG_VERBOSITY` 選項設為
-`verbose` 時，每一筆被捨棄的資料列都會發出一則 `NOTICE` 訊息，
-其中包含輸入檔案中的該行，以及輸入
-轉換失敗的欄位名稱。
+若 `ON_ERROR` 設為 `ignore` 或 `set_null`，且至少有一筆資料列受到影響，
+則會在 `COPY FROM` 命令結束時發出一則 `NOTICE` 訊息，其中包含被忽略或被變更的資料列數量。
+
+當 `LOG_VERBOSITY` 選項設為 `verbose` 時，對於 `ignore` 選項，
+每一筆被捨棄的資料列都會發出一則 `NOTICE` 訊息，
+其中包含輸入檔案中的該行，以及輸入轉換失敗的欄位名稱；
+對於 `set_null` 選項，每一次輸入轉換失敗都會發出一則 `NOTICE` 訊息，
+其中包含輸入檔案中的該行，以及值被替換為 `NULL` 的欄位名稱。
 當它設為 `silent` 時，不會發出任何
-關於被忽略資料列的訊息。
+關於輸入轉換失敗之資料列的訊息。
+
+<a id="SQL-COPY-PARAMS-REJECT-LIMIT"></a>
 
 `REJECT_LIMIT`
 :   指定當 `ON_ERROR` 設為
@@ -278,10 +339,14 @@ PostgreSQL 使用者執行。指定
     會允許無限數量的錯誤，這表示 `COPY` 會
     略過所有錯誤的資料。
 
+<a id="SQL-COPY-PARAMS-ENCODING"></a>
+
 `ENCODING`
 :   指定檔案是以 *`encoding_name`* 編碼。若省略此選項，
     則會使用目前的用戶端編碼。詳情請參閱下方的
     注意事項。
+
+<a id="SQL-COPY-PARAMS-LOG-VERBOSITY"></a>
 
 `LOG_VERBOSITY`
 
@@ -293,7 +358,9 @@ PostgreSQL 使用者執行。指定
 `silent` 會同時抑制詳細訊息與預設訊息。
 
 目前這用於 `COPY FROM` 命令中
-`ON_ERROR` 選項設為 `ignore` 的情況。
+`ON_ERROR` 選項設為 `ignore` 或 `set_null` 的情況。
+
+<a id="SQL-COPY-PARAMS-WHERE"></a>
 
 `WHERE`
 
@@ -311,13 +378,13 @@ PostgreSQL 使用者執行。指定
 代換任何變數參照後，若條件傳回 true，該資料列即滿足
 此條件。
 
-目前，`WHERE` 運算式中不允許使用子查詢與產生欄位，
+目前，`WHERE` 運算式中不允許使用子查詢、系統欄位與產生欄位，
 而且求值時不會看到
 `COPY` 本身所做的任何變更（當
 運算式包含對 `VOLATILE`
 函式的呼叫時，這一點很重要）。
 
-<a id="id-1.9.3.55.7"></a>
+<a id="SQL-COPY-OUTPUTS"></a><a id="id-1.9.3.55.7"></a>
 
 ## 輸出
 
@@ -342,18 +409,17 @@ COPY count
 `\copy ... to stdout` 時，psql 才會印出此命令標籤。這是為了避免把
 命令標籤與剛印出的資料混淆。
 
-<a id="id-1.9.3.55.8"></a>
+<a id="SQL-COPY-NOTES"></a><a id="id-1.9.3.55.8"></a>
 
 ## 注意事項
 
-`COPY TO` 可用於一般
-資料表以及已填入資料的具體化檢視表。
-例如，
-`COPY table
-TO` 會複製與
+`COPY TO` 可用於一般資料表、已填入資料的具體化檢視表，
+以及分割資料表。
+對於非分割資料表，COPY *`table`* 會複製與
 `SELECT * FROM ONLY table` 相同的資料列。
+對於分割資料表，它會複製與 `SELECT * FROM table` 相同的資料列。
 不過，它並不直接支援其他關聯類型，
-例如分割資料表、繼承子資料表或檢視表。
+例如繼承子資料表或檢視表。
 若要複製這類關聯的所有資料列，請使用 `COPY (SELECT * FROM
 table) TO`。
 
@@ -725,7 +791,7 @@ PostgreSQL 版本之間的可攜性較差。
 也不是預期的欄位數，讀取端應該回報錯誤。這提供了一道額外的
 檢查，用來偵測讀取端在解析資料時以某種方式失去同步。
 
-<a id="id-1.9.3.55.10"></a>
+<a id="SQL-COPY-EXAMPLES"></a><a id="id-1.9.3.55.10"></a>
 
 ## 範例
 
@@ -735,6 +801,23 @@ PostgreSQL 版本之間的可攜性較差。
 ```
 
 COPY country TO STDOUT (DELIMITER '|');
+```
+
+啟用 `FORCE_ARRAY` 選項時，整個輸出會包在單一個 JSON 陣列中，資料列之間以逗號分隔：
+
+```
+
+COPY (SELECT * FROM (VALUES(1),(2)) val(id)) TO STDOUT  (FORMAT JSON, FORCE_ARRAY);
+```
+
+輸出如下：
+
+```
+
+[
+ {"id":1}
+,{"id":2}
+]
 ```
 
 將檔案中的資料複製到 `country` 資料表：
@@ -793,7 +876,7 @@ Unix 工具程式 `od -c` 過濾後顯示的。該資料表有三個欄位；
 0000200   M   B   A   B   W   E 377 377 377 377 377 377
 ```
 
-<a id="id-1.9.3.55.11"></a>
+<a id="SQL-COPY-COMPATIBILITY"></a><a id="id-1.9.3.55.11"></a>
 
 ## 相容性
 
@@ -855,4 +938,4 @@ COPY [ BINARY ] table_name
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-copy.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-copy.html)（原文版本：19.0；核對日期：2026-12-05）
