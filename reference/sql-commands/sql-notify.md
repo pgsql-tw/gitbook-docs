@@ -49,7 +49,7 @@ NOTIFY channel [ , payload ]
 
 系統中有一個佇列，用來存放已傳送但尚未被所有監聽中的工作階段處理的通知。若此佇列變滿，呼叫 `NOTIFY` 的交易會在提交時失敗。此佇列相當大（標準安裝中為 8GB），對幾乎所有使用情境而言都應該綽綽有餘。不過，若某個工作階段執行了 `LISTEN`，之後又進入一個維持很久的交易，就無法進行任何清理。一旦佇列使用量達到一半，你會在記錄檔中看到警告訊息，指出是哪個工作階段阻礙了清理作業。在這種情況下，你應該確保該工作階段結束其目前的交易，以便清理作業得以繼續進行。
 
-函式 `pg_notification_queue_usage` 會傳回目前待處理通知所佔用的佇列比例。詳情請參閱[第 9.27 節](../../the-sql-language/functions/functions-info.md)。
+函式 `pg_notification_queue_usage` 會傳回目前待處理通知所佔用的佇列比例。詳情請參閱[第 9.28 節](../../the-sql-language/functions/functions-info.md)。
 
 已執行過 `NOTIFY` 的交易，無法為兩階段提交準備（prepare）。
 
@@ -94,4 +94,4 @@ SQL 標準中沒有 `NOTIFY` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-notify.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-notify.html)（原文版本：19.0；核對日期：2026-12-05）
