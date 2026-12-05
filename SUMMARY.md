@@ -512,7 +512,7 @@
     * [35.30. `foreign_table_options` #](client-interfaces/information-schema/infoschema-foreign-table-options.md)
     * [35.31. `foreign_tables` #](client-interfaces/information-schema/infoschema-foreign-tables.md)
     * [35.32. `key_column_usage` #](client-interfaces/information-schema/infoschema-key-column-usage.md)
-    * [35.33. parameters #](client-interfaces/information-schema/infoschema-parameters.md)
+    * [35.33. `parameters` #](client-interfaces/information-schema/infoschema-parameters.md)
     * [35.34. referential\_constraints #](client-interfaces/information-schema/infoschema-referential-constraints.md)
     * [35.35. role\_column\_grants #](client-interfaces/information-schema/infoschema-role-column-grants.md)
     * [35.36. role\_routine\_grants #](client-interfaces/information-schema/infoschema-role-routine-grants.md)
