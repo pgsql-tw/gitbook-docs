@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：564 頁。
+待譯頁面：563 頁。
 
 
 ## 前言
@@ -608,7 +608,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/rules/README.md` — 第 39 章 規則系統
 - [x] `server-programming/rules/querytree.md` — 39.1. 查詢樹
 - [ ] `server-programming/rules/rules-views.md` — 39.2. 檢視表與規則系統 #（待核對）
-- [ ] `server-programming/rules/rules-materializedviews.md` — 39.3. 具體化檢視表 #（待核對）
+- [x] `server-programming/rules/rules-materializedviews.md` — 39.3. 具體化檢視表
 - [ ] `server-programming/rules/rules-update.md` — 39.4. INSERT、UPDATE 與 DELETE 上的規則 #（待核對）
 - [ ] `server-programming/rules/rules-privileges.md` — 39.5. 規則與權限 #（待核對）
 - [ ] `server-programming/rules/rules-status.md` — 39.6. 規則與指令狀態 #（待核對）
