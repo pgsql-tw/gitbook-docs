@@ -13,6 +13,7 @@ ALTER FOREIGN DATA WRAPPER — 變更外部資料包裝器的定義
 ALTER FOREIGN DATA WRAPPER name
     [ HANDLER handler_function | NO HANDLER ]
     [ VALIDATOR validator_function | NO VALIDATOR ]
+    [ CONNECTION connection_function | NO CONNECTION ]
     [ OPTIONS ( [ ADD | SET | DROP ] option ['value'] [, ... ]) ]
 ALTER FOREIGN DATA WRAPPER name OWNER TO { new_owner | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER FOREIGN DATA WRAPPER name RENAME TO new_name
@@ -51,6 +52,12 @@ WRAPPER` 命令中指定的任何選項，都會使用新的驗證函式檢查�
 
 `NO VALIDATOR`
 :   用來指定外部資料包裝器不應再有驗證函式。
+
+`CONNECTION connection_function`
+:   為外部資料包裝器指定新的連線函式。
+
+`NO CONNECTION`
+:   用來指定外部資料包裝器不應再有連線函式。
 
 `OPTIONS ( [ ADD | SET | DROP ] option ['value'] [, ... ] )`
 :   變更外部資料包裝器的選項。`ADD`、`SET` 與 `DROP` 指定要執行的動作。若未明確指定操作，則假定為 `ADD`。選項名稱必須唯一；若外部資料包裝器有驗證函式，名稱與值也會經由該驗證函式檢查。
@@ -93,4 +100,4 @@ ALTER FOREIGN DATA WRAPPER dbi VALIDATOR bob.myvalidator;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-alterforeigndatawrapper.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-alterforeigndatawrapper.html)（原文版本：19.0；核對日期：2026-12-05）
