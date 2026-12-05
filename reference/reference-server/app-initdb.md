@@ -8,7 +8,7 @@ initdb — 建立新的 PostgreSQL 資料庫叢集
 
 <a id="id-1.9.5.3.4.1"></a>
 
-`initdb` [*`option`*...] [ `--pgdata` | `-D` ] *`directory`*
+`initdb` [*`option`*...] [ `--pgdata` | `-D` ] *`datadir`*
 
 <a id="R1-APP-INITDB-1"></a>
 
@@ -62,7 +62,7 @@ DATABASE` 命令複製。`template0` 永遠不應該被修改，但你可以將�
 :   此選項指定 `pg_hba.conf` 中本機使用者透過 Unix 網域通訊端連線時所用的驗證方法（`local` 行）。
 <a id="APP-INITDB-OPTION-PGDATA"></a>
 
-`-D directory`<br>`--pgdata=directory` [#](#APP-INITDB-OPTION-PGDATA)
+`-D datadir`<br>`--pgdata=datadir` [#](#APP-INITDB-OPTION-PGDATA)
 :   此選項指定資料庫叢集應該存放的目錄。這是 `initdb` 唯一需要的資訊，但你可以透過設定環境變數 `PGDATA` 來避免寫出它；這樣做很方便，因為資料庫伺服器（`postgres`）之後可以透過同一個變數找到資料目錄。
 <a id="APP-INITDB-OPTION-ENCODING"></a>
 
@@ -245,4 +245,4 @@ DATABASE` 命令複製。`template0` 永遠不應該被修改，但你可以將�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-initdb.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-initdb.html)（原文版本：19.0；核對日期：2026-12-05）
