@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：581 頁。
+待譯頁面：580 頁。
 
 
 ## 前言
@@ -591,7 +591,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/extend/xoper-optimization.md` — 36.15. 運算子最佳化資訊 #（待核對）
 - [x] `server-programming/extend/xindex.md` — 36.16. 將擴充功能與索引介接
 - [x] `server-programming/extend/xindex/xindex-strategies.md` — 36.16.2. 索引方法策略
-- [ ] `server-programming/extend/xindex/xindex-support.md` — 36.16.3. 索引方法支援常式（待核對）
+- [x] `server-programming/extend/xindex/xindex-support.md` — 36.16.3. 索引方法支援常式
 - [x] `server-programming/extend/extend-extensions.md` — 36.17. 將相關物件封裝成擴充功能
 - [x] `server-programming/extend/extend-pgxs.md` — 36.18. 擴充功能建置基礎架構
 - [ ] `server-programming/triggers/README.md` — 第 37 章 觸發器（待核對）
