@@ -30,7 +30,7 @@ DROP TYPE [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
 :   要移除之資料型別的名稱（可選擇以綱要限定）。
 
 `CASCADE`
-:   自動移除相依於該型別的物件（例如資料表欄位、函式與運算子），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於該型別的物件（例如資料表欄位、函式與運算子），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有任何物件相依於該型別則拒絕移除。這是預設行為。
@@ -60,4 +60,4 @@ DROP TYPE box;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-droptype.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-droptype.html)（原文版本：19.0；核對日期：2026-12-05）
