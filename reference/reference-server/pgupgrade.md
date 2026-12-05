@@ -142,11 +142,11 @@ pg_upgrade 接受下列命令列引數：
 
 ### 注意
 
-升級[*邏輯複寫叢集*](../../appendixes/glossary/README.md#glossary-logical-replication-cluster)的步驟不在此說明；詳情請參閱[第 29.13 節](../../server-administration/logical-replication/logical-replication-upgrade.md)。
+升級[*邏輯複寫叢集*](../../appendixes/glossary/README.md#glossary-logical-replication-cluster)的步驟不在此說明；詳情請參閱[第 29.14 節](../../server-administration/logical-replication/logical-replication-upgrade.md)。
 
 1. **（選擇性）移動舊叢集**
 
-   如果你使用的是依版本區分的安裝目錄，例如 `/opt/PostgreSQL/18`，就不需要移動舊叢集。圖形化安裝程式都使用依版本區分的安裝目錄。
+   如果你使用的是依版本區分的安裝目錄，例如 `/opt/PostgreSQL/19`，就不需要移動舊叢集。圖形化安裝程式都使用依版本區分的安裝目錄。
 
    如果你的安裝目錄不是依版本區分的，例如 `/usr/local/pgsql`，就必須移動目前的 PostgreSQL 安裝目錄，以免它干擾新的 PostgreSQL 安裝。目前的 PostgreSQL 伺服器關閉之後，就可以安全地重新命名 PostgreSQL 安裝目錄；假設舊目錄是 `/usr/local/pgsql`，你可以執行：
 
@@ -189,7 +189,7 @@ pg_upgrade 接受下列命令列引數：
    ```
 
    pg_ctl -D /opt/PostgreSQL/12 stop
-   pg_ctl -D /opt/PostgreSQL/18 stop
+   pg_ctl -D /opt/PostgreSQL/19 stop
    ```
 
    或在 Windows 上，使用適當的服務名稱：
@@ -197,7 +197,7 @@ pg_upgrade 接受下列命令列引數：
    ```
 
    NET STOP postgresql-12
-   NET STOP postgresql-18
+   NET STOP postgresql-19
    ```
 
    在此關閉過程中，串流複寫與日誌傳送的待命伺服器必須保持執行，才能接收所有變更。
@@ -218,9 +218,9 @@ pg_upgrade 接受下列命令列引數：
 
     pg_upgrade.exe
             --old-datadir "C:/Program Files/PostgreSQL/12/data"
-            --new-datadir "C:/Program Files/PostgreSQL/18/data"
+            --new-datadir "C:/Program Files/PostgreSQL/19/data"
             --old-bindir "C:/Program Files/PostgreSQL/12/bin"
-            --new-bindir "C:/Program Files/PostgreSQL/18/bin"
+            --new-bindir "C:/Program Files/PostgreSQL/19/bin"
     ```
 
     啟動後，`pg_upgrade` 會驗證兩個叢集是否相容，然後進行升級。你可以使用 `pg_upgrade --check` 只執行檢查，即使舊伺服器仍在執行中也可以。`pg_upgrade --check` 也會概述升級後你需要進行的任何手動調整。如果你將使用連結、複製（clone）、copy-file-range 或交換模式，應該將 `--link`、`--clone`、`--copy-file-range` 或 `--swap` 選項與 `--check` 一起使用，以啟用該模式特有的檢查。`pg_upgrade` 需要目前目錄的寫入權限。
@@ -265,7 +265,7 @@ pg_upgrade 接受下列命令列引數：
        ```
 
        rsync --archive --delete --hard-links --size-only --no-inc-recursive /opt/PostgreSQL/12 \
-             /opt/PostgreSQL/18 standby.example.com:/opt/PostgreSQL
+             /opt/PostgreSQL/19 standby.example.com:/opt/PostgreSQL
        ```
 
        你可以使用 rsync 的 `--dry-run` 選項來確認該命令會做什麼。雖然 rsync 必須至少針對一部待命伺服器在主要伺服器上執行，但只要已升級的待命伺服器尚未啟動，也可以在已升級的待命伺服器上執行 rsync 來升級其他待命伺服器。
@@ -277,7 +277,7 @@ pg_upgrade 接受下列命令列引數：
        ```
 
        rsync --archive --delete --hard-links --size-only --no-inc-recursive /vol1/pg_tblsp/PG_12_201909212 \
-             /vol1/pg_tblsp/PG_18_202307071 standby.example.com:/vol1/pg_tblsp
+             /vol1/pg_tblsp/PG_19_202307071 standby.example.com:/vol1/pg_tblsp
        ```
 
        如果你已將 `pg_wal` 移到資料目錄之外，也必須對那些目錄執行 rsync。
@@ -310,7 +310,7 @@ pg_upgrade 接受下列命令列引數：
     {% endhint %}
 15. **統計資訊**
 
-    除非指定了 `--no-statistics` 選項，否則 `pg_upgrade` 會將大部分最佳化器統計資訊從舊叢集轉移到新叢集。這不會轉移所有的統計資訊，例如以 [CREATE STATISTICS](../sql-commands/sql-createstatistics.md) 明確建立的統計資訊、擴充功能所加入的自訂統計資訊，或累積統計系統所收集的統計資訊。
+    除非指定了 `--no-statistics` 選項，否則 `pg_upgrade` 會將大部分最佳化器統計資訊從舊叢集轉移到新叢集。這不會轉移所有的統計資訊，例如擴充功能所加入的自訂統計資訊，或累積統計系統所收集的統計資訊。
 
     由於並非所有統計資訊都會由 `pg_upgrade` 轉移，升級結束時會指示你執行命令來重新產生這些資訊。你可能需要設定連線參數以符合你的新叢集。
 
@@ -383,7 +383,7 @@ pg_upgrade 不支援升級含有使用下列 `reg*` OID 參照系統資料型別
 
 <table border="0" class="simplelist" summary="Simple list"><tr><td><code class="type">regcollation</code></td></tr><tr><td><code class="type">regconfig</code></td></tr><tr><td><code class="type">regdictionary</code></td></tr><tr><td><code class="type">regnamespace</code></td></tr><tr><td><code class="type">regoper</code></td></tr><tr><td><code class="type">regoperator</code></td></tr><tr><td><code class="type">regproc</code></td></tr><tr><td><code class="type">regprocedure</code></td></tr></table>
 
-（`regclass`、`regrole` 與 `regtype` 可以升級。）
+（`regclass`、`regdatabase`、`regrole` 與 `regtype` 可以升級。）
 
 如果你想使用連結模式，但不希望舊叢集在新叢集啟動時被修改，請考慮使用複製（clone）模式。如果無法使用該模式，請製作舊叢集的副本，並以連結模式升級該副本。若要製作舊叢集的有效副本，請在伺服器執行時使用 `rsync` 建立舊叢集的不一致副本（dirty copy），然後關閉舊伺服器，再次執行 `rsync --checksum`，以任何變更更新該副本，使其達到一致。（之所以需要 `--checksum`，是因為 `rsync` 的檔案修改時間精細度只有一秒。）你可能會想排除某些檔案，例如 `postmaster.pid`，如[第 25.3.4 節](../../server-administration/backup/continuous-archiving.md#backup-lowlevel-base-backup)所述。如果你的檔案系統支援檔案系統快照或寫入時複製（copy-on-write）的檔案副本，你可以利用它來製作舊叢集與資料表空間的備份，不過快照與副本必須同時建立，或在資料庫伺服器停止時建立。
 
@@ -395,4 +395,4 @@ pg_upgrade 不支援升級含有使用下列 `reg*` OID 參照系統資料型別
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgupgrade.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgupgrade.html)（原文版本：19.0；核對日期：2026-12-05）
