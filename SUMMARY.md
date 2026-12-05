@@ -951,7 +951,7 @@
     * [pg_createsubscriber](reference/reference-server/app-pgcreatesubscriber.md)
     * [pg_ctl](reference/reference-server/app-pg-ctl.md)
     * [pg_resetwal](reference/reference-server/app-pgresetwal.md)
-    * [pg\_rewind](reference/reference-server/app-pgrewind.md)
+    * [pg_rewind](reference/reference-server/app-pgrewind.md)
     * [pg\_test\_fsync](reference/reference-server/pgtestfsync.md)
     * [pg\_test\_timing](reference/reference-server/pgtesttiming.md)
     * [pg\_upgrade](reference/reference-server/pgupgrade.md)

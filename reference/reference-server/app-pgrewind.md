@@ -8,7 +8,7 @@ pg_rewind — 將 PostgreSQL 資料目錄與另一個從它分岔出去的資料
 
 <a id="id-1.9.5.10.4.1"></a>
 
-`pg_rewind` [*`option`*...] { `-D` | `--target-pgdata` } *`directory`* { `--source-pgdata=directory` | `--source-server=connstr` }
+`pg_rewind` [*`option`*...] { `-D` | `--target-pgdata` } *`datadir`* { `--source-pgdata=datadir` | `--source-server=connstr` }
 
 <a id="id-1.9.5.10.5"></a>
 
@@ -16,7 +16,13 @@ pg_rewind — 將 PostgreSQL 資料目錄與另一個從它分岔出去的資料
 
 pg_rewind 是一個工具，用於在叢集的時間軸分歧之後，將 PostgreSQL 叢集與同一叢集的另一份副本同步。典型的情境是在容錯移轉之後，讓舊的主要伺服器重新上線，成為跟隨新主要伺服器的待命伺服器。
 
-倒轉（rewind）成功之後，目標資料目錄的狀態類似於來源資料目錄的基礎備份。與製作新的基礎備份或使用 rsync 之類的工具不同，pg_rewind 不需要比對或複製叢集中未變更的關聯區塊。只有現有關聯檔案中已變更的區塊會被複製；所有其他檔案，包括新的關聯檔案、設定檔與 WAL 區段，都會完整複製。因此，當資料庫很大、而叢集之間只有一小部分區塊不同時，倒轉操作會比其他做法快得多。
+倒轉（rewind）成功之後，目標資料目錄的狀態類似於來源資料目錄的基礎備份。與製作新的基礎備份或使用 rsync 之類的工具不同，pg_rewind 不需要比對或複製叢集中未變更的關聯區塊：
+
+- 只有現有關聯檔案中已變更的區塊會被複製。
+- 來源與目標伺服器分歧點之前的 WAL 區段不會被複製；分歧之後產生的 WAL 區段則會完整複製。
+- 所有其他檔案，包括新的關聯檔案與設定檔，都會完整複製。
+
+因此，當資料庫很大、而叢集之間只有一小部分區塊不同時，倒轉操作會比其他做法快得多。
 
 pg_rewind 會檢查來源叢集與目標叢集的時間軸歷史，以判定兩者分歧的時間點，並預期能在目標叢集的 `pg_wal` 目錄中找到一路回溯到分歧點的 WAL。分歧點可能位於目標時間軸、來源時間軸，或兩者的共同祖先上。在典型的容錯移轉情境中，目標叢集在分歧後不久就已關閉，這不是問題；但如果目標叢集在分歧後又執行了很長一段時間，它的舊 WAL 檔案可能已經不存在。在這種情況下，你可以手動將它們從 WAL 歸檔複製到 `pg_wal` 目錄，或是以 `-c` 選項執行 pg_rewind，自動從 WAL 歸檔取回它們。pg_rewind 的用途並不限於容錯移轉，例如，待命伺服器可以被提升、執行一些寫入交易，然後再倒轉回來重新成為待命伺服器。
 
@@ -40,10 +46,10 @@ pg_rewind 要求目標伺服器在 `postgresql.conf` 中啟用 [wal_log_hints](.
 
 pg_rewind 接受下列命令列引數：
 
-`-D directory`<br>`--target-pgdata=directory`
+`-D datadir`<br>`--target-pgdata=datadir`
 :   此選項指定要與來源同步的目標資料目錄。在執行 pg_rewind 之前，目標伺服器必須已正常關閉
 
-`--source-pgdata=directory`
+`--source-pgdata=datadir`
 :   指定要用來同步目標之來源伺服器的資料目錄檔案系統路徑。此選項要求來源伺服器已正常關閉。
 
 `--source-server=connstr`
@@ -104,10 +110,10 @@ pg_rewind 接受下列命令列引數：
 ```
 
 CREATE USER rewind_user LOGIN;
-GRANT EXECUTE ON function pg_catalog.pg_ls_dir(text, boolean, boolean) TO rewind_user;
-GRANT EXECUTE ON function pg_catalog.pg_stat_file(text, boolean) TO rewind_user;
-GRANT EXECUTE ON function pg_catalog.pg_read_binary_file(text) TO rewind_user;
-GRANT EXECUTE ON function pg_catalog.pg_read_binary_file(text, bigint, bigint, boolean) TO rewind_user;
+GRANT EXECUTE ON FUNCTION pg_catalog.pg_ls_dir(text, boolean, boolean) TO rewind_user;
+GRANT EXECUTE ON FUNCTION pg_catalog.pg_stat_file(text, boolean) TO rewind_user;
+GRANT EXECUTE ON FUNCTION pg_catalog.pg_read_binary_file(text) TO rewind_user;
+GRANT EXECUTE ON FUNCTION pg_catalog.pg_read_binary_file(text, bigint, bigint, boolean) TO rewind_user;
 ```
 
 <a id="id-1.9.5.10.8.3"></a>
@@ -124,4 +130,4 @@ GRANT EXECUTE ON function pg_catalog.pg_read_binary_file(text, bigint, bigint, b
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgrewind.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgrewind.html)（原文版本：19.0；核對日期：2026-12-05）
