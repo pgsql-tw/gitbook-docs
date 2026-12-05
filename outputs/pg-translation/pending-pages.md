@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：565 頁。
+待譯頁面：564 頁。
 
 
 ## 前言
@@ -605,7 +605,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/event-triggers/event-trigger-example.md` — 38.3. 完整的事件觸發程序範例
 - [x] `server-programming/event-triggers/event-trigger-table-rewrite-example.md` — 38.4. 資料表重寫事件觸發程序範例
 - [x] `server-programming/event-triggers/event-trigger-database-login-example.md` — 38.5. 資料庫登入事件觸發程序範例
-- [ ] `server-programming/rules/README.md` — 第 39 章 規則系統（待核對）
+- [x] `server-programming/rules/README.md` — 第 39 章 規則系統
 - [x] `server-programming/rules/querytree.md` — 39.1. 查詢樹
 - [ ] `server-programming/rules/rules-views.md` — 39.2. 檢視表與規則系統 #（待核對）
 - [ ] `server-programming/rules/rules-materializedviews.md` — 39.3. 具體化檢視表 #（待核對）
