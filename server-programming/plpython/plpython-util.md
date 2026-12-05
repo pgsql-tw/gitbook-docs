@@ -1,6 +1,6 @@
 <a id="PLPYTHON-UTIL"></a>
 
-## 44.9. 公用函式 [#](#plpython-util) <a href="#plpython-util" id="plpython-util"></a>
+## 44.10. 公用函式 [#](#plpython-util) <a href="#plpython-util" id="plpython-util"></a>
 
 `plpy` 模組還提供了下列函式
 
@@ -47,4 +47,4 @@ plpy.execute("UPDATE tbl SET %s = %s WHERE key = %s" % (
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpython-util.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpython-util.html)（原文版本：19.0；核對日期：2026-12-05）
