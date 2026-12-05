@@ -21,7 +21,7 @@ CHECK` 運算式，因為它只適用於從關聯中擷取紀錄的情況，下�
 若資料修改查詢帶有 `RETURNING` 子句，則需要對該關聯具有 `SELECT` 權限，而且該關聯中任何新插入或更新的資料列，都必須滿足該關聯的 `SELECT` 政策，才能提供給 `RETURNING` 子句使用。若新插入或更新的資料列不滿足該關聯的 `SELECT` 政策，就會擲出錯誤（要傳回的已插入或已更新資料列*絕不會*被靜默地忽略）。
 
 若 `INSERT` 帶有 `ON CONFLICT DO
-UPDATE` 子句，或帶有指定了仲裁索引或限制條件的 `ON CONFLICT DO
+SELECT/UPDATE` 子句，或帶有指定了仲裁索引或限制條件的 `ON CONFLICT DO
 NOTHING` 子句，則需要對該關聯具有 `SELECT` 權限，而且擬議插入的資料列會使用該關聯的 `SELECT` 政策進行檢查。若擬議插入的資料列不滿足該關聯的 `SELECT` 政策，就會擲出錯誤（`INSERT` *絕不會*被靜默地略過）。此外，若走的是 `UPDATE` 路徑，待更新的資料列與更新後的新資料列都會依據該關聯的 `SELECT` 政策進行檢查，若不滿足就會擲出錯誤（輔助的 `UPDATE` *絕不會*被靜默地略過）。
 
 `MERGE` 命令需要對來源關聯與目標關聯都具有 `SELECT` 權限，因此每個關聯的 `SELECT` 政策都會在它們被連接之前套用，而 `MERGE` 動作只會看到這些政策所允許的紀錄。此外，若執行了 `UPDATE` 動作，目標關聯的 `SELECT` 政策會套用到更新後的資料列，與獨立的 `UPDATE` 相同，差別在於若不滿足這些政策就會擲出錯誤。
@@ -31,13 +31,12 @@ NOTHING` 子句，則需要對該關聯具有 `SELECT` 權限，而且擬議插�
 
 政策使用 `INSERT` 表示它會套用於 `INSERT` 命令，以及包含 `INSERT` 動作的 `MERGE` 命令。被插入的資料列若未通過此政策，就會導致政策違規錯誤，且整個 `INSERT` 命令將會中止。`INSERT` 政策不能有 `USING` 運算式，因為它只適用於將紀錄加入關聯的情況。
 
-請注意，帶有 `ON CONFLICT
-DO NOTHING/UPDATE` 子句的 `INSERT`，會針對所有擬議插入的資料列檢查 `INSERT` 政策的 `WITH CHECK` 運算式，不論這些資料列最終是否被插入。
+請注意，帶有 `ON CONFLICT` 子句的 `INSERT`，會針對所有擬議插入的資料列檢查 `INSERT` 政策的 `WITH CHECK` 運算式，不論這些資料列最終是否被插入。
 <a id="SQL-CREATEPOLICY-UPDATE"></a>
 
 `UPDATE` [#](#SQL-CREATEPOLICY-UPDATE)
 
-政策使用 `UPDATE` 表示它會套用於 `UPDATE`、`SELECT FOR UPDATE` 與 `SELECT FOR SHARE` 命令，以及 `INSERT` 命令的輔助 `ON CONFLICT DO UPDATE` 子句，還有包含 `UPDATE` 動作的 `MERGE` 命令。由於 `UPDATE` 命令涉及取出一筆現有紀錄，並以一筆經修改的新紀錄取代它，因此 `UPDATE` 政策同時接受 `USING` 運算式與 `WITH CHECK` 運算式。`USING` 運算式決定 `UPDATE` 命令會看到哪些紀錄來進行操作，而 `WITH CHECK` 運算式則定義哪些經修改的資料列允許被存回該關聯。
+政策使用 `UPDATE` 表示它會套用於 `UPDATE` 與 `SELECT FOR UPDATE/SHARE` 命令，以及 `INSERT` 命令的輔助 `ON CONFLICT DO UPDATE` 與 `ON CONFLICT DO SELECT FOR UPDATE/SHARE` 子句，還有包含 `UPDATE` 動作的 `MERGE` 命令。由於 `UPDATE` 命令涉及取出一筆現有紀錄，並以一筆經修改的新紀錄取代它，因此 `UPDATE` 政策同時接受 `USING` 運算式與 `WITH CHECK` 運算式。`USING` 運算式決定 `UPDATE` 命令會看到哪些紀錄來進行操作，而 `WITH CHECK` 運算式則定義哪些經修改的資料列允許被存回該關聯。
 
 任何更新後的值未通過 `WITH CHECK` 運算式的資料列都會導致錯誤，且整個命令將會中止。若只指定了 `USING` 子句，則該子句會同時用於 `USING` 與 `WITH CHECK` 兩種情況。
 
@@ -78,7 +77,7 @@ CHECK` 運算式，因為它只適用於從關聯中刪除紀錄的情況，因�
         檢查現有資料列與新資料列 <a class="footnote" href="#ftn.RLS-ON-CONFLICT-UPDATE-PRIV"><sup class="footnote" id="RLS-ON-CONFLICT-UPDATE-PRIV">[d]</sup></a>
 </td><td>—</td><td>檢查現有資料列</td><td>
         檢查新資料列 <a class="footnoteref" href="#ftn.RLS-ON-CONFLICT-UPDATE-PRIV"><sup class="footnoteref">[d]</sup></a>
-</td><td>—</td></tr><tr><td><code class="command">MERGE</code></td><td>篩選來源與目標資料列</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td><code class="command">MERGE ... THEN INSERT</code></td><td>
+</td><td>—</td></tr><tr><td><code class="command">ON CONFLICT DO SELECT</code></td><td>檢查現有資料列</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td><code class="command">ON CONFLICT DO SELECT FOR UPDATE/SHARE</code></td><td>檢查現有資料列</td><td>—</td><td>檢查現有資料列</td><td>—</td><td>—</td></tr><tr><td><code class="command">MERGE</code></td><td>篩選來源與目標資料列</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td><code class="command">MERGE ... THEN INSERT</code></td><td>
         檢查新資料列 <a class="footnoteref" href="#ftn.RLS-SELECT-PRIV"><sup class="footnoteref">[a]</sup></a>
 </td><td>檢查新資料列</td><td>—</td><td>—</td><td>—</td></tr><tr><td><code class="command">MERGE ... THEN UPDATE</code></td><td>檢查新資料列</td><td>—</td><td>檢查現有資料列</td><td>檢查新資料列</td><td>—</td></tr><tr><td><code class="command">MERGE ... THEN DELETE</code></td><td>—</td><td>—</td><td>—</td><td>—</td><td>檢查現有資料列</td></tr></tbody><tbody class="footnotes"><tr><td colspan="6"><div class="footnote" id="ftn.RLS-SELECT-PRIV"><p><a class="para" href="#RLS-SELECT-PRIV"><sup class="para">[a] </sup></a>
           若需要讀取現有資料列或新資料列（例如，參照該關聯欄位的 <code class="literal">WHERE</code> 或 <code class="literal">RETURNING</code>
@@ -98,4 +97,4 @@ CHECK` 運算式，因為它只適用於從關聯中刪除紀錄的情況，因�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createpolicy.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createpolicy.html)（原文版本：19.0；核對日期：2026-12-05）
