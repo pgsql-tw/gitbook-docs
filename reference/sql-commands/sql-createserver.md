@@ -23,6 +23,8 @@ CREATE SERVER [ IF NOT EXISTS ] server_name [ TYPE 'server_type' ] [ VERSION 'se
 
 外部伺服器通常封裝了外部資料包裝器用來存取外部資料資源的連線資訊。額外的使用者特定連線資訊可以透過使用者對應來指定。
 
+若外部資料包裝器 *`fdw_name`* 是以 `CONNECTION` 子句指定的，則 [CREATE SUBSCRIPTION](sql-createsubscription.md) 可以使用此外部伺服器取得連線資訊。
+
 伺服器名稱在資料庫內必須是唯一的。
 
 建立伺服器需要所使用之外部資料包裝器的 `USAGE` 權限。
@@ -84,4 +86,4 @@ CREATE SERVER myserver FOREIGN DATA WRAPPER postgres_fdw OPTIONS (host 'foo', db
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createserver.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createserver.html)（原文版本：19.0；核對日期：2026-12-05）
