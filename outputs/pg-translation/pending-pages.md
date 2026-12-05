@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：507 頁。
+待譯頁面：506 頁。
 
 
 ## 前言
@@ -564,7 +564,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/information-schema/infoschema-user-mapping-options.md` — 35.61. `user_mapping_options`
 - [x] `client-interfaces/information-schema/infoschema-user-mappings.md` — 35.62. `user_mappings`
 - [x] `client-interfaces/information-schema/infoschema-view-column-usage.md` — 35.63. `view_column_usage`
-- [ ] `client-interfaces/information-schema/infoschema-view-routine-usage.md` — 35.64. view\_routine\_usage #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-view-routine-usage.md` — 35.64. `view_routine_usage`
 - [ ] `client-interfaces/information-schema/infoschema-view-table-usage.md` — 35.65. view\_table\_usage #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-views.md` — 35.66. views #（待核對）
 
