@@ -956,7 +956,7 @@
     * [pg\_test\_timing](reference/reference-server/pgtesttiming.md)
     * [pg\_upgrade](reference/reference-server/pgupgrade.md)
     * [pg\_waldump](reference/reference-server/pgwaldump.md)
-    * [pg\_walsummary](reference/reference-server/app-pgwalsummary.md)
+    * [pg_walsummary](reference/reference-server/app-pgwalsummary.md)
     * [postgres](reference/reference-server/app-postgres.md)
 * [第七部分：內部機制](internals/README.md)
   * [第 51 章 PostgreSQL 內部機制概觀](internals/overview/README.md)

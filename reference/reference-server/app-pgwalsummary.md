@@ -10,7 +10,7 @@ pg_walsummary — 印出 WAL 摘要檔案的內容
 
 <a id="id-1.9.5.15.4.1"></a>
 
-`pg_walsummary` [*`option`*...] [*`file`*...]
+`pg_walsummary` [*`option`*...] [*`filename`*...]
 
 <a id="id-1.9.5.15.5"></a>
 
@@ -23,6 +23,9 @@ WAL 摘要檔案以資料表空間 OID、關聯 OID 與關聯分支（relation f
 <a id="id-1.9.5.15.6"></a>
 
 ## 選項
+
+*`filename`*
+:   指定 WAL 摘要檔案的名稱，這類檔案位於資料目錄的 `pg_wal/summaries` 子目錄中。
 
 `-i`<br>`--individual`
 :   預設情況下，`pg_walsummary` 會為每一段由一個或多個連續修改區塊組成的範圍印出一行輸出。這可以讓輸出精簡許多，因為一個從區塊 0 到 999 全部被修改的關聯，只會產生一行輸出，而不是 1000 個個別的行。此選項要求為每一個被修改的區塊各印出一行輸出。
@@ -50,4 +53,4 @@ WAL 摘要檔案以資料表空間 OID、關聯 OID 與關聯分支（relation f
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgwalsummary.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgwalsummary.html)（原文版本：19.0；核對日期：2026-12-05）
