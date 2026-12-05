@@ -62,4 +62,4 @@ USER MAPPING` 與 `DROP USER MAPPING` 都在類似的位置使用 `FOR`，而且
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-alterusermapping.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-alterusermapping.html)（原文版本：19.0；核對日期：2026-12-05）
