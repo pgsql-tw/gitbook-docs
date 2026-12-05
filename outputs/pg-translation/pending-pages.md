@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：922 頁。
+待譯頁面：921 頁。
 
 
 ## 前言
@@ -973,7 +973,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `reference/reference-server/README.md` — PostgreSQL 伺服器應用程式（待核對）
 - [x] `reference/reference-server/app-initdb.md` — initdb
 - [ ] `reference/reference-server/pgarchivecleanup.md` — pg\_archivecleanup（待核對）
-- [ ] `reference/reference-server/app-pgchecksums.md` — pg\_checksums（待核對）
+- [x] `reference/reference-server/app-pgchecksums.md` — pg_checksums
 - [ ] `reference/reference-server/app-pgcontroldata.md` — pg\_controldata — 顯示 PostgreSQL 資料庫叢集的控制資訊（待核對）
 - [ ] `reference/reference-server/app-pgcreatesubscriber.md` — pg\_createsubscriber（待核對）
 - [x] `reference/reference-server/app-pg-ctl.md` — pg_ctl

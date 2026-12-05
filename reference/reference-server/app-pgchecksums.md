@@ -14,7 +14,7 @@ pg_checksums — 在 PostgreSQL 資料庫叢集中啟用、停用或檢查資料
 
 ## 說明
 
-pg_checksums 會檢查、啟用或停用 PostgreSQL 叢集中的資料校驗和。執行 pg_checksums 之前，伺服器必須已正常（clean）關閉。驗證校驗和時，若沒有校驗和錯誤，結束狀態為零；若偵測到至少一個校驗和失敗，結束狀態則為非零。啟用或停用校驗和時，若操作失敗，結束狀態為非零。
+pg_checksums 會檢查、啟用或停用 PostgreSQL 叢集中的資料校驗和。執行 pg_checksums 之前，伺服器必須已正常（clean）關閉。關於資料校驗和的更多細節，請參閱[第 28.2 節](../../server-administration/wal/checksums.md)。驗證校驗和時，若沒有校驗和錯誤，結束狀態為零；若偵測到至少一個校驗和失敗，結束狀態則為非零。啟用或停用校驗和時，若操作失敗，結束狀態為非零。
 
 驗證校驗和時，會掃描叢集中的每一個檔案。啟用校驗和時，每個校驗和有變更的關聯檔案區塊都會被就地改寫。停用校驗和只會更新檔案 `pg_control`。
 
@@ -24,7 +24,7 @@ pg_checksums 會檢查、啟用或停用 PostgreSQL 叢集中的資料校驗和�
 
 可用的命令列選項如下：
 
-`-D directory`<br>`--pgdata=directory`
+`-D datadir`<br>`--pgdata=datadir`
 :   指定資料庫叢集的儲存目錄。
 
 `-c`<br>`--check`
@@ -82,6 +82,8 @@ pg_checksums 會檢查、啟用或停用 PostgreSQL 叢集中的資料校驗和�
 
 若 pg_checksums 在啟用或停用校驗和時被中止或終止，叢集的資料校驗和設定會維持不變，而且可以重新執行 pg_checksums 來進行相同的操作。
 
+目標叢集的主要版本必須與 pg_checksums 相同。
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgchecksums.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgchecksums.html)（原文版本：19.0；核對日期：2026-12-05）
