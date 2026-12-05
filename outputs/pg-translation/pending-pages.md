@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：741 頁。
+待譯頁面：740 頁。
 
 
 ## 前言
@@ -758,7 +758,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-altercollation.md` — ALTER COLLATION
 - [x] `reference/sql-commands/sql-alterconversion.md` — ALTER CONVERSION
 - [x] `reference/sql-commands/sql-alterdatabase.md` — ALTER DATABASE
-- [ ] `reference/sql-commands/sql-alterdefaultprivileges.md` — ALTER DEFAULT PRIVILEGES（待核對）
+- [x] `reference/sql-commands/sql-alterdefaultprivileges.md` — ALTER DEFAULT PRIVILEGES
 - [ ] `reference/sql-commands/sql-alterdomain.md` — ALTER DOMAIN（待核對）
 - [ ] `reference/sql-commands/sql-altereventtrigger.md` — ALTER EVENT TRIGGER（待核對）
 - [ ] `reference/sql-commands/sql-alterextension.md` — ALTER EXTENSION（待核對）

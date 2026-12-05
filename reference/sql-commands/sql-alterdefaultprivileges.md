@@ -94,7 +94,7 @@ REVOKE [ GRANT OPTION FOR ]
 
 雖然你可以變更自己的預設權限，以及你所屬角色的預設權限，但在建立物件時，新物件的權限只會受到目前角色之預設權限的影響，而不會從目前角色所屬的任何角色繼承。
 
-如[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)所述，任何物件類型的預設權限通常會將所有可授予的權限授予物件擁有者，也可能將某些權限授予 `PUBLIC`。不過，可以透過使用 `ALTER DEFAULT PRIVILEGES` 修改全域預設權限來變更此行為。
+如[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)所述，任何物件類型的預設權限通常會將所有可授予的權限授予物件擁有者，也可能將某些權限授予 `PUBLIC`。不過，可以透過使用 `ALTER DEFAULT PRIVILEGES` 修改全域預設權限來變更此行為。
 
 目前只能修改綱要、資料表（包括檢視表與外部資料表）、序列、函式、型別（包括網域）以及大型物件的權限。就此命令而言，函式包括彙總函式與程序。在此命令中，`FUNCTIONS` 與 `ROUTINES` 這兩個字是等價的。（今後建議使用 `ROUTINES`，作為合稱函式與程序的標準用語。在較早的 PostgreSQL 版本中，只允許使用 `FUNCTIONS` 這個字。無法分別為函式與程序設定預設權限。）
 
@@ -118,7 +118,7 @@ DEFAULT PRIVILEGES` 命令），你就無法依綱要撤銷這些權限。依綱
 
 ## 注意事項
 
-使用 [psql](../reference-client/app-psql.md) 的 `\ddp` 命令可以取得現有預設權限指派的資訊。權限顯示的意義與[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)中對 `\dp` 的說明相同。
+使用 [psql](../reference-client/app-psql.md) 的 `\ddp` 命令可以取得現有預設權限指派的資訊。權限顯示的意義與[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)中對 `\dp` 的說明相同。
 
 若你想要移除一個預設權限已被修改過的角色，就必須撤回其預設權限的變更，或使用 `DROP OWNED BY` 清除該角色的預設權限項目。
 
@@ -172,4 +172,4 @@ SQL 標準中沒有 `ALTER DEFAULT PRIVILEGES` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-alterdefaultprivileges.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-alterdefaultprivileges.html)（原文版本：19.0；核對日期：2026-12-05）
