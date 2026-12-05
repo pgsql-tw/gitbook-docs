@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：717 頁。
+待譯頁面：716 頁。
 
 
 ## 前言
@@ -742,7 +742,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/replication-origins/README.md` — 第 48 章 複寫進度追蹤（待核對）
 - [ ] `server-programming/archive-modules/README.md` — 第 49 章 封存模組（待核對）
 - [ ] `server-programming/archive-modules/archive-module-init.md` — 49.1. 初始化函式（待核對）
-- [ ] `server-programming/archive-modules/archive-module-callbacks.md` — 49.2. 封存模組回呼函式 #（待核對）
+- [x] `server-programming/archive-modules/archive-module-callbacks.md` — 49.2. 封存模組回呼函式
 - [ ] `server-programming/oauth-validators/README.md` — 第 50 章 OAuth 驗證器模組（待核對）
 - [ ] `server-programming/oauth-validators/oauth-validator-design.md` — 50.1. 安全地設計驗證器模組 #（待核對）
 - [ ] `server-programming/oauth-validators/oauth-validator-init.md` — 50.2. 初始化函式 #（待核對）
