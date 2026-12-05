@@ -13,7 +13,7 @@ CREATE TRIGGER — 定義新的觸發程序
 CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER name { BEFORE | AFTER | INSTEAD OF } { event [ OR ... ] }
     ON table_name
     [ FROM referenced_table_name ]
-    [ NOT DEFERRABLE | [ DEFERRABLE ] [ INITIALLY IMMEDIATE | INITIALLY DEFERRED ] ]
+    [ NOT DEFERRABLE | [ DEFERRABLE ] [ INITIALLY IMMEDIATE | INITIALLY DEFERRED ] ] [ ENFORCED ]
     [ REFERENCING { { OLD | NEW } TABLE [ AS ] transition_relation_name } [ ... ] ]
     [ FOR [ EACH ] { ROW | STATEMENT } ]
     [ WHEN ( condition ) ]
@@ -97,6 +97,9 @@ CONSTRAINTS` 強制立即發生。限制條件觸發程序預期在其所實作�
 `DEFERRABLE`<br>`NOT DEFERRABLE`<br>`INITIALLY IMMEDIATE`<br>`INITIALLY DEFERRED`
 :   觸發程序的預設時機。這些限制條件選項的詳細資訊請參閱 [CREATE TABLE](sql-createtable.md) 文件。這只能為限制條件觸發程序指定。
 
+`ENFORCED`
+:   這是一個無作用的修飾詞。限制條件觸發程序一律會強制執行。
+
 `REFERENCING`
 :   此關鍵字緊接在一個或兩個關聯名稱的宣告之前，這些關聯名稱提供對觸發陳述式之轉換關聯的存取。
 
@@ -161,7 +164,7 @@ column_name` 語法定義的觸發程序），會在其任一欄位被列為 `UP
 
 不建議在已經對觸發程序之資料表執行過更新動作的交易中取代現有的觸發程序。已經做出的觸發決策（或部分觸發決策）不會被重新考量，因此其效果可能出乎意料。
 
-有一些內建的觸發程序函式可以用來解決常見問題，而不必撰寫您自己的觸發程序程式碼；請參閱[第 9.29 節](../../the-sql-language/functions/functions-trigger.md)。
+有一些內建的觸發程序函式可以用來解決常見問題，而不必撰寫您自己的觸發程序程式碼；請參閱[第 9.30 節](../../the-sql-language/functions/functions-trigger.md)。
 
 <a id="SQL-CREATETRIGGER-EXAMPLES"></a>
 
@@ -272,4 +275,4 @@ DELETE` 一律在刪除動作之前觸發，即使是串聯的刪除動作也一
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createtrigger.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createtrigger.html)（原文版本：19.0；核對日期：2026-12-05）
