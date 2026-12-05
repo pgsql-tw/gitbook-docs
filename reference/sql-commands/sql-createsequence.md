@@ -40,7 +40,7 @@ CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE [ IF NOT EXISTS ] name
 `currval` 與
 `setval`
 來操作該序列。這些函式記載於
-[第 9.17 節](../../the-sql-language/functions/functions-sequence.md)。
+[第 9.18 節](../../the-sql-language/functions/functions-sequence.md)。
 
 雖然你不能直接更新序列，但可以使用如下的查詢：
 
@@ -271,4 +271,4 @@ END;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createsequence.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createsequence.html)（原文版本：19.0；核對日期：2026-12-05）
