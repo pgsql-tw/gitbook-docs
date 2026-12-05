@@ -193,4 +193,4 @@ CREATE ROLE joe PASSWORD 'SCRAM-SHA-256$4096:44560wPMLfjqiAzyPDZ/eQ==$4CA054rZlS
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-createuser.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-createuser.html)（原文版本：19.0；核對日期：2026-12-05）
