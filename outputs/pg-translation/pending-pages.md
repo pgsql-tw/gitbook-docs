@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：571 頁。
+待譯頁面：570 頁。
 
 
 ## 前言
@@ -620,7 +620,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/plpgsql/plpgsql-structure.md` — 41.2. PL/pgSQL 的結構 #（待核對）
 - [x] `server-programming/plpgsql/plpgsql-declarations.md` — 41.3. 宣告
 - [x] `server-programming/plpgsql/plpgsql-expressions.md` — 41.4. 運算式
-- [ ] `server-programming/plpgsql/plpgsql-statements.md` — 41.5. 基本陳述式 #（待核對）
+- [x] `server-programming/plpgsql/plpgsql-statements.md` — 41.5. 基本陳述式
 - [ ] `server-programming/plpgsql/plpgsql-statements/plpgsql-statements-diagnostics.md` — 41.5.5. 取得結果狀態（待核對）
 - [x] `server-programming/plpgsql/plpgsql-control-structures.md` — 41.6. 控制結構
 - [x] `server-programming/plpgsql/plpgsql-control-structures/plpgsql-error-trapping.md` — 41.6.8. 捕捉錯誤

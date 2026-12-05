@@ -38,7 +38,7 @@ variable { := | = } expression;
 tax := subtotal * 0.06;
 my_record.user_id := 20;
 my_array[j] := 20;
-my_array[1:3] := array[1,2,3];
+my_array[1:3] := ARRAY[1, 2, 3];
 complex_array[n].realpart = 12.3;
 ```
 
@@ -50,7 +50,7 @@ complex_array[n].realpart = 12.3;
 
 ```
 
-CREATE TABLE mytable (id int primary key, data text);
+CREATE TABLE mytable (id int PRIMARY KEY, data text);
 INSERT INTO mytable VALUES (1,'one'), (2,'two');
 ```
 
@@ -374,4 +374,4 @@ END;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpgsql-statements.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpgsql-statements.html)（原文版本：19.0；核對日期：2026-12-05）
