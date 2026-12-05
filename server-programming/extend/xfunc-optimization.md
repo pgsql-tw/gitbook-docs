@@ -14,7 +14,7 @@ UNSAFE`、`PARALLEL RESTRICTED` 或
 `PARALLEL SAFE`）。
 指定函式估計的執行成本，以及／或傳回集合函式估計傳回的資料列數，也可能有所幫助。不過，以宣告方式指定這兩項事實，只能指定一個常數值，這往往並不足夠。
 
-您也可以為某個 SQL 可呼叫函式（稱為其*目標函式*）附加一個*規劃器支援函式*，藉此提供關於該目標函式、但過於複雜而無法以宣告方式表達的資訊。規劃器支援函式必須以 C 撰寫（儘管其目標函式不一定要以 C 撰寫），因此這是一項相對少數人會使用的進階功能。
+您也可以為某個 SQL 可呼叫函式或彙總函式（稱為其*目標函式*）附加一個*規劃器支援函式*，藉此提供關於該目標函式、但過於複雜而無法以宣告方式表達的資訊。規劃器支援函式必須以 C 撰寫（儘管其目標函式不一定要以 C 撰寫），因此這是一項相對少數人會使用的進階功能。
 
 規劃器支援函式的 SQL 簽章必須為
 
@@ -45,6 +45,10 @@ supportfn(internal) returns internal
 我們不保證 PostgreSQL 在支援函式可以簡化的情況下，絕對不會
 呼叫目標函式。請確保簡化後的運算式，與實際執行目標函式的結果嚴格等價。
 
+`SupportRequestSimplify` 不會用於[回傳集合的函式](https://www.postgresql.org/docs/19/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS)。支援函式可以改為實作 `SupportRequestInlineInFrom` 請求，以展開出現在查詢 `FROM` 子句中的函式呼叫。（不回傳集合的函式也可以支援這個請求，不過通常 `SupportRequestSimplify` 就足夠了。）對於這種請求類型，成功的結果必須是一個 `SELECT` 查詢樹（Query tree），它會取代該 `FROM` 項目，如同原本寫的是一個子查詢。這個查詢樹必須呈現經過剖析分析與重寫處理後的樣子。確保這一點的方法之一，是先建立 SQL 字串，再將其交給 `pg_parse_query` 與 `pg_analyze_and_rewrite` 或相關函式處理。查詢樹中可以出現 `PARAM_EXTERN` `Param` 節點來代表函式的引數；它們會被替換為實際的引數運算式。與 `SupportRequestSimplify` 相同，支援函式必須負責確保取代後的查詢樹與正常執行目標函式的結果等價。
+
+彙總函式呼叫也可以在規劃期間加以簡化。舉例來說，當已知 *`x`* 不會是 null 時，`COUNT(x)` 可以替換為 `COUNT(*)`。這可以透過實作 `SupportRequestSimplifyAggref` 請求類型的支援函式來完成。針對查詢剖析樹中每一處出現的目標彙總函式，都會呼叫該支援函式。若它發現該特定呼叫可以被替換，便可以建立並傳回一個新節點（通常是另一個彙總函式呼叫），且不修改傳入的節點。與 `SupportRequestSimplify` 相同，支援函式必須負責確保替換結果與正常執行目標彙總函式的結果等價。
+
 對於傳回 `boolean` 的目標函式，估計 `WHERE` 子句使用該
 函式時會選出的資料列比例，通常會很有幫助。這可以透過實作
 `SupportRequestSelectivity` 請求類型的支援函式來完成。
@@ -66,4 +70,4 @@ supportfn(internal) returns internal
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/xfunc-optimization.html)（原文版本：18.6；核對日期：2026-09-16）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/xfunc-optimization.html)（原文版本：19.0；核對日期：2026-12-05）
