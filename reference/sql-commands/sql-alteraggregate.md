@@ -61,6 +61,8 @@ where aggregate_signature is:
 
 參照有序集合彙總函式的建議語法，是在直接引數與彙總引數的規格之間寫上 `ORDER BY`，與 [`CREATE AGGREGATE`](sql-createaggregate.md) 中的寫法相同。不過，省略 `ORDER BY`，直接把直接引數與彙總引數的規格串成單一清單也可行。在這種簡寫形式中，若直接引數清單與彙總引數清單都使用了 `VARIADIC "any"`，則 `VARIADIC "any"` 只要寫一次。
 
+`ALTER AGGREGATE` 只處理彙總函式的一般屬性，例如名稱。若要變更彙總函式特有的屬性，例如其支援函式，請使用 `CREATE OR REPLACE AGGREGATE` 完整取代其定義。
+
 <a id="id-1.9.3.4.8"></a>
 
 ## 範例
@@ -107,4 +109,4 @@ SQL 標準中沒有 `ALTER AGGREGATE` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-alteraggregate.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-alteraggregate.html)（原文版本：19.0；核對日期：2026-12-05）
