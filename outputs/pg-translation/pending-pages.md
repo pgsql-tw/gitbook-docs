@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：641 頁。
+待譯頁面：640 頁。
 
 
 ## 前言
@@ -652,7 +652,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/plperl/plperl-trusted.md` — 43.5. 受信任與不受信任的 PL/Perl
 - [x] `server-programming/plperl/plperl-triggers.md` — 43.6. PL/Perl 觸發程序
 - [x] `server-programming/plperl/plperl-event-triggers.md` — 43.7. PL/Perl 事件觸發器
-- [ ] `server-programming/plperl/plperl-under-the-hood.md` — 43.8. PL/Perl 內部運作原理 #（待核對）
+- [x] `server-programming/plperl/plperl-under-the-hood.md` — 43.8. PL/Perl 內部運作原理
 - [ ] `server-programming/plpython/README.md` — 第 44 章 PL/Python — Python 程序語言（待核對）
 - [ ] `server-programming/plpython/plpython-funcs.md` — 44.1. PL/Python 函式 #（待核對）
 - [ ] `server-programming/plpython/plpython-data.md` — 44.2. 資料值 #（待核對）
