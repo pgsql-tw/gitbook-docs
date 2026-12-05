@@ -58,3 +58,14 @@ These rules come from the first PostgreSQL 19 handoff (`plpython-event-trigger.m
 - **NBSP in imported text.** Imported section numbers and captions use NBSP (for example after `44.6.` or in `Example 44.1.`). Match the source tolerantly when editing. In translated headings, captions, and link text, follow published neighbors and use ordinary spaces; leave NBSPs inside protected link titles and code unchanged.
 - **Footer.** Replace the import marker `（英文原文，待翻譯；擷取日期：…）` with `（原文版本：<minor>；核對日期：<YYYY-MM-DD>）`, keeping the official link unchanged. The marker 英文原文，待翻譯 fails the structural check if left in place.
 - Apply text edits by scripted, uniquely matched replacements of prose passages, so that code fences, HTML attributes, and anchors keep their original bytes. Record any heading-alias or other markup addition in `self_review` for the reviewer.
+
+## Align an existing translation with a new major version
+
+Use this for pages marked 待核對 during a major-version update. Keep the existing translation style and scope edits to confirmed source changes.
+
+- Compare the corresponding sections in the official HTML of both versions. Use the matching SGML or source data to verify ambiguous changes. Include command synopses, code and terminal examples, and generated tables for error codes, keywords, or SQL feature support. Check the rendered values of version entities such as `&version;` and `&majorversion;` in banners, startup files, upgrade commands, and example paths. Preserve references that intentionally describe an older version.
+- Match changed section, table, figure, example, and footnote numbers to their targets in the new version. Use stable IDs when available and check the heading and surrounding context when IDs move. Update both ends of a footnote and verify the link target when its number changes.
+- When a section is added, moved, or removed, check the existing parent, chapter, part, and site navigation that lists it. Keep the official order and hierarchy. Propose a location for a new subsection if the translation is split across pages. Apply the measured target rules in [GitBook maintenance](references/gitbook-maintenance.md) to changed links and retain source IDs where applicable.
+- Preserve conditions, exceptions, and their scope. Read the full paragraph or table cell before deciding that a condition is missing. Keep source paragraph boundaries where the markup supports them. Record any necessary formatting change in `self_review`.
+- For a suspected upstream error, use [source validation](references/source-validation.md). Recheck existing translator's notes against the new version and remove notes for errors that the new release corrected.
+- In `self_review`, record the source and version, the applicable changes, and any supported exceptions for code, generated content, numbering, or links. Include removed source IDs and their replacements when those IDs were used by readers or references.
