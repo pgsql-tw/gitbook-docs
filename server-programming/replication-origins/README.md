@@ -17,8 +17,8 @@
 
 利用複寫來源的基礎設施，可以把一個工作階段標記為正在從遠端節點重播（使用 [`pg_replication_origin_session_setup()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 函式）。此外，每一筆來源交易的 LSN 與提交時間戳記，也可以使用 [`pg_replication_origin_xact_setup()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 以逐筆交易的方式來設定。如果這麼做，複寫進度就會以能夠承受當機的方式持續保存下來。所有複寫來源的重播進度都可以在 [`pg_replication_origin_status`](../../internals/views/view-pg-replication-origin-status.md) 檢視表中看到。個別來源的進度，例如在恢復複寫時所需要的，可以用 [`pg_replication_origin_progress()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 取得任一來源的進度，或是用 [`pg_replication_origin_session_progress()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table) 取得目前工作階段所設定之來源的進度。
 
-在比「恰好由一個系統複寫到另一個系統」更複雜的複寫拓樸中，另一個問題可能是很難避免把已經重播過的資料列再複寫一次。這可能同時造成複寫上的循環與效率不彰。複寫來源提供了一個選用的機制來辨識並防止這種情形。當使用前一段所提到的函式完成設定後，該工作階段所產生、並傳遞給輸出外掛回呼函式（參閱[第 47.6 節](../logicaldecoding/logicaldecoding-output-plugin.md)）的每一筆變更與交易，都會被標上產生它的那個工作階段的複寫來源。這使得輸出外掛可以對它們做不同的處理，例如忽略所有非本地產生的資料列。此外，也可以使用 [`filter_by_origin_cb`](../logicaldecoding/logicaldecoding-output-plugin.md#LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN) 回呼函式，依據來源來過濾邏輯解碼的變更串流。雖然彈性較小，但透過這個回呼函式來過濾，效率遠比在輸出外掛中過濾來得高。
+在比「恰好由一個系統複寫到另一個系統」更複雜的複寫拓樸中，另一個問題可能是很難避免把已經重播過的資料列再複寫一次。這可能同時造成複寫上的循環與效率不彰。複寫來源提供了一個選用的機制來辨識並防止這種情形。當使用前一段所提到的函式完成設定後，該工作階段所產生、並傳遞給輸出外掛回呼函式（參閱[第 47.6 節](../logicaldecoding/logicaldecoding-output-plugin.md)）的每一筆變更與交易，都會被標上產生它的那個工作階段的複寫來源。這使得輸出外掛可以對它們做不同的處理，例如忽略所有非本地產生的資料列。此外，也可以使用 [`filter_by_origin_cb`](../logicaldecoding/logicaldecoding-output-plugin-writing.md#id-47.7.4.7.-origin-filter-callback) 回呼函式，依據來源來過濾邏輯解碼的變更串流。雖然彈性較小，但透過這個回呼函式來過濾，效率遠比在輸出外掛中過濾來得高。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/replication-origins.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/replication-origins.html)（原文版本：19.0；核對日期：2026-12-05）
