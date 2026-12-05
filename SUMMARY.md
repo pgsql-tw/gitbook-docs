@@ -557,7 +557,7 @@
     * [36.6. 函式多載 #](server-programming/extend/xfunc-overload.md)
     * [36.7. 函式揮發性類別 #](server-programming/extend/xfunc-volatility.md)
     * [36.8. 程序語言函式](server-programming/extend/xfunc-pl.md)
-    * [36.9. 內部函式](server-programming/extend/xfunc-internal.md)
+    * [36.9. 內部函式](server-programming/extend/xfunc-internal.md)
     * [36.10. C 語言函式 #](server-programming/extend/xfunc-c.md)
       * [36.10.2. C 語言函式中的基礎型別](server-programming/extend/xfunc-c/xfunc-c-basetype.md)
     * [36.11. 函式最佳化資訊 #](server-programming/extend/xfunc-optimization.md)
