@@ -189,7 +189,7 @@ TRIGGER` 陳述式中所指定引數的指標。其餘成員僅供
 `attnum` 的欄位是否為此位元映射集合的成員，
 可呼叫 `bms_is_member(attnum -
 FirstLowInvalidHeapAttributeNumber,
-trigdata->tg_updatedcols))`。
+trigdata->tg_updatedcols)`。
 
 對於非 `UPDATE` 觸發程序而言，此值將
 為 `NULL`。
@@ -205,4 +205,4 @@ trigdata->tg_updatedcols))`。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/trigger-interface.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/trigger-interface.html)（原文版本：19.0；核對日期：2026-12-05）
