@@ -690,7 +690,7 @@
       * [SPI\_palloc](server-programming/spi/spi-spi-palloc.md)
       * [SPI_repalloc](server-programming/spi/spi-realloc.md)
       * [SPI\_pfree](server-programming/spi/spi-spi-pfree.md)
-      * [SPI\_copytuple](server-programming/spi/spi-spi-copytuple.md)
+      * [SPI_copytuple](server-programming/spi/spi-spi-copytuple.md)
       * [SPI\_returntuple](server-programming/spi/spi-spi-returntuple.md)
       * [SPI\_modifytuple](server-programming/spi/spi-spi-modifytuple.md)
       * [SPI\_freetuple](server-programming/spi/spi-spi-freetuple.md)
