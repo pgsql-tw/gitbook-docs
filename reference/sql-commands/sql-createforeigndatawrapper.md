@@ -13,6 +13,7 @@ CREATE FOREIGN DATA WRAPPER — 定義新的外部資料包裝器
 CREATE FOREIGN DATA WRAPPER name
     [ HANDLER handler_function | NO HANDLER ]
     [ VALIDATOR validator_function | NO VALIDATOR ]
+    [ CONNECTION connection_function | NO CONNECTION ]
     [ OPTIONS ( option 'value' [, ... ] ) ]
 ```
 
@@ -42,6 +43,9 @@ CREATE FOREIGN DATA WRAPPER name
 `VALIDATOR validator_function`
 :   *`validator_function`* 是先前已註冊之函式的名稱，系統會呼叫它來檢查提供給外部資料包裝器的通用選項，以及使用該外部資料包裝器之外部伺服器、使用者對應與外部資料表的選項。若未指定驗證函式，或指定了 `NO
     VALIDATOR`，則建立時不會檢查選項。（外部資料包裝器可能會在執行時忽略或拒絕無效的選項設定，視實作而定。）驗證函式必須接受兩個引數：一個是 `text[]` 型別，內容為儲存在系統目錄中的選項陣列；另一個是 `oid` 型別，為包含這些選項之系統目錄的 OID。回傳型別會被忽略；該函式應該使用 `ereport(ERROR)` 函式回報無效的選項。
+
+`CONNECTION connection_function`
+:   *`connection_function`* 是先前已註冊之函式的名稱，當外部伺服器被用於 [CREATE SUBSCRIPTION](sql-createsubscription.md) 時，系統會呼叫它來產生 postgres 連線字串。若未指定連線函式，或指定了 `NO CONNECTION`，則使用此外部資料包裝器的伺服器就不能用於 `CREATE SUBSCRIPTION`。連線函式必須接受三個引數：一個 `oid` 型別的使用者引數、一個 `oid` 型別的伺服器引數，以及一個未使用、型別為 `internal` 的第三個引數（以防止在其他情境下呼叫此函式）。
 
 `OPTIONS ( option 'value' [, ... ] )`
 :   此子句指定新外部資料包裝器的選項。允許的選項名稱與值由各個外部資料包裝器各自規定，並由該外部資料包裝器的驗證函式進行驗證。選項名稱必須是唯一的。
@@ -94,4 +98,4 @@ CREATE FOREIGN DATA WRAPPER mywrapper
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createforeigndatawrapper.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createforeigndatawrapper.html)（原文版本：19.0；核對日期：2026-12-05）
