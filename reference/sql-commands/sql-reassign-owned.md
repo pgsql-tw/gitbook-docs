@@ -28,7 +28,7 @@ REASSIGN OWNED BY { old_role | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [, .
 
 *`old_role`*
 :   角色名稱。目前資料庫內、由此角色所擁有的所有物件，以及此角色所擁有的所有共享物件（資料庫、資料表空間），其擁有權都會被重新指派給
-    *`new_role`*。
+    *`new_role`*。訂閱雖然存放在共享系統目錄中，但屬於特定資料庫，只有在該資料庫中執行 `REASSIGN OWNED` 時才會被重新指派。
 
 *`new_role`*
 :   將成為受影響物件之新擁有者的角色名稱。
@@ -39,7 +39,7 @@ REASSIGN OWNED BY { old_role | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [, .
 
 `REASSIGN OWNED` 通常用於為移除一個或多個角色做準備。由於 `REASSIGN OWNED` 不會影響其他資料庫內的物件，因此通常必須在每個包含要移除角色所擁有物件的資料庫中，各自執行一次此指令。
 
-`REASSIGN OWNED` 要求執行者同時具備來源角色與目標角色的成員資格。
+你必須具備個別執行 `ALTER ... OWNER TO` 時所需的每一項權限。與 `ALTER TABLE ... OWNER TO`、`ALTER TYPE ... OWNER TO` 及其他關聯與型別擁有權的變更不同，此指令不要求目標角色對所在綱要具有 `CREATE` 權限。
 
 [`DROP OWNED`](sql-drop-owned.md) 指令是另一種替代做法，它會直接刪除一個或多個角色所擁有的所有資料庫物件。
 
@@ -65,4 +65,4 @@ PostgreSQL 的擴充功能。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-reassign-owned.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-reassign-owned.html)（原文版本：19.0；核對日期：2026-12-05）
