@@ -949,7 +949,7 @@
     * [pg\_checksums](reference/reference-server/app-pgchecksums.md)
     * [pg\_controldata — 顯示 PostgreSQL 資料庫叢集的控制資訊](reference/reference-server/app-pgcontroldata.md)
     * [pg\_createsubscriber](reference/reference-server/app-pgcreatesubscriber.md)
-    * [pg\_ctl](reference/reference-server/app-pg-ctl.md)
+    * [pg_ctl](reference/reference-server/app-pg-ctl.md)
     * [pg\_resetwal](reference/reference-server/app-pgresetwal.md)
     * [pg\_rewind](reference/reference-server/app-pgrewind.md)
     * [pg\_test\_fsync](reference/reference-server/pgtestfsync.md)
