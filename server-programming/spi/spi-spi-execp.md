@@ -10,7 +10,7 @@ SPI_execp — 以讀寫模式執行陳述式
 
 ```
 
-int SPI_execp(SPIPlanPtr plan, Datum * values, const char * nulls, long count)
+int SPI_execp(SPIPlanPtr plan, const Datum * values, const char * nulls, long count)
 ```
 
 <a id="id-1.8.12.8.18.5"></a>
@@ -48,4 +48,4 @@ int SPI_execp(SPIPlanPtr plan, Datum * values, const char * nulls, long count)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi-spi-execp.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi-spi-execp.html)（原文版本：19.0；核對日期：2026-12-05）
