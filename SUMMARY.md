@@ -528,7 +528,7 @@
     * [35.46. `schemata` #](client-interfaces/information-schema/infoschema-schemata.md)
     * [35.47. `sequences` #](client-interfaces/information-schema/infoschema-sequences.md)
     * [35.48. `sql_features` #](client-interfaces/information-schema/infoschema-sql-features.md)
-    * [35.49. sql\_implementation\_info #](client-interfaces/information-schema/infoschema-sql-implementation-info.md)
+    * [35.49. `sql_implementation_info` #](client-interfaces/information-schema/infoschema-sql-implementation-info.md)
     * [35.50. sql\_parts #](client-interfaces/information-schema/infoschema-sql-parts.md)
     * [35.51. sql\_sizing #](client-interfaces/information-schema/infoschema-sql-sizing.md)
     * [35.52. table\_constraints #](client-interfaces/information-schema/infoschema-table-constraints.md)
