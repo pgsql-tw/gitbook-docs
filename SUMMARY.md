@@ -679,7 +679,7 @@
     * [45.2. 介面支援函式](server-programming/spi/spi-interface-support.md)
       * [SPI_fname](server-programming/spi/spi-spi-fname.md)
       * [SPI_fnumber](server-programming/spi/spi-spi-fnumber.md)
-      * [SPI\_getvalue](server-programming/spi/spi-spi-getvalue.md)
+      * [SPI_getvalue](server-programming/spi/spi-spi-getvalue.md)
       * [SPI_getbinval](server-programming/spi/spi-spi-getbinval.md)
       * [SPI_gettype](server-programming/spi/spi-spi-gettype.md)
       * [SPI_gettypeid](server-programming/spi/spi-spi-gettypeid.md)

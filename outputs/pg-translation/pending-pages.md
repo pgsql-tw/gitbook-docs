@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：667 頁。
+待譯頁面：666 頁。
 
 
 ## 前言
@@ -703,7 +703,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/spi/spi-interface-support.md` — 45.2. 介面支援函式
 - [x] `server-programming/spi/spi-spi-fname.md` — SPI_fname
 - [x] `server-programming/spi/spi-spi-fnumber.md` — SPI_fnumber
-- [ ] `server-programming/spi/spi-spi-getvalue.md` — SPI\_getvalue（待核對）
+- [x] `server-programming/spi/spi-spi-getvalue.md` — SPI_getvalue
 - [x] `server-programming/spi/spi-spi-getbinval.md` — SPI_getbinval
 - [x] `server-programming/spi/spi-spi-gettype.md` — SPI_gettype
 - [x] `server-programming/spi/spi-spi-gettypeid.md` — SPI_gettypeid
