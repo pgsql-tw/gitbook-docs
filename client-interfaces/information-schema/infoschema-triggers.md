@@ -147,4 +147,4 @@ trigger_name, event_manipulation)`，而不是 SQL 標準所規定的
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/infoschema-triggers.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/infoschema-triggers.html)（原文版本：19.0；核對日期：2026-12-05）
