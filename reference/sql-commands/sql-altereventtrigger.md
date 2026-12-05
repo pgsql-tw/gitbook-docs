@@ -54,4 +54,4 @@ SQL 標準中沒有 `ALTER EVENT TRIGGER` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-altereventtrigger.html)（原文版本：18.6；核對日期：2026-10-05）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-altereventtrigger.html)（原文版本：19.0；核對日期：2026-12-05）
