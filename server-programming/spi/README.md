@@ -136,4 +136,4 @@ SPI 函式在成功時會回傳非負的結果（可能是透過回傳的整數�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi.html)（原文版本：19.0；核對日期：2026-12-05）

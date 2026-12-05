@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：609 頁。
+待譯頁面：608 頁。
 
 
 ## 前言
@@ -666,7 +666,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/plpython/plpython-util.md` — 44.10. 公用函式
 - [x] `server-programming/plpython/plpython-python23.md` — 44.11. Python 2 與 Python 3
 - [x] `server-programming/plpython/plpython-envar.md` — 44.12. 環境變數
-- [ ] `server-programming/spi/README.md` — 第 45 章 伺服器程式設計介面（待核對）
+- [x] `server-programming/spi/README.md` — 第 45 章 伺服器程式設計介面
 - [ ] `server-programming/spi/spi-interface.md` — 45.1. 介面函式 #（待核對）
 - [ ] `server-programming/spi/spi-spi-connect.md` — SPI\_connect（待核對）
 - [ ] `server-programming/spi/spi-spi-finish.md` — SPI\_finish（待核對）
