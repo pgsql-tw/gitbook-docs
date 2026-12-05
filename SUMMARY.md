@@ -657,7 +657,7 @@
       * [SPI\_getargcount](server-programming/spi/spi-spi-getargcount.md)
       * [SPI\_getargtypeid](server-programming/spi/spi-spi-getargtypeid.md)
       * [SPI\_is\_cursor\_plan](server-programming/spi/spi-spi-is-cursor-plan.md)
-      * [SPI\_execute\_plan](server-programming/spi/spi-spi-execute-plan.md)
+      * [SPI_execute_plan](server-programming/spi/spi-spi-execute-plan.md)
       * [SPI_execute_plan_extended](server-programming/spi/spi-spi-execute-plan-extended.md)
       * [SPI_execute_plan_with_paramlist](server-programming/spi/spi-spi-execute-plan-with-paramlist.md)
       * [SPI_execp](server-programming/spi/spi-spi-execp.md)
