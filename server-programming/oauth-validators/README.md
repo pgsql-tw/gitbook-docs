@@ -20,6 +20,13 @@
 
   - [50.3.3. 關閉回呼](oauth-validator-callbacks.md#oauth-validator-callback-shutdown)
 
+- [50.4. 自訂 HBA 選項](oauth-validator-hba.md)
+  - [50.4.1. 選項 API](oauth-validator-hba.md#id-50.4.1.-options-api)
+
+  - [50.4.2. 限制](oauth-validator-hba.md#id-50.4.2.-limitations)
+
+  - [50.4.3. 使用範例](oauth-validator-hba.md#id-50.4.3.-example-usage)
+
 <a id="id-1.8.17.2"></a>
 
 PostgreSQL 提供了一套基礎架構，可用來建立自訂模組，對 OAuth 持有者權杖執行伺服器端驗證。由於 OAuth 的實作方式差異極大，而持有者權杖的驗證方式又高度依賴於發行方，因此伺服器本身無法自行檢查權杖；驗證器模組提供了伺服器與所使用之 OAuth 提供者之間的整合層。
@@ -32,4 +39,4 @@ OAuth 驗證器模組至少必須包含一個初始化函式（見[第 50.2 節]
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/oauth-validators.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/oauth-validators.html)（原文版本：19.0；核對日期：2026-12-05）
