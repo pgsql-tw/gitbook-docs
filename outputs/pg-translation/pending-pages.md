@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：806 頁。
+待譯頁面：805 頁。
 
 
 ## 前言
@@ -874,7 +874,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-dropfunction.md` — DROP FUNCTION
 - [x] `reference/sql-commands/sql-dropgroup.md` — DROP GROUP
 - [x] `reference/sql-commands/sql-dropindex.md` — DROP INDEX
-- [ ] `reference/sql-commands/sql-droplanguage.md` — DROP LANGUAGE（待核對）
+- [x] `reference/sql-commands/sql-droplanguage.md` — DROP LANGUAGE
 - [ ] `reference/sql-commands/sql-dropmaterializedview.md` — DROP MATERIALIZED VIEW（待核對）
 - [ ] `reference/sql-commands/sql-dropoperator.md` — DROP OPERATOR（待核對）
 - [ ] `reference/sql-commands/sql-dropopclass.md` — DROP OPERATOR CLASS（待核對）

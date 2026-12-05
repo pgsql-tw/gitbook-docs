@@ -34,7 +34,7 @@ DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] name [ CASCADE | RESTRICT ]
 :   現有程序語言的名稱。
 
 `CASCADE`
-:   自動移除相依於該語言的物件（例如以該語言撰寫的函式），以及相依於這些物件的所有物件（請參閱[第 5.15 節](../../the-sql-language/ddl/ddl-depend.md)）。
+:   自動移除相依於該語言的物件（例如以該語言撰寫的函式），以及相依於這些物件的所有物件（請參閱[第 5.16 節](../../the-sql-language/ddl/ddl-depend.md)）。
 
 `RESTRICT`
 :   若有任何物件相依於該語言則拒絕移除。這是預設行為。
@@ -64,4 +64,4 @@ SQL 標準中沒有 `DROP LANGUAGE` 陳述式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-droplanguage.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-droplanguage.html)（原文版本：19.0；核對日期：2026-12-05）
