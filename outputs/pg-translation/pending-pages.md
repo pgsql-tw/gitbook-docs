@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：556 頁。
+待譯頁面：555 頁。
 
 
 ## 前言
@@ -595,7 +595,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/extend/extend-extensions.md` — 36.17. 將相關物件封裝成擴充功能
 - [x] `server-programming/extend/extend-pgxs.md` — 36.18. 擴充功能建置基礎架構
 - [x] `server-programming/triggers/README.md` — 第 37 章 觸發器
-- [ ] `server-programming/triggers/trigger-definition.md` — 37.1. 觸發程序行為總覽 #（待核對）
+- [x] `server-programming/triggers/trigger-definition.md` — 37.1. 觸發程序行為總覽
 - [x] `server-programming/triggers/trigger-datachanges.md` — 37.2. 資料變更的可見性
 - [ ] `server-programming/triggers/trigger-interface.md` — 37.3. 以 C 撰寫觸發程序函式 #（待核對）
 - [ ] `server-programming/triggers/trigger-example.md` — 37.4. 完整的觸發程序範例 #（待核對）

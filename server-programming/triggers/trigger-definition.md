@@ -62,4 +62,4 @@ PostgreSQL 同時提供*每列*（per-row）觸發程序與*每陳述式*（per-
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/trigger-definition.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/trigger-definition.html)（原文版本：19.0；核對日期：2026-12-05）
