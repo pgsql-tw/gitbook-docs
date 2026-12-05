@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：694 頁。
+待譯頁面：693 頁。
 
 
 ## 前言
@@ -712,7 +712,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/spi/spi-spi-result-code-string.md` — SPI\_result\_code\_string（待核對）
 - [x] `server-programming/spi/spi-memory.md` — 45.3. 記憶體管理
 - [ ] `server-programming/spi/spi-spi-palloc.md` — SPI\_palloc（待核對）
-- [ ] `server-programming/spi/spi-realloc.md` — SPI\_repalloc（待核對）
+- [x] `server-programming/spi/spi-realloc.md` — SPI_repalloc
 - [ ] `server-programming/spi/spi-spi-pfree.md` — SPI\_pfree（待核對）
 - [ ] `server-programming/spi/spi-spi-copytuple.md` — SPI\_copytuple（待核對）
 - [ ] `server-programming/spi/spi-spi-returntuple.md` — SPI\_returntuple（待核對）
