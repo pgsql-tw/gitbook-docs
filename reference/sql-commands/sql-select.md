@@ -532,7 +532,7 @@ GROUP BY [ ALL | DISTINCT ] grouping_element [, ...]
 選取資料列，濃縮成單一資料列。*`grouping_element`*
 內所使用的 *`expression`*，可以是輸入欄位名稱、
 輸出欄位（`SELECT` 清單項目）的名稱或序號，
-或是由輸入欄位值組成的任意運算式。若有歧義，
+或是由輸入欄位值組成的任意運算式；不過，它不能包含彙總函式或視窗函式。若有歧義，
 `GROUP BY` 中的名稱會被解讀為輸入欄位名稱，
 而非輸出欄位名稱。
 
@@ -542,8 +542,8 @@ GROUP BY [ ALL | DISTINCT ] grouping_element [, ...]
 其效果等同於在多個子查詢之間建構 `UNION ALL`，
 每個子查詢各以其中一個分組集合作為其
 `GROUP BY` 子句。選擇性的 `DISTINCT`
-子句會在處理之前先移除重複的集合；它*不會*把
-`UNION ALL` 轉換成 `UNION DISTINCT`。
+關鍵字會在處理之前先移除重複的分組集合；它*不會*把
+隱含的 `UNION ALL` 轉換成 `UNION DISTINCT`。
 關於分組集合處理方式的更多細節，請參閱
 [7.2.4 節](../../the-sql-language/queries/queries-table-expressions.md#queries-grouping-sets)。
 
@@ -1466,7 +1466,7 @@ SELECT * FROM unnest(ARRAY['a','b','c','d','e','f']) WITH ORDINALITY;
 ```
 
 WITH t AS (
-    SELECT random() as x FROM generate_series(1, 3)
+    SELECT random() AS x FROM generate_series(1, 3)
   )
 SELECT * FROM t
 UNION ALL
@@ -1707,4 +1707,4 @@ MATERIALIZED` 選項，是 SQL 標準的擴充功能。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-select.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-select.html)（原文版本：19.0；核對日期：2026-12-05）

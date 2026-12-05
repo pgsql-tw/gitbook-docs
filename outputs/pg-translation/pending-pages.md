@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：851 頁。
+待譯頁面：850 頁。
 
 
 ## 前言
@@ -930,7 +930,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-rollback-to.md` — ROLLBACK TO SAVEPOINT
 - [x] `reference/sql-commands/sql-savepoint.md` — SAVEPOINT
 - [x] `reference/sql-commands/sql-security-label.md` — SECURITY LABEL
-- [ ] `reference/sql-commands/sql-select.md` — SELECT（待核對）
+- [x] `reference/sql-commands/sql-select.md` — SELECT
 - [ ] `reference/sql-commands/sql-selectinto.md` — SELECT INTO（待核對）
 - [ ] `reference/sql-commands/sql-set.md` — SET（待核對）
 - [x] `reference/sql-commands/sql-set-constraints.md` — SET CONSTRAINTS
