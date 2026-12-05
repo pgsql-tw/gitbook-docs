@@ -16,7 +16,6 @@ VACUUM [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
 
 where option can be one of:
 
-    FULL [ boolean ]
     FREEZE [ boolean ]
     VERBOSE [ boolean ]
     ANALYZE [ boolean ]
@@ -30,6 +29,7 @@ where option can be one of:
     SKIP_DATABASE_STATS [ boolean ]
     ONLY_DATABASE_STATS [ boolean ]
     BUFFER_USAGE_LIMIT size
+    FULL [ boolean ]
 
 and table_and_columns is:
 
@@ -61,8 +61,7 @@ and table_and_columns is:
 正常的讀寫操作並行運作，因為它不會取得獨佔鎖。不過，
 額外釋出的空間（在大多數情況下）不會歸還給作業系統；
 它只會在同一個資料表內保留下來，供之後重複使用。它也讓我們
-得以運用多顆 CPU 來處理索引，這項功能稱為*平行清理（parallel
-vacuum）*。若要停用這項功能，可以使用 `PARALLEL`
+得以運用多顆 CPU 來處理索引，這項功能稱為*[平行清理](https://www.postgresql.org/docs/19/routine-vacuuming.html#PARALLEL-VACUUM)*。若要停用這項功能，可以使用 `PARALLEL`
 選項，並將平行工作程序數指定為零。`VACUUM FULL`
 會將資料表的整個內容重寫到一個沒有多餘空間的新磁碟檔案中，
 讓未使用的空間得以歸還給作業系統。這種形式的速度慢得多，
@@ -72,13 +71,6 @@ vacuum）*。若要停用這項功能，可以使用 `PARALLEL`
 <a id="id-1.9.3.184.6"></a>
 
 ## 參數
-
-`FULL`
-:   選擇「完整」清理，這可以回收更多空間，
-    但耗時長得多，且會對資料表取得獨佔鎖。這個方式也需要
-    額外的磁碟空間，因為它會寫入資料表的一份新副本，
-    且在操作完成前不會釋放舊副本。通常只有在需要從資料表中
-    回收大量空間時，才應該使用這個選項。
 
 `FREEZE`
 :   選擇對資料列進行積極的「凍結」。指定
@@ -178,23 +170,8 @@ PostgreSQL（其標準行為即是如此）維持向後相容性
     這個選項就會被忽略。
 
 `PARALLEL`
-:   使用 *`integer`* 個背景工作程序，
-    以平行方式執行 `VACUUM` 的索引清理與索引清潔
-    階段（關於各個清理階段的細節，請參閱
-    [表 27.46](../../server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-phases)）。
-    用來執行此操作的工作程序數量，等於該關聯上支援平行清理
-    的索引數量，並受限於（若有指定）`PARALLEL`
-    選項所指定的工作程序數，而該數量又進一步受限於
+:   指定[平行清理](https://www.postgresql.org/docs/19/routine-vacuuming.html#PARALLEL-VACUUM)可使用的最大平行工作程序數，此數量又進一步受限於
     [max_parallel_maintenance_workers](../../server-administration/runtime-config/runtime-config-resource.md#GUC-MAX-PARALLEL-MAINTENANCE-WORKERS)。
-    只有當索引大小超過
-    [min_parallel_index_scan_size](../../server-administration/runtime-config/runtime-config-query.md#GUC-MIN-PARALLEL-INDEX-SCAN-SIZE)
-    時，該索引才能參與平行清理。請注意，並不保證執行期間
-    會使用 *`integer`* 中指定的平行工作程序數量。
-    清理有可能使用比指定數量更少的工作程序執行，
-    甚至完全不使用任何工作程序。每個索引只能使用一個工作程序。
-    因此，只有當資料表中至少有 `2` 個索引時，
-    才會啟動平行工作程序。清理用的工作程序會在每個階段開始前
-    啟動，並在該階段結束時退出。這些行為在未來版本中可能會改變。
     這個選項不能與 `FULL` 選項一起使用。
 
 `SKIP_DATABASE_STATS`
@@ -232,6 +209,13 @@ PostgreSQL（其標準行為即是如此）維持向後相容性
     的值。設定較高的值可以讓 `VACUUM` 執行得更快，
     但設定過大的值，可能會導致其他有用的頁面被逐出共享緩衝區。
     最小值為 `128 kB`，最大值為 `16 GB`。
+
+`FULL`
+:   這個選項已棄用，它會讓 `VACUUM` 的行為如同不含 `USING INDEX` 子句的 `REPACK`。
+    這種壓縮資料表的方式比 `VACUUM` 耗時長得多，且會對資料表取得獨佔鎖。這個方式也需要
+    額外的磁碟空間，因為它會寫入資料表的一份新副本，
+    且在操作完成前不會釋放舊副本。通常只有在需要從資料表中
+    回收大量空間時，才應該使用這個選項。
 
 *`boolean`*
 :   指定所選選項應開啟或關閉。你可以寫
@@ -309,8 +293,9 @@ PostgreSQL 提供了「autovacuum」設施，
 
 `VACUUM` 會導致 I/O 流量大幅增加，這可能會導致
 其他活躍工作階段的效能變差。因此，有時建議使用以成本為基礎的
-清理延遲功能。在平行清理中，每個工作程序會依其已完成的工作量
-按比例休眠。詳情請參閱
+清理延遲功能。在平行清理中，領導程序與其平行工作程序使用相同的成本延遲，
+但共用成本上限。它們各自依已完成的工作量按比例休眠，
+而且同時工作的程序越多，休眠的時間也越長。詳情請參閱
 [第 19.10.2 節](../../server-administration/runtime-config/runtime-config-vacuum.md#runtime-config-resource-vacuum-cost)。
 
 每個執行不含 `FULL` 選項之 `VACUUM`
@@ -318,7 +303,7 @@ PostgreSQL 提供了「autovacuum」設施，
 檢視表中回報其進度。執行 `VACUUM FULL`
 的後端程序，則會改在 `pg_stat_progress_cluster`
 檢視表中回報進度。詳情請參閱
-[第 27.4.5 節](../../server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting)
+[第 27.4.6 節](../../server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting)
 與
 [第 27.4.2 節](../../server-administration/monitoring/progress-reporting/cluster-progress-reporting.md#cluster-progress-reporting)。
 
@@ -354,8 +339,8 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 
 ## 參見
 
-[vacuumdb](../reference-client/app-vacuumdb.md)、[第 19.10.2 節](../../server-administration/runtime-config/runtime-config-vacuum.md#runtime-config-resource-vacuum-cost)、[第 24.1.6 節](../../server-administration/maintenance/routine-vacuuming.md#autovacuum)、[第 27.4.5 節](../../server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting)、[第 27.4.2 節](../../server-administration/monitoring/progress-reporting/cluster-progress-reporting.md#cluster-progress-reporting)
+[vacuumdb](../reference-client/app-vacuumdb.md)、[第 19.10.2 節](../../server-administration/runtime-config/runtime-config-vacuum.md#runtime-config-resource-vacuum-cost)、[第 24.1.6 節](../../server-administration/maintenance/routine-vacuuming.md#autovacuum)、[第 27.4.6 節](../../server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting)、[第 27.4.2 節](../../server-administration/monitoring/progress-reporting/cluster-progress-reporting.md#cluster-progress-reporting)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-vacuum.html)（原文版本：18.6；核對日期：2026-09-30）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-vacuum.html)（原文版本：19.0；核對日期：2026-12-05）
