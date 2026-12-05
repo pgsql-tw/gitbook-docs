@@ -1,11 +1,11 @@
 <a id="LOGICALDECODING-STREAMING"></a>
-## 47.9. 邏輯解碼的大型交易串流 [#](#logicaldecoding-streaming) <a href="#logicaldecoding-streaming" id="logicaldecoding-streaming"></a>
+## 47.10. 邏輯解碼的大型交易串流 [#](#logicaldecoding-streaming) <a href="#logicaldecoding-streaming" id="logicaldecoding-streaming"></a>
 
 基本的輸出外掛程式回呼函式（例如 `begin_cb`、`change_cb`、`commit_cb` 與 `message_cb`），只有在交易真正提交時才會被呼叫。變更仍然會從交易日誌中逐步解碼，但只有在提交時（也就是從交易日誌中解碼出提交動作時）才會被傳遞給輸出外掛程式，如果交易中止，這些變更就會被捨棄。
 
 這表示雖然解碼是逐步進行的，而且可能會溢出至磁碟以控制記憶體用量，但所有已解碼的變更，都必須等到交易最終提交時才能傳送（或者更精確地說，是在從交易日誌中解碼出提交動作時）。視交易的大小與網路頻寬而定，這段傳輸時間可能會大幅增加套用延遲。
 
-為了減少大型交易所造成的套用延遲，輸出外掛程式可以提供額外的回呼函式，以支援對進行中交易的漸進式串流。有多個串流回呼函式是必要的（`stream_start_cb`、`stream_stop_cb`、`stream_abort_cb`、`stream_commit_cb` 與 `stream_change_cb`），另外還有兩個選用的回呼函式（`stream_message_cb` 與 `stream_truncate_cb`）。此外，如果要支援兩階段命令的串流，就必須提供額外的回呼函式（詳情請見[第 47.10 節](logicaldecoding-two-phase-commits.md)）。
+為了減少大型交易所造成的套用延遲，輸出外掛程式可以提供額外的回呼函式，以支援對進行中交易的漸進式串流。有多個串流回呼函式是必要的（`stream_start_cb`、`stream_stop_cb`、`stream_abort_cb`、`stream_commit_cb` 與 `stream_change_cb`），另外還有兩個選用的回呼函式（`stream_message_cb` 與 `stream_truncate_cb`）。此外，如果要支援兩階段命令的串流，就必須提供額外的回呼函式（詳情請見[第 47.11 節](logicaldecoding-two-phase-commits.md)）。
 
 在串流一個進行中的交易時，變更（與訊息）會以 `stream_start_cb` 與 `stream_stop_cb` 回呼函式所劃分出的區塊方式串流傳送。等到所有已解碼的變更都傳送完畢後，就可以使用 `stream_commit_cb` 回呼函式提交該交易（或使用 `stream_abort_cb` 回呼函式將其中止）。如果支援兩階段提交，則可以使用 `stream_prepare_cb` 回呼函式備妥該交易，再以 `commit_prepared_cb` 回呼函式執行 `COMMIT PREPARED`，或以 `rollback_prepared_cb` 將其中止。
 
@@ -48,4 +48,4 @@ commit_prepared_cb(...);  <-- commit of the prepared transaction
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logicaldecoding-streaming.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logicaldecoding-streaming.html)（原文版本：19.0；核對日期：2026-12-05）
