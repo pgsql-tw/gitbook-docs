@@ -79,7 +79,7 @@ pg_recvlogical — 控制 PostgreSQL 邏輯解碼串流
 
 `-F interval_seconds`<br>`--fsync-interval=interval_seconds`
 
-指定 pg_recvlogical 應該多久發出一次 `fsync()` 呼叫，以確保輸出檔安全地刷寫到磁碟。
+指定 pg_recvlogical 應該多久發出一次 `fsync()` 呼叫，以確保輸出檔安全地刷寫到磁碟。預設值為 10 秒。
 
 伺服器偶爾會要求用戶端執行刷寫，並將刷寫位置回報給伺服器。此設定是在那之外額外加上的，用來更頻繁地執行刷寫。
 
@@ -97,8 +97,10 @@ pg_recvlogical — 控制 PostgreSQL 邏輯解碼串流
 `-o name[=value]`<br>`--option=name[=value]`
 :   將選項 *`name`* 傳給輸出外掛程式；若有指定，同時傳入選項值 *`value`*。有哪些選項以及它們的效果，取決於所使用的輸出外掛程式。
 
+<a id="APP-PGRECVLOGICAL-OPTION-PLUGIN"></a>
+
 `-P plugin`<br>`--plugin=plugin`
-:   建立插槽時，使用指定的邏輯解碼輸出外掛程式。請參閱[第 47 章](../../server-programming/logicaldecoding/README.md)。若插槽已存在，此選項沒有作用。
+:   建立插槽時，使用指定的邏輯解碼輸出外掛程式。關於 PostgreSQL 所提供之外掛程式的資訊，請參閱[第 47.6 節](../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md)。預設值為 [第 F.47 節](../../appendixes/contrib/test-decoding.md)所述的 test_decoding。若插槽已存在，此選項沒有作用。
 
 `-s interval_seconds`<br>`--status-interval=interval_seconds`
 :   此選項與 [pg_receivewal](app-pgreceivewal.md) 中同名選項的效果相同。請參閱該處的說明。
@@ -183,4 +185,4 @@ pg_recvlogical 被 SIGINT 或 SIGTERM 訊號終止時，會以狀態 0 結束。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgrecvlogical.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgrecvlogical.html)（原文版本：19.0；核對日期：2026-12-05）
