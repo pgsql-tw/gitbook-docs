@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：684 頁。
+待譯頁面：683 頁。
 
 
 ## 前言
@@ -688,7 +688,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-programming/spi/spi-spi-cursor-open.md` — SPI_cursor_open
 - [x] `server-programming/spi/spi-spi-cursor-open-with-args.md` — SPI_cursor_open_with_args
 - [x] `server-programming/spi/spi-spi-cursor-open-with-paramlist.md` — SPI_cursor_open_with_paramlist
-- [ ] `server-programming/spi/spi-spi-cursor-parse-open.md` — SPI\_cursor\_parse\_open（待核對）
+- [x] `server-programming/spi/spi-spi-cursor-parse-open.md` — SPI_cursor_parse_open
 - [x] `server-programming/spi/spi-spi-cursor-find.md` — SPI_cursor_find
 - [x] `server-programming/spi/spi-spi-cursor-fetch.md` — SPI_cursor_fetch
 - [x] `server-programming/spi/spi-spi-cursor-move.md` — SPI_cursor_move
