@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：636 頁。
+待譯頁面：635 頁。
 
 
 ## 前言
@@ -630,7 +630,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/plpgsql/plpgsql-trigger.md` — 41.10. 觸發程序函式 #（待核對）
 - [x] `server-programming/plpgsql/plpgsql-implementation.md` — 41.11. PL/pgSQL 內部運作原理
 - [x] `server-programming/plpgsql/plpgsql-development-tips.md` — 41.12. PL/pgSQL 開發技巧
-- [ ] `server-programming/plpgsql/plpgsql-porting.md` — 41.13. 從 Oracle PL/SQL 移植 #（待核對）
+- [x] `server-programming/plpgsql/plpgsql-porting.md` — 41.13. 從 Oracle PL/SQL 移植
 - [ ] `server-programming/pltcl/README.md` — 第 42 章 PL/Tcl — Tcl 程序語言（待核對）
 - [ ] `server-programming/pltcl/pltcl-overview.md` — 42.1. 概觀 #（待核對）
 - [ ] `server-programming/pltcl/pltcl-functions.md` — 42.2. PL/Tcl 函式與引數 #（待核對）
