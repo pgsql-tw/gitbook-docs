@@ -168,17 +168,19 @@
 
   - [44.5. 觸發程序函式](plpython/plpython-trigger.md)
 
-  - [44.6. 資料庫存取](plpython/plpython-database.md)
+  - [44.6. 事件觸發程序函式](plpython/plpython-event-trigger.md)
 
-  - [44.7. 明確的子交易](plpython/plpython-subtransaction.md)
+  - [44.7. 資料庫存取](plpython/plpython-database.md)
 
-  - [44.8. 交易管理](plpython/plpython-transactions.md)
+  - [44.8. 明確的子交易](plpython/plpython-subtransaction.md)
 
-  - [44.9. 工具函式](plpython/plpython-util.md)
+  - [44.9. 交易管理](plpython/plpython-transactions.md)
 
-  - [44.10. Python 2 與 Python 3 的比較](plpython/plpython-python23.md)
+  - [44.10. 公用函式](plpython/plpython-util.md)
 
-  - [44.11. 環境變數](plpython/plpython-envar.md)
+  - [44.11. Python 2 與 Python 3](plpython/plpython-python23.md)
+
+  - [44.12. 環境變數](plpython/plpython-envar.md)
 
 - [45. 伺服器程式設計介面](spi/README.md)
   - [45.1. 介面函式](spi/spi-interface.md)
