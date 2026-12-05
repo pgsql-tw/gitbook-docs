@@ -16,7 +16,7 @@ pg_verifybackup — 驗證 PostgreSQL 叢集基礎備份的完整性
 
 ## 說明
 
-pg_verifybackup 用來對照伺服器在備份當時所產生的 `backup_manifest`，檢查以 `pg_basebackup` 製作的資料庫叢集備份的完整性。備份可以「plain」或「tar」格式儲存；這包含以 pg_basebackup 支援的任何演算法壓縮的 tar 格式備份。不過，目前只有 plain 格式的備份支援 `WAL` 驗證。因此，若備份以 tar 格式儲存，應該使用 `-n, --no-parse-wal` 選項。
+pg_verifybackup 用來對照伺服器在備份當時所產生的 `backup_manifest`，檢查以 `pg_basebackup` 製作的資料庫叢集備份的完整性。備份可以「plain」或「tar」格式儲存；這包含以 pg_basebackup 支援的任何演算法壓縮的 tar 格式備份。
 
 請務必注意，pg_verifybackup 所執行的驗證並不包含、也無法包含執行中的伺服器在嘗試使用該備份時會執行的每一項檢查。即使你使用此工具，仍應執行測試還原，並驗證產生的資料庫如預期運作，且看起來包含正確的資料。不過，pg_verifybackup 能偵測出許多因儲存問題或使用者錯誤而常見的問題。
 
@@ -72,8 +72,8 @@ pg_verifybackup 接受下列命令列引數：
 `-s`<br>`--skip-checksums`
 :   不驗證資料檔案的檢查碼。仍會檢查檔案是否存在以及檔案大小。由於不需要讀取檔案本身，這會快得多。
 
-`-w path`<br>`--wal-directory=path`
-:   嘗試剖析儲存在指定目錄中的 WAL 檔案，而不是 `pg_wal` 中的。若備份儲存在與 WAL 歸檔不同的位置，這可能很有用。
+`-w path`<br>`--wal-path=path`<br>`--wal-directory=path`（已棄用）
+:   嘗試剖析儲存在指定目錄或 tar 封存檔中的 WAL 檔案，而不是 `pg_wal` 中的。若備份儲存在與 WAL 歸檔不同的位置，這可能很有用。
 
 另外也提供其他選項：
 
@@ -121,4 +121,4 @@ $ pg_verifybackup --ignore=note.to.self --skip-checksums /usr/local/pgsql/data
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/app-pgverifybackup.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/app-pgverifybackup.html)（原文版本：19.0；核對日期：2026-12-05）
