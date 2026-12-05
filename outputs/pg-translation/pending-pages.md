@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：727 頁。
+待譯頁面：726 頁。
 
 
 ## 前言
@@ -772,7 +772,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `reference/sql-commands/sql-altermaterializedview.md` — ALTER MATERIALIZED VIEW
 - [x] `reference/sql-commands/sql-alteroperator.md` — ALTER OPERATOR
 - [x] `reference/sql-commands/sql-alteropclass.md` — ALTER OPERATOR CLASS
-- [ ] `reference/sql-commands/sql-alteropfamily.md` — ALTER OPERATOR FAMILY（待核對）
+- [x] `reference/sql-commands/sql-alteropfamily.md` — ALTER OPERATOR FAMILY
 - [ ] `reference/sql-commands/sql-alterpolicy.md` — ALTER POLICY（待核對）
 - [ ] `reference/sql-commands/sql-alterprocedure.md` — ALTER PROCEDURE（待核對）
 - [ ] `reference/sql-commands/sql-alterpublication.md` — ALTER PUBLICATION（待核對）
