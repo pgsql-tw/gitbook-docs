@@ -30,6 +30,7 @@ CREATE [ OR REPLACE ] AGGREGATE name ( [ argmode ] [ argname ] arg_data_type [ ,
     [ , MFINALFUNC_MODIFY = { READ_ONLY | SHAREABLE | READ_WRITE } ]
     [ , MINITCOND = minitial_condition ]
     [ , SORTOP = sort_operator ]
+    [ , SUPPORT = support_function ]
     [ , PARALLEL = { SAFE | RESTRICTED | UNSAFE } ]
 )
 
@@ -42,6 +43,7 @@ CREATE [ OR REPLACE ] AGGREGATE name ( [ [ argmode ] [ argname ] arg_data_type [
     [ , FINALFUNC_EXTRA ]
     [ , FINALFUNC_MODIFY = { READ_ONLY | SHAREABLE | READ_WRITE } ]
     [ , INITCOND = initial_condition ]
+    [ , SUPPORT = support_function ]
     [ , PARALLEL = { SAFE | RESTRICTED | UNSAFE } ]
     [ , HYPOTHETICAL ]
 )
@@ -69,6 +71,7 @@ CREATE [ OR REPLACE ] AGGREGATE name (
     [ , MFINALFUNC_MODIFY = { READ_ONLY | SHAREABLE | READ_WRITE } ]
     [ , MINITCOND = minitial_condition ]
     [ , SORTOP = sort_operator ]
+    [ , SUPPORT = support_function ]
 )
 ```
 
@@ -76,7 +79,7 @@ CREATE [ OR REPLACE ] AGGREGATE name (
 
 ## 說明
 
-`CREATE AGGREGATE` 會定義一個新的彙總函式。`CREATE OR REPLACE AGGREGATE` 則會定義新的彙總函式，或取代現有的定義。發行版本中已內含一些基本且常用的彙總函式；它們記載於[第 9.21 節](../../the-sql-language/functions/functions-aggregate.md)。若有人定義了新的型別，或需要尚未提供的彙總函式，就可以使用 `CREATE AGGREGATE` 來提供所需的功能。
+`CREATE AGGREGATE` 會定義一個新的彙總函式。`CREATE OR REPLACE AGGREGATE` 則會定義新的彙總函式，或取代現有的定義。發行版本中已內含一些基本且常用的彙總函式；它們記載於[第 9.22 節](../../the-sql-language/functions/functions-aggregate.md)。若有人定義了新的型別，或需要尚未提供的彙總函式，就可以使用 `CREATE AGGREGATE` 來提供所需的功能。
 
 取代現有定義時，不可以變更引數型別、結果型別與直接引數的數量。此外，新的定義必須與舊的定義屬於同一種類（一般彙總函式、有序集合彙總函式或假設集合彙總函式）。
 
@@ -157,7 +160,7 @@ SELECT col FROM tab ORDER BY col USING sortop LIMIT 1;
 :   彙總函式狀態值的資料型別。
 
 *`state_data_size`*
-:   彙總函式狀態值的大約平均大小（以位元組為單位）。若省略此參數或其為零，則會根據 *`state_data_type`* 使用預設的估計值。規劃器會使用此值來估計分組彙總查詢所需的記憶體。
+:   彙總函式狀態值的大約平均大小（以位元組為單位）。若省略此參數或其為零，則會根據 *`state_data_type`* 使用預設的估計值。若設為負值，表示狀態資料的大小可能無限制地成長，例如彙總函式會累積輸入資料列的情況（例如 array_agg、string_agg）。規劃器會使用此值來估計分組彙總查詢所需的記憶體，並避免可能導致記憶體用量過多的最佳化。
 
 *`ffunc`*
 
@@ -197,7 +200,7 @@ SELECT col FROM tab ORDER BY col USING sortop LIMIT 1;
 :   使用移動彙總模式時，彙總函式狀態值的資料型別。
 
 *`mstate_data_size`*
-:   使用移動彙總模式時，彙總函式狀態值的大約平均大小（以位元組為單位）。其作用與 *`state_data_size`* 相同。
+:   使用移動彙總模式時，彙總函式狀態值的大約平均大小（以位元組為單位）。其作用與 *`state_data_size`* 相同，只是不以負值表示無限制的狀態大小。
 
 *`mffunc`*
 :   使用移動彙總模式時，在走訪完所有輸入資料列之後，為計算彙總函式結果而呼叫的最終函式名稱。其作用與 *`ffunc`* 相同，只是它的第一個引數型別為 *`mstate_data_type`*，而額外的虛擬引數是藉由寫出 `MFINALFUNC_EXTRA` 來指定的。由 *`mffunc`* 或 *`mstate_data_type`* 所決定的彙總結果型別，必須與彙總函式一般實作所決定的結果型別相符。
@@ -210,6 +213,9 @@ SELECT col FROM tab ORDER BY col USING sortop LIMIT 1;
 
 *`sort_operator`*
 :   類似 `MIN` 或 `MAX` 之彙總函式的相關排序運算子。這只是一個運算子名稱（可以用綱要限定）。此運算子被假定具有與彙總函式相同的輸入資料型別（彙總函式必須是單一引數的一般彙總函式）。
+
+*`support_function`*
+:   此彙總函式所要使用之*規劃器支援函式*的名稱（可以用綱要限定）。詳細資訊請參閱[第 36.11 節](../../server-programming/extend/xfunc-optimization.md)。你必須是超級使用者才能使用此選項。
 
 `PARALLEL =` { `SAFE` | `RESTRICTED` | `UNSAFE` }
 :   `PARALLEL SAFE`、`PARALLEL RESTRICTED` 與 `PARALLEL UNSAFE` 的意義與 [`CREATE FUNCTION`](sql-createfunction.md) 中的相同。若彙總函式被標示為 `PARALLEL UNSAFE`（這是預設值！）或 `PARALLEL RESTRICTED`，就不會被考慮進行平行化。請注意，規劃器不會參考彙總函式之支援函式的平行安全性標示，只會參考彙總函式本身的標示。
@@ -261,4 +267,4 @@ SELECT col FROM tab ORDER BY col USING sortop LIMIT 1;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-createaggregate.html)（原文版本：18.6；核對日期：2026-10-04）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-createaggregate.html)（原文版本：19.0；核對日期：2026-12-05）
