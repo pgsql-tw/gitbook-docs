@@ -945,7 +945,7 @@
     * [vacuumdb](reference/reference-client/app-vacuumdb.md)
   * [PostgreSQL 伺服器應用程式](reference/reference-server/README.md)
     * [initdb](reference/reference-server/app-initdb.md)
-    * [pg\_archivecleanup](reference/reference-server/pgarchivecleanup.md)
+    * [pg_archivecleanup](reference/reference-server/pgarchivecleanup.md)
     * [pg_checksums](reference/reference-server/app-pgchecksums.md)
     * [pg_controldata](reference/reference-server/app-pgcontroldata.md)
     * [pg_createsubscriber](reference/reference-server/app-pgcreatesubscriber.md)

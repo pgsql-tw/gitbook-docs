@@ -22,7 +22,7 @@ pg_archivecleanup 的設計用途是作為 `archive_cleanup_command`，在以待
 
 ```
 
-archive_cleanup_command = 'pg_archivecleanup archivelocation %r'
+archive_cleanup_command = 'pg_archivecleanup archivelocation "%r"'
 ```
 
 其中 *`archivelocation`* 是應從中移除 WAL 區段檔案的目錄。
@@ -89,7 +89,7 @@ pg_archivecleanup 以 C 撰寫，原始碼容易修改，並有特別標示的�
 
 ```
 
-archive_cleanup_command = 'pg_archivecleanup -d /mnt/standby/archive %r 2>>cleanup.log'
+archive_cleanup_command = 'pg_archivecleanup -d /mnt/standby/archive "%r" 2>>cleanup.log'
 ```
 
 其中歸檔目錄實體上位於待命伺服器，因此 `archive_command` 是透過 NFS 存取它，但這些檔案對待命伺服器而言是本機檔案。這會：
@@ -99,4 +99,4 @@ archive_cleanup_command = 'pg_archivecleanup -d /mnt/standby/archive %r 2>>clean
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/pgarchivecleanup.html)（原文版本：18.6；核對日期：2026-10-09）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/pgarchivecleanup.html)（原文版本：19.0；核對日期：2026-12-05）
