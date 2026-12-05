@@ -687,7 +687,7 @@
       * [SPI_getnspname](server-programming/spi/spi-spi-getnspname.md)
       * [SPI\_result\_code\_string](server-programming/spi/spi-spi-result-code-string.md)
     * [45.3. 記憶體管理 #](server-programming/spi/spi-memory.md)
-      * [SPI\_palloc](server-programming/spi/spi-spi-palloc.md)
+      * [SPI_palloc](server-programming/spi/spi-spi-palloc.md)
       * [SPI_repalloc](server-programming/spi/spi-realloc.md)
       * [SPI\_pfree](server-programming/spi/spi-spi-pfree.md)
       * [SPI_copytuple](server-programming/spi/spi-spi-copytuple.md)
