@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：633 頁。
+待譯頁面：632 頁。
 
 
 ## 前言
@@ -660,7 +660,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-programming/plpython/plpython-do.md` — 44.4. 匿名程式碼區塊（待核對）
 - [ ] `server-programming/plpython/plpython-trigger.md` — 44.5. 觸發程序函式 #（待核對）
 - [x] `server-programming/plpython/plpython-event-trigger.md` — 44.6. 事件觸發程序函式
-- [ ] `server-programming/plpython/plpython-database.md` — 44.7. 資料庫存取 #（待核對）
+- [x] `server-programming/plpython/plpython-database.md` — 44.7. 資料庫存取
 - [ ] `server-programming/plpython/plpython-subtransaction.md` — 44.8. 明確的子交易 #（待核對）
 - [ ] `server-programming/plpython/plpython-transactions.md` — 44.9. 交易管理（待核對）
 - [ ] `server-programming/plpython/plpython-util.md` — 44.10. 公用函式 #（待核對）

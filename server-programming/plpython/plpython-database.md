@@ -1,16 +1,16 @@
 <a id="PLPYTHON-DATABASE"></a>
 
-## 44.6. 資料庫存取 [#](#plpython-database) <a href="#plpython-database" id="plpython-database"></a>
+## 44.7. 資料庫存取 [#](#plpython-database) <a href="#plpython-database" id="plpython-database"></a>
 
-[44.6.1. 資料庫存取函式](plpython-database.md#plpython-database-access-funcs)
+[44.7.1. 資料庫存取函式](plpython-database.md#plpython-database-access-funcs)
 
-[44.6.2. 攔截錯誤](plpython-database.md#plpython-trapping)
+[44.7.2. 攔截錯誤](plpython-database.md#plpython-trapping)
 
 PL/Python 語言模組會自動匯入一個名為 `plpy` 的 Python 模組。這個模組中的函式與常數可以在你的 Python 程式碼中以 `plpy.foo` 的形式使用。
 
 <a id="PLPYTHON-DATABASE-ACCESS-FUNCS"></a>
 
-### 44.6.1. 資料庫存取函式 [#](#plpython-database-access-funcs) <a href="#plpython-database-access-funcs" id="plpython-database-access-funcs"></a>
+### 44.7.1. 資料庫存取函式 [#](#plpython-database-access-funcs) <a href="#plpython-database-access-funcs" id="plpython-database-access-funcs"></a>
 
 `plpy` 模組提供了數個用來執行資料庫指令的函式：
 
@@ -116,7 +116,7 @@ PL/Python 語言模組會自動匯入一個名為 `plpy` 的 Python 模組。這
 
     CREATE FUNCTION count_odd_iterator() RETURNS integer AS $$
     odd = 0
-    for row in plpy.cursor("select num from largetable"):
+    for row in plpy.cursor("SELECT num FROM largetable"):
         if row['num'] % 2:
              odd += 1
     return odd
@@ -124,7 +124,7 @@ PL/Python 語言模組會自動匯入一個名為 `plpy` 的 Python 模組。這
 
     CREATE FUNCTION count_odd_fetch(batch_size integer) RETURNS integer AS $$
     odd = 0
-    cursor = plpy.cursor("select num from largetable")
+    cursor = plpy.cursor("SELECT num FROM largetable")
     while True:
         rows = cursor.fetch(batch_size)
         if not rows:
@@ -137,7 +137,7 @@ PL/Python 語言模組會自動匯入一個名為 `plpy` 的 Python 模組。這
 
     CREATE FUNCTION count_odd_prepared() RETURNS integer AS $$
     odd = 0
-    plan = plpy.prepare("select num from largetable where num % $1 <> 0", ["integer"])
+    plan = plpy.prepare("SELECT num FROM largetable WHERE num % $1 <> 0", ["integer"])
     rows = list(plpy.cursor(plan, [2]))  # or: = list(plan.cursor([2]))
 
     return len(rows)
@@ -152,7 +152,7 @@ PL/Python 語言模組會自動匯入一個名為 `plpy` 的 Python 模組。這
 
 <a id="PLPYTHON-TRAPPING"></a>
 
-### 44.6.2. 攔截錯誤 [#](#plpython-trapping) <a href="#plpython-trapping" id="plpython-trapping"></a>
+### 44.7.2. 攔截錯誤 [#](#plpython-trapping) <a href="#plpython-trapping" id="plpython-trapping"></a>
 
 存取資料庫的函式可能會遇到錯誤，而這些錯誤會使它們中止並拋出例外。`plpy.execute` 與 `plpy.prepare` 兩者都可能拋出 `plpy.SPIError` 之子類別的實例，這在預設情況下會終止該函式。這個錯誤可以像處理其他任何 Python 例外一樣，用 `try/except` 結構來處理。例如：
 
@@ -194,4 +194,4 @@ $$ LANGUAGE plpython3u;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/plpython-database.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/plpython-database.html)（原文版本：19.0；核對日期：2026-12-05）
