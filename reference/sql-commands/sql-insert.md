@@ -26,6 +26,7 @@ where conflict_target can be one of:
 and conflict_action is one of:
 
     DO NOTHING
+    DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE condition ]
     DO UPDATE SET { column_name = { expression | DEFAULT } |
                     ( column_name [, ...] ) = [ ROW ] ( { expression | DEFAULT } [, ...] ) |
                     ( column_name [, ...] ) = ( sub-SELECT )
@@ -47,9 +48,9 @@ and conflict_action is one of:
 
 對缺少唯一值索引的資料表執行 `INSERT`，不會被並行活動所阻擋。對具有唯一值索引的資料表執行 INSERT，則可能在並行工作階段對與所插入唯一值索引值相符的資料列執行鎖定或修改動作時被阻擋；詳情請參閱[第 63.5 節](../../internals/indexam/index-unique-checks.md)。可以使用 `ON CONFLICT` 來指定替代動作，取代擲出唯一性限制條件或互斥限制條件違反錯誤。（請參閱下方的 [ON CONFLICT 子句](sql-insert.md#on-conflict-zi-ju)。）
 
-選用的 `RETURNING` 子句，會讓 `INSERT` 根據每一列實際插入（或若使用了 `ON CONFLICT DO UPDATE` 子句，則為更新）的資料列，計算並傳回值。這主要適用於取得由預設值所提供的值，例如序列產生的流水號。不過，任何使用該資料表欄位的運算式都可以使用。`RETURNING` 清單的語法與 `SELECT` 的輸出清單語法相同。只有成功插入或更新的資料列才會被傳回。舉例來說，若某資料列已被鎖定，但因 `ON CONFLICT DO UPDATE ... WHERE` 子句的 *`condition`* 不成立而未更新，該資料列就不會被傳回。
+選用的 `RETURNING` 子句，會讓 `INSERT` 根據每一列實際插入（或若使用了 `ON CONFLICT DO SELECT/UPDATE` 子句，則為選取或更新）的資料列，計算並傳回值。這主要適用於取得由預設值所提供的值，例如序列產生的流水號。不過，任何使用該資料表欄位的運算式都可以使用。`RETURNING` 清單的語法與 `SELECT` 的輸出清單語法相同。只有成功插入、更新或選取的資料列才會被傳回。舉例來說，若某資料列已被鎖定，但因 `ON CONFLICT ... WHERE` 子句的 *`condition`* 不成立而未更新或選取，該資料列就不會被傳回。
 
-你必須擁有資料表的 `INSERT` 權限，才能對其執行插入操作。若使用了 `ON CONFLICT DO UPDATE`，也需要該資料表的 `UPDATE` 權限。
+你必須擁有資料表的 `INSERT` 權限，才能對其執行插入操作。若使用了 `ON CONFLICT DO UPDATE`，也需要該資料表的 `UPDATE` 權限。若使用了 `ON CONFLICT DO SELECT`，則需要該資料表的 `SELECT` 權限。若使用了 `ON CONFLICT DO SELECT FOR UPDATE/SHARE`，除了 `SELECT` 權限之外，還需要對至少一個欄位擁有 `UPDATE` 權限。
 
 若指定了欄位清單，你只需要對所列出的欄位擁有 `INSERT` 權限。同樣地，若指定了 `ON CONFLICT DO UPDATE`，你只需要對列為要更新的欄位擁有 `UPDATE` 權限。不過，所有形式的 `ON CONFLICT` 也都需要對任何值會被讀取的欄位擁有 `SELECT` 權限。這包括 *`conflict_target`* 中提到的任何欄位（包括仲裁限制條件所參照的欄位），以及 `ON CONFLICT DO UPDATE` 的 *`expression`* 或 `WHERE` 子句 *`condition`* 中提到的任何欄位。
 
@@ -116,7 +117,7 @@ and conflict_action is one of:
 
 欄位名稱或 `*` 可以使用 `OLD` 或 `NEW`，或是對應於 `OLD` 或 `NEW` 的 *`output_alias`* 加以限定，以傳回舊值或新值。未加限定的欄位名稱、`*`，或是以目標資料表名稱或別名限定的欄位名稱或 `*`，則會傳回新值。
 
-對於單純的 `INSERT`，所有舊值都會是 `NULL`。不過，對於帶有 `ON CONFLICT DO UPDATE` 子句的 `INSERT`，舊值則可能不是 `NULL`。
+對於單純的 `INSERT`，所有舊值都會是 `NULL`。不過，對於帶有 `ON CONFLICT DO SELECT/UPDATE` 子句的 `INSERT`，舊值則可能不是 `NULL`（當提議插入的資料列與既有資料列衝突時）。若採取的是 `SELECT` 路徑，由於沒有進行任何修改，新值會與舊值相同。
 
 *`output_name`*
 :   用於所傳回欄位的名稱。
@@ -127,18 +128,22 @@ and conflict_action is one of:
 
 <a id="id-1.9.3.152.6.3.2"></a><a id="id-1.9.3.152.6.3.3"></a>
 
-選用的 `ON CONFLICT` 子句，指定用來取代擲出唯一性違反或互斥限制條件違反錯誤的替代動作。對於每一筆提議插入的資料列，若未違反 *`conflict_target`* 所指定的*仲裁（arbiter）*限制條件或索引，插入就會照常進行；否則就會採取替代的 *`conflict_action`*。`ON CONFLICT DO NOTHING` 的替代動作，只是單純不插入該資料列。`ON CONFLICT DO UPDATE` 的替代動作，則是更新與提議插入之資料列發生衝突的既有資料列。
+選用的 `ON CONFLICT` 子句，指定用來取代擲出唯一性違反或互斥限制條件違反錯誤的替代動作。對於每一筆提議插入的資料列，若未違反 *`conflict_target`* 所指定的*仲裁（arbiter）*限制條件或索引，插入就會照常進行；否則就會採取替代的 *`conflict_action`*。`ON CONFLICT DO NOTHING` 的替代動作，只是單純不插入該資料列。`ON CONFLICT DO UPDATE` 的替代動作，則是更新與提議插入之資料列發生衝突的既有資料列。`ON CONFLICT DO SELECT` 會傳回與提議插入之資料列發生衝突的既有資料列，並可選擇性地加上資料列層級鎖定。
 
 *`conflict_target`* 可以執行*唯一值索引推斷*。執行推斷時，它由一個或多個 *`index_column_name`* 欄位及／或 *`index_expression`* 運算式，加上一個選用的 *`index_predicate`* 所組成。所有 *`table_name`* 的唯一值索引，只要（不論欄位順序）恰好包含 *`conflict_target`* 所指定的欄位／運算式，都會被推斷（選定）為仲裁索引。若指定了 *`index_predicate`*，做為推斷的進一步要求，它必須符合仲裁索引的條件。請注意，這表示若存在一個滿足所有其他條件的非部分唯一值索引（沒有述詞的唯一值索引），該索引就會被推斷出來（因而被 `ON CONFLICT` 使用）。若推斷嘗試失敗，就會發生錯誤。
 
 `ON CONFLICT DO UPDATE` 保證 `INSERT` 或 `UPDATE` 的結果具有原子性；只要沒有發生獨立的錯誤，即使在高並行情況下，也保證會得到這兩種結果之一。這也稱為 *UPSERT*——「UPDATE 或 INSERT」。
 
+`ON CONFLICT DO SELECT` 同樣能讓 `INSERT` 或 `SELECT` 的結果具有原子性。這也稱為*冪等插入*（idempotent insert）或*取得或建立*（get or create）。對於 `ON CONFLICT DO SELECT`，*必須*提供 `RETURNING` 子句。
+
 *`conflict_target`*
-:   透過選定*仲裁索引*，指定 `ON CONFLICT` 對哪些衝突採取替代動作。可以執行*唯一值索引推斷*，也可以明確指名限制條件。對於 `ON CONFLICT DO NOTHING`，指定 *`conflict_target`* 是選用的；若省略，則會處理與所有可用限制條件（與唯一值索引）之間的衝突。對於 `ON CONFLICT DO UPDATE`，則*必須*提供 *`conflict_target`*。
+:   透過選定*仲裁索引*，指定 `ON CONFLICT` 對哪些衝突採取替代動作。可以執行*唯一值索引推斷*，也可以明確指名限制條件。對於 `ON CONFLICT DO NOTHING`，指定 *`conflict_target`* 是選用的；若省略，則會處理與所有可用限制條件（與唯一值索引）之間的衝突。對於 `ON CONFLICT DO UPDATE` 與 `ON CONFLICT DO SELECT`，則*必須*提供 *`conflict_target`*。
 
 *`conflict_action`*
 
-*`conflict_action`* 指定 `ON CONFLICT` 的替代動作，可以是 `DO NOTHING`，也可以是 `DO UPDATE` 子句，用來指定發生衝突時要執行之 `UPDATE` 動作的確切內容。`ON CONFLICT DO UPDATE` 中的 `SET` 與 `WHERE` 子句，可以透過資料表名稱（或別名）存取既有的資料列，也可以透過特殊的 `excluded` 資料表存取提議插入的資料列。對於目標資料表中會讀取對應 `excluded` 欄位的任何欄位，都需要 `SELECT` 權限。
+*`conflict_action`* 指定 `ON CONFLICT` 的替代動作，可以是 `DO NOTHING`、允許傳回衝突資料列的 `DO SELECT` 子句，或是 `DO UPDATE` 子句，用來指定發生衝突時要執行之 `UPDATE` 動作的確切內容。
+
+`DO UPDATE` 中的 `SET` 子句，以及 `DO SELECT` 與 `DO UPDATE` 中的 `WHERE` 子句，可以透過資料表名稱（或別名）存取既有的資料列，也可以透過特殊的 `excluded` 資料表存取提議插入的資料列。對於目標資料表中會讀取對應 `excluded` 欄位的任何欄位，都需要 `SELECT` 權限。
 
 請注意，所有逐列 `BEFORE INSERT` 觸發程序的效果，都會反映在 `excluded` 的值中，因為這些效果可能正是導致該資料列被排除於插入之外的原因。
 
@@ -160,10 +165,13 @@ and conflict_action is one of:
 *`constraint_name`*
 :   以名稱明確指定仲裁*限制條件*，而非透過推斷選出限制條件或索引。
 
-*`condition`*
-:   傳回 `boolean` 型別值的運算式。只有這個運算式傳回 `true` 的資料列才會被更新，不過當採取 `ON CONFLICT DO UPDATE` 動作時，所有資料列都會被鎖定。請注意，*`condition`* 是在某項衝突已被判定為可更新候選之後，才被最後求值。
+`FOR UPDATE`<br>`FOR NO KEY UPDATE`<br>`FOR SHARE`<br>`FOR KEY SHARE`
+:   在 `ON CONFLICT DO SELECT` 子句中指定時，發生衝突的資料表資料列會被鎖定，以防止並行更新。請參閱 [SELECT](sql-select.md) 文件中的[鎖定子句](sql-select.md#suo-ding-zi-ju)。
 
-請注意，互斥限制條件不支援作為 `ON CONFLICT DO UPDATE` 的仲裁者。在所有情況下，僅支援 `NOT DEFERRABLE` 的限制條件與唯一值索引作為仲裁者。
+*`condition`*
+:   傳回 `boolean` 型別值的運算式。只有這個運算式傳回 `true` 的資料列才會被更新或被選取傳回，不過當指定 `ON CONFLICT DO UPDATE` 或 `ON CONFLICT DO SELECT FOR UPDATE/SHARE` 時，所有發生衝突的資料列都會被鎖定。請注意，*`condition`* 是在某項衝突已被判定為可更新或選取的候選之後，才被最後求值。
+
+請注意，互斥限制條件不支援作為 `ON CONFLICT DO SELECT/UPDATE` 的仲裁者。在所有情況下，僅支援 `NOT DEFERRABLE` 的限制條件與唯一值索引作為仲裁者。
 
 帶有 `ON CONFLICT DO UPDATE` 子句的 `INSERT` 是一種「決定性（deterministic）」陳述式。這表示該指令不允許對任何單一既有資料列造成一次以上的影響；若發生這種情況，就會擲出基數違反（cardinality violation）錯誤。就仲裁索引或限制條件所限制的屬性而言，提議插入的資料列彼此之間不應重複。
 
@@ -174,12 +182,6 @@ and conflict_action is one of:
 ### 提示
 
 比起直接使用 `ON CONFLICT ON CONSTRAINT` *`constraint_name`* 指名限制條件，通常較好的做法是使用唯一值索引推斷。當底層索引以重疊的方式被另一個或多或少等效的索引取代時（例如在捨棄被取代的索引之前，先使用 `CREATE UNIQUE INDEX ... CONCURRENTLY`），推斷仍能正確運作。
-
-<a id="id-1.9.3.152.6.3.5"></a>
-
-### 警告
-
-在對某個唯一值索引執行 `CREATE INDEX CONCURRENTLY` 或 `REINDEX CONCURRENTLY` 期間，對同一資料表執行的 `INSERT ... ON CONFLICT` 陳述式，可能會意外因唯一性違反而失敗。
 
 <a id="id-1.9.3.152.7"></a>
 
@@ -192,9 +194,9 @@ and conflict_action is one of:
 INSERT oid count
 ```
 
-*`count`* 是插入或更新的資料列數。*`oid`* 一律為 0（過去若 *`count`* 恰好為一、且目標資料表宣告為 `WITH OIDS`，則此值為指派給所插入資料列的 OID，否則為 0；但目前已不再支援建立 `WITH OIDS` 的資料表）。
+*`count`* 是插入、更新或被選取傳回的資料列數。*`oid`* 一律為 0（過去若 *`count`* 恰好為一、且目標資料表宣告為 `WITH OIDS`，則此值為指派給所插入資料列的 OID，否則為 0；但目前已不再支援建立 `WITH OIDS` 的資料表）。
 
-若 `INSERT` 指令包含 `RETURNING` 子句，其結果會類似於一個 `SELECT` 陳述式的結果，其中包含 `RETURNING` 清單所定義的欄位與值，並根據該指令所插入或更新的資料列計算而得。
+若 `INSERT` 指令包含 `RETURNING` 子句，其結果會類似於一個 `SELECT` 陳述式的結果，其中包含 `RETURNING` 清單所定義的欄位與值，並根據該指令所影響的資料列計算而得。
 
 <a id="id-1.9.3.152.8"></a>
 
@@ -333,6 +335,33 @@ INSERT INTO distributors (did, dname) VALUES (9, 'Antwerp Design')
     ON CONFLICT ON CONSTRAINT distributors_pkey DO NOTHING;
 ```
 
+盡可能插入新的經銷商；否則就傳回既有的經銷商資料列。此範例假設已定義了一個唯一值索引，用來限制 `did` 欄位中出現的值。這適用於「取得或建立」的模式：
+
+```
+
+INSERT INTO distributors (did, dname) VALUES (11, 'Global Electronics')
+    ON CONFLICT (did) DO SELECT
+    RETURNING *;
+```
+
+若 ID 不相符就插入新的經銷商；否則，若既有資料列的名稱不相符，就傳回該資料列：
+
+```
+
+INSERT INTO distributors AS d (did, dname) VALUES (12, 'Micro Devices Inc')
+    ON CONFLICT (did) DO SELECT WHERE d.dname != EXCLUDED.dname
+    RETURNING *;
+```
+
+插入新的經銷商，或傳回既有資料列並將其鎖定以供更新。當你需要確保對該資料列的獨佔存取時，這很有用：
+
+```
+
+INSERT INTO distributors (did, dname) VALUES (13, 'Advanced Systems')
+    ON CONFLICT (did) DO SELECT FOR UPDATE
+    RETURNING *;
+```
+
 盡可能插入新的經銷商；否則就 `DO NOTHING`。此範例假設已定義了一個唯一值索引，針對 `is_active` 布林欄位求值為 `true` 的資料列子集合，限制 `did` 欄位中出現的值：
 
 ```
@@ -356,4 +385,4 @@ SQL 標準規定，只有在存在一律生成（generated always）的識別欄
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-insert.html)（原文版本：18.6；核對日期：2026-10-03）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-insert.html)（原文版本：19.0；核對日期：2026-12-05）
