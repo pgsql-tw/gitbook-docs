@@ -12,7 +12,7 @@ SPI_execute_with_args — 以外部（out-of-line）參數執行指令
 
 int SPI_execute_with_args(const char *command,
                           int nargs, Oid *argtypes,
-                          Datum *values, const char *nulls,
+                          const Datum *values, const char *nulls,
                           bool read_only, long count)
 ```
 
@@ -40,7 +40,7 @@ int SPI_execute_with_args(const char *command,
 :   長度為 *`nargs`* 的陣列，內含各參數資料型別的 OID
 
 `Datum * values`
-:   長度為 *`nargs`* 的陣列，內含實際的參數值
+:   長度為 *`nargs`* 的陣列，內含實際的參數值（譯註：官方 19.0 原文此處仍列為 `Datum * values`，但上方語法與 REL_19_0 的 `src/include/executor/spi.h` 都將此參數宣告為 `const Datum *`，實際型別以 `const Datum *` 為準。）
 
 `const char * nulls`
 
@@ -64,4 +64,4 @@ int SPI_execute_with_args(const char *command,
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/spi-spi-execute-with-args.html)（原文版本：18.6；核對日期：2026-09-12）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/spi-spi-execute-with-args.html)（原文版本：19.0；核對日期：2026-12-05）
