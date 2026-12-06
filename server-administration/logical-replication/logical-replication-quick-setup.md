@@ -1,6 +1,6 @@
 <a id="LOGICAL-REPLICATION-QUICK-SETUP"></a>
 
-## 29.14. 快速設定 [#](#logical-replication-quick-setup) <a href="#logical-replication-quick-setup" id="logical-replication-quick-setup"></a>
+## 29.15. 快速設定 [#](#logical-replication-quick-setup) <a href="#logical-replication-quick-setup" id="logical-replication-quick-setup"></a>
 
 首先，在 `postgresql.conf` 中設定下列選項：
 
@@ -36,4 +36,4 @@ CREATE SUBSCRIPTION mysub CONNECTION 'dbname=foo host=bar user=repuser' PUBLICAT
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-quick-setup.html)（原文版本：18.6；核對日期：2026-09-07）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-quick-setup.html)（原文版本：19.0；核對日期：2026-12-06）
