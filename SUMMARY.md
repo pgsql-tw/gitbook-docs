@@ -472,7 +472,7 @@
       * [TYPE](client-interfaces/ecpg/ecpg-sql-type.md)
       * [VAR](client-interfaces/ecpg/ecpg-sql-var.md)
       * [WHENEVER](client-interfaces/ecpg/ecpg-sql-whenever.md)
-    * [34.15. Informix 相容模式 #](client-interfaces/ecpg/ecpg-informix-compat.md)
+    * [34.15. Informix 相容模式 #](client-interfaces/ecpg/ecpg-informix-compat.md)
       * [34.15.2. 額外／缺少的嵌入式 SQL 陳述式](client-interfaces/ecpg/ecpg-informix-statements.md)
       * [34.15.3. 與 Informix 相容的 SQLDA 描述區](client-interfaces/ecpg/ecpg-informix-sqlda.md)
       * [34.15.4. 額外的函式](client-interfaces/ecpg/ecpg-informix-functions.md)
