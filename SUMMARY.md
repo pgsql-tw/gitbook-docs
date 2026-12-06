@@ -482,7 +482,7 @@
   * [第 35 章 資訊綱要](client-interfaces/information-schema/README.md)
     * [35.1. 資訊結構描述 #](client-interfaces/information-schema/infoschema-schema.md)
     * [35.2. 資料型別 #](client-interfaces/information-schema/infoschema-datatypes.md)
-    * [35.3. information\_schema\_catalog\_name #](client-interfaces/information-schema/infoschema-information-schema-catalog-name.md)
+    * [35.3. `information_schema_catalog_name` #](client-interfaces/information-schema/infoschema-information-schema-catalog-name.md)
     * [35.4. `administrable_role_authorizations`](client-interfaces/information-schema/infoschema-administrable-role-authorizations.md)
     * [35.5. `applicable_roles` #](client-interfaces/information-schema/infoschema-applicable-roles.md)
     * [35.6. `attributes` #](client-interfaces/information-schema/infoschema-attributes.md)
