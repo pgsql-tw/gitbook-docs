@@ -165,7 +165,7 @@
     * [10.3. 函式 #](the-sql-language/typeconv/typeconv-func.md)
     * [10.4. 值的儲存 #](the-sql-language/typeconv/typeconv-query.md)
     * [10.5. UNION、CASE 與相關結構 #](the-sql-language/typeconv/typeconv-union-case.md)
-    * [10.6. SELECT 輸出欄位](the-sql-language/typeconv/typeconv-select.md)
+    * [10.6. `SELECT` 輸出欄位](the-sql-language/typeconv/typeconv-select.md)
   * [第 11 章 索引](the-sql-language/indexes/README.md)
     * [11.1. 簡介 #](the-sql-language/indexes/indexes-intro.md)
     * [11.2. 索引類型 #](the-sql-language/indexes/indexes-types.md)
