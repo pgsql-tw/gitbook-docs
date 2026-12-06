@@ -37,7 +37,7 @@
 平均數量；只要所有交易的鎖定總數
 能放入鎖定表，個別交易就可以鎖定更多物件。這*並非*
 可鎖定的資料列數量；該數值不受限制。預設值
-64，經過實務證明一直以來都已足夠，但如果你有在單一交易中
+128，經過實務證明一直以來都已足夠，但如果你有在單一交易中
 涉及許多不同資料表的查詢（例如查詢有許多子資料表的父資料表），
 可能需要提高此值。此參數只能在伺服器啟動時設定。
 
@@ -78,4 +78,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-locks.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-locks.html)（原文版本：19.0；核對日期：2026-12-06）
