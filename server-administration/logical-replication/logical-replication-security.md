@@ -1,6 +1,6 @@
 <a id="LOGICAL-REPLICATION-SECURITY"></a>
 
-## 29.11. 安全性 [#](#logical-replication-security) <a href="#logical-replication-security" id="logical-replication-security"></a>
+## 29.12. 安全性 [#](#logical-replication-security) <a href="#logical-replication-security" id="logical-replication-security"></a>
 
 用於複寫連線的角色，必須具有 `REPLICATION` 屬性（或為超級使用者）。
 若該角色缺少 `SUPERUSER` 與 `BYPASSRLS`，
@@ -18,16 +18,16 @@
 `options=-coutput_plugin_libraries=...`，
 以逐連線方式修改受信任清單。
 
-為了能夠複製初始資料表資料，用於複寫連線的角色，
-必須對已發布的資料表具有 `SELECT` 權限
+為了能夠複製初始資料表資料或同步序列，用於複寫連線的角色，
+必須對已發布的資料表或序列具有 `SELECT` 權限
 （或為超級使用者）。
 
 若要建立發布，使用者必須在該資料庫中具有 `CREATE` 權限。
 
-若要將資料表加入發布，使用者必須擁有該資料表的擁有權。
-若要將某綱要（schema）中的所有資料表加入發布，使用者必須是超級使用者。
-若要建立一個自動發布所有資料表、或某綱要中所有資料表的發布，
-使用者也必須是超級使用者。
+若要使用 `FOR TABLE` 建立發布，使用者必須擁有所有列出之資料表的擁有權。
+若要使用 `FOR ALL TABLES`、`FOR ALL SEQUENCES` 或 `FOR TABLES IN SCHEMA` 中的任何一種建立發布，
+使用者必須是超級使用者。若要使用 `ADD TABLE` 變更發布，使用者必須擁有所有列出之資料表的擁有權。
+若要使用 `ADD TABLES IN SCHEMA` 變更發布，使用者必須是超級使用者。
 
 目前發布並沒有任何權限機制。任何（能夠連線的）訂閱都可以存取任何發布。
 因此，如果你打算對特定訂閱端隱藏某些資訊——例如透過資料列篩選（row filter）
@@ -37,13 +37,17 @@
 以支援更細緻的存取控制。
 
 若要建立訂閱，使用者必須具有 `pg_create_subscription` 角色的權限，
-以及該資料庫的 `CREATE` 權限。
+以及該資料庫的 `CREATE` 權限。若指定了 `SERVER`，使用者還必須具有該伺服器的 `USAGE` 權限。
 
 訂閱的套用程序（apply process），在工作階段層級上，
 會以訂閱擁有者的權限執行。不過，當它對特定資料表執行插入、更新、
 刪除或截斷（truncate）操作時，會切換角色為該資料表的擁有者，
-並以資料表擁有者的權限執行該操作。這表示訂閱擁有者必須能夠
-`SET ROLE` 為每一個擁有複寫資料表的角色。
+並以資料表擁有者的權限執行該操作。同樣地，在同步序列資料時，
+它會切換為序列擁有者的角色，並以序列擁有者的權限執行該操作。這表示訂閱擁有者必須能夠
+`SET ROLE` 為每一個擁有複寫資料表或序列的角色。
+
+在 `run_as_owner = true` 的情況下同步序列時，訂閱擁有者同樣需要目標序列的 `UPDATE` 權限，
+而不需要能夠 `SET ROLE` 為序列擁有者。
 
 若訂閱已設定 `run_as_owner = true`，
 就不會發生使用者切換；所有操作都會以訂閱擁有者的權限執行。
@@ -65,4 +69,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-security.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-security.html)（原文版本：19.0；核對日期：2026-12-06）
