@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：441 頁。
+待譯頁面：440 頁。
 
 
 ## 前言
@@ -468,7 +468,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/ecpg/ecpg-whenever.md` — 34.8.1. 設定回呼（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sqlstate-sqlcode.md` — 34.8.3. `SQLSTATE` 與 `SQLCODE` 的比較（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-preproc.md` — 34.9. 前置處理器指令 #（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-ifdef.md` — 34.9.3. ifdef、ifndef、elif、else 與 endif 指令（待核對）
+- [x] `client-interfaces/ecpg/ecpg-ifdef.md` — 34.9.3. ifdef、ifndef、elif、else 與 endif 指令
 - [ ] `client-interfaces/ecpg/ecpg-process.md` — 34.10. 處理嵌入式 SQL 程式 #（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-library.md` — 34.11. 函式庫函式 #（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-lo.md` — 34.12. 大型物件 #（待核對）
