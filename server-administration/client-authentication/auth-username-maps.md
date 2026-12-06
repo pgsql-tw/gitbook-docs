@@ -83,7 +83,7 @@ SIGHUP<a id="id-1.6.7.9.6.3"></a>
 如果 *`system-username`* 欄位以斜線（`/`）開頭，
 該欄位其餘的部分就會被視為正規表示式。
 （PostgreSQL 正規表示式語法的細節，請參見
-[Section 9.7.3.1](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
+[Section 9.7.3.2](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
 該正規表示式可以包含一個擷取（capture），也就是括號括住的
 子表示式。系統使用者名稱中符合該擷取的部分，
 之後就可以在 *`database-username`*
@@ -151,4 +151,4 @@ omicron         bryanh                  guest1
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-username-maps.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-username-maps.html)（原文版本：19.0；核對日期：2026-12-06）
