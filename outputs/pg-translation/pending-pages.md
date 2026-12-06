@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：470 頁。
+待譯頁面：469 頁。
 
 
 ## 前言
@@ -505,7 +505,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/information-schema/infoschema-datatypes.md` — 35.2. 資料型別 #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-information-schema-catalog-name.md` — 35.3. information\_schema\_catalog\_name #（待核對）
 - [x] `client-interfaces/information-schema/infoschema-administrable-role-authorizations.md` — 35.4. `administrable_role_authorizations`
-- [ ] `client-interfaces/information-schema/infoschema-applicable-roles.md` — 35.5. applicable\_roles #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-applicable-roles.md` — 35.5. `applicable_roles`
 - [ ] `client-interfaces/information-schema/infoschema-attributes.md` — 35.6. attributes #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-character-sets.md` — 35.7. character\_sets #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-check-constraint-routine-usage.md` — 35.8. check\_constraint\_routine\_usage #（待核對）
