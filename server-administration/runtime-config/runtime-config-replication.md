@@ -10,13 +10,13 @@
 
 [19.6.4. 訂閱端](runtime-config-replication.md#runtime-config-replication-subscriber)
 
-這些設定控制內建
-*串流複寫（streaming replication）*功能（參閱
-[26.2.5 節](../high-availability/warm-standby.md#streaming-replication)），以及內建
-*邏輯複寫（logical replication）*功能（參閱
+這些設定控制*串流複寫（streaming replication）*的行為，
+包括*實體複寫（physical replication）*（參閱
+[26.2.5 節](../high-availability/warm-standby.md#streaming-replication)）與
+*邏輯複寫（logical replication）*（參閱
 [第 29 章](../logical-replication/README.md)）。
 
-對於*串流複寫*而言，伺服器可以是
+對於*實體複寫*而言，伺服器可以是
 主要伺服器或待命伺服器。主要伺服器可以傳送資料，而待命伺服器
 永遠是被複寫資料的接收端。當使用串接式複寫
 （cascading replication，參閱[26.2.7 節](../high-availability/warm-standby.md#cascading-replication)）時，
@@ -65,6 +65,11 @@ Primary 永遠是傳送端伺服器，因此這些參數必須
 在執行 standby 伺服器時，你必須將此參數設為與
 primary 伺服器相同或更高的值，否則
 standby 伺服器中將不允許執行查詢。
+<a id="GUC-MAX-REPACK-REPLICATION-SLOTS"></a>
+
+`max_repack_replication_slots` (`integer`) [#](#GUC-MAX-REPACK-REPLICATION-SLOTS)
+:   指定供 `REPACK` 命令使用的複寫插槽最大數量。
+    預設值為 5。此參數只能在伺服器啟動時設定。
 <a id="GUC-MAX-REPLICATION-SLOTS"></a>
 
 `max_replication_slots` (`integer`) <a id="id-1.6.6.9.5.3.2.1.3"></a> [#](#GUC-MAX-REPLICATION-SLOTS)
@@ -88,6 +93,7 @@ standby 伺服器中將不允許執行查詢。
 所有使用者皆受此限制約束。預設值為
 `'pgoutput, test_decoding'`，這是標準
 PostgreSQL 發行版中所含的兩個邏輯輸出外掛程式。
+（若將它們從此清單中移除，系統的行為請參閱[表 19.2](runtime-config-replication.md#guc-output-plugin-libraries-builtins)。）
 
 格式為以逗號分隔的程式庫名稱清單，每個名稱
 的解讀方式與 [`LOAD`](../../reference/sql-commands/sql-load.md)
@@ -125,6 +131,16 @@ PostgreSQL 發行版中所含的兩個邏輯輸出外掛程式。
     DETAIL:  The configuration parameter "output_plugin_libraries" (currently 'pgoutput, test_decoding') does not name this library as a trusted output plugin.
     HINT:  If it is safe for all REPLICATION users to use this library as an output plugin, add it to "output_plugin_libraries" and reload the server configuration.
 ```
+
+<br><a id="GUC-OUTPUT-PLUGIN-LIBRARIES-BUILTINS"></a>
+
+### 表 19.2. 預設允許的外掛程式 [#](#guc-output-plugin-libraries-builtins) <a href="#guc-output-plugin-libraries-builtins" id="guc-output-plugin-libraries-builtins"></a>
+
+<table border="1" class="table" summary="Plugins Allowed by Default"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>外掛程式</th><th>說明</th></tr></thead><tbody><tr><td><a class="xref" href="../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md#logicaldecoding-pgoutput">第 47.6.1 節</a></td><td>
+       邏輯複寫的核心外掛程式。從 <code class="literal">output_plugin_libraries</code> 中移除 <code class="literal">pgoutput</code>，會使之後的訂閱連線，以及訂閱所用複寫插槽的維護作業，都因錯誤而失敗。（請注意，若伺服器以這種方式設定，現有的複寫工具可能無法平順地降級運作。）
+     </td></tr><tr><td><a class="xref" href="../../appendixes/contrib/test-decoding.md">F.47 節</a></td><td>
+       將 WAL 串流解碼為人類可讀的文字表示。<a class="xref" href="../../reference/reference-client/app-pgrecvlogical.md">pg_recvlogical</a> 預設使用此外掛程式，因此從 <code class="literal">output_plugin_libraries</code> 中移除它，將無法使用該工具，除非另外安裝替代外掛程式，並以 <a class="link" href="https://www.postgresql.org/docs/19/app-pgrecvlogical.html#APP-PGRECVLOGICAL-OPTION-PLUGIN"><code class="literal">--plugin</code></a> 明確選用。
+     </td></tr></tbody></table>
 <a id="GUC-WAL-KEEP-SIZE"></a>
 
 `wal_keep_size` (`integer`) <a id="id-1.6.6.9.5.3.4.1.3"></a> [#](#GUC-WAL-KEEP-SIZE)
@@ -216,6 +232,20 @@ standby 伺服器可用的舊 WAL 區段數量，取決於
 連線時更快偵測到故障，較大的值則有助於
 在 standby 位於遠端位置、網路延遲較高時，
 更好地判斷該 standby 的健康狀況。
+<a id="GUC-WAL-SENDER-SHUTDOWN-TIMEOUT"></a>
+
+`wal_sender_shutdown_timeout` (`integer`) [#](#GUC-WAL-SENDER-SHUTDOWN-TIMEOUT)
+
+指定伺服器在關閉期間，等待所有 WAL 資料複寫到接收端的最長時間。
+若此值指定時未帶單位，則以毫秒為單位。
+值為 `-1`（預設值）會停用逾時機制，讓 WAL 傳送程序依需要一直等待，直到接收端趕上為止。
+值為 `0` 則會讓 WAL 傳送程序不等待接收端趕上就直接結束。
+
+使用複寫時，傳送端伺服器通常會等到所有 WAL 資料都傳送到接收端之後，才完成關閉。這有助於在關閉後讓傳送端與接收端保持同步，對實體複寫的切換（switchover）尤其重要，但可能會延遲關閉。
+
+若將此參數設為零或正值，伺服器會在逾時到期時停止等待並完成關閉。這可以縮短關閉時間，例如在高延遲網路上複寫速度緩慢，或邏輯複寫套用工作程序因等待鎖定而被阻塞時。不過，在這種情況下，傳送端與接收端在關閉後可能會不同步。應謹慎選擇夠大的值，讓所有 WAL 資料在正常情況下都能複寫到接收端。
+
+此參數可以在 `primary_conninfo` 中，以及 `CREATE SUBSCRIPTION` 的 `CONNECTION` 子句中設定（例如在連線字串中加入 `options=-cwal_sender_shutdown_timeout=10s`），讓每個複寫連線使用不同的逾時值。例如，同時使用實體複寫與邏輯複寫時，可以對實體複寫停用此逾時（例如為了切換），同時對邏輯複寫啟用它，以限制關閉時間。
 <a id="GUC-TRACK-COMMIT-TIMESTAMP"></a>
 
 `track_commit_timestamp` (`boolean`) <a id="id-1.6.6.9.5.3.8.1.3"></a> [#](#GUC-TRACK-COMMIT-TIMESTAMP)
@@ -381,7 +411,7 @@ primary 接收邏輯容錯移轉插槽的變更。
 
 ### 19.6.3. 待命伺服器 [#](#runtime-config-replication-standby) <a href="#runtime-config-replication-standby" id="runtime-config-replication-standby"></a>
 
-這些設定控制要接收複寫資料的
+這些設定控制要接收實體複寫資料的
 [standby 伺服器](../high-availability/warm-standby.md#standby-server-operation)
 的行為。它們在 primary 伺服器上的值無關緊要。
 
@@ -436,6 +466,7 @@ primary 接收邏輯容錯移轉插槽的變更。
     重新啟動。
     如果未設定 `primary_conninfo`，或伺服器不在
     standby 模式，此設定沒有效果。
+    名稱不能是 `pg_conflict_detection`，因為它保留給衝突偵測插槽使用。
 <a id="GUC-HOT-STANDBY"></a>
 
 `hot_standby` (`boolean`) <a id="id-1.6.6.9.7.3.3.1.3"></a> [#](#GUC-HOT-STANDBY)
@@ -474,7 +505,7 @@ WAL 區段較早的部分已造成顯著延遲，後續發生衝突的
 standby 伺服器在取消與即將套用的 WAL 項目
 衝突的 standby 查詢之前，應等待多久，如
 [26.4.2 節](../high-availability/hot-standby.md#hot-standby-conflict)所述。
-`max_standby_streaming_delay` 適用於正透過串流複寫
+`max_standby_streaming_delay` 適用於正透過串流實體複寫
 接收 WAL 資料的情況。
 若此值指定時未帶單位，則以毫秒為單位。
 預設值為 30 秒。
@@ -554,14 +585,11 @@ standby 伺服器在取消與即將套用的 WAL 項目
     若此值指定時未帶單位，則以毫秒為單位。
     預設值為 60 秒。
     值為零則會停用逾時機制。
-    此參數只能在
-    `postgresql.conf` 檔案中或伺服器
-    命令列上設定。
 <a id="GUC-WAL-RETRIEVE-RETRY-INTERVAL"></a>
 
 `wal_retrieve_retry_interval` (`integer`) <a id="id-1.6.6.9.7.3.10.1.3"></a> [#](#GUC-WAL-RETRIEVE-RETRY-INTERVAL)
 
-指定在任何來源（串流複寫、本機
+指定在任何來源（串流實體複寫、本機
 `pg_wal` 或 WAL 歸檔）皆無法取得 WAL 資料時，
 standby 伺服器在再次嘗試擷取 WAL 資料之前
 應等待多久。
@@ -581,7 +609,7 @@ standby 伺服器在再次嘗試擷取 WAL 資料之前
 基礎架構被存取的次數納入考量。
 
 在邏輯複寫中，此參數也限制了失敗的複寫套用
-工作程序或資料表同步工作程序重新啟動的頻率。
+工作程序或資料表／序列同步工作程序重新啟動的頻率。
 <a id="GUC-RECOVERY-MIN-APPLY-DELAY"></a>
 
 `recovery_min_apply_delay` (`integer`) <a id="id-1.6.6.9.7.3.11.1.3"></a> [#](#GUC-RECOVERY-MIN-APPLY-DELAY)
@@ -621,7 +649,7 @@ WAL 記錄必須保留在 standby 上，直到準備好被
 就會越多，這會增加 standby 的
 `pg_wal` 目錄所需的磁碟空間。
 
-此參數是為串流複寫部署所設計的；
+此參數是為串流實體複寫部署所設計的；
 不過，若有指定此參數，除了當機復原之外，
 在所有情況下都會被遵循。
 使用此功能會延遲 `hot_standby_feedback`，
@@ -674,7 +702,7 @@ WAL 記錄必須保留在 standby 上，直到準備好被
 
 指定邏輯複寫工作程序的最大數量。這包括
 領導者（leader）套用工作程序、平行套用工作程序，以及
-資料表同步工作程序。
+資料表／序列同步工作程序。
 
 邏輯複寫工作程序取自
 `max_worker_processes` 所定義的集區。
@@ -687,9 +715,9 @@ WAL 記錄必須保留在 standby 上，直到準備好被
 
 每個訂閱的最大同步工作程序數量。此
 參數控制訂閱初始化期間，或新增資料表時，
-初始資料複製的平行處理程度。
+資料表初始資料複製的平行處理程度。此外，序列同步也需要一個額外的工作程序。
 
-目前，每個資料表只能有一個同步工作程序。
+目前，每個資料表只能有一個資料表同步工作程序，每個訂閱也只能有一個序列同步工作程序。
 
 同步工作程序取自
 `max_logical_replication_workers` 所定義的集區。
@@ -715,4 +743,4 @@ WAL 記錄必須保留在 standby 上，直到準備好被
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-replication.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-replication.html)（原文版本：19.0；核對日期：2026-12-06）
