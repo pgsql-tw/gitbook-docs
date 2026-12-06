@@ -296,6 +296,13 @@ configure 選項
 預設設定為 `off`。
 只有超級使用者以及具備相應 `SET`
 權限的使用者可以變更此設定。
+<a id="GUC-COMPOSITE-TYPE-MISMATCH"></a>
+
+`composite_type_mismatch` (`enum`) [#](#GUC-COMPOSITE-TYPE-MISMATCH)
+
+讀取一個複合值時，若其資料列型別在該值建立之後，以不相容的方式被修改過，PostgreSQL 通常會回報錯誤。此參數控制這個行為。在預設值 `error` 下，會回報錯誤並中止目前的交易。若設為 `warn`，系統會對不相符的情況發出警告，但允許繼續執行。若設為 `disabled`，則完全不執行此檢查。
+
+`error` 以外的設定可能會*導致當機、錯誤的結果，或其他嚴重問題*。只有超級使用者以及具備相應 `SET` 權限的使用者可以變更此設定。
 <a id="GUC-ZERO-DAMAGED-PAGES"></a>
 
 `zero_damaged_pages` (`boolean`) <a id="id-1.6.6.20.3.25.1.3"></a> [#](#GUC-ZERO-DAMAGED-PAGES)
@@ -442,4 +449,4 @@ configure 選項
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-developer.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-developer.html)（原文版本：19.0；核對日期：2026-12-06）
