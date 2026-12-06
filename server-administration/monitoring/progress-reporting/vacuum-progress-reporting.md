@@ -146,7 +146,6 @@
          </p></li><li class="listitem"><p>
 <code class="literal">failsafe</code>：此清理已進入故障保護模式，只會執行避免交易 ID 或多重交易 ID 迴繞失敗所需的最少工作。參數 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-FAILSAFE-AGE">vacuum_failsafe_age</a> 與 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-MULTIXACT-FAILSAFE-AGE">vacuum_multixact_failsafe_age</a> 決定清理何時進入故障保護模式。清理可能一開始就處於此模式，也可能在執行期間切換到此模式；在作業期間，<code class="structfield">mode</code> 欄位的值可能會從其他模式轉變為 <code class="literal">failsafe</code>。
          </p></li></ul></div><p>
-
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">started_by</code> <code class="type">text</code>
 </p>
@@ -158,7 +157,6 @@
          </p></li><li class="listitem"><p>
 <code class="literal">autovacuum_wraparound</code>：此清理是由自動清理工作程序為了防止交易 ID 或多重交易 ID 迴繞而啟動。為防止迴繞而執行的清理不會因鎖定衝突而被中斷。
          </p></li></ul></div><p>
-
       </p></td></tr></tbody></table>
 
 <br><a id="VACUUM-PHASES"></a>

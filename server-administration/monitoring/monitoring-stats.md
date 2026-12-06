@@ -696,7 +696,6 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
          </p></li><li class="listitem"><p>
 <code class="literal">paused</code>：復原已暫停。
          </p></li></ul></div><p>
-
       </p></td></tr></tbody></table>
 
 ### 27.2.8. `pg_stat_recovery_prefetch` [#](#monitoring-pg-stat-recovery-prefetch) <a href="#monitoring-pg-stat-recovery-prefetch" id="monitoring-pg-stat-recovery-prefetch"></a>

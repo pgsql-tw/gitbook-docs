@@ -106,7 +106,6 @@
          </p></li><li class="listitem"><p>
 <code class="literal">autovacuum</code>：此分析是由自動清理（autovacuum）工作程序所啟動。
          </p></li></ul></div><p>
-
       </p></td></tr></tbody></table>
 
 <br><a id="ANALYZE-PHASES"></a>

@@ -29,7 +29,6 @@
 </p>
 <p>
        WAL 接收程序的活動狀態。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">restarting</code>：已要求 WAL 接收程序重新開始串流。</p></li><li class="listitem"><p><code class="literal">starting</code>：WAL 接收程序已啟動，但尚未完成初始化。</p></li><li class="listitem"><p><code class="literal">connecting</code>：WAL 接收程序正在連線至上游伺服器，複寫尚未開始。</p></li><li class="listitem"><p><code class="literal">stopping</code>：已要求 WAL 接收程序停止。</p></li><li class="listitem"><p><code class="literal">streaming</code>：WAL 接收程序正在串流 WAL 資料。</p></li><li class="listitem"><p><code class="literal">waiting</code>：WAL 接收程序已停止串流，正在等待啟動程序的新指示。</p></li></ul></div><p>
-
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">receive_start_lsn</code> <code class="type">pg_lsn</code>
 </p>
