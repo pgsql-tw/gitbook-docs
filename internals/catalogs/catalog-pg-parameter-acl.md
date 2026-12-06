@@ -31,7 +31,7 @@
 <code class="structfield">paracl</code> <code class="type">aclitem[]</code>
 </p>
 <p>
-       存取權限；詳細資訊請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-priv.md">第 5.8 節</a>
+       存取權限；詳細資訊請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-priv.md">第 5.9 節</a>
       </p></td></tr></tbody></table>
 
 <br>

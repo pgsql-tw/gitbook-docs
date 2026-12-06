@@ -69,7 +69,7 @@
 <code class="structfield">rolbypassrls</code> <code class="type">bool</code>
 </p>
 <p>
-       角色會略過所有資料列層級安全性政策，更多資訊請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-rowsecurity.md">第 5.9 節</a>。
+       角色會略過所有資料列層級安全性政策，更多資訊請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-rowsecurity.md">第 5.10 節</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">rolconfig</code> <code class="type">text[]</code>
 </p>

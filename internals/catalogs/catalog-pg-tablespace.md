@@ -37,7 +37,7 @@
 <code class="structfield">spcacl</code> <code class="type">aclitem[]</code>
 </p>
 <p>
-       存取權限；詳情請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-priv.md">第 5.8 節</a>
+       存取權限；詳情請參閱<a class="xref" href="../../the-sql-language/ddl/ddl-priv.md">第 5.9 節</a>
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">spcoptions</code> <code class="type">text[]</code>
 </p>
