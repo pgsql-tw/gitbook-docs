@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：416 頁。
+待譯頁面：415 頁。
 
 
 ## 前言
@@ -443,7 +443,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-commands.md` — 34.3. 執行 SQL 命令
 - [x] `client-interfaces/ecpg/ecpg-transactions.md` — 34.3.3. 管理交易
 - [ ] `client-interfaces/ecpg/ecpg-variables.md` — 34.4. 使用主機變數 #（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-variables-type-mapping.md` — 34.4.4. 型別對應（待核對）
+- [x] `client-interfaces/ecpg/ecpg-variables-type-mapping.md` — 34.4.4. 型別對應
 - [x] `client-interfaces/ecpg/ecpg-variables-special-types.md` — 34.4.4.2. 存取特殊資料型別
 - [x] `client-interfaces/ecpg/ecpg-variables-nonprimitive-c.md` — 34.4.4.3. 非基本型別的主機變數
 - [x] `client-interfaces/ecpg/ecpg-variables-nonprimitive-sql.md` — 34.4.5. 處理非基本 SQL 資料型別
