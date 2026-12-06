@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：492 頁。
+待譯頁面：491 頁。
 
 
 ## 前言
@@ -494,7 +494,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/ecpg/ecpg-sql-var.md` — VAR（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sql-whenever.md` — WHENEVER（待核對）
 - [x] `client-interfaces/ecpg/ecpg-informix-compat.md` — 34.15. Informix 相容模式
-- [ ] `client-interfaces/ecpg/ecpg-informix-statements.md` — 34.15.2. 額外／缺少的嵌入式 SQL 陳述式（待核對）
+- [x] `client-interfaces/ecpg/ecpg-informix-statements.md` — 34.15.2. 額外／缺少的嵌入式 SQL 陳述式
 - [x] `client-interfaces/ecpg/ecpg-informix-sqlda.md` — 34.15.3. 與 Informix 相容的 SQLDA 描述區
 - [x] `client-interfaces/ecpg/ecpg-informix-functions.md` — 34.15.4. 額外的函式
 - [x] `client-interfaces/ecpg/ecpg-informix-constants.md` — 34.15.5. 額外的常數
