@@ -56,7 +56,7 @@
 
 與所有模式的鎖定衝突（`ACCESS SHARE`、`ROW SHARE`、`ROW EXCLUSIVE`、`SHARE UPDATE EXCLUSIVE`、`SHARE`、`SHARE ROW EXCLUSIVE`、`EXCLUSIVE` 及 `ACCESS EXCLUSIVE`）。這種模式保證持有者是唯一以任何方式存取該資料表的交易。
 
-由 `DROP TABLE`、`TRUNCATE`、`REINDEX`、`CLUSTER`、`VACUUM FULL` 以及 `REFRESH MATERIALIZED VIEW`（不含 `CONCURRENTLY`）命令取得。許多形式的 `ALTER INDEX` 與 `ALTER TABLE` 也會取得這個層級的鎖定。對於沒有明確指定模式的 `LOCK TABLE` 陳述式，這也是預設的鎖定模式。
+由 `DROP TABLE`、`TRUNCATE`、`REINDEX`、`CLUSTER`、`VACUUM FULL` 以及 `REFRESH MATERIALIZED VIEW`（不含 `CONCURRENTLY`）命令取得。`REPACK` 也會取得這個鎖定模式；以 `CONCURRENTLY` 執行時，`REPACK` 只會在交換資料表與索引檔案期間取得它。許多形式的 `ALTER INDEX` 與 `ALTER TABLE` 也會取得這個層級的鎖定。對於沒有明確指定模式的 `LOCK TABLE` 陳述式，這也是預設的鎖定模式。
 
 ### 提示
 
@@ -76,4 +76,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/explicit-locking.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/explicit-locking.html)（原文版本：19.0；核對日期：2026-12-06）
