@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：223 頁。
+待譯頁面：222 頁。
 
 
 ## 前言
@@ -249,7 +249,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/runtime/server-shutdown.md` — 18.5. 關閉伺服器 #（待核對）
 - [ ] `server-administration/runtime/upgrading.md` — 18.6. 升級 PostgreSQL 叢集 #（待核對）
 - [ ] `server-administration/runtime/preventing-server-spoofing.md` — 18.7. 防止伺服器被偽造（Spoofing） #（待核對）
-- [ ] `server-administration/runtime/encryption-options.md` — 18.8. 加密選項 #（待核對）
+- [x] `server-administration/runtime/encryption-options.md` — 18.8. 加密選項
 - [ ] `server-administration/runtime/ssl-tcp.md` — 18.9. 使用 SSL 的安全 TCP/IP 連線 #（待核對）
 - [ ] `server-administration/runtime/ssl-tcp/ssl-server-files.md` — 18.9.4. SSL 伺服器檔案的使用（待核對）
 - [ ] `server-administration/runtime/gssapi-enc.md` — 18.10. 使用 GSSAPI 加密的安全 TCP/IP 連線 #（待核對）
