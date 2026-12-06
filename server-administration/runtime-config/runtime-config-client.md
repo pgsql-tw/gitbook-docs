@@ -83,13 +83,13 @@
 路徑設定，達成其他效果。
 
 有關綱要處理的更多資訊，請參閱
-[5.10 節](../../the-sql-language/ddl/ddl-schemas.md)。特別要注意，預設
+[5.11 節](../../the-sql-language/ddl/ddl-schemas.md)。特別要注意，預設
 組態設定僅適用於資料庫只有單一使用者，
 或少數彼此互信使用者的情況。
 
 可以透過 SQL 函式
 `current_schemas`
-（參閱[9.27 節](../../the-sql-language/functions/functions-info.md)），檢視搜尋路徑目前的
+（參閱[9.28 節](../../the-sql-language/functions/functions-info.md)），檢視搜尋路徑目前的
 有效值。這與檢視
 `search_path` 的值並不完全相同，因為
 `current_schemas` 會顯示
@@ -162,7 +162,7 @@ PostgreSQL 會自動使用目前資料庫的
     支援的壓縮方法有 `pglz`，
     以及（若 PostgreSQL 是以
     `--with-lz4` 編譯的）`lz4`。
-    預設值為 `pglz`。
+    預設值為 `lz4`（若可用）；否則為 `pglz`。
 <a id="GUC-TEMP-TABLESPACES"></a>
 
 `temp_tablespaces` (`string`) <a id="id-1.6.6.14.2.2.7.1.3"></a> <a id="id-1.6.6.14.2.2.7.1.4"></a> [#](#GUC-TEMP-TABLESPACES)
@@ -426,7 +426,7 @@ FOR UPDATE`），以及隱含取得的
 `base64` 與 `hex`，這兩者
 都定義於 XML Schema 標準中。預設值為
 `base64`。有關 XML 相關函式的
-更多資訊，請參閱[9.15 節](../../the-sql-language/functions/functions-xml.md)。
+更多資訊，請參閱[9.16 節](../../the-sql-language/functions/functions-xml.md)。
 
 此處實際的選擇主要取決於個人偏好，
 唯一的限制是用戶端應用程式可能存在的
@@ -962,4 +962,4 @@ PostgreSQL 發行版所提供延伸模組的
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-client.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-client.html)（原文版本：19.0；核對日期：2026-12-06）
