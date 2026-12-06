@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：178 頁。
+待譯頁面：177 頁。
 
 
 ## 前言
@@ -181,7 +181,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/typeconv/typeconv-query.md` — 10.4. 值的儲存 #（待核對）
 - [ ] `the-sql-language/typeconv/typeconv-union-case.md` — 10.5. UNION、CASE 與相關結構 #（待核對）
 - [ ] `the-sql-language/typeconv/typeconv-select.md` — 10.6. SELECT 輸出欄位（待核對）
-- [ ] `the-sql-language/indexes/README.md` — 第 11 章 索引（待核對）
+- [x] `the-sql-language/indexes/README.md` — 第 11 章 索引
 - [x] `the-sql-language/indexes/indexes-intro.md` — 11.1. 簡介
 - [x] `the-sql-language/indexes/indexes-types.md` — 11.2. 索引類型
 - [x] `the-sql-language/indexes/indexes-multicolumn.md` — 11.3. 多欄位索引
