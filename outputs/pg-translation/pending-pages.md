@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：448 頁。
+待譯頁面：447 頁。
 
 
 ## 前言
@@ -440,7 +440,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/ecpg/README.md` — 第 34 章 ECPG — C 語言中的嵌入式 SQL（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-concept.md` — 34.1. 概念 #（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-connect.md` — 34.2. 管理資料庫連線 #（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-commands.md` — 34.3. 執行 SQL 命令 #（待核對）
+- [x] `client-interfaces/ecpg/ecpg-commands.md` — 34.3. 執行 SQL 命令
 - [ ] `client-interfaces/ecpg/ecpg-transactions.md` — 34.3.3. 管理交易（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-variables.md` — 34.4. 使用主機變數 #（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-variables-type-mapping.md` — 34.4.4. 型別對應（待核對）
