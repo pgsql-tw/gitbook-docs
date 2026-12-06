@@ -12,6 +12,8 @@
 
 [18.9.5. 建立憑證](ssl-tcp.md#ssl-certificate-creation)
 
+[18.9.6. SNI 組態設定](ssl-tcp.md#ssl-sni)
+
 <a id="id-1.6.5.12.2"></a>
 
 PostgreSQL 原生支援使用 SSL 連線，
@@ -138,7 +140,7 @@ OpenSSL 支援種類繁多、強度各異的加密演算法
 是否與所提供憑證的 `cn`（Common Name）相符。
 請注意，使用 `cert` 驗證方式時，
 系統一律會確保進行憑證鏈驗證
-（請參閱[20.12 節](../client-authentication/auth-cert.md)）。
+（請參閱[20.11 節](../client-authentication/auth-cert.md)）。
 
 若您希望避免將中繼憑證，儲存在用戶端上，
 只要根憑證與中繼憑證，都是以 `v3_ca`
@@ -162,7 +164,7 @@ OpenSSL 支援種類繁多、強度各異的加密演算法
 `hostssl` 項目，使用 `cert` 驗證方式，
 如此一來，憑證本身，就會同時用於驗證，
 並提供 SSL 連線安全性。詳情請參閱
-[20.12 節](../client-authentication/auth-cert.md)。
+[20.11 節](../client-authentication/auth-cert.md)。
 （使用 `cert` 驗證方式時，
 不需要明確指定任何 `clientcert` 選項。）
 在這種情況下，系統會將憑證中提供的
@@ -294,6 +296,47 @@ openssl x509 -req -in server.csr -text -days 365 \
 `root.key` 與 `intermediate.key`，
 應離線儲存，以供日後建立憑證時使用。
 
+<a id="SSL-SNI"></a>
+
+### 18.9.6. SNI 組態設定 [#](#ssl-sni) <a href="#ssl-sni" id="ssl-sni"></a>
+
+PostgreSQL 可以使用 [ssl_sni](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-SNI) 組態參數，設定伺服器名稱指示（Server Name Indication，SNI）。PostgreSQL 會檢查 SSL 連線交握中的 TLS 主機名稱擴充欄位，並依據 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 組態檔中的項目，選擇此連線所要使用的憑證、金鑰與 CA 憑證。
+
+[hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 組態檔包含下列一般形式的行：
+
+```
+hostname SSL_certificate SSL_key [ SSL_CA_certificate [ SSL_passphrase_cmd [ SSL_passphrase_cmd_reload ] ] ]
+include file
+include_if_exists file
+include_dir directory
+```
+
+註解、空白字元、續行與引入指令的處理方式，與 [hba_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HBA-FILE) 相同。*`hostname`* 會以不分大小寫的方式，與 SSL 交握中的 `hostname` TLS 擴充欄位比對。*`SSL_certificate`*、*`SSL_key`*、*`SSL_CA_certificate`*、*`SSL_passphrase_cmd`* 與 *`SSL_passphrase_cmd_reload`* 的處理方式，分別與 [ssl_cert_file](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-CERT-FILE)、[ssl_key_file](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-KEY-FILE)、[ssl_ca_file](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-CA-FILE)、[ssl_passphrase_command](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-PASSPHRASE-COMMAND) 與 [ssl_passphrase_command_supports_reload](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-PASSPHRASE-COMMAND-SUPPORTS-RELOAD) 相同。除了 *`SSL_CA_certificate`*、*`SSL_passphrase_cmd`* 與 *`SSL_passphrase_cmd_reload`* 之外，所有欄位都是必要的。若提供了 *`SSL_passphrase_cmd`* 但未提供 *`SSL_passphrase_cmd_reload`*，則 *`SSL_passphrase_cmd_reload`* 的預設值為 `off`。
+
+在 Windows 上，由於該平台不同的程序模型，所有連線都會執行組態設定重新載入，因此每個具有 *`SSL_passphrase_cmd`* 的項目，都必須將 *`SSL_passphrase_cmd_reload`* 設為 `on`。若某個項目在後端程序啟動時載入失敗，該項目所對應主機的 SSL 連線將會失敗，而其他項目仍可使用。
+
+*`hostname`* 可以是連線的實際主機名稱、`/no_sni/` 或 `*`。[表 18.3](ssl-tcp.md#hostname-values) 說明了這些值的使用方式。
+
+<br><a id="HOSTNAME-VALUES"></a>
+
+### 表 18.3. 主機名稱欄位的值 [#](#hostname-values) <a href="#hostname-values" id="hostname-values"></a>
+
+<table border="1" class="table" summary="Hostname Field Values"><colgroup><col/><col/><col/></colgroup><thead><tr><th>主機項目</th><th>主機名稱擴充欄位</th><th>說明</th></tr></thead><tbody><tr><td><em class="replaceable"><code>hostname</code></em></td><td>必要</td><td>
+       用於連線至連線中所指定主機的憑證與金鑰。可以使用以逗號分隔的清單定義多個主機名稱，此憑證與金鑰會用於清單中所有主機的連線。
+     </td></tr><tr><td><code class="literal">/no_sni/</code></td><td>不允許</td><td>
+       用於未定義 <code class="literal">sslsni</code> 之連線的憑證與金鑰。
+     </td></tr><tr><td><code class="literal">*</code></td><td>非必要</td><td>
+       預設主機，符合所有連線。
+     </td></tr></tbody></table>
+
+<br>
+
+若 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 為空或不存在，所有連線都會使用 `postgresql.conf` 中的 SSL 組態設定。若 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 不為空，它會優先於 `postgresql.conf` 中的憑證與金鑰設定。
+
+目前無法為不同的憑證設定不同的 `clientname` 值。[hba_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HBA-FILE) 中的任何 `clientname` 設定，都會在驗證期間套用，與透過啟用 SNI 的連線載入了哪一組憑證無關。
+
+`postgresql.conf` 中的 CRL 組態設定會套用到所有連線，無論它們是否使用 SNI。
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ssl-tcp.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ssl-tcp.html)（原文版本：19.0；核對日期：2026-12-06）
