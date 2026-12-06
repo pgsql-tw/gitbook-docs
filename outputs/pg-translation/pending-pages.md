@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：340 頁。
+待譯頁面：339 頁。
 
 
 ## 前言
@@ -367,7 +367,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/wal/wal-async-commit.md` — 28.4. 非同步確認 #（待核對）
 - [ ] `server-administration/wal/wal-configuration.md` — 28.5. WAL 組態設定 #（待核對）
 - [ ] `server-administration/wal/wal-internals.md` — 28.6. WAL 內部運作 #（待核對）
-- [ ] `server-administration/logical-replication/README.md` — 第 29 章 邏輯複寫（待核對）
+- [x] `server-administration/logical-replication/README.md` — 第 29 章 邏輯複寫
 - [x] `server-administration/logical-replication/logical-replication-publication.md` — 29.1. 發佈
 - [x] `server-administration/logical-replication/logical-replication-subscription.md` — 29.2. 訂閱（Subscription）
 - [x] `server-administration/logical-replication/logical-replication-failover.md` — 29.3. 邏輯複寫失效切換
