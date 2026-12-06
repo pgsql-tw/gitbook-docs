@@ -2,11 +2,11 @@
 
 ## 29.2. 訂閱（Subscription） [#](#logical-replication-subscription) <a href="#logical-replication-subscription" id="logical-replication-subscription"></a>
 
-[29.2.1. 複寫插槽管理](logical-replication-subscription.md#logical-replication-subscription-slot)
+[29.2.1. 邏輯複寫插槽管理](logical-replication-subscription.md#logical-replication-subscription-slot)
 
 [29.2.2. 範例：設定邏輯複寫](logical-replication-subscription.md#logical-replication-subscription-examples)
 
-[29.2.3. 範例：延後建立複寫插槽](logical-replication-subscription.md#logical-replication-subscription-examples-deferred-slot)
+[29.2.3. 範例：延後建立邏輯複寫插槽](logical-replication-subscription.md#logical-replication-subscription-examples-deferred-slot)
 
 *訂閱（subscription）* 是邏輯
 複寫的下游端。定義訂閱的節點稱為
@@ -23,7 +23,7 @@
 但此時必須注意確保所訂閱的發布物件不會
 重疊。
 
-每個訂閱會透過一個複寫插槽接收變更（見
+預設情況下，新的訂閱會在發布端建立一個邏輯複寫插槽，接著使用這個插槽來追蹤相關的交易活動，並保留必要的 WAL（見
 [第 26.2.6 節](../high-availability/warm-standby.md#streaming-replication-slots)）。對於既有資料表資料的初始資料
 同步，可能還需要額外的複寫
 插槽，這些插槽會在資料同步結束時被移除。
@@ -70,10 +70,10 @@
 
 <a id="LOGICAL-REPLICATION-SUBSCRIPTION-SLOT"></a>
 
-### 29.2.1. 複寫插槽管理 [#](#logical-replication-subscription-slot) <a href="#logical-replication-subscription-slot" id="logical-replication-subscription-slot"></a>
+### 29.2.1. 邏輯複寫插槽管理 [#](#logical-replication-subscription-slot) <a href="#logical-replication-subscription-slot" id="logical-replication-subscription-slot"></a>
 
-如前所述，每個（作用中的）訂閱都會從遠端
-（發布端）的複寫插槽接收變更。
+如前所述，每個（作用中的）訂閱都會使用遠端
+（發布端）的一個邏輯複寫插槽。
 
 額外的資料表同步插槽通常是暫時性的，是為了執行
 初始資料表同步而在內部建立，一旦不再需要就會
@@ -82,7 +82,7 @@
 （參數依序為：訂閱的 *`oid`*、
 資料表的 *`relid`*、系統識別碼 *`sysid`*）
 
-一般來說，遠端複寫插槽會在使用
+一般來說，遠端邏輯複寫插槽會在使用
 [`CREATE SUBSCRIPTION`](../../reference/sql-commands/sql-createsubscription.md) 建立訂閱時自動建立，
 並在使用
 [`DROP SUBSCRIPTION`](../../reference/sql-commands/sql-dropsubscription.md) 移除訂閱時自動
@@ -304,14 +304,14 @@
 
 <a id="LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT"></a>
 
-### 29.2.3. 範例：延後建立複寫插槽 [#](#logical-replication-subscription-examples-deferred-slot) <a href="#logical-replication-subscription-examples-deferred-slot" id="logical-replication-subscription-examples-deferred-slot"></a>
+### 29.2.3. 範例：延後建立邏輯複寫插槽 [#](#logical-replication-subscription-examples-deferred-slot) <a href="#logical-replication-subscription-examples-deferred-slot" id="logical-replication-subscription-examples-deferred-slot"></a>
 
 在某些情況下（例如
 [第 29.2.1 節](logical-replication-subscription.md#logical-replication-subscription-slot)），若遠端
-複寫插槽未被自動建立，使用者必須在訂閱能被
+邏輯複寫插槽未被自動建立，使用者必須在訂閱能被
 啟用之前手動建立該插槽。下列範例示範了建立
 插槽並啟用訂閱的步驟。這些範例指定了標準的邏輯
-解碼輸出外掛程式（`pgoutput`），
+解碼輸出外掛程式（[pgoutput](../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md#logicaldecoding-pgoutput)），
 這也是內建邏輯複寫所使用的外掛程式。
 
 首先，為這些範例建立一個發布以供使用。
@@ -342,8 +342,8 @@
 
   /* pub # */ SELECT * FROM pg_create_logical_replication_slot('sub1', 'pgoutput');
    slot_name |    lsn
-  -----------+-----------
-   sub1      | 0/19404D0
+  -----------+------------
+   sub1      | 0/019404D0
   (1 row)
   ```
 * 在訂閱者端完成訂閱的啟用。完成之後，
@@ -378,8 +378,8 @@
 
   /* pub # */ SELECT * FROM pg_create_logical_replication_slot('myslot', 'pgoutput');
    slot_name |    lsn
-  -----------+-----------
-   myslot    | 0/19059A0
+  -----------+------------
+   myslot    | 0/019059A0
   (1 row)
   ```
 * 在訂閱者端，剩餘的訂閱啟用步驟與之前相同。
@@ -409,8 +409,8 @@
 
   /* pub # */ SELECT * FROM pg_create_logical_replication_slot('myslot', 'pgoutput');
    slot_name |    lsn
-  -----------+-----------
-   myslot    | 0/1905930
+  -----------+------------
+   myslot    | 0/01905930
   (1 row)
   ```
 * 在訂閱者端，將訂閱與剛才建立的插槽名稱
@@ -430,4 +430,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-subscription.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-subscription.html)（原文版本：19.0；核對日期：2026-12-06）
