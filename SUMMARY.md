@@ -456,7 +456,7 @@
     * [34.14. 嵌入式 SQL 命令 #](client-interfaces/ecpg/ecpg-sql-commands.md)
       * [ALLOCATE DESCRIPTOR](client-interfaces/ecpg/ecpg-sql-allocate-descriptor.md)
       * [CONNECT](client-interfaces/ecpg/ecpg-sql-connect.md)
-        * [CONNECT：connection_target](client-interfaces/ecpg/ecpg-sql-connect-target.md)
+        * [*`connection_target`*](client-interfaces/ecpg/ecpg-sql-connect-target.md)
       * [DEALLOCATE DESCRIPTOR](client-interfaces/ecpg/ecpg-sql-deallocate-descriptor.md)
       * [DECLARE](client-interfaces/ecpg/ecpg-sql-declare.md)
       * [DECLARE STATEMENT](client-interfaces/ecpg/ecpg-sql-declare-statement.md)
