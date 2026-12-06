@@ -155,7 +155,7 @@ libpq 會在需要應用程式採取動作時
 此回呼函式只會在內建裝置
 授權流程中被呼叫。若應用程式安裝了
 [自訂 OAuth
-流程](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN)，或 libpq 建置時
+流程](#libpq-oauth-authdata-oauth-bearer-token)，或 libpq 建置時
 未支援內建流程，就不會使用此認證資料類型。
 
 若提供了非 NULL 的 `verification_uri_complete`，
@@ -169,7 +169,9 @@ libpq 會在需要應用程式採取動作時
 
 <a id="LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN"></a>
 
-`PQAUTHDATA_OAUTH_BEARER_TOKEN` <a id="id-1.7.3.27.8.3.2.3.2.1.2"></a> [#](#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN)
+<a id="id-1.7.3.27.8.3.2.3.2.1.2"></a>
+
+#### `PQAUTHDATA_OAUTH_BEARER_TOKEN` [#](#libpq-oauth-authdata-oauth-bearer-token) <a href="#libpq-oauth-authdata-oauth-bearer-token" id="libpq-oauth-authdata-oauth-bearer-token"></a>
 
 *PostgreSQL 18 以上版本提供。*
 
@@ -181,7 +183,7 @@ libpq 會在需要應用程式採取動作時
 
 ### 注意
 
-對於 PostgreSQL 19 以上的版本，應用程式應優先使用 [`PQAUTHDATA_OAUTH_BEARER_TOKEN_V2`](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2)。
+對於 PostgreSQL 19 以上的版本，應用程式應優先使用 [`PQAUTHDATA_OAUTH_BEARER_TOKEN_V2`](#libpq-oauth-authdata-oauth-bearer-token-v2)。
 
 *`data`* 指向一個
 `PGoauthBearerRequest` 實例，應由
@@ -236,11 +238,13 @@ libpq 完成連線之前保持有效；掛鉤
 應該設定一個 *`cleanup`* 回呼函式，在
 libpq 不再需要該字串時被呼叫。
 
+#### 非同步回呼 [#](#libpq-oauth-footnote-16-reference) <a href="#libpq-oauth-footnote-16-reference" id="libpq-oauth-footnote-16-reference"></a>
+
 若實作無法在初次呼叫掛鉤時立即產生
 *`token`*，
 則應該設定 *`async`* 回呼函式，以處理
 與授權伺服器之間的非阻塞通訊。
-[<a id="id-1.7.3.27.8.3.2.3.2.2.5.3"></a>[16]](#ftn.id-1.7.3.27.8.3.2.3.2.2.5.3)
+<a id="id-1.7.3.27.8.3.2.3.2.2.5.3"></a>[\[16\]](#libpq-oauth-footnote-16)
 此回呼函式會在掛鉤返回後立即被呼叫，以開始流程。
 當回呼函式無法在不阻塞的情況下繼續進行時，
 應該先將
@@ -263,11 +267,11 @@ libpq 不會碰觸其內容，
 
 <a id="LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2"></a>
 
-`PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` [#](#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2)
+#### `PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` [#](#libpq-oauth-authdata-oauth-bearer-token-v2) <a href="#libpq-oauth-authdata-oauth-bearer-token-v2" id="libpq-oauth-authdata-oauth-bearer-token-v2"></a>
 
 *PostgreSQL 19 以上版本提供。*
 
-提供 [`PQAUTHDATA_OAUTH_BEARER_TOKEN`](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN) 的所有功能，並且能夠設定自訂錯誤訊息，以及取得用戶端所信任的 OAuth 核發者 ID。
+提供 [`PQAUTHDATA_OAUTH_BEARER_TOKEN`](#libpq-oauth-authdata-oauth-bearer-token) 的所有功能，並且能夠設定自訂錯誤訊息，以及取得用戶端所信任的 OAuth 核發者 ID。
 
 *`data`* 指向一個 `PGoauthBearerRequestV2` 實例：
 
@@ -285,9 +289,9 @@ typedef struct
 } PGoauthBearerRequestV2;
 ```
 
-應用程式必須先使用 *`v1`* 結構成員，依[上文](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN)所述實作基本 API。libpq 另外保證，傳給 *`v1.async`* 與 *`v1.cleanup`* 回呼函式的 `request` 指標，可以安全地轉型為 `(PGoauthBearerRequestV2 *)`，以使用下文所述的額外成員。
+應用程式必須先使用 *`v1`* 結構成員，依[上文](#libpq-oauth-authdata-oauth-bearer-token)所述實作基本 API。libpq 另外保證，傳給 *`v1.async`* 與 *`v1.cleanup`* 回呼函式的 `request` 指標，可以安全地轉型為 `(PGoauthBearerRequestV2 *)`，以使用下文所述的額外成員。
 
-### 警告
+### 警告 [#](#libpq-oauth-v2-cast-warning) <a href="#libpq-oauth-v2-cast-warning" id="libpq-oauth-v2-cast-warning"></a>
 
 只有在掛鉤類型為 `PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` 時，轉型為 `(PGoauthBearerRequestV2 *)` 才是安全的。若掛鉤實作在處理 v1（`PQAUTHDATA_OAUTH_BEARER_TOKEN`）掛鉤請求時試圖存取 v2 成員，應用程式可能會當掉或行為異常。
 
@@ -331,7 +335,7 @@ PGOAUTHDEBUG=UNSAFE:http,trace       enable HTTP and traffic logging
 PGOAUTHDEBUG=UNSAFE:http,call-count  mix of unsafe and safe
 ```
 
-### 警告
+### 警告 [#](#jing-gao) <a href="#jing-gao" id="jing-gao"></a>
 
 絕對不要在正式環境中使用不安全的除錯選項。它們會暴露可用來攻擊你的用戶端與伺服器的祕密與行為。不要將 `trace` 的輸出分享給第三方。
 
@@ -341,7 +345,9 @@ PGOAUTHDEBUG=UNSAFE:http,call-count  mix of unsafe and safe
 
 <a id="ftn.id-1.7.3.27.8.3.2.3.2.2.5.3"></a>
 
-[[16]](#id-1.7.3.27.8.3.2.3.2.2.5.3) 
+### 註腳 [#](#libpq-oauth-footnote-16) <a href="#libpq-oauth-footnote-16" id="libpq-oauth-footnote-16"></a>
+
+[\[16\]](#libpq-oauth-footnote-16-reference)
 在 `PQAUTHDATA_OAUTH_BEARER_TOKEN` 掛鉤回呼函式中
 執行阻塞操作，會干擾
 `PQconnectPoll` 等非阻塞連線 API，並使並行的連線
