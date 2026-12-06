@@ -12,7 +12,7 @@
 
 <a id="PG-STAT-WAL-RECEIVER-VIEW"></a>
 
-### 表 27.16. `pg_stat_wal_receiver` 檢視表 [#](#pg-stat-wal-receiver-view) <a href="#pg-stat-wal-receiver-view" id="pg-stat-wal-receiver-view"></a>
+### 表 27.7. `pg_stat_wal_receiver` 檢視表 [#](#pg-stat-wal-receiver-view) <a href="#pg-stat-wal-receiver-view" id="pg-stat-wal-receiver-view"></a>
 
 <table border="1" class="table" summary="pg_stat_wal_receiver 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -28,7 +28,8 @@
 <code class="structfield">status</code> <code class="type">text</code>
 </p>
 <p>
-       WAL 接收程序的活動狀態
+       WAL 接收程序的活動狀態。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">restarting</code>：已要求 WAL 接收程序重新開始串流。</p></li><li class="listitem"><p><code class="literal">starting</code>：WAL 接收程序已啟動，但尚未完成初始化。</p></li><li class="listitem"><p><code class="literal">connecting</code>：WAL 接收程序正在連線至上游伺服器，複寫尚未開始。</p></li><li class="listitem"><p><code class="literal">stopping</code>：已要求 WAL 接收程序停止。</p></li><li class="listitem"><p><code class="literal">streaming</code>：WAL 接收程序正在串流 WAL 資料。</p></li><li class="listitem"><p><code class="literal">waiting</code>：WAL 接收程序已停止串流，正在等待啟動程序的新指示。</p></li></ul></div><p>
+
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">receive_start_lsn</code> <code class="type">pg_lsn</code>
 </p>
@@ -111,4 +112,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
