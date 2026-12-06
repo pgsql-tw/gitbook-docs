@@ -263,8 +263,7 @@ make check-world PG_TEST_EXTRA='kerberos ldap ssl load_balance libpq_encryption'
     `pg_restore` 對迴歸資料庫進行循環測試。
     預設未啟用，因為它相當耗費資源。
 
-`saslprep`
-:   執行 `src/test/modules/test_saslprep` 底下的 TAP 測試套組。預設未啟用，因為它相當耗費資源。
+- `saslprep`：執行 `src/test/modules/test_saslprep` 底下的 TAP 測試套組。預設未啟用，因為它相當耗費資源。
 
 `sepgsql`
 :   執行 `contrib/sepgsql` 底下的測試套組。
@@ -344,17 +343,13 @@ make check LANG=C ENCODING=EUC_JP
 
 由 `pg_regress` 驅動的測試套組，可以使用下列環境變數進行路徑替換：
 
-`PG_ABS_SRCDIR`
-:   原始碼目錄的絕對路徑。
+- `PG_ABS_SRCDIR`：原始碼目錄的絕對路徑。
 
-`PG_ABS_BUILDDIR`
-:   建置目錄的絕對路徑。
+- `PG_ABS_BUILDDIR`：建置目錄的絕對路徑。
 
-`PG_DLSUFFIX`
-:   可動態載入模組的副檔名（例如在 Linux 上為 `.so`）。
+- `PG_DLSUFFIX`：可動態載入模組的副檔名（例如在 Linux 上為 `.so`）。
 
-`PG_LIBDIR`
-:   動態程式庫的絕對路徑。
+- `PG_LIBDIR`：動態程式庫的絕對路徑。
 
 這些變數應在測試中以中繼命令 `\getenv` 設定，例如：
 

@@ -42,8 +42,10 @@
     `insert_exists` 衝突。
 <a id="CONFLICT-UPDATE-DELETED"></a>
 
-`update_deleted`
-:   要更新的資料列已被另一個來源並行刪除。在這種情況下，更新會被直接略過。請注意，只有在啟用 [`track_commit_timestamp`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP) 與 [`retain_dead_tuples`](../../reference/sql-commands/sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples) 時，才能偵測到這種衝突。請注意，若因資料表被截斷而找不到資料列，只會發生 `update_missing` 衝突。此外，若該資料列是由同一個來源刪除，也會發生 `update_missing` 衝突。
+### `update_deleted` [#](#conflict-update-deleted) <a href="#conflict-update-deleted" id="conflict-update-deleted"></a>
+
+要更新的資料列已被另一個來源並行刪除。在這種情況下，更新會被直接略過。請注意，只有在啟用 [`track_commit_timestamp`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP) 與 [`retain_dead_tuples`](../../reference/sql-commands/sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples) 時，才能偵測到這種衝突。請注意，若因資料表被截斷而找不到資料列，只會發生 `update_missing` 衝突。此外，若該資料列是由同一個來源刪除，也會發生 `update_missing` 衝突。
+
 <a id="CONFLICT-UPDATE-MISSING"></a>
 
 `update_missing` [#](#CONFLICT-UPDATE-MISSING)

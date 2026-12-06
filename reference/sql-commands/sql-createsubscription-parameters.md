@@ -134,7 +134,7 @@
 
 ## `retain_dead_tuples` (`boolean`) [#](#sql-createsubscription-params-with-retain-dead-tuples) <a href="#sql-createsubscription-params-with-retain-dead-tuples" id="sql-createsubscription-params-with-retain-dead-tuples"></a>
 
-指定是否在訂閱端保留衝突偵測所需的資訊（例如死亡元組、提交時間戳記與來源）。預設為 `false`。若設為 `true`，就會啟用 [`update_deleted`](https://www.postgresql.org/docs/19/logical-replication-conflicts.html#CONFLICT-UPDATE-DELETED) 衝突的偵測，並在訂閱端建立一個名為「`pg_conflict_detection`」的實體複寫插槽，以防止用來偵測衝突的資訊被移除。此參數對序列沒有作用。
+指定是否在訂閱端保留衝突偵測所需的資訊（例如死亡元組、提交時間戳記與來源）。預設為 `false`。若設為 `true`，就會啟用 [`update_deleted`](../../server-administration/logical-replication/logical-replication-conflicts.md#conflict-update-deleted) 衝突的偵測，並在訂閱端建立一個名為「`pg_conflict_detection`」的實體複寫插槽，以防止用來偵測衝突的資訊被移除。此參數對序列沒有作用。
 
 請注意，有助於衝突偵測的資訊只有在建立此插槽之後才會開始保留。你可以查詢 [pg_replication_slots](../../internals/views/view-pg-replication-slots.md) 來確認此插槽是否存在。即使同一個節點上有多個訂閱啟用此選項，也只會建立一個複寫插槽。此外，`wal_level` 必須設為 `replica` 或更高，才能使用此複寫插槽。
 
@@ -156,7 +156,7 @@ c. 唯讀的訂閱端：在單一或多個發佈端節點執行並行寫入的�
 
 啟用此選項時，只保證保留發佈端本地所發生之變更的衝突偵測資訊。對於源自其他來源的變更，無法保證可靠的衝突偵測。
 
-偵測 [`update_deleted`](https://www.postgresql.org/docs/19/logical-replication-conflicts.html#CONFLICT-UPDATE-DELETED) 也需要在訂閱端啟用 [`track_commit_timestamp`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP)；若在它未啟用時啟用 `retain_dead_tuples`，會發出警告。若之後停用 `track_commit_timestamp`，衝突偵測所需的資訊仍會繼續保留，但衝突會改為回報為 [`update_missing`](https://www.postgresql.org/docs/19/logical-replication-conflicts.html#CONFLICT-UPDATE-MISSING)，因此這些保留已不再發揮作用。
+偵測 [`update_deleted`](../../server-administration/logical-replication/logical-replication-conflicts.md#conflict-update-deleted) 也需要在訂閱端啟用 [`track_commit_timestamp`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP)；若在它未啟用時啟用 `retain_dead_tuples`，會發出警告。若之後停用 `track_commit_timestamp`，衝突偵測所需的資訊仍會繼續保留，但衝突會改為回報為 [`update_missing`](https://www.postgresql.org/docs/19/logical-replication-conflicts.html#CONFLICT-UPDATE-MISSING)，因此這些保留已不再發揮作用。
 
 <a id="SQL-CREATESUBSCRIPTION-PARAMS-WITH-MAX-RETENTION-DURATION"></a>
 
