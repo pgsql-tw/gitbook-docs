@@ -1,8 +1,8 @@
-# 27.2.22. pg_statio_all_indexes
+# 27.2.25. pg_statio_all_indexes
 
 <a id="MONITORING-PG-STATIO-ALL-INDEXES-VIEW"></a>
 
-## 27.2.22. `pg_statio_all_indexes` [#](#monitoring-pg-statio-all-indexes-view) <a href="#monitoring-pg-statio-all-indexes-view" id="monitoring-pg-statio-all-indexes-view"></a>
+## 27.2.25. `pg_statio_all_indexes` [#](#monitoring-pg-statio-all-indexes-view) <a href="#monitoring-pg-statio-all-indexes-view" id="monitoring-pg-statio-all-indexes-view"></a>
 
 <a id="id-1.6.14.7.26.2"></a>
 
@@ -16,7 +16,7 @@
 
 <a id="PG-STATIO-ALL-INDEXES-VIEW"></a>
 
-### 表 27.32. `pg_statio_all_indexes` 檢視表 [#](#pg-statio-all-indexes-view) <a href="#pg-statio-all-indexes-view" id="pg-statio-all-indexes-view"></a>
+### 表 27.26. `pg_statio_all_indexes` 檢視表 [#](#pg-statio-all-indexes-view) <a href="#pg-statio-all-indexes-view" id="pg-statio-all-indexes-view"></a>
 
 <table border="1" class="table" summary="pg_statio_all_indexes 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -58,6 +58,11 @@
 </p>
 <p>
        此索引中緩衝區命中的次數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間
       </p></td></tr></tbody></table>
 
 <br>
@@ -66,4 +71,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
