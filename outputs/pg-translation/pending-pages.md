@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：374 頁。
+待譯頁面：373 頁。
 
 
 ## 前言
@@ -398,7 +398,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 
 ## 第四部分：用戶端介面
 
-- [ ] `client-interfaces/README.md` — 第四部分：用戶端介面（待核對）
+- [x] `client-interfaces/README.md` — 第四部分：用戶端介面
 - [x] `client-interfaces/libpq/README.md` — 第 32 章 libpq — C 函式庫
 - [x] `client-interfaces/libpq/libpq-connect.md` — 32.1. 資料庫連線控制函式
 - [x] `client-interfaces/libpq/libpq-connstring.md` — 32.1.1. 連線字串
