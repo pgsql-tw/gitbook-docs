@@ -34,11 +34,13 @@
 
   - [19.4.3. 核心資源使用量](runtime-config-resource.md#runtime-config-resource-kernel)
 
-  - [19.4.4. 背景寫入程序](runtime-config-resource.md#runtime-config-resource-background-writer)
+  - [19.4.4. 計時](runtime-config-resource.md#runtime-config-resource-time)
 
-  - [19.4.5. I/O](runtime-config-resource.md#runtime-config-resource-io)
+  - [19.4.5. 背景寫入程序](runtime-config-resource.md#runtime-config-resource-background-writer)
 
-  - [19.4.6. 工作程序](runtime-config-resource.md#runtime-config-resource-worker-processes)
+  - [19.4.6. I/O](runtime-config-resource.md#runtime-config-resource-io)
+
+  - [19.4.7. 工作程序](runtime-config-resource.md#runtime-config-resource-worker-processes)
 
 - [19.5. 預寫日誌](runtime-config-wal.md)
   - [19.5.1. 設定](runtime-config-wal.md#runtime-config-wal-settings)
@@ -133,4 +135,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config.html)（原文版本：19.0；核對日期：2026-12-06）
