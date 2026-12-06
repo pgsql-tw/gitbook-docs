@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-COPY-VIEW"></a>
 
-### 表 27.42. `pg_stat_progress_copy` 檢視表 [#](#pg-stat-progress-copy-view) <a href="#pg-stat-progress-copy-view" id="pg-stat-progress-copy-view"></a>
+### 表 27.36. `pg_stat_progress_copy` 檢視表 [#](#pg-stat-progress-copy-view) <a href="#pg-stat-progress-copy-view" id="pg-stat-progress-copy-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_copy View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -89,7 +89,7 @@
 <p>
        因含有格式錯誤的資料而被略過的資料列數量。
        此計數器只會在
-       非 <code class="literal">stop</code> 的值被指定給
+       <code class="literal">ignore</code> 被指定給
        <code class="literal">ON_ERROR</code> 選項時才會前進。
       </p></td></tr></tbody></table>
 
@@ -99,4 +99,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
