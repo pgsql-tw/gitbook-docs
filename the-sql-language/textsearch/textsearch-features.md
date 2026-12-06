@@ -241,12 +241,12 @@ SELECT title, body FROM messages WHERE tsv @@ to_tsquery('title & body');
 ```
 
 CREATE FUNCTION messages_trigger() RETURNS trigger AS $$
-begin
+BEGIN
   new.tsv :=
      setweight(to_tsvector('pg_catalog.english', coalesce(new.title,'')), 'A') ||
      setweight(to_tsvector('pg_catalog.english', coalesce(new.body,'')), 'D');
-  return new;
-end
+  RETURN new;
+END
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER tsvectorupdate BEFORE INSERT OR UPDATE
@@ -265,12 +265,12 @@ CREATE TRIGGER tsvectorupdate BEFORE INSERT OR UPDATE
 
 ```
 
-ts_stat(sqlquery text, [ weights text, ]
+ts_stat(query text, [ weights text, ]
         OUT word text, OUT ndoc integer,
         OUT nentry integer) returns setof record
 ```
 
-*`sqlquery`* 是一個包含 SQL 查詢的文字值，該查詢必須回傳單一個 `tsvector` 欄位。`ts_stat` 會執行該查詢，並回傳 `tsvector` 資料中每個不同詞素（單字）的統計資訊。回傳的欄位有
+*`query`* 是一個包含 SQL 查詢的文字值，該查詢必須回傳單一個 `tsvector` 欄位。`ts_stat` 會執行該查詢，並回傳 `tsvector` 資料中每個不同詞素（單字）的統計資訊。回傳的欄位有
 
 * *`word`* `text`：詞素的值
 * *`ndoc`* `integer`：該單字出現過的文件（`tsvector`）數量
@@ -298,4 +298,4 @@ LIMIT 10;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/textsearch-features.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/textsearch-features.html)（原文版本：19.0；核對日期：2026-12-06）
