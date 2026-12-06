@@ -12,7 +12,7 @@
 
 <a id="PG-STAT-WAL-RECEIVER-VIEW"></a>
 
-### 表 27.7. `pg_stat_wal_receiver` 檢視表 [#](#pg-stat-wal-receiver-view) <a href="#pg-stat-wal-receiver-view" id="pg-stat-wal-receiver-view"></a>
+### 表 27.16. `pg_stat_wal_receiver` 檢視表 [#](#pg-stat-wal-receiver-view) <a href="#pg-stat-wal-receiver-view" id="pg-stat-wal-receiver-view"></a>
 
 <table border="1" class="table" summary="pg_stat_wal_receiver 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

@@ -6,7 +6,7 @@
 
 <a id="id-1.6.14.7.12.2"></a><a id="PG-STAT-SUBSCRIPTION"></a>
 
-### 表 27.10. `pg_stat_subscription` 檢視表 [#](#pg-stat-subscription) <a href="#pg-stat-subscription" id="pg-stat-subscription"></a>
+### 表 27.19. `pg_stat_subscription` 檢視表 [#](#pg-stat-subscription) <a href="#pg-stat-subscription" id="pg-stat-subscription"></a>
 
 <table border="1" class="table" summary="pg_stat_subscription 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

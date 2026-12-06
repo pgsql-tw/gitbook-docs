@@ -51,7 +51,7 @@ PostgreSQL 具備在命令執行期間，
 
 <a id="PG-STAT-PROGRESS-REPACK-VIEW"></a>
 
-### 表 27.39. `pg_stat_progress_repack` 檢視表 [#](#pg-stat-progress-repack-view) <a href="#pg-stat-progress-repack-view" id="pg-stat-progress-repack-view"></a>
+### 表 27.48. `pg_stat_progress_repack` 檢視表 [#](#pg-stat-progress-repack-view) <a href="#pg-stat-progress-repack-view" id="pg-stat-progress-repack-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_repack View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -88,7 +88,7 @@ PostgreSQL 具備在命令執行期間，
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#repack-phases">表 27.40</a>。
+       目前的處理階段。請參閱<a class="xref" href="#repack-phases">表 27.49</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">repack_index_relid</code> <code class="type">oid</code>
 </p>
@@ -133,7 +133,7 @@ PostgreSQL 具備在命令執行期間，
 
 <br><a id="REPACK-PHASES"></a>
 
-### 表 27.40. REPACK 各階段 [#](#repack-phases) <a href="#repack-phases" id="repack-phases"></a>
+### 表 27.49. REPACK 各階段 [#](#repack-phases) <a href="#repack-phases" id="repack-phases"></a>
 
 <table border="1" class="table" summary="REPACK Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此命令正在準備開始掃描堆積。預期此階段耗時應非常短暫，但 <code class="command">REPACK CONCURRENTLY</code> 例外：此階段還涵蓋啟用邏輯解碼並將其初始化。若 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-preset.html#GUC-EFFECTIVE-WAL-LEVEL">effective_wal_level</a> 已經是 <code class="literal">logical</code>，啟用時就沒有要做的事；否則會等待所有程序確認它們已開始寫入邏輯解碼所需的額外 WAL 資訊。接著，初始化會等待所有已分配交易 ID 的交易結束，包括在等待期間才開始的交易，因此此階段可能比命令開始時執行最久的交易還要久。這也包括任何其他的 <code class="command">REPACK CONCURRENTLY</code>，因為它會持有交易 ID 直到完成為止。

@@ -17,7 +17,7 @@
 
 <a id="PG-STAT-PROGRESS-BASEBACKUP-VIEW"></a>
 
-### 表 27.43. `pg_stat_progress_basebackup` 檢視表 [#](#pg-stat-progress-basebackup-view) <a href="#pg-stat-progress-basebackup-view" id="pg-stat-progress-basebackup-view"></a>
+### 表 27.52. `pg_stat_progress_basebackup` 檢視表 [#](#pg-stat-progress-basebackup-view) <a href="#pg-stat-progress-basebackup-view" id="pg-stat-progress-basebackup-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_basebackup View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -33,7 +33,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#basebackup-phases">表 27.44</a>。
+       目前的處理階段。請參閱<a class="xref" href="#basebackup-phases">表 27.53</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">backup_total</code> <code class="type">bigint</code>
 </p>
@@ -81,7 +81,7 @@
 
 <br><a id="BASEBACKUP-PHASES"></a>
 
-### 表 27.44. 基礎備份各階段 [#](#basebackup-phases) <a href="#basebackup-phases" id="basebackup-phases"></a>
+### 表 27.53. 基礎備份各階段 [#](#basebackup-phases) <a href="#basebackup-phases" id="basebackup-phases"></a>
 
 <table border="1" class="table" summary="Base Backup Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此 WAL 傳送程序正在準備開始備份。

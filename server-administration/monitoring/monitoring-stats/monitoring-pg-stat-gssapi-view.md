@@ -15,7 +15,7 @@
 
 <a id="PG-STAT-GSSAPI-VIEW"></a>
 
-### 表 27.13. `pg_stat_gssapi` 檢視表 [#](#pg-stat-gssapi-view) <a href="#pg-stat-gssapi-view" id="pg-stat-gssapi-view"></a>
+### 表 27.22. `pg_stat_gssapi` 檢視表 [#](#pg-stat-gssapi-view) <a href="#pg-stat-gssapi-view" id="pg-stat-gssapi-view"></a>
 
 <table border="1" class="table" summary="pg_stat_gssapi 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

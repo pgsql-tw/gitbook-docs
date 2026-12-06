@@ -12,7 +12,7 @@
 
 <a id="PG-STATIO-ALL-SEQUENCES-VIEW"></a>
 
-### 表 27.27. `pg_statio_all_sequences` 檢視表 [#](#pg-statio-all-sequences-view) <a href="#pg-statio-all-sequences-view" id="pg-statio-all-sequences-view"></a>
+### 表 27.36. `pg_statio_all_sequences` 檢視表 [#](#pg-statio-all-sequences-view) <a href="#pg-statio-all-sequences-view" id="pg-statio-all-sequences-view"></a>
 
 <table border="1" class="table" summary="pg_statio_all_sequences 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

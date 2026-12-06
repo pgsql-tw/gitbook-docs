@@ -22,7 +22,7 @@
 
 <a id="PG-STAT-PROGRESS-VACUUM-VIEW"></a>
 
-### 表 27.41. `pg_stat_progress_vacuum` 檢視表 [#](#pg-stat-progress-vacuum-view) <a href="#pg-stat-progress-vacuum-view" id="pg-stat-progress-vacuum-view"></a>
+### 表 27.50. `pg_stat_progress_vacuum` 檢視表 [#](#pg-stat-progress-vacuum-view) <a href="#pg-stat-progress-vacuum-view" id="pg-stat-progress-vacuum-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_vacuum View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -53,7 +53,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前清理的處理階段。請參閱<a class="xref" href="#vacuum-phases">表 27.42</a>。
+       目前清理的處理階段。請參閱<a class="xref" href="#vacuum-phases">表 27.51</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">heap_blks_total</code> <code class="type">bigint</code>
 </p>
@@ -163,7 +163,7 @@
 
 <br><a id="VACUUM-PHASES"></a>
 
-### 表 27.42. VACUUM 各階段 [#](#vacuum-phases) <a href="#vacuum-phases" id="vacuum-phases"></a>
+### 表 27.51. VACUUM 各階段 [#](#vacuum-phases) <a href="#vacuum-phases" id="vacuum-phases"></a>
 
 <table border="1" class="table" summary="VACUUM Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
 <code class="command">VACUUM</code>

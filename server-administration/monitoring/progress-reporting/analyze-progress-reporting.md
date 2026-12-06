@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-ANALYZE-VIEW"></a>
 
-### 表 27.32. `pg_stat_progress_analyze` 檢視表 [#](#pg-stat-progress-analyze-view) <a href="#pg-stat-progress-analyze-view" id="pg-stat-progress-analyze-view"></a>
+### 表 27.41. `pg_stat_progress_analyze` 檢視表 [#](#pg-stat-progress-analyze-view) <a href="#pg-stat-progress-analyze-view" id="pg-stat-progress-analyze-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_analyze View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -45,7 +45,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#analyze-phases">表 27.33</a>。
+       目前的處理階段。請參閱<a class="xref" href="#analyze-phases">表 27.42</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">sample_blks_total</code> <code class="type">bigint</code>
 </p>
@@ -111,7 +111,7 @@
 
 <br><a id="ANALYZE-PHASES"></a>
 
-### 表 27.33. ANALYZE 各階段 [#](#analyze-phases) <a href="#analyze-phases" id="analyze-phases"></a>
+### 表 27.42. ANALYZE 各階段 [#](#analyze-phases) <a href="#analyze-phases" id="analyze-phases"></a>
 
 <table border="1" class="table" summary="ANALYZE Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此命令正在準備開始掃描堆積。預期此階段

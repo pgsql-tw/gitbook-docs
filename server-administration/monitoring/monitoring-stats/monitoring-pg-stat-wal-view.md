@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-WAL-VIEW"></a>
 
-### 表 27.19. `pg_stat_wal` 檢視表 [#](#pg-stat-wal-view) <a href="#pg-stat-wal-view" id="pg-stat-wal-view"></a>
+### 表 27.28. `pg_stat_wal` 檢視表 [#](#pg-stat-wal-view) <a href="#pg-stat-wal-view" id="pg-stat-wal-view"></a>
 
 <table border="1" class="table" summary="pg_stat_wal 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

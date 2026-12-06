@@ -16,7 +16,7 @@
 
 <a id="PG-STAT-ALL-TABLES-VIEW"></a>
 
-### 表 27.22. `pg_stat_all_tables` 檢視表 [#](#pg-stat-all-tables-view) <a href="#pg-stat-all-tables-view" id="pg-stat-all-tables-view"></a>
+### 表 27.31. `pg_stat_all_tables` 檢視表 [#](#pg-stat-all-tables-view) <a href="#pg-stat-all-tables-view" id="pg-stat-all-tables-view"></a>
 
 <table border="1" class="table" summary="pg_stat_all_tables 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

@@ -16,7 +16,7 @@
 
 <a id="PG-STATIO-ALL-TABLES-VIEW"></a>
 
-### 表 27.25. `pg_statio_all_tables` 檢視表 [#](#pg-statio-all-tables-view) <a href="#pg-statio-all-tables-view" id="pg-statio-all-tables-view"></a>
+### 表 27.34. `pg_statio_all_tables` 檢視表 [#](#pg-statio-all-tables-view) <a href="#pg-statio-all-tables-view" id="pg-statio-all-tables-view"></a>
 
 <table border="1" class="table" summary="pg_statio_all_tables 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

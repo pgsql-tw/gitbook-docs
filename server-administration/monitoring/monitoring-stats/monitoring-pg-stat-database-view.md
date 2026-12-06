@@ -12,7 +12,7 @@
 
 <a id="PG-STAT-DATABASE-VIEW"></a>
 
-### 表 27.20. `pg_stat_database` 檢視表 [#](#pg-stat-database-view) <a href="#pg-stat-database-view" id="pg-stat-database-view"></a>
+### 表 27.29. `pg_stat_database` 檢視表 [#](#pg-stat-database-view) <a href="#pg-stat-database-view" id="pg-stat-database-view"></a>
 
 <table border="1" class="table" summary="pg_stat_database 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

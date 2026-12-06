@@ -753,9 +753,9 @@ WAL 資料的產生速率。
 ```
 
 postgres=# SELECT pg_current_wal_insert_lsn();
-pg_current_wal_insert_lsn
+ pg_current_wal_insert_lsn
 ---------------------------
-0/306EE20
+ 0/306EE20
 (1 row)
 ```
 

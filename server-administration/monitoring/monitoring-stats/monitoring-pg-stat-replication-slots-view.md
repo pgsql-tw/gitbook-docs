@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-REPLICATION-SLOTS-VIEW"></a>
 
-### 表 27.6. `pg_stat_replication_slots` 檢視表 [#](#pg-stat-replication-slots-view) <a href="#pg-stat-replication-slots-view" id="pg-stat-replication-slots-view"></a>
+### 表 27.15. `pg_stat_replication_slots` 檢視表 [#](#pg-stat-replication-slots-view) <a href="#pg-stat-replication-slots-view" id="pg-stat-replication-slots-view"></a>
 
 <table border="1" class="table" summary="pg_stat_replication_slots 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
         欄位類型

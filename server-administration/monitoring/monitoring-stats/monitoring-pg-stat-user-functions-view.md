@@ -13,7 +13,7 @@
 
 <a id="PG-STAT-USER-FUNCTIONS-VIEW"></a>
 
-### 表 27.28. `pg_stat_user_functions` 檢視表 [#](#pg-stat-user-functions-view) <a href="#pg-stat-user-functions-view" id="pg-stat-user-functions-view"></a>
+### 表 27.37. `pg_stat_user_functions` 檢視表 [#](#pg-stat-user-functions-view) <a href="#pg-stat-user-functions-view" id="pg-stat-user-functions-view"></a>
 
 <table border="1" class="table" summary="pg_stat_user_functions 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

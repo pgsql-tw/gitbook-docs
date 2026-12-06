@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-DATABASE-CONFLICTS-VIEW"></a>
 
-### 表 27.21. `pg_stat_database_conflicts` 檢視表 [#](#pg-stat-database-conflicts-view) <a href="#pg-stat-database-conflicts-view" id="pg-stat-database-conflicts-view"></a>
+### 表 27.30. `pg_stat_database_conflicts` 檢視表 [#](#pg-stat-database-conflicts-view) <a href="#pg-stat-database-conflicts-view" id="pg-stat-database-conflicts-view"></a>
 
 <table border="1" class="table" summary="pg_stat_database_conflicts 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

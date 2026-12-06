@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-SUBSCRIPTION-STATS"></a>
 
-### 表 27.11. `pg_stat_subscription_stats` 檢視表 [#](#pg-stat-subscription-stats) <a href="#pg-stat-subscription-stats" id="pg-stat-subscription-stats"></a>
+### 表 27.20. `pg_stat_subscription_stats` 檢視表 [#](#pg-stat-subscription-stats) <a href="#pg-stat-subscription-stats" id="pg-stat-subscription-stats"></a>
 
 <table border="1" class="table" summary="pg_stat_subscription_stats 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -71,7 +71,7 @@
 </p>
 <p>
        在套用變更期間，欲更新的元組已被另一個來源並行刪除的次數。有關此衝突的詳情，
-       請參閱<a class="xref" href="../../logical-replication/logical-replication-conflicts.md#CONFLICT-UPDATE-DELETED">update_deleted</a>。
+       請參閱<a class="xref" href="../../logical-replication/logical-replication-conflicts.md#conflict-update-deleted">update_deleted</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">confl_update_missing</code> <code class="type">bigint</code>
 </p>

@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-BGWRITER-VIEW"></a>
 
-### 表 27.17. `pg_stat_bgwriter` 檢視表 [#](#pg-stat-bgwriter-view) <a href="#pg-stat-bgwriter-view" id="pg-stat-bgwriter-view"></a>
+### 表 27.26. `pg_stat_bgwriter` 檢視表 [#](#pg-stat-bgwriter-view) <a href="#pg-stat-bgwriter-view" id="pg-stat-bgwriter-view"></a>
 
 <table border="1" class="table" summary="pg_stat_bgwriter 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

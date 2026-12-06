@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-CHECKPOINTER-VIEW"></a>
 
-### 表 27.18. `pg_stat_checkpointer` 檢視表 [#](#pg-stat-checkpointer-view) <a href="#pg-stat-checkpointer-view" id="pg-stat-checkpointer-view"></a>
+### 表 27.27. `pg_stat_checkpointer` 檢視表 [#](#pg-stat-checkpointer-view) <a href="#pg-stat-checkpointer-view" id="pg-stat-checkpointer-view"></a>
 
 <table border="1" class="table" summary="pg_stat_checkpointer 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

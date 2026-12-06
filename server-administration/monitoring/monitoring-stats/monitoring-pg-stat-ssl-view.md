@@ -15,7 +15,7 @@
 
 <a id="PG-STAT-SSL-VIEW"></a>
 
-### 表 27.12. `pg_stat_ssl` 檢視表 [#](#pg-stat-ssl-view) <a href="#pg-stat-ssl-view" id="pg-stat-ssl-view"></a>
+### 表 27.21. `pg_stat_ssl` 檢視表 [#](#pg-stat-ssl-view) <a href="#pg-stat-ssl-view" id="pg-stat-ssl-view"></a>
 
 <table border="1" class="table" summary="pg_stat_ssl 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

@@ -16,7 +16,7 @@
 
 <a id="PG-STATIO-ALL-INDEXES-VIEW"></a>
 
-### 表 27.26. `pg_statio_all_indexes` 檢視表 [#](#pg-statio-all-indexes-view) <a href="#pg-statio-all-indexes-view" id="pg-statio-all-indexes-view"></a>
+### 表 27.35. `pg_statio_all_indexes` 檢視表 [#](#pg-statio-all-indexes-view) <a href="#pg-statio-all-indexes-view" id="pg-statio-all-indexes-view"></a>
 
 <table border="1" class="table" summary="pg_statio_all_indexes 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

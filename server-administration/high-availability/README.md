@@ -25,7 +25,7 @@
 
   - [26.2.9. 讀取自身寫入的一致性](warm-standby.md#read-your-writes-consistency)
 
-  - [26.2.10. 待命伺服器中的連續封存](warm-standby.md#continuous-archiving-in-standby)
+  - [26.2.10. 待命伺服器上的持續歸檔](warm-standby.md#continuous-archiving-in-standby)
 
 - [26.3. 容錯移轉](warm-standby-failover.md)
 

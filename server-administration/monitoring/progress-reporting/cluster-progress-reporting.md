@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-CLUSTER-VIEW"></a>
 
-### 表 27.34. `pg_stat_progress_cluster` 檢視表 [#](#pg-stat-progress-cluster-view) <a href="#pg-stat-progress-cluster-view" id="pg-stat-progress-cluster-view"></a>
+### 表 27.43. `pg_stat_progress_cluster` 檢視表 [#](#pg-stat-progress-cluster-view) <a href="#pg-stat-progress-cluster-view" id="pg-stat-progress-cluster-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_cluster View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -54,7 +54,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#cluster-phases">表 27.35</a>。
+       目前的處理階段。請參閱<a class="xref" href="#cluster-phases">表 27.44</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">cluster_index_relid</code> <code class="type">oid</code>
 </p>
@@ -103,7 +103,7 @@
 
 <br><a id="CLUSTER-PHASES"></a>
 
-### 表 27.35. CLUSTER 與 VACUUM FULL 各階段 [#](#cluster-phases) <a href="#cluster-phases" id="cluster-phases"></a>
+### 表 27.44. CLUSTER 與 VACUUM FULL 各階段 [#](#cluster-phases) <a href="#cluster-phases" id="cluster-phases"></a>
 
 <table border="1" class="table" summary="CLUSTER and VACUUM FULL Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此命令正在準備開始掃描堆積。預期此階段

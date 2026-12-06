@@ -15,7 +15,7 @@
 
 <a id="PG-STAT-RECOVERY-PREFETCH-VIEW"></a>
 
-### 表 27.9. `pg_stat_recovery_prefetch` 檢視表 [#](#pg-stat-recovery-prefetch-view) <a href="#pg-stat-recovery-prefetch-view" id="pg-stat-recovery-prefetch-view"></a>
+### 表 27.18. `pg_stat_recovery_prefetch` 檢視表 [#](#pg-stat-recovery-prefetch-view) <a href="#pg-stat-recovery-prefetch-view" id="pg-stat-recovery-prefetch-view"></a>
 
 <table border="1" class="table" summary="pg_stat_recovery_prefetch 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

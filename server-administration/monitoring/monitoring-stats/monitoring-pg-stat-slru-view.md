@@ -18,7 +18,7 @@ PostgreSQL 透過 `SLRU`（*simple least-recently-used*）
 
 <a id="PG-STAT-SLRU-VIEW"></a>
 
-### 表 27.29. `pg_stat_slru` 檢視表 [#](#pg-stat-slru-view) <a href="#pg-stat-slru-view" id="pg-stat-slru-view"></a>
+### 表 27.38. `pg_stat_slru` 檢視表 [#](#pg-stat-slru-view) <a href="#pg-stat-slru-view" id="pg-stat-slru-view"></a>
 
 <table border="1" class="table" summary="pg_stat_slru 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型

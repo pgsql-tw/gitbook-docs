@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-COPY-VIEW"></a>
 
-### 表 27.36. `pg_stat_progress_copy` 檢視表 [#](#pg-stat-progress-copy-view) <a href="#pg-stat-progress-copy-view" id="pg-stat-progress-copy-view"></a>
+### 表 27.45. `pg_stat_progress_copy` 檢視表 [#](#pg-stat-progress-copy-view) <a href="#pg-stat-progress-copy-view" id="pg-stat-progress-copy-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_copy View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別

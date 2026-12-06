@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-ARCHIVER-VIEW"></a>
 
-### 表 27.14. `pg_stat_archiver` 檢視表 [#](#pg-stat-archiver-view) <a href="#pg-stat-archiver-view" id="pg-stat-archiver-view"></a>
+### 表 27.23. `pg_stat_archiver` 檢視表 [#](#pg-stat-archiver-view) <a href="#pg-stat-archiver-view" id="pg-stat-archiver-view"></a>
 
 <table border="1" class="table" summary="pg_stat_archiver 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
