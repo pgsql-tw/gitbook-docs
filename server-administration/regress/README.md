@@ -9,13 +9,17 @@
 
   - [31.1.2. 針對既有安裝執行測試](regress-run.md#regress-run-existing-inst)
 
-  - [31.1.3. 額外的測試套組](regress-run.md#regress-additional)
+  - [31.1.3. 執行特定測試](regress-run.md#regress-subset)
 
-  - [31.1.4. 地區設定與編碼](regress-run.md#regress-run-locale)
+  - [31.1.4. 額外的測試套組](regress-run.md#regress-additional)
 
-  - [31.1.5. 自訂伺服器設定](regress-run.md#regress-run-custom-settings)
+  - [31.1.5. 地區設定與編碼](regress-run.md#regress-run-locale)
 
-  - [31.1.6. 額外測試](regress-run.md#regress-run-extra-tests)
+  - [31.1.6. 路徑替換](regress-run.md#regress-run-path-substitution)
+
+  - [31.1.7. 自訂伺服器設定](regress-run.md#regress-run-custom-settings)
+
+  - [31.1.8. 額外測試](regress-run.md#regress-run-extra-tests)
 
 - [31.2. 測試評估](regress-evaluation.md)
   - [31.2.1. 錯誤訊息差異](regress-evaluation.md#regress-evaluation-message-differences)
@@ -52,4 +56,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/regress.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/regress.html)（原文版本：19.0；核對日期：2026-12-06）
