@@ -1,6 +1,6 @@
 <a id="AUTH-BSD"></a>
 
-## 20.14. BSD 驗證 [#](#auth-bsd) <a href="#auth-bsd" id="auth-bsd"></a>
+## 20.13. BSD 驗證 [#](#auth-bsd) <a href="#auth-bsd" id="auth-bsd"></a>
 
 <a id="id-1.6.7.21.2"></a>
 
@@ -14,4 +14,4 @@ PostgreSQL 中的 BSD Authentication 使用 `auth-postgresql` 登入類型；若
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-bsd.html)（原文版本：18.6；核對日期：2026-09-07）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-bsd.html)（原文版本：19.0；核對日期：2026-12-06）
