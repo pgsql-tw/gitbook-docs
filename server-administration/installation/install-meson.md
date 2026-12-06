@@ -498,6 +498,12 @@ auto。此功能需要 libxml2 2.6.23 或更新版本。
 
 `-Dc_link_args=OPTIONS` [#](#CONFIGURE-C-LINK-ARGS-MESON)
 :   此選項可用來傳遞額外選項給 C 連結器。
+<a id="CONFIGURE-DEFAULT-LIBRARY-MESON"></a>
+
+`-Ddefault_library={ both | shared }` [#](#CONFIGURE-DEFAULT-LIBRARY-MESON)
+:   此選項選擇要同時建置共享函式庫與靜態函式庫（預設），
+    或只建置共享函式庫。（第三種只建置靜態函式庫的方式，
+    目前不受支援。）
 <a id="CONFIGURE-EXTRA-INCLUDE-DIRS-MESON"></a>
 
 `-Dextra_include_dirs=DIRECTORIES` [#](#CONFIGURE-EXTRA-INCLUDE-DIRS-MESON)
@@ -816,7 +822,15 @@ DTrace 的 PostgreSQL。
 <a id="MESON-TARGET-UPDATE-UNICODE"></a>
 
 `update-unicode` [#](#MESON-TARGET-UPDATE-UNICODE)
-:   將 unicode 資料更新為新版本
+:   將 Unicode 資料更新為新版本
+<a id="MESON-TARGET-HEADERSCHECK"></a>
+
+`headerscheck` [#](#MESON-TARGET-HEADERSCHECK)
+:   檢查所有標頭檔是否都能獨立編譯
+<a id="MESON-TARGET-CPLUSPLUSCHECK"></a>
+
+`cpluspluscheck` [#](#MESON-TARGET-CPLUSPLUSCHECK)
+:   檢查所有標頭檔是否都能以 C++ 編譯
 
 <a id="TARGETS-MESON-DOCUMENTATION"></a>
 
@@ -907,4 +921,4 @@ DTrace 的 PostgreSQL。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/install-meson.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/install-meson.html)（原文版本：19.0；核對日期：2026-12-06）
