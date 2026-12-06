@@ -53,7 +53,7 @@ CREATE EVENT TRIGGER test_table_rewrite_oid
    EXECUTE FUNCTION test_event_trigger_table_rewrite_oid();
 ```
 
-[返回 9.30. 事件觸發程序函式](../functions-event-triggers.md#functions-event-triggers)
+[返回 9.31. 事件觸發程序函式](../functions-event-triggers.md#functions-event-triggers)
 
 ---
 

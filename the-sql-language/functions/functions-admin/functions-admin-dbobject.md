@@ -451,7 +451,7 @@ SELECT pg_size_pretty(sum(pg_relation_size(relid))) AS total_size
   FROM pg_partition_tree('measurement');
 ```
 
-[返回 9.28. 系統管理函式](../functions-admin.md#functions-admin)
+[返回 9.29. 系統管理函式](../functions-admin.md#functions-admin)
 
 ---
 

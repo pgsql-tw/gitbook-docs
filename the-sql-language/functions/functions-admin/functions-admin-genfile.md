@@ -181,7 +181,7 @@ SELECT convert_from(pg_read_binary_file('file_in_utf8.txt'), 'UTF8');
 
 <br>
 
-[返回 9.28. 系統管理函式](../functions-admin.md#functions-admin)
+[返回 9.29. 系統管理函式](../functions-admin.md#functions-admin)
 
 ---
 

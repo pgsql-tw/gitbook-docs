@@ -95,7 +95,7 @@ LOG:  Grand total: 1651920 bytes in 201 blocks; 622360 free (88 chunks); 1029560
 
 如果同一個父內容之下有超過 100 個子內容，就會記錄前 100 個子內容，並附上其餘內容的摘要。請注意，頻繁呼叫這個函式可能會造成顯著的額外負擔，因為它可能產生大量的日誌訊息。
 
-[返回 9.28. 系統管理函式](../functions-admin.md#functions-admin)
+[返回 9.29. 系統管理函式](../functions-admin.md#functions-admin)
 
 ---
 

@@ -164,7 +164,7 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
 (1 row)
 ```
 
-[返回 9.28. 系統管理函式](../functions-admin.md#functions-admin)
+[返回 9.29. 系統管理函式](../functions-admin.md#functions-admin)
 
 ---
 

@@ -40,7 +40,7 @@ PostgreSQL 允許資料庫工作階段同步它們的快照。*快照*決定了�
 
 <br>
 
-[返回 9.28. 系統管理函式](../functions-admin.md#functions-admin)
+[返回 9.29. 系統管理函式](../functions-admin.md#functions-admin)
 
 ---
 
