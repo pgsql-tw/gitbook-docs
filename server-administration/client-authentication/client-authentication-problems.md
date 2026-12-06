@@ -1,6 +1,6 @@
 <a id="CLIENT-AUTHENTICATION-PROBLEMS"></a>
 
-## 20.16. 驗證問題 [#](#client-authentication-problems) <a href="#client-authentication-problems" id="client-authentication-problems"></a>
+## 20.15. 驗證問題 [#](#client-authentication-problems) <a href="#client-authentication-problems" id="client-authentication-problems"></a>
 
 驗證失敗及相關問題，通常會透過以下這類錯誤訊息顯現出來：
 
@@ -45,4 +45,4 @@ FATAL:  database "testdb" does not exist
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/client-authentication-problems.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/client-authentication-problems.html)（原文版本：19.0；核對日期：2026-12-06）
