@@ -85,4 +85,4 @@ SQL 標準規定了 `WHENEVER`，但大部分的動作是 PostgreSQL 對 SQL 標
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ecpg-sql-whenever.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ecpg-sql-whenever.html)（原文版本：19.0；核對日期：2026-12-06）
