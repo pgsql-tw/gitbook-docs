@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：366 頁。
+待譯頁面：365 頁。
 
 
 ## 前言
@@ -381,7 +381,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/logical-replication/logical-replication-architecture.md` — 29.10. 架構
 - [ ] `server-administration/logical-replication/logical-replication-monitoring.md` — 29.11. 監控（待核對）
 - [ ] `server-administration/logical-replication/logical-replication-security.md` — 29.12. 安全性 #（待核對）
-- [ ] `server-administration/logical-replication/logical-replication-config.md` — 29.13. 組態設定 #（待核對）
+- [x] `server-administration/logical-replication/logical-replication-config.md` — 29.13. 組態設定
 - [ ] `server-administration/logical-replication/logical-replication-upgrade.md` — 29.14. 升級 #（待核對）
 - [ ] `server-administration/logical-replication/logical-replication-quick-setup.md` — 29.15. 快速設定（待核對）
 - [x] `server-administration/jit/README.md` — 第 30 章 即時編譯（JIT）
