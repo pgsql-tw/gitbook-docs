@@ -22,7 +22,7 @@ ALTER TABLE bobs_table OWNER TO alice;
 因此必須在包含該角色所擁有物件的每一個資料庫中，
 分別執行一次此指令。（請注意，第一次執行這樣的
 `REASSIGN OWNED`，就會變更該即將被移除角色所擁有、
-跨資料庫共用之物件——也就是資料庫或資料表空間——的擁有權。）
+跨資料庫共用之物件——也就是資料庫或資料表空間——的擁有權。訂閱雖然儲存在共用的系統目錄中，但屬於特定的資料庫，只有在該資料庫中執行 `REASSIGN OWNED` 時才會被重新指派。）
 
 一旦任何有價值的物件都已轉移給新的擁有者，
 即將被移除角色所擁有的任何剩餘物件，就可以透過
@@ -60,4 +60,4 @@ DROP ROLE doomed_role;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/role-removal.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/role-removal.html)（原文版本：19.0；核對日期：2026-12-06）
