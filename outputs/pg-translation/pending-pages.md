@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：282 頁。
+待譯頁面：281 頁。
 
 
 ## 前言
@@ -286,7 +286,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/client-authentication/gssapi-auth.md` — 20.6. GSSAPI 驗證 #（待核對）
 - [ ] `server-administration/client-authentication/sspi-auth.md` — 20.7. SSPI 驗證 #（待核對）
 - [x] `server-administration/client-authentication/auth-ident.md` — 20.8. Ident 認證
-- [ ] `server-administration/client-authentication/auth-peer.md` — 20.9. Peer 驗證（待核對）
+- [x] `server-administration/client-authentication/auth-peer.md` — 20.9. Peer 驗證
 - [x] `server-administration/client-authentication/auth-ldap.md` — 20.10. LDAP 認證
 - [x] `server-administration/client-authentication/auth-cert.md` — 20.11. 憑證驗證
 - [x] `server-administration/client-authentication/auth-pam.md` — 20.12. PAM 驗證
