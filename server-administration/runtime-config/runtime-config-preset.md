@@ -20,9 +20,9 @@ PostgreSQL 時就已決定。
     會受到 `block_size` 影響。詳情請參閱[19.4 節](runtime-config-resource.md)。
 <a id="GUC-DATA-CHECKSUMS"></a>
 
-`data_checksums` (`boolean`) <a id="id-1.6.6.18.3.2.1.3"></a> [#](#GUC-DATA-CHECKSUMS)
-:   回報此叢集是否已啟用資料檢查碼。
-    詳情請參閱 [`-k`](../../reference/reference-server/app-initdb.md#APP-INITDB-DATA-CHECKSUMS)。
+`data_checksums` (`bool`) <a id="id-1.6.6.18.3.2.1.3"></a> [#](#GUC-DATA-CHECKSUMS)
+:   回報此叢集的資料檢查碼狀態。
+    詳情請參閱[第 28.2 節](../wal/checksums.md)。
 <a id="GUC-DATA-DIRECTORY-MODE"></a>
 
 `data_directory_mode` (`integer`) <a id="id-1.6.6.18.3.3.1.3"></a> [#](#GUC-DATA-DIRECTORY-MODE)
@@ -44,6 +44,23 @@ PostgreSQL 時就已決定。
     `--enable-cassert` 達成），則會是這種情況。
     預設情況下，PostgreSQL 是在不含
     斷言的狀態下建置的。
+<a id="GUC-DEBUG-EXEC-BACKEND"></a>
+
+`debug_exec_backend` (`boolean`) [#](#GUC-DEBUG-EXEC-BACKEND)
+:   回報 PostgreSQL 建置時是否
+    啟用了 `EXEC_BACKEND`。在
+    Windows 上，或是建置
+    PostgreSQL 時定義了 `EXEC_BACKEND`
+    巨集時，就會是這種情況。
+<a id="GUC-EFFECTIVE-WAL-LEVEL"></a>
+
+`effective_wal_level` (`enum`) [#](#GUC-EFFECTIVE-WAL-LEVEL)
+
+回報系統中目前實際生效的 WAL 記錄層級。此參數與 [wal_level](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-LEVEL) 使用相同的一組值，但反映的是實際運作中的 WAL 層級，而非所設定的值。各可能值的說明，請參閱 `wal_level` 參數的文件。
+
+在某些情況下，實際生效的 WAL 層級可能與所設定的 `wal_level` 不同。例如，當 `wal_level` 設為 `replica`，且系統中有一個或多個邏輯複寫槽時，`effective_wal_level` 會顯示 `logical`，表示系統正以相當於 `logical` 的層級維護 WAL 紀錄。
+
+在備用伺服器上，`effective_wal_level` 會與複寫鏈中最上游伺服器的 `effective_wal_level` 值相同。
 <a id="GUC-HUGE-PAGES-STATUS"></a>
 
 `huge_pages_status` (`enum`) <a id="id-1.6.6.18.3.5.1.3"></a> [#](#GUC-HUGE-PAGES-STATUS)
@@ -158,4 +175,4 @@ PostgreSQL 時就已決定。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-preset.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-preset.html)（原文版本：19.0；核對日期：2026-12-06）
