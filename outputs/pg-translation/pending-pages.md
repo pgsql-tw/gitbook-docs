@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：222 頁。
+待譯頁面：221 頁。
 
 
 ## 前言
@@ -254,7 +254,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/runtime/ssl-tcp/ssl-server-files.md` — 18.9.4. SSL 伺服器檔案的使用（待核對）
 - [ ] `server-administration/runtime/gssapi-enc.md` — 18.10. 使用 GSSAPI 加密的安全 TCP/IP 連線 #（待核對）
 - [ ] `server-administration/runtime/ssh-tunnels.md` — 18.11. 使用 SSH 通道的安全 TCP/IP 連線 #（待核對）
-- [ ] `server-administration/runtime/event-log-registration.md` — 18.12. 在 Windows 註冊事件日誌（待核對）
+- [x] `server-administration/runtime/event-log-registration.md` — 18.12. 在 Windows 註冊事件日誌
 - [x] `server-administration/runtime-config/README.md` — 第 19 章、伺服器組態設定
 - [x] `server-administration/runtime-config/config-setting.md` — 19.1. 設定參數
 - [x] `server-administration/runtime-config/runtime-config-file-locations.md` — 19.2. 檔案位置
