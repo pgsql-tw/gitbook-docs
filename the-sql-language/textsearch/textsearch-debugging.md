@@ -132,13 +132,13 @@ FROM ts_debug('public.english', 'The Brightest supernovaes');
 
 ```
 
-ts_parse(parser_name text, document text,
+ts_parse(parser_name text, txt text,
          OUT tokid integer, OUT token text) returns setof record
-ts_parse(parser_oid oid, document text,
+ts_parse(parser_oid oid, txt text,
          OUT tokid integer, OUT token text) returns setof record
 ```
 
-`ts_parse` 會剖析給定的 *`document`*，並回傳一系列紀錄，剖析所產生的每個語彙單元各對應一筆。每筆紀錄都包含一個 `tokid`，表示所指派的語彙單元類型，以及一個 `token`，也就是該語彙單元的文字。例如：
+`ts_parse` 會剖析文件 *`txt`*，並回傳一系列紀錄，剖析所產生的每個語彙單元各對應一筆。每筆紀錄都包含一個 `tokid`，表示所指派的語彙單元類型，以及一個 `token`，也就是該語彙單元的文字。例如：
 
 ```
 
@@ -249,4 +249,4 @@ SELECT plainto_tsquery('supernovae stars');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/textsearch-debugging.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/textsearch-debugging.html)（原文版本：19.0；核對日期：2026-12-06）
