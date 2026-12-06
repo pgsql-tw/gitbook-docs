@@ -1,16 +1,16 @@
-# 9.28.10. 諮詢鎖函式
+# 9.29.10. 諮詢鎖函式
 
 <a id="FUNCTIONS-ADVISORY-LOCKS"></a>
 
-## 9.28.10. 諮詢鎖函式 [#](#functions-advisory-locks) <a href="#functions-advisory-locks" id="functions-advisory-locks"></a>
+## 9.29.10. 諮詢鎖函式 [#](#functions-advisory-locks) <a href="#functions-advisory-locks" id="functions-advisory-locks"></a>
 
-[表 9.109](#functions-advisory-locks-table) 所列的函式用於管理諮詢鎖。關於這些函式的正確用法，詳情請參閱[第 13.3.5 節](../../mvcc/explicit-locking.md#advisory-locks)。
+[表 9.110](#functions-advisory-locks-table) 所列的函式用於管理諮詢鎖。關於這些函式的正確用法，詳情請參閱[第 13.3.5 節](../../mvcc/explicit-locking.md#advisory-locks)。
 
 這些函式全都是用來鎖定由應用程式定義的資源，資源可以用單一個 64 位元的鍵值，或兩個 32 位元的鍵值來識別（請注意，這兩種鍵空間不會重疊）。如果另一個工作階段已經在相同的資源識別符號上持有衝突的鎖，這些函式會視函式的性質，等待資源變為可用，或是回傳 `false` 結果。鎖可以是共享鎖或排他鎖：共享鎖不會與同一資源上的其他共享鎖衝突，只會與排他鎖衝突。鎖可以在工作階段層級取得（會一直持有，直到被釋放或工作階段結束），或在交易層級取得（會一直持有，直到目前的交易結束；無法手動釋放）。多次的工作階段層級鎖請求會堆疊，因此如果同一個資源識別符號被鎖定了三次，就必須發出三次解鎖請求，才能在工作階段結束前釋放該資源。
 
 <a id="FUNCTIONS-ADVISORY-LOCKS-TABLE"></a>
 
-### 表 9.109. 諮詢鎖函式 [#](#functions-advisory-locks-table) <a href="#functions-advisory-locks-table" id="functions-advisory-locks-table"></a>
+### 表 9.110. 諮詢鎖函式 [#](#functions-advisory-locks-table) <a href="#functions-advisory-locks-table" id="functions-advisory-locks-table"></a>
 
 <table border="1" class="table" summary="Advisory Lock Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -142,4 +142,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-06）
