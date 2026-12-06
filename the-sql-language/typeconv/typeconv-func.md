@@ -10,7 +10,7 @@
 
 **函式型別解析**
 
-1. 從 `pg_proc` 系統目錄中選出要考慮的函式。如果使用的是未以 schema 限定的函式名稱，要考慮的函式是那些名稱與參數數量相符、且在目前搜尋路徑中可見的函式（請參閱[第 5.10.3 節](../ddl/ddl-schemas.md#ddl-schemas-path)）。如果給定的是限定名稱的函式，則只考慮指定 schema 中的函式。
+1. 從 `pg_proc` 系統目錄中選出要考慮的函式。如果使用的是未以 schema 限定的函式名稱，要考慮的函式是那些名稱與參數數量相符、且在目前搜尋路徑中可見的函式（請參閱[第 5.11.3 節](../ddl/ddl-schemas.md#ddl-schemas-path)）。如果給定的是限定名稱的函式，則只考慮指定 schema 中的函式。
 
    1. 如果搜尋路徑中找到多個參數型別完全相同的函式，只會考慮在路徑中最先出現的那一個。參數型別不同的函式，則不論在搜尋路徑中的位置為何，都會一視同仁地納入考慮。
    2. 如果函式宣告了 `VARIADIC` 陣列參數，而呼叫時沒有使用 `VARIADIC` 關鍵字，則會將該函式視為其陣列參數被替換成一個或多個其元素型別的參數，數量依呼叫所需而定。經過這樣的展開之後，該函式的有效參數型別可能與某個非 variadic 函式完全相同。在這種情況下，會使用在搜尋路徑中較早出現的函式；如果兩個函式位於同一個 schema，則優先使用非 variadic 的那一個。
@@ -157,8 +157,8 @@ SELECT substr(CAST (varchar '1234' AS text), 3);
 
 SELECT substr(1234, 3);
 ERROR:  function substr(integer, integer) does not exist
-HINT:  No function matches the given name and argument types. You might need
-to add explicit type casts.
+DETAIL:  No function of that name accepts the given argument types.
+HINT:  You might need to add explicit type casts.
 ```
 
 這樣行不通，因為 `integer` 沒有隱含轉換為 `text` 的型別轉換。不過，明確的型別轉換是可行的：
@@ -191,4 +191,4 @@ SELECT substr(CAST (1234 AS text), 3);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/typeconv-func.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/typeconv-func.html)（原文版本：19.0；核對日期：2026-12-06）
