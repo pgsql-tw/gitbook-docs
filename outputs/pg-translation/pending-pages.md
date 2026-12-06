@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：248 頁。
+待譯頁面：247 頁。
 
 
 ## 前言
@@ -231,7 +231,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 ## 第 III 部：伺服器管理
 
 - [ ] `server-administration/README.md` — 第 III 部：伺服器管理（待核對）
-- [ ] `server-administration/install-binaries/README.md` — 第 16 章 從二進位套件安裝（待核對）
+- [x] `server-administration/install-binaries/README.md` — 第 16 章 從二進位套件安裝
 - [ ] `server-administration/installation/README.md` — 第 17 章 從原始碼安裝（待核對）
 - [ ] `server-administration/installation/install-requirements.md` — 17.1. 需求 #（待核對）
 - [ ] `server-administration/installation/install-getsource.md` — 17.2. 取得原始碼（待核對）
