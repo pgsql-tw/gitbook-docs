@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：189 頁。
+待譯頁面：188 頁。
 
 
 ## 前言
@@ -192,7 +192,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/indexes/indexes-partial.md` — 11.8. 部分索引 #（待核對）
 - [ ] `the-sql-language/indexes/indexes-index-only-scans.md` — 11.9. 僅索引掃描與涵蓋索引 #（待核對）
 - [ ] `the-sql-language/indexes/indexes-opclass.md` — 11.10. 運算子類別與運算子族系 #（待核對）
-- [ ] `the-sql-language/indexes/indexes-collations.md` — 11.11. 索引與定序（待核對）
+- [x] `the-sql-language/indexes/indexes-collations.md` — 11.11. 索引與定序
 - [ ] `the-sql-language/indexes/indexes-examine.md` — 11.12. 檢查索引的使用情形 #（待核對）
 - [ ] `the-sql-language/textsearch/README.md` — 第 12 章 全文檢索（待核對）
 - [ ] `the-sql-language/textsearch/textsearch-intro.md` — 12.1. 簡介 #（待核對）
