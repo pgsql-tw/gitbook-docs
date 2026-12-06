@@ -89,6 +89,7 @@
      pg_catalog | danish_stem     | snowball stemmer for danish language
      pg_catalog | dutch_stem      | snowball stemmer for dutch language
      pg_catalog | english_stem    | snowball stemmer for english language
+     pg_catalog | esperanto_stem  | snowball stemmer for esperanto language
      pg_catalog | estonian_stem   | snowball stemmer for estonian language
      pg_catalog | finnish_stem    | snowball stemmer for finnish language
      pg_catalog | french_stem     | snowball stemmer for french language
@@ -102,6 +103,7 @@
      pg_catalog | lithuanian_stem | snowball stemmer for lithuanian language
      pg_catalog | nepali_stem     | snowball stemmer for nepali language
      pg_catalog | norwegian_stem  | snowball stemmer for norwegian language
+     pg_catalog | polish_stem     | snowball stemmer for polish language
      pg_catalog | portuguese_stem | snowball stemmer for portuguese language
      pg_catalog | romanian_stem   | snowball stemmer for romanian language
      pg_catalog | russian_stem    | snowball stemmer for russian language
@@ -183,4 +185,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/textsearch-psql.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/textsearch-psql.html)（原文版本：19.0；核對日期：2026-12-06）
