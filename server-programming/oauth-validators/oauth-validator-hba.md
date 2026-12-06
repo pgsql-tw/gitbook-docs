@@ -6,7 +6,7 @@
 
 如同其他預先載入的程式庫，驗證器模組可以定義[自訂 GUC 參數](../../server-administration/runtime-config/runtime-config-custom.md "19.16. Customized Options")，讓使用者在 `postgresql.conf` 中設定。然而，有時會希望以更細的粒度設定行為（例如針對特定發行者或一組使用者），而不是全域設定。
 
-從 PostgreSQL 19 開始，驗證器的實作可以定義在 `pg_hba.conf` 中使用的自訂選項。這些選項接著會以 `validator.option` 的形式[提供給](https://www.postgresql.org/docs/19/auth-oauth.html#AUTH-OAUTH-VALIDATOR-OPTION)使用者。註冊及取得自訂選項的 API 說明如下。
+從 PostgreSQL 19 開始，驗證器的實作可以定義在 `pg_hba.conf` 中使用的自訂選項。這些選項接著會以 `validator.option` 的形式[提供給](../../server-administration/client-authentication/auth-oauth.md#auth-oauth-validator-option)使用者。註冊及取得自訂選項的 API 說明如下。
 
 <a id="OAUTH-VALIDATOR-HBA-API"></a>
 

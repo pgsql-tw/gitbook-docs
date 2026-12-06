@@ -100,8 +100,9 @@ libpq 中的 OAuth 用戶端要求伺服器的 issuer 設定必須
 
 <a id="AUTH-OAUTH-VALIDATOR-OPTION"></a>
 
-`validator.option`
-:   驗證器模組可以為 `oauth` HBA 項目[定義](../../server-programming/oauth-validators/oauth-validator-hba.md)額外的組態選項。這些驗證器專屬的選項可透過 `validator.*`「命名空間」存取。舉例來說，某個模組可以註冊 `validator.foo` 與 `validator.bar` 選項，並定義它們對認證的影響。每個 *`option`* 的名稱、語法與行為並非由 PostgreSQL 決定；請參閱所使用之驗證器模組的說明文件。
+### `validator.option` [#](#auth-oauth-validator-option) <a href="#auth-oauth-validator-option" id="auth-oauth-validator-option"></a>
+
+驗證器模組可以為 `oauth` HBA 項目[定義](../../server-programming/oauth-validators/oauth-validator-hba.md)額外的組態選項。這些驗證器專屬的選項可透過 `validator.*`「命名空間」存取。舉例來說，某個模組可以註冊 `validator.foo` 與 `validator.bar` 選項，並定義它們對認證的影響。每個 *`option`* 的名稱、語法與行為並非由 PostgreSQL 決定；請參閱所使用之驗證器模組的說明文件。
 
 ### 警告
 

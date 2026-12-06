@@ -298,7 +298,7 @@ configure 選項
 權限的使用者可以變更此設定。
 <a id="GUC-COMPOSITE-TYPE-MISMATCH"></a>
 
-`composite_type_mismatch` (`enum`) [#](#GUC-COMPOSITE-TYPE-MISMATCH)
+### `composite_type_mismatch` (`enum`) [#](#guc-composite-type-mismatch) <a href="#guc-composite-type-mismatch" id="guc-composite-type-mismatch"></a>
 
 讀取一個複合值時，若其資料列型別在該值建立之後，以不相容的方式被修改過，PostgreSQL 通常會回報錯誤。此參數控制這個行為。在預設值 `error` 下，會回報錯誤並中止目前的交易。若設為 `warn`，系統會對不相符的情況發出警告，但允許繼續執行。若設為 `disabled`，則完全不執行此檢查。
 

@@ -74,12 +74,6 @@ PostgreSQL 也接受「跳脫」字串常數，這是 SQL 標準的延伸。跳�
 
 你有責任確保自己建立的位元組序列（特別是使用八進位或十六進位跳脫時）在伺服器的字元集編碼中組成有效的字元。一個實用的替代做法是使用 Unicode 跳脫或另一種 Unicode 跳脫語法（說明見[第 4.1.2.3 節](#sql-syntax-strings-uescape)）；這樣伺服器就會檢查字元轉換是否可行。
 
-### 警示
-
-如果設定參數 [standard_conforming_strings](../../../server-administration/runtime-config/runtime-config-compatible.md#GUC-STANDARD-CONFORMING-STRINGS) 為 `off`，PostgreSQL 會在一般字串常數與跳脫字串常數中都辨識反斜線跳脫。不過從 PostgreSQL 9.1 起，預設值是 `on`，表示只有在跳脫字串常數中才會辨識反斜線跳脫。這種行為比較符合標準，但可能會破壞依賴歷史行為（總是辨識反斜線跳脫）的應用程式。作為權宜之計，你可以將這個參數設為 `off`，但最好還是逐步改掉使用反斜線跳脫的做法。如果你需要使用反斜線跳脫來表示特殊字元，請在字串常數前加上 `E`。
-
-除了 `standard_conforming_strings` 之外，設定參數 [escape_string_warning](../../../server-administration/runtime-config/runtime-config-compatible.md#GUC-ESCAPE-STRING-WARNING) 與 [backslash_quote](../../../server-administration/runtime-config/runtime-config-compatible.md#GUC-BACKSLASH-QUOTE) 也會影響字串常數中反斜線的處理方式。
-
 字串常數中不能包含代碼為零的字元。
 
 <a id="SQL-SYNTAX-STRINGS-UESCAPE"></a>

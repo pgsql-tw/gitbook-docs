@@ -123,17 +123,15 @@ PostgreSQL 資料庫系統的一般使用方式。
 
   - [20.10. LDAP 驗證](client-authentication/auth-ldap.md)
 
-  - [20.11. RADIUS 驗證](client-authentication/auth-radius.md)
+  - [20.11. 憑證驗證](client-authentication/auth-cert.md)
 
-  - [20.12. 憑證驗證](client-authentication/auth-cert.md)
+  - [20.12. PAM 驗證](client-authentication/auth-pam.md)
 
-  - [20.13. PAM 驗證](client-authentication/auth-pam.md)
+  - [20.13. BSD 驗證](client-authentication/auth-bsd.md)
 
-  - [20.14. BSD 驗證](client-authentication/auth-bsd.md)
+  - [20.14. OAuth 授權／驗證](client-authentication/auth-oauth.md)
 
-  - [20.15. OAuth 授權／驗證](client-authentication/auth-oauth.md)
-
-  - [20.16. 驗證疑難排解](client-authentication/client-authentication-problems.md)
+  - [20.15. 驗證疑難排解](client-authentication/client-authentication-problems.md)
 
 - [第 21 章：資料庫角色](user-manag/README.md)
   - [21.1. 資料庫角色](user-manag/database-roles.md)

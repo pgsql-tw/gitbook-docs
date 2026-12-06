@@ -46,15 +46,12 @@ PostgreSQL 時就已決定。
     斷言的狀態下建置的。
 <a id="GUC-DEBUG-EXEC-BACKEND"></a>
 
-`debug_exec_backend` (`boolean`) [#](#GUC-DEBUG-EXEC-BACKEND)
-:   回報 PostgreSQL 建置時是否
-    啟用了 `EXEC_BACKEND`。在
-    Windows 上，或是建置
-    PostgreSQL 時定義了 `EXEC_BACKEND`
-    巨集時，就會是這種情況。
+### `debug_exec_backend` (`boolean`) [#](#guc-debug-exec-backend) <a href="#guc-debug-exec-backend" id="guc-debug-exec-backend"></a>
+
+回報 PostgreSQL 建置時是否 啟用了 `EXEC_BACKEND`。在 Windows 上，或是建置 PostgreSQL 時定義了 `EXEC_BACKEND` 巨集時，就會是這種情況。
 <a id="GUC-EFFECTIVE-WAL-LEVEL"></a>
 
-`effective_wal_level` (`enum`) [#](#GUC-EFFECTIVE-WAL-LEVEL)
+### `effective_wal_level` (`enum`) [#](#guc-effective-wal-level) <a href="#guc-effective-wal-level" id="guc-effective-wal-level"></a>
 
 回報系統中目前實際生效的 WAL 記錄層級。此參數與 [wal_level](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-LEVEL) 使用相同的一組值，但反映的是實際運作中的 WAL 層級，而非所設定的值。各可能值的說明，請參閱 `wal_level` 參數的文件。
 
