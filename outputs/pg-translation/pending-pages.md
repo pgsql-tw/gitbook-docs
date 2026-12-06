@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：264 頁。
+待譯頁面：263 頁。
 
 
 ## 前言
@@ -300,7 +300,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/user-manag/role-removal.md` — 21.4. 移除角色 #（待核對）
 - [ ] `server-administration/user-manag/predefined-roles.md` — 21.5. 預先定義的角色 #（待核對）
 - [ ] `server-administration/user-manag/perm-functions.md` — 21.6. 函式安全性（待核對）
-- [ ] `server-administration/managing-databases/README.md` — 第 22 章 管理資料庫（待核對）
+- [x] `server-administration/managing-databases/README.md` — 第 22 章 管理資料庫
 - [x] `server-administration/managing-databases/manage-ag-overview.md` — 22.1. 概觀
 - [x] `server-administration/managing-databases/manage-ag-createdb.md` — 22.2. 建立資料庫
 - [x] `server-administration/managing-databases/manage-ag-templatedbs.md` — 22.3. 範本資料庫
