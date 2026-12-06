@@ -826,13 +826,6 @@ DTrace。
 
     ./configure CC='gcc -m64' --enable-dtrace DTRACEFLAGS='-64' ...
 ```
-
-使用 Sun 的編譯器時：
-
-```
-
-    ./configure CC='/opt/SUNWspro/bin/cc -xtarget=native64' --enable-dtrace DTRACEFLAGS='-64' ...
-```
 <a id="CONFIGURE-OPTION-ENABLE-INJECTION-POINTS"></a>
 
 `--enable-injection-points` [#](#CONFIGURE-OPTION-ENABLE-INJECTION-POINTS)
@@ -1028,4 +1021,4 @@ make
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/install-make.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/install-make.html)（原文版本：19.0；核對日期：2026-12-06）

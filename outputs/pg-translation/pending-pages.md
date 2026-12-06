@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：246 頁。
+待譯頁面：245 頁。
 
 
 ## 前言
@@ -235,7 +235,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/installation/README.md` — 第 17 章 從原始碼安裝（待核對）
 - [ ] `server-administration/installation/install-requirements.md` — 17.1. 需求 #（待核對）
 - [x] `server-administration/installation/install-getsource.md` — 17.2. 取得原始碼
-- [ ] `server-administration/installation/install-make.md` — 17.3. 以 Autoconf 與 Make 建置與安裝 #（待核對）
+- [x] `server-administration/installation/install-make.md` — 17.3. 以 Autoconf 與 Make 建置與安裝
 - [ ] `server-administration/installation/install-meson.md` — 17.4. 使用 Meson 建置與安裝 #（待核對）
 - [ ] `server-administration/installation/install-post.md` — 17.5. 安裝後設定 #（待核對）
 - [ ] `server-administration/installation/supported-platforms.md` — 17.6. 受支援的平台 #（待核對）
