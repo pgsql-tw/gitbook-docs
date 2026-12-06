@@ -67,9 +67,10 @@ primary 伺服器相同或更高的值，否則
 standby 伺服器中將不允許執行查詢。
 <a id="GUC-MAX-REPACK-REPLICATION-SLOTS"></a>
 
-`max_repack_replication_slots` (`integer`) [#](#GUC-MAX-REPACK-REPLICATION-SLOTS)
-:   指定供 `REPACK` 命令使用的複寫插槽最大數量。
-    預設值為 5。此參數只能在伺服器啟動時設定。
+#### `max_repack_replication_slots` (`integer`) [#](#guc-max-repack-replication-slots) <a href="#guc-max-repack-replication-slots" id="guc-max-repack-replication-slots"></a>
+
+指定供 `REPACK` 命令使用的複寫插槽最大數量。
+預設值為 5。此參數只能在伺服器啟動時設定。
 <a id="GUC-MAX-REPLICATION-SLOTS"></a>
 
 `max_replication_slots` (`integer`) <a id="id-1.6.6.9.5.3.2.1.3"></a> [#](#GUC-MAX-REPLICATION-SLOTS)
@@ -136,9 +137,9 @@ PostgreSQL 發行版中所含的兩個邏輯輸出外掛程式。
 
 ### 表 19.2. 預設允許的外掛程式 [#](#guc-output-plugin-libraries-builtins) <a href="#guc-output-plugin-libraries-builtins" id="guc-output-plugin-libraries-builtins"></a>
 
-<table border="1" class="table" summary="Plugins Allowed by Default"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>外掛程式</th><th>說明</th></tr></thead><tbody><tr><td><a class="xref" href="../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md#logicaldecoding-pgoutput">第 47.6.1 節</a></td><td>
+<table border="1" class="table" summary="Plugins Allowed by Default"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>外掛程式</th><th>說明</th></tr></thead><tbody><tr><td><a class="xref" href="../../server-programming/logicaldecoding/logicaldecoding-output-plugin.md#logicaldecoding-pgoutput"><code class="literal">pgoutput</code></a></td><td>
        邏輯複寫的核心外掛程式。從 <code class="literal">output_plugin_libraries</code> 中移除 <code class="literal">pgoutput</code>，會使之後的訂閱連線，以及訂閱所用複寫插槽的維護作業，都因錯誤而失敗。（請注意，若伺服器以這種方式設定，現有的複寫工具可能無法平順地降級運作。）
-     </td></tr><tr><td><a class="xref" href="../../appendixes/contrib/test-decoding.md">F.47 節</a></td><td>
+     </td></tr><tr><td><a class="xref" href="../../appendixes/contrib/test-decoding.md"><code class="literal">test_decoding</code></a></td><td>
        將 WAL 串流解碼為人類可讀的文字表示。<a class="xref" href="../../reference/reference-client/app-pgrecvlogical.md">pg_recvlogical</a> 預設使用此外掛程式，因此從 <code class="literal">output_plugin_libraries</code> 中移除它，將無法使用該工具，除非另外安裝替代外掛程式，並以 <a class="link" href="https://www.postgresql.org/docs/19/app-pgrecvlogical.html#APP-PGRECVLOGICAL-OPTION-PLUGIN"><code class="literal">--plugin</code></a> 明確選用。
      </td></tr></tbody></table>
 <a id="GUC-WAL-KEEP-SIZE"></a>
@@ -234,7 +235,7 @@ standby 伺服器可用的舊 WAL 區段數量，取決於
 更好地判斷該 standby 的健康狀況。
 <a id="GUC-WAL-SENDER-SHUTDOWN-TIMEOUT"></a>
 
-`wal_sender_shutdown_timeout` (`integer`) [#](#GUC-WAL-SENDER-SHUTDOWN-TIMEOUT)
+#### `wal_sender_shutdown_timeout` (`integer`) [#](#guc-wal-sender-shutdown-timeout) <a href="#guc-wal-sender-shutdown-timeout" id="guc-wal-sender-shutdown-timeout"></a>
 
 指定伺服器在關閉期間，等待所有 WAL 資料複寫到接收端的最長時間。
 若此值指定時未帶單位，則以毫秒為單位。

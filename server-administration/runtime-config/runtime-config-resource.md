@@ -522,7 +522,7 @@ postmaster 中已經開啟的檔案不計入此上限。
 
 <a id="GUC-TIMING-CLOCK-SOURCE"></a>
 
-`timing_clock_source` (`enum`) [#](#GUC-TIMING-CLOCK-SOURCE)
+#### `timing_clock_source` (`enum`) [#](#guc-timing-clock-source) <a href="#guc-timing-clock-source" id="guc-timing-clock-source"></a>
 
 選擇使用作業系統或特殊 CPU 指令進行計時量測的方法。可能的值有：
 
@@ -745,7 +745,7 @@ I/O 延遲。
 此參數只能在伺服器啟動時設定。
 <a id="GUC-IO-MIN-WORKERS"></a>
 
-`io_min_workers` (`integer`) [#](#GUC-IO-MIN-WORKERS)
+#### `io_min_workers` (`integer`) [#](#guc-io-min-workers) <a href="#guc-io-min-workers" id="guc-io-min-workers"></a>
 
 設定 I/O 工作程序的最小數量。預設值為
 2。此參數只能在
@@ -756,7 +756,7 @@ I/O 延遲。
 `worker` 時才有效果。
 <a id="GUC-IO-MAX-WORKERS"></a>
 
-`io_max_workers` (`integer`) [#](#GUC-IO-MAX-WORKERS)
+#### `io_max_workers` (`integer`) [#](#guc-io-max-workers) <a href="#guc-io-max-workers" id="guc-io-max-workers"></a>
 
 設定 I/O 工作程序的最大數量。預設值為
 8。此參數只能在
@@ -767,7 +767,7 @@ I/O 延遲。
 `worker` 時才有效果。
 <a id="GUC-IO-WORKER-IDLE-TIMEOUT"></a>
 
-`io_worker_idle_timeout` (`integer`) [#](#GUC-IO-WORKER-IDLE-TIMEOUT)
+#### `io_worker_idle_timeout` (`integer`) [#](#guc-io-worker-idle-timeout) <a href="#guc-io-worker-idle-timeout" id="guc-io-worker-idle-timeout"></a>
 
 設定完全閒置的 I/O 工作程序在經過多久之後結束，以依需求縮小集區規模。預設值為
 1 分鐘。此參數只能在
@@ -778,7 +778,7 @@ I/O 延遲。
 `worker` 時才有效果。
 <a id="GUC-IO-WORKER-LAUNCH-INTERVAL"></a>
 
-`io_worker_launch_interval` (`integer`) [#](#GUC-IO-WORKER-LAUNCH-INTERVAL)
+#### `io_worker_launch_interval` (`integer`) [#](#guc-io-worker-launch-interval) <a href="#guc-io-worker-launch-interval" id="guc-io-worker-launch-interval"></a>
 
 設定再次啟動另一個 I/O 工作程序之前的最短時間。這可避免為短暫的活動高峰建立過多工作程序。預設值為
 100ms。此參數只能在
@@ -806,7 +806,7 @@ I/O 延遲。
 
 變更此值時，也請一併考慮調整
 [max_parallel_workers](runtime-config-resource.md#GUC-MAX-PARALLEL-WORKERS)、
-[autovacuum_max_parallel_workers](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS)、
+[autovacuum_max_parallel_workers](runtime-config-vacuum.md#guc-autovacuum-max-parallel-workers)、
 [max_parallel_maintenance_workers](runtime-config-resource.md#GUC-MAX-PARALLEL-MAINTENANCE-WORKERS) 與
 [max_parallel_workers_per_gather](runtime-config-resource.md#GUC-MAX-PARALLEL-WORKERS-PER-GATHER)。
 <a id="GUC-MAX-PARALLEL-WORKERS-PER-GATHER"></a>

@@ -543,16 +543,17 @@ eventlog，嚴重性層級會依表中所示進行轉換。
     [C 樣式十六進位逸出序列](../../the-sql-language/sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-strings-escape)。
 <a id="GUC-DEBUG-PRINT-RAW-PARSE"></a>
 
-`debug_print_raw_parse` (`boolean`) <br>`debug_print_parse` (`boolean`) <a id="id-1.6.6.11.5.3.2.1.3"></a> <br>`debug_print_rewritten` (`boolean`) <a id="id-1.6.6.11.5.3.2.2.3"></a> <br>`debug_print_plan` (`boolean`) <a id="id-1.6.6.11.5.3.2.3.3"></a> [#](#GUC-DEBUG-PRINT-RAW-PARSE)
-:   這些參數會啟用各種除錯輸出。
-    設定後，它們會印出每個已執行查詢
-    所產生的原始剖析樹、剖析樹、查詢重寫器輸出，
-    或執行計畫。這些訊息會以 `LOG`
-    訊息層級發出，因此依預設會出現在伺服器日誌中，
-    但不會傳送給用戶端。你可以透過調整
-    [client_min_messages](runtime-config-client.md#GUC-CLIENT-MIN-MESSAGES) 及／或
-    [log_min_messages](runtime-config-logging.md#GUC-LOG-MIN-MESSAGES) 來改變這一點。
-    這些參數預設為關閉。
+#### `debug_print_raw_parse` (`boolean`) <br>`debug_print_parse` (`boolean`) <a id="id-1.6.6.11.5.3.2.1.3"></a> <br>`debug_print_rewritten` (`boolean`) <a id="id-1.6.6.11.5.3.2.2.3"></a> <br>`debug_print_plan` (`boolean`) <a id="id-1.6.6.11.5.3.2.3.3"></a> [#](#guc-debug-print-raw-parse) <a href="#guc-debug-print-raw-parse" id="guc-debug-print-raw-parse"></a>
+
+這些參數會啟用各種除錯輸出。
+設定後，它們會印出每個已執行查詢
+所產生的原始剖析樹、剖析樹、查詢重寫器輸出，
+或執行計畫。這些訊息會以 `LOG`
+訊息層級發出，因此依預設會出現在伺服器日誌中，
+但不會傳送給用戶端。你可以透過調整
+[client_min_messages](runtime-config-client.md#GUC-CLIENT-MIN-MESSAGES) 及／或
+[log_min_messages](runtime-config-logging.md#GUC-LOG-MIN-MESSAGES) 來改變這一點。
+這些參數預設為關閉。
 <a id="GUC-DEBUG-PRETTY-PRINT"></a>
 
 `debug_pretty_print` (`boolean`) <a id="id-1.6.6.11.5.3.3.1.3"></a> [#](#GUC-DEBUG-PRETTY-PRINT)
@@ -582,21 +583,22 @@ eventlog，嚴重性層級會依表中所示進行轉換。
     針對個別資料表覆寫此設定。
 <a id="GUC-LOG-AUTOANALYZE-MIN-DURATION"></a>
 
-`log_autoanalyze_min_duration` (`integer`) [#](#GUC-LOG-AUTOANALYZE-MIN-DURATION)
-:   若 autovacuum 所執行的分析動作耗時達到指定的時間長度，
-    就會記錄該動作。將此值設為零會記錄
-    autovacuum 的所有分析動作。`-1` 會停用
-    autovacuum 分析動作的記錄。若此值未指定單位，
-    則以毫秒為單位。例如，若你將此值設為
-    `250ms`，則所有耗時達 250 毫秒
-    或以上的自動分析都會被記錄。此外，
-    當此參數設為除 `-1` 以外的任何值時，
-    若 autovacuum 的某個分析動作因鎖定衝突或關聯被同時捨棄
-    而被略過，也會記錄一則訊息。預設值為 `10min`。
-    啟用此參數有助於追蹤 autovacuum 的分析活動。
-    此參數只能在 `postgresql.conf`
-    檔案中或伺服器命令列上設定；但可以透過變更資料表儲存參數，
-    針對個別資料表覆寫此設定。
+#### `log_autoanalyze_min_duration` (`integer`) [#](#guc-log-autoanalyze-min-duration) <a href="#guc-log-autoanalyze-min-duration" id="guc-log-autoanalyze-min-duration"></a>
+
+若 autovacuum 所執行的分析動作耗時達到指定的時間長度，
+就會記錄該動作。將此值設為零會記錄
+autovacuum 的所有分析動作。`-1` 會停用
+autovacuum 分析動作的記錄。若此值未指定單位，
+則以毫秒為單位。例如，若你將此值設為
+`250ms`，則所有耗時達 250 毫秒
+或以上的自動分析都會被記錄。此外，
+當此參數設為除 `-1` 以外的任何值時，
+若 autovacuum 的某個分析動作因鎖定衝突或關聯被同時捨棄
+而被略過，也會記錄一則訊息。預設值為 `10min`。
+啟用此參數有助於追蹤 autovacuum 的分析活動。
+此參數只能在 `postgresql.conf`
+檔案中或伺服器命令列上設定；但可以透過變更資料表儲存參數，
+針對個別資料表覆寫此設定。
 <a id="GUC-LOG-CHECKPOINTS"></a>
 
 `log_checkpoints` (`boolean`) <a id="id-1.6.6.11.5.3.5.1.3"></a> [#](#GUC-LOG-CHECKPOINTS)

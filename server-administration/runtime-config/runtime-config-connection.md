@@ -345,14 +345,15 @@ SCRAM-SHA-256 加密密碼，因為迭代次數是在
 建立的。
 <a id="GUC-PASSWORD-EXPIRATION-WARNING-THRESHOLD"></a>
 
-`password_expiration_warning_threshold` (`integer`) [#](#GUC-PASSWORD-EXPIRATION-WARNING-THRESHOLD)
-:   當此參數大於零時，若通過驗證之角色的密碼距離到期的剩餘時間少於此時間量，
-    伺服器會在密碼驗證成功時發出 `WARNING`。
-    請注意，只有在 `CREATE ROLE` 或 `ALTER ROLE`
-    的 `VALID UNTIL` 子句中指定了日期，角色的密碼才會到期。
-    若此值指定時未帶單位，則以秒為單位。
-    預設值為 7 天。此參數只能在 `postgresql.conf`
-    檔案中或伺服器命令列上設定。
+#### `password_expiration_warning_threshold` (`integer`) [#](#guc-password-expiration-warning-threshold) <a href="#guc-password-expiration-warning-threshold" id="guc-password-expiration-warning-threshold"></a>
+
+當此參數大於零時，若通過驗證之角色的密碼距離到期的剩餘時間少於此時間量，
+伺服器會在密碼驗證成功時發出 `WARNING`。
+請注意，只有在 `CREATE ROLE` 或 `ALTER ROLE`
+的 `VALID UNTIL` 子句中指定了日期，角色的密碼才會到期。
+若此值指定時未帶單位，則以秒為單位。
+預設值為 7 天。此參數只能在 `postgresql.conf`
+檔案中或伺服器命令列上設定。
 <a id="GUC-MD5-PASSWORD-WARNINGS"></a>
 
 `md5_password_warnings` (`boolean`) <a id="id-1.6.6.6.4.2.4.1.3"></a> [#](#GUC-MD5-PASSWORD-WARNINGS)
@@ -659,9 +660,9 @@ TLS 1.0 之前的協定版本，也就是 SSL 2 版與
 檔案中或伺服器命令列上設定。
 <a id="GUC-SSL-SNI"></a>
 
-`ssl_sni` (`boolean`) [#](#GUC-SSL-SNI)
+#### `ssl_sni` (`boolean`) [#](#guc-ssl-sni) <a href="#guc-ssl-sni" id="guc-ssl-sni"></a>
 
-啟用 SSL 連線的 SNI 組態設定。設為 `on` 時，會使用 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 中的主機組態設定，詳情請參閱[第 18.9.6 節](../runtime/ssl-tcp.md#ssl-sni)。
+啟用 SSL 連線的 SNI 組態設定。設為 `on` 時，會使用 [hosts_file](runtime-config-file-locations.md#guc-hosts-file) 中的主機組態設定，詳情請參閱[第 18.9.6 節](../runtime/ssl-tcp.md#ssl-sni)。
 
 此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。預設值為 `off`。
 

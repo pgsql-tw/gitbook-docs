@@ -582,7 +582,7 @@ PostgreSQL 的串流複寫預設是非同步的。
 
 如果要求快速關閉（fast shutdown），使用者就會停止等待。不過，
 在使用複寫時，無論複寫是同步還是非同步，伺服器在所有待處理的 WAL 紀錄
-都傳輸到目前已連線的待命伺服器，或 [wal_sender_shutdown_timeout](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-WAL-SENDER-SHUTDOWN-TIMEOUT)（若有設定）逾時之前，
+都傳輸到目前已連線的待命伺服器，或 [wal_sender_shutdown_timeout](../runtime-config/runtime-config-replication.md#guc-wal-sender-shutdown-timeout)（若有設定）逾時之前，
 不會完全關閉。
 
 <a id="SYNCHRONOUS-REPLICATION-MULTIPLE-STANDBYS"></a>

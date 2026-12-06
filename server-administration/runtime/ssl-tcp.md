@@ -300,9 +300,9 @@ openssl x509 -req -in server.csr -text -days 365 \
 
 ### 18.9.6. SNI 組態設定 [#](#ssl-sni) <a href="#ssl-sni" id="ssl-sni"></a>
 
-PostgreSQL 可以使用 [ssl_sni](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-SNI) 組態參數，設定伺服器名稱指示（Server Name Indication，SNI）。PostgreSQL 會檢查 SSL 連線交握中的 TLS 主機名稱擴充欄位，並依據 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 組態檔中的項目，選擇此連線所要使用的憑證、金鑰與 CA 憑證。
+PostgreSQL 可以使用 [ssl_sni](../runtime-config/runtime-config-connection.md#guc-ssl-sni) 組態參數，設定伺服器名稱指示（Server Name Indication，SNI）。PostgreSQL 會檢查 SSL 連線交握中的 TLS 主機名稱擴充欄位，並依據 [hosts_file](../runtime-config/runtime-config-file-locations.md#guc-hosts-file) 組態檔中的項目，選擇此連線所要使用的憑證、金鑰與 CA 憑證。
 
-[hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 組態檔包含下列一般形式的行：
+[hosts_file](../runtime-config/runtime-config-file-locations.md#guc-hosts-file) 組態檔包含下列一般形式的行：
 
 ```
 hostname SSL_certificate SSL_key [ SSL_CA_certificate [ SSL_passphrase_cmd [ SSL_passphrase_cmd_reload ] ] ]
@@ -331,7 +331,7 @@ include_dir directory
 
 <br>
 
-若 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 為空或不存在，所有連線都會使用 `postgresql.conf` 中的 SSL 組態設定。若 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 不為空，它會優先於 `postgresql.conf` 中的憑證與金鑰設定。
+若 [hosts_file](../runtime-config/runtime-config-file-locations.md#guc-hosts-file) 為空或不存在，所有連線都會使用 `postgresql.conf` 中的 SSL 組態設定。若 [hosts_file](../runtime-config/runtime-config-file-locations.md#guc-hosts-file) 不為空，它會優先於 `postgresql.conf` 中的憑證與金鑰設定。
 
 目前無法為不同的憑證設定不同的 `clientname` 值。[hba_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HBA-FILE) 中的任何 `clientname` 設定，都會在驗證期間套用，與透過啟用 SNI 的連線載入了哪一組憑證無關。
 

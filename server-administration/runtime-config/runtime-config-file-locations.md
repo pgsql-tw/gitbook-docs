@@ -37,11 +37,12 @@ PostgreSQL 還會使用另外三個需要手動編輯的組態檔，
     另請參閱[20.2 節](../client-authentication/auth-username-maps.md)。
 <a id="GUC-HOSTS-FILE"></a>
 
-`hosts_file`（`string`） [#](#GUC-HOSTS-FILE)
-:   指定以主機為基礎的 SSL 組態檔
-    （慣例上命名為 `pg_hosts.conf`）。
-    此參數只能在伺服器啟動時設定。
-    另請參閱[第 18.9.6 節](../runtime/ssl-tcp.md#ssl-sni)。
+### `hosts_file`（`string`） [#](#guc-hosts-file) <a href="#guc-hosts-file" id="guc-hosts-file"></a>
+
+指定以主機為基礎的 SSL 組態檔
+（慣例上命名為 `pg_hosts.conf`）。
+此參數只能在伺服器啟動時設定。
+另請參閱[第 18.9.6 節](../runtime/ssl-tcp.md#ssl-sni)。
 <a id="GUC-EXTERNAL-PID-FILE"></a>
 
 `external_pid_file`（`string`） <a id="id-1.6.6.5.3.5.1.3"></a> [#](#GUC-EXTERNAL-PID-FILE)

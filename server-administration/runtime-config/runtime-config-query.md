@@ -44,9 +44,10 @@ STATISTICS` 增加為特定欄位收集的統計資訊量。
     鍵值以符合輸入路徑之路徑鍵值的能力。預設值為 `on`。
 <a id="GUC-ENABLE-EAGER-AGGREGATE"></a>
 
-`enable_eager_aggregate` (`boolean`) [#](#GUC-ENABLE-EAGER-AGGREGATE)
-:   啟用或停用查詢規劃器將聚合部分推移到聯結之前執行，
-    並在所有關聯都聯結完成後再完成聚合的能力。預設值為 `on`。
+#### `enable_eager_aggregate` (`boolean`) [#](#guc-enable-eager-aggregate) <a href="#guc-enable-eager-aggregate" id="guc-enable-eager-aggregate"></a>
+
+啟用或停用查詢規劃器將聚合部分推移到聯結之前執行，
+並在所有關聯都聯結完成後再完成聚合的能力。預設值為 `on`。
 <a id="GUC-ENABLE-GATHERMERGE"></a>
 
 `enable_gathermerge` (`boolean`) <a id="id-1.6.6.10.2.3.4.1.3"></a> [#](#GUC-ENABLE-GATHERMERGE)
@@ -54,14 +55,15 @@ STATISTICS` 增加為特定欄位收集的統計資訊量。
     merge 計畫類型。預設值為 `on`。
 <a id="GUC-ENABLE-GROUP-BY-REORDERING"></a>
 
-`enable_group_by_reordering` (`boolean`) <a id="id-1.6.6.10.2.3.5.1.3"></a> [#](#GUC-ENABLE-GROUP-BY-REORDERING)
-:   控制查詢規劃器是否會產生一個計畫，使
-    `GROUP BY` 鍵值依照計畫子節點
-    （例如索引掃描）的鍵值順序排序。停用時，
-    查詢規劃器只會產生 `GROUP BY`
-    鍵值僅依 `ORDER BY` 子句（若有）排序的計畫。
-    啟用時，規劃器會嘗試產生更有效率的
-    計畫。預設值為 `on`。
+#### `enable_group_by_reordering` (`boolean`) <a id="id-1.6.6.10.2.3.5.1.3"></a> [#](#guc-enable-group-by-reordering) <a href="#guc-enable-group-by-reordering" id="guc-enable-group-by-reordering"></a>
+
+控制查詢規劃器是否會產生一個計畫，使
+`GROUP BY` 鍵值依照計畫子節點
+（例如索引掃描）的鍵值順序排序。停用時，
+查詢規劃器只會產生 `GROUP BY`
+鍵值僅依 `ORDER BY` 子句（若有）排序的計畫。
+啟用時，規劃器會嘗試產生更有效率的
+計畫。預設值為 `on`。
 <a id="GUC-ENABLE-HASHAGG"></a>
 
 `enable_hashagg` (`boolean`) <a id="id-1.6.6.10.2.3.6.1.3"></a> [#](#GUC-ENABLE-HASHAGG)
@@ -358,10 +360,11 @@ random_page_cost 值來建模。相對地，如果你的資料
     縮放。）
 <a id="GUC-MIN-EAGER-AGG-GROUP-SIZE"></a>
 
-`min_eager_agg_group_size` (`floating point`) [#](#GUC-MIN-EAGER-AGG-GROUP-SIZE)
-:   設定考慮套用 eager 聚合所需的最小平均群組大小。
-    當 eager 聚合無法顯著減少資料列數量時，
-    這有助於避免其額外負擔。預設值為 `8`。
+#### `min_eager_agg_group_size` (`floating point`) [#](#guc-min-eager-agg-group-size) <a href="#guc-min-eager-agg-group-size" id="guc-min-eager-agg-group-size"></a>
+
+設定考慮套用 eager 聚合所需的最小平均群組大小。
+當 eager 聚合無法顯著減少資料列數量時，
+這有助於避免其額外負擔。預設值為 `8`。
 <a id="GUC-JIT-ABOVE-COST"></a>
 
 `jit_above_cost` (`floating point`) <a id="id-1.6.6.10.3.4.11.1.3"></a> [#](#GUC-JIT-ABOVE-COST)
