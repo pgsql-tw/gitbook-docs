@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：409 頁。
+待譯頁面：408 頁。
 
 
 ## 前言
@@ -434,7 +434,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/largeobjects/README.md` — 第 33 章 大型物件（待核對）
 - [ ] `client-interfaces/largeobjects/lo-intro.md` — 33.1. 簡介（待核對）
 - [x] `client-interfaces/largeobjects/lo-implementation.md` — 33.2. 實作特性
-- [ ] `client-interfaces/largeobjects/lo-interfaces.md` — 33.3. 用戶端介面 #（待核對）
+- [x] `client-interfaces/largeobjects/lo-interfaces.md` — 33.3. 用戶端介面
 - [x] `client-interfaces/largeobjects/lo-funcs.md` — 33.4. 伺服器端函式
 - [x] `client-interfaces/largeobjects/lo-examplesect.md` — 33.5. 範例程式
 - [x] `client-interfaces/ecpg/README.md` — 第 34 章 ECPG — C 語言中的嵌入式 SQL
