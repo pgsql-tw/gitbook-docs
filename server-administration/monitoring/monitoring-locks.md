@@ -10,8 +10,8 @@
 * 找出目前資料庫中尚未獲准之鎖定最多的關聯（這可能是資料庫用戶端之間競爭的來源）。
 * 判斷鎖定競爭對整體資料庫效能的影響，以及競爭程度如何隨整體資料庫流量改變。
 
-`pg_locks` 檢視表的詳細資訊見[第 53.13 節](../../internals/views/view-pg-locks.md)。關於 PostgreSQL 鎖定與並行管理的更多資訊，請參閱[第 13 章](../../the-sql-language/mvcc/README.md)。
+`pg_locks` 檢視表的詳細資訊見[第 53.14 節](../../internals/views/view-pg-locks.md)。關於 PostgreSQL 鎖定與並行管理的更多資訊，請參閱[第 13 章](../../the-sql-language/mvcc/README.md)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-locks.html)（原文版本：18.6；核對日期：2026-09-07）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-locks.html)（原文版本：19.0；核對日期：2026-12-06）
