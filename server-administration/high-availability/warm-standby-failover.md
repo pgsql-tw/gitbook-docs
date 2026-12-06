@@ -53,6 +53,14 @@ PostgreSQL 並不提供識別主要伺服器失效、並通知待命資料庫伺
 如果你設置的報表伺服器僅用於分擔主要伺服器的唯讀查詢負載，
 而非用於高可用性目的，則不需要進行提升（promote）。
 
+### 注意
+
+在 [wal_level](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-LEVEL) 設為 `replica`、且在復原結束時具有有效邏輯複寫插槽（包括從主要伺服器同步過來的失效切換插槽）的待命伺服器上，提升會等到每個程序都更新了「是否在 WAL 紀錄中包含邏輯解碼資訊」的設定之後才完成。正在向已停止讀取的用戶端傳送資料而被阻塞的後端程序無法完成這項更新，因此提升會一直等到該用戶端離開或連線中斷為止，這可能需要很長的時間。在等待期間，啟動程序每 5 秒會記錄一則 `still waiting for backend with PID nnn to accept ProcSignalBarrier` 形式的訊息。
+
+如果提升已在等待中，對記錄中的程序 ID 呼叫 `pg_terminate_backend()` 即可讓提升完成。若該後端是在傳送錯誤訊息時被阻塞，這個方法就無效，因為錯誤訊息是在中斷被暫緩的情況下傳送的。在這種情況下，請關閉用戶端連線。
+
+為了限制這類等待的時間，請事先在待命伺服器上設定 [tcp_user_timeout](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-TCP-USER-TIMEOUT)（例如在 `postgresql.conf` 中），前提是作業系統支援此設定。在後端已經因傳送資料而被阻塞之後才設定，對該後端不會有任何效果。
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/warm-standby-failover.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/warm-standby-failover.html)（原文版本：19.0；核對日期：2026-12-06）
