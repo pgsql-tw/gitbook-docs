@@ -83,6 +83,7 @@
   `PGMINPROTOCOLVERSION` 的行為與 [min_protocol_version](libpq-paramkeywords.md#libpq-connect-min-protocol-version) 連線參數相同。
 * <a id="id-1.7.3.22.3.4.37.1.1"></a>
   `PGMAXPROTOCOLVERSION` 的行為與 [max_protocol_version](libpq-paramkeywords.md#libpq-connect-max-protocol-version) 連線參數相同。
+* `PGOAUTHCAFILE` 的行為與 [oauth_ca_file](libpq-paramkeywords.md#libpq-connect-oauth-ca-file) 連線參數相同。
 
 下列環境變數可用來指定每個 PostgreSQL 工作階段的預設行為。（關於以個別使用者或個別資料庫為單位設定預設行為的方法，另請參閱 [ALTER ROLE](../../reference/sql-commands/sql-alterrole.md) 與 [ALTER DATABASE](../../reference/sql-commands/sql-alterdatabase.md) 命令。）
 
@@ -105,4 +106,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-envars.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-envars.html)（原文版本：19.0；核對日期：2026-12-06）
