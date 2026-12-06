@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：405 頁。
+待譯頁面：404 頁。
 
 
 ## 前言
@@ -430,7 +430,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/libpq/libpq-oauth.md` — 32.20. OAuth 支援 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-threading.md` — 32.21. 多執行緒程式中的行為 #（待核對）
 - [x] `client-interfaces/libpq/libpq-build.md` — 32.22. 建置 libpq 程式
-- [ ] `client-interfaces/libpq/libpq-example.md` — 32.23. 範例程式 #（待核對）
+- [x] `client-interfaces/libpq/libpq-example.md` — 32.23. 範例程式
 - [x] `client-interfaces/largeobjects/README.md` — 第 33 章 大型物件
 - [x] `client-interfaces/largeobjects/lo-intro.md` — 33.1. 簡介
 - [x] `client-interfaces/largeobjects/lo-implementation.md` — 33.2. 實作特性
