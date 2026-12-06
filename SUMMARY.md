@@ -492,7 +492,7 @@
     * [35.10. `collations` #](client-interfaces/information-schema/infoschema-collations.md)
     * [35.11. `collation_character_set_​applicability` #](client-interfaces/information-schema/infoschema-collation-character-set-applicab.md)
     * [35.12. `column_column_usage` #](client-interfaces/information-schema/infoschema-column-column-usage.md)
-    * [35.13. column\_domain\_usage #](client-interfaces/information-schema/infoschema-column-domain-usage.md)
+    * [35.13. `column_domain_usage` #](client-interfaces/information-schema/infoschema-column-domain-usage.md)
     * [35.14. column\_options #](client-interfaces/information-schema/infoschema-column-options.md)
     * [35.15. column\_privileges #](client-interfaces/information-schema/infoschema-column-privileges.md)
     * [35.16. column\_udt\_usage #](client-interfaces/information-schema/infoschema-column-udt-usage.md)

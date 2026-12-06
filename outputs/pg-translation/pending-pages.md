@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：462 頁。
+待譯頁面：461 頁。
 
 
 ## 前言
@@ -513,7 +513,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/information-schema/infoschema-collations.md` — 35.10. `collations`
 - [x] `client-interfaces/information-schema/infoschema-collation-character-set-applicab.md` — 35.11. `collation_character_set_​applicability`
 - [x] `client-interfaces/information-schema/infoschema-column-column-usage.md` — 35.12. `column_column_usage`
-- [ ] `client-interfaces/information-schema/infoschema-column-domain-usage.md` — 35.13. column\_domain\_usage #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-column-domain-usage.md` — 35.13. `column_domain_usage`
 - [ ] `client-interfaces/information-schema/infoschema-column-options.md` — 35.14. column\_options #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-column-privileges.md` — 35.15. column\_privileges #（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-column-udt-usage.md` — 35.16. column\_udt\_usage #（待核對）
