@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：435 頁。
+待譯頁面：434 頁。
 
 
 ## 前言
@@ -453,7 +453,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-pgtypes-date.md` — 34.6.3. date 型別
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-timestamp.md` — 34.6.4. timestamp 型別（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-interval.md` — 34.6.5. interval 型別（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-pgtypes-decimal.md` — 34.6.6. decimal 型別（待核對）
+- [x] `client-interfaces/ecpg/ecpg-pgtypes-decimal.md` — 34.6.6. decimal 型別
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-errno.md` — 34.6.7. pgtypeslib 的 errno 值（待核對）
 - [x] `client-interfaces/ecpg/ecpg-pgtypes-constants.md` — 34.6.8. pgtypeslib 的特殊常數
 - [x] `client-interfaces/ecpg/ecpg-descriptors.md` — 34.7. 使用描述區
