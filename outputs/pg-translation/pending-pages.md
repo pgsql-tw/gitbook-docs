@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：444 頁。
+待譯頁面：443 頁。
 
 
 ## 前言
@@ -456,7 +456,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-decimal.md` — 34.6.6. decimal 型別（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-errno.md` — 34.6.7. pgtypeslib 的 errno 值（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-pgtypes-constants.md` — 34.6.8. pgtypeslib 的特殊常數（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-descriptors.md` — 34.7. 使用描述區 #（待核對）
+- [x] `client-interfaces/ecpg/ecpg-descriptors.md` — 34.7. 使用描述區
 - [ ] `client-interfaces/ecpg/ecpg-named-descriptors.md` — 34.7.1. 具名 SQL 描述區（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sqlda-descriptors.md` — 34.7.2. SQLDA 描述區（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sqlda-data-structures.md` — 34.7.2.1. SQLDA 資料結構（待核對）
