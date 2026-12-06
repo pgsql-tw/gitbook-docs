@@ -403,7 +403,7 @@
     * [32.16. 密碼檔 #](client-interfaces/libpq/libpq-pgpass.md)
     * [32.17. 連線服務檔 #](client-interfaces/libpq/libpq-pgservice.md)
     * [32.18. 以 LDAP 查詢連線參數 #](client-interfaces/libpq/libpq-ldap.md)
-    * [32.19. SSL 支援 #](client-interfaces/libpq/libpq-ssl.md)
+    * [32.19. SSL 支援 #](client-interfaces/libpq/libpq-ssl.md)
       * [32.19.3. 不同模式所提供的保護](client-interfaces/libpq/libpq-ssl/libpq-ssl-protection.md)
       * [32.19.4. SSL 用戶端檔案用途](client-interfaces/libpq/libpq-ssl/libpq-ssl-fileusage.md)
     * [32.20. OAuth 支援 #](client-interfaces/libpq/libpq-oauth.md)
