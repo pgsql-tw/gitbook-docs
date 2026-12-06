@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：370 頁。
+待譯頁面：369 頁。
 
 
 ## 前言
@@ -385,7 +385,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/logical-replication/logical-replication-upgrade.md` — 29.14. 升級 #（待核對）
 - [ ] `server-administration/logical-replication/logical-replication-quick-setup.md` — 29.15. 快速設定（待核對）
 - [ ] `server-administration/jit/README.md` — 第 30 章 即時編譯（JIT）（待核對）
-- [ ] `server-administration/jit/jit-reason.md` — 30.1. 什麼是 JIT 編譯？ #（待核對）
+- [x] `server-administration/jit/jit-reason.md` — 30.1. 什麼是 JIT 編譯？
 - [x] `server-administration/jit/jit-decision.md` — 30.2. 何時該使用 JIT？
 - [x] `server-administration/jit/jit-configuration.md` — 30.3. 設定
 - [x] `server-administration/jit/jit-extensibility.md` — 30.4. 可擴充性
