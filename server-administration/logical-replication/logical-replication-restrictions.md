@@ -1,6 +1,6 @@
 <a id="LOGICAL-REPLICATION-RESTRICTIONS"></a>
 
-## 29.8. 限制 [#](#logical-replication-restrictions) <a href="#logical-replication-restrictions" id="logical-replication-restrictions"></a>
+## 29.9. 限制 [#](#logical-replication-restrictions) <a href="#logical-replication-restrictions" id="logical-replication-restrictions"></a>
 
 邏輯複寫目前有以下限制或尚未提供的功能。這些項目未來版本可能會加以改善。
 
@@ -12,14 +12,14 @@
   開始送達訂閱端，但卻無法對應到資料表綱要時，複寫會持續
   出現錯誤，直到綱要更新為止。在許多情況下，只要先對
   訂閱端套用新增式的綱要變更，就能避免這種間歇性的錯誤。
-* 序列資料不會被複寫。由序列支援的 serial 或 identity
-  欄位中的資料，當然會隨著資料表一起被複寫，但序列本身
-  在訂閱端仍會顯示起始值。如果訂閱端是作為唯讀資料庫使用，
+* 序列的增量變更不會被複寫。雖然由序列支援的 serial 或 identity
+  欄位中的資料會隨著資料表一起被複寫，但序列本身不會複寫持續發生的變更。
+  在訂閱端，序列會保留它最後一次從發布端同步得到的值。如果訂閱端是作為唯讀資料庫使用，
   這通常不會造成問題。但如果打算將訂閱端資料庫用於某種
   切換或容錯移轉情境，那麼序列就需要被更新到最新的值，
-  可以透過從發布端複製目前的資料（或許可使用
+  可以透過執行 [`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES)、從發布端複製目前的資料（或許可使用
   `pg_dump`），或是從資料表本身判斷出一個
-  足夠高的值來達成。
+  足夠高的值來達成。請注意，[`ALTER SUBSCRIPTION ... REFRESH SEQUENCES`](https://www.postgresql.org/docs/19/sql-altersubscription.html#SQL-ALTERSUBSCRIPTION-PARAMS-REFRESH-SEQUENCES) 只會重新同步訂閱已經知道的序列（見[第 29.7 節](logical-replication-sequences.md)）；特別是，它要求發布端執行 PostgreSQL 19 或更新的版本。在依賴它為切換或容錯移轉做準備之前，請先確認發布端的版本支援序列複寫，且所需的序列已為訂閱所知。
 * 系統支援複寫 `TRUNCATE` 指令，但在截斷以
   外鍵相連的資料表群組時，必須格外小心。在複寫截斷動作時，
   訂閱端會截斷發布端上被截斷的同一個資料表群組，
@@ -51,4 +51,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-restrictions.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-restrictions.html)（原文版本：19.0；核對日期：2026-12-06）
