@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：321 頁。
+待譯頁面：320 頁。
 
 
 ## 前言
@@ -333,7 +333,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-replication-slots-view.md` — 27.2.5. pg_stat_replication_slots
 - [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-wal-receiver-view.md` — 27.2.6. pg_stat_wal_receiver（待核對）
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-recovery-prefetch.md` — 27.2.8. pg_stat_recovery_prefetch
-- [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-subscription.md` — 27.2.9. pg_stat_subscription（待核對）
+- [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-subscription.md` — 27.2.9. pg_stat_subscription
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-subscription-stats.md` — 27.2.10. pg_stat_subscription_stats
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-ssl-view.md` — 27.2.11. pg_stat_ssl
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-gssapi-view.md` — 27.2.12. pg_stat_gssapi
