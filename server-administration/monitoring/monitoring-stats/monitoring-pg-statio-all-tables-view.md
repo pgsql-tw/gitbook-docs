@@ -1,8 +1,8 @@
-# 27.2.21. pg_statio_all_tables
+# 27.2.24. pg_statio_all_tables
 
 <a id="MONITORING-PG-STATIO-ALL-TABLES-VIEW"></a>
 
-## 27.2.21. `pg_statio_all_tables` [#](#monitoring-pg-statio-all-tables-view) <a href="#monitoring-pg-statio-all-tables-view" id="monitoring-pg-statio-all-tables-view"></a>
+## 27.2.24. `pg_statio_all_tables` [#](#monitoring-pg-statio-all-tables-view) <a href="#monitoring-pg-statio-all-tables-view" id="monitoring-pg-statio-all-tables-view"></a>
 
 <a id="id-1.6.14.7.25.2"></a>
 
@@ -16,7 +16,7 @@
 
 <a id="PG-STATIO-ALL-TABLES-VIEW"></a>
 
-### 表 27.31. `pg_statio_all_tables` 檢視表 [#](#pg-statio-all-tables-view) <a href="#pg-statio-all-tables-view" id="pg-statio-all-tables-view"></a>
+### 表 27.25. `pg_statio_all_tables` 檢視表 [#](#pg-statio-all-tables-view) <a href="#pg-statio-all-tables-view" id="pg-statio-all-tables-view"></a>
 
 <table border="1" class="table" summary="pg_statio_all_tables 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -78,6 +78,11 @@
 </p>
 <p>
        此資料表的 TOAST 資料表索引（若有的話）中緩衝區命中的次數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間
       </p></td></tr></tbody></table>
 
 <br>
@@ -86,4 +91,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
