@@ -17,6 +17,8 @@
 
   - [24.1.6. Autovacuum 常駐程序](routine-vacuuming.md#autovacuum)
 
+  - [24.1.7. 平行清理](routine-vacuuming.md#parallel-vacuum)
+
 - [24.2. 常規重新索引](routine-reindex.md)
 
 - [24.3. 日誌檔維護](logfile-maintenance.md)
@@ -53,4 +55,4 @@ PostgreSQL 提供的備份與復原機制，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/maintenance.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/maintenance.html)（原文版本：19.0；核對日期：2026-12-06）
