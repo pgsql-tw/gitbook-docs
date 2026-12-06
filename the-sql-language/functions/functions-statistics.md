@@ -1,8 +1,8 @@
 <a id="FUNCTIONS-STATISTICS"></a>
 
-## 9.31. 統計資訊函式 [#](#functions-statistics) <a href="#functions-statistics" id="functions-statistics"></a>
+## 9.32. 統計資訊函式 [#](#functions-statistics) <a href="#functions-statistics" id="functions-statistics"></a>
 
-[9.31.1. 檢視 MCV 清單](functions-statistics.md#functions-statistics-mcv)
+[9.32.1. 檢視 MCV 清單](functions-statistics.md#functions-statistics-mcv)
 
 <a id="id-1.5.8.37.2"></a>
 
@@ -10,7 +10,7 @@ PostgreSQL 提供了一個函式，用來檢視使用 `CREATE STATISTICS` 命令
 
 <a id="FUNCTIONS-STATISTICS-MCV"></a>
 
-### 9.31.1. 檢視 MCV 清單 [#](#functions-statistics-mcv) <a href="#functions-statistics-mcv" id="functions-statistics-mcv"></a>
+### 9.32.1. 檢視 MCV 清單 [#](#functions-statistics-mcv) <a href="#functions-statistics-mcv" id="functions-statistics-mcv"></a>
 
 <a id="id-1.5.8.37.4.2"></a>
 
@@ -35,4 +35,4 @@ SELECT m.* FROM pg_statistic_ext join pg_statistic_ext_data on (oid = stxoid),
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-statistics.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-statistics.html)（原文版本：19.0；核對日期：2026-12-06）
