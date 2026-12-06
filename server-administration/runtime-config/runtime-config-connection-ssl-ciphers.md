@@ -41,4 +41,4 @@ AES128 之前。這是錯誤的，因為 3DES 提供的
 
 本頁內容由父頁分出，沿用其原文版本與核對日期。
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-connection.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-connection.html)（原文版本：19.0；核對日期：2026-12-06）

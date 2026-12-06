@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：236 頁。
+待譯頁面：235 頁。
 
 
 ## 前言
@@ -259,7 +259,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/runtime-config/config-setting.md` — 19.1. 設定參數
 - [ ] `server-administration/runtime-config/runtime-config-file-locations.md` — 19.2. 檔案位置 #（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-connection.md` — 19.3. 連線與驗證 #（待核對）
-- [ ] `server-administration/runtime-config/runtime-config-connection-ssl-ciphers.md` — SSL 密碼套件預設值（待核對）
+- [x] `server-administration/runtime-config/runtime-config-connection-ssl-ciphers.md` — SSL 密碼套件預設值
 - [ ] `server-administration/runtime-config/runtime-config-resource.md` — 19.4. 資源消耗 #（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-wal.md` — 19.5. 預寫式日誌 (WAL) #（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-wal/synchronous-commit.md` — synchronous_commit (enum)（待核對）
