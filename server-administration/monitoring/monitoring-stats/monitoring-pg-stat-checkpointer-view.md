@@ -1,8 +1,8 @@
-# 27.2.15. pg_stat_checkpointer
+# 27.2.17. pg_stat_checkpointer
 
 <a id="MONITORING-PG-STAT-CHECKPOINTER-VIEW"></a>
 
-## 27.2.15. `pg_stat_checkpointer` [#](#monitoring-pg-stat-checkpointer-view) <a href="#monitoring-pg-stat-checkpointer-view" id="monitoring-pg-stat-checkpointer-view"></a>
+## 27.2.17. `pg_stat_checkpointer` [#](#monitoring-pg-stat-checkpointer-view) <a href="#monitoring-pg-stat-checkpointer-view" id="monitoring-pg-stat-checkpointer-view"></a>
 
 <a id="id-1.6.14.7.19.2"></a>
 
@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-CHECKPOINTER-VIEW"></a>
 
-### 表 27.25. `pg_stat_checkpointer` 檢視表 [#](#pg-stat-checkpointer-view) <a href="#pg-stat-checkpointer-view" id="pg-stat-checkpointer-view"></a>
+### 表 27.18. `pg_stat_checkpointer` 檢視表 [#](#pg-stat-checkpointer-view) <a href="#pg-stat-checkpointer-view" id="pg-stat-checkpointer-view"></a>
 
 <table border="1" class="table" summary="pg_stat_checkpointer 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -94,4 +94,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
