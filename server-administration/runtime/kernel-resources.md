@@ -175,7 +175,7 @@ Linux 預設的虛擬記憶體行為，對 PostgreSQL
 而言，並非最理想的設定。由於核心實作記憶體超額分配的方式，
 若 PostgreSQL 或其他程序的記憶體需求，
 導致系統的虛擬記憶體耗盡，核心可能會終止
-PostgreSQL 的 postmaster，也就是監督者伺服器程序（server process）。
+PostgreSQL 的伺服器程序，包括 postmaster，也就是監督者伺服器程序（server process）。
 
 若發生這種情況，您會看到類似以下的核心訊息
 （請查閱您系統的文件與設定，了解應在何處查看此類訊息）：
@@ -186,9 +186,11 @@ Out of Memory: Killed process 12345 (postgres).
 ```
 
 這表示 `postgres` 程序，
-已因記憶體壓力而被終止。雖然既有的資料庫連線，
-仍會繼續正常運作，但不會再接受任何新的連線。
-若要復原，就必須重新啟動 PostgreSQL。
+已因記憶體壓力而被終止。若被終止的是 postmaster，
+所有連線最終都會被終止。若要復原，就必須重新啟動 PostgreSQL。
+若被終止的是子程序，PostgreSQL 通常會終止其餘所有連線，
+然後在啟用 [`restart_after_crash`](https://www.postgresql.org/docs/19/runtime-config-error-handling.html#GUC-RESTART-AFTER-CRASH) 時自動復原，否則就會關閉。
+若 PostgreSQL 已關閉，就必須重新啟動才能復原。
 
 避免這個問題的其中一種方法，是在一部您能夠確定，
 其他程序不會耗盡機器記憶體的機器上，
@@ -354,4 +356,4 @@ PostgreSQL 對大頁的預設行為，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/kernel-resources.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/kernel-resources.html)（原文版本：19.0；核對日期：2026-12-06）
