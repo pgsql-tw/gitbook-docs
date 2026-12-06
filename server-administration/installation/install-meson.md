@@ -726,7 +726,7 @@ PostgreSQL 時才有意義。這些選項並不建議用於正式環境的建置
     因為它們在多使用者系統上執行並不安全、需要特殊軟體才能執行，
     或是相當耗費資源。參數是一份以空白分隔的清單，
     列出要啟用的測試。詳見
-    [第 31.1.3 節](../regress/regress-run.md#regress-additional)。若執行測試時已設定
+    [第 31.1.4 節](../regress/regress-run.md#regress-additional)。若執行測試時已設定
     `PG_TEST_EXTRA` 環境變數，則會覆寫此設定時期的選項。
 <a id="CONFIGURE-B-COVERAGE-MESON"></a>
 

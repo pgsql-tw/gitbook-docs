@@ -230,21 +230,23 @@ PostgreSQL 資料庫系統的一般使用方式。
 
   - [29.6. 產生欄位的複寫](logical-replication/logical-replication-gencols.md)
 
-  - [29.7. 衝突](logical-replication/logical-replication-conflicts.md)
+  - [29.7. 複寫序列](logical-replication/logical-replication-sequences.md)
 
-  - [29.8. 限制](logical-replication/logical-replication-restrictions.md)
+  - [29.8. 衝突](logical-replication/logical-replication-conflicts.md)
 
-  - [29.9. 架構](logical-replication/logical-replication-architecture.md)
+  - [29.9. 限制](logical-replication/logical-replication-restrictions.md)
 
-  - [29.10. 監控](logical-replication/logical-replication-monitoring.md)
+  - [29.10. 架構](logical-replication/logical-replication-architecture.md)
 
-  - [29.11. 安全性](logical-replication/logical-replication-security.md)
+  - [29.11. 監控](logical-replication/logical-replication-monitoring.md)
 
-  - [29.12. 設定值](logical-replication/logical-replication-config.md)
+  - [29.12. 安全性](logical-replication/logical-replication-security.md)
 
-  - [29.13. 升級](logical-replication/logical-replication-upgrade.md)
+  - [29.13. 組態設定](logical-replication/logical-replication-config.md)
 
-  - [29.14. 快速設定](logical-replication/logical-replication-quick-setup.md)
+  - [29.14. 升級](logical-replication/logical-replication-upgrade.md)
+
+  - [29.15. 快速設定](logical-replication/logical-replication-quick-setup.md)
 
 - [第 30 章：即時編譯（JIT）](jit/README.md)
   - [30.1. 什麼是 JIT 編譯？](jit/jit-reason.md)

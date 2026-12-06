@@ -42,6 +42,8 @@ pg_upgrade 要能夠升級邏輯複寫插槽，需要滿足一些前置條件。
 * 舊叢集中所有插槽都必須可用，也就是說，它們的
   [pg_replication_slots](../../internals/views/view-pg-replication-slots.md).`conflicting`
   為 `false`。
+
+  （譯註：此處指待移轉的永久性邏輯複寫插槽。實體插槽的 `conflicting` 為 `NULL`。PostgreSQL 19 的 `pg_upgrade` 以待移轉插槽的 `invalidation_reason` 判斷插槽是否已失效。）
 * 新叢集不得有任何永久性邏輯複寫插槽，也就是說，任何既有的邏輯插槽，其
   [pg_replication_slots](../../internals/views/view-pg-replication-slots.md).`temporary`
   都必須設為 `true`。

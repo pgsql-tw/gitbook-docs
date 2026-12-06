@@ -305,7 +305,7 @@ typedef struct
 
 ### 32.20.2. 除錯與開發者設定 [#](#libpq-oauth-debugging) <a href="#libpq-oauth-debugging" id="libpq-oauth-debugging"></a>
 
-針對本機的授權伺服器進行開發時，在用戶端應用程式中使用 [oauth_ca_file](https://www.postgresql.org/docs/19/libpq-connect.html#LIBPQ-CONNECT-OAUTH-CA-FILE) 連線參數（或等效的 `PGOAUTHCAFILE` 環境變數）可能會有幫助。
+針對本機的授權伺服器進行開發時，在用戶端應用程式中使用 [oauth_ca_file](libpq-paramkeywords.md#libpq-connect-oauth-ca-file) 連線參數（或等效的 `PGOAUTHCAFILE` 環境變數）可能會有幫助。
 
 可以透過設定環境變數 `PGOAUTHDEBUG` 啟用除錯功能。此功能是為了方便本機開發與測試而提供。這個變數接受以逗號分隔的除錯選項清單：
 

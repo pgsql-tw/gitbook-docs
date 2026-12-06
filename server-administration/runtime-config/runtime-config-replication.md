@@ -32,7 +32,7 @@
 伺服器也可以同時身兼發布端與訂閱端。請注意，
 以下各節將發布端稱為「傳送端」。有關邏輯複寫組態設定
 的更多細節，請參閱
-[29.12 節](../logical-replication/logical-replication-config.md)。
+[29.13 節](../logical-replication/logical-replication-config.md)。
 
 <a id="RUNTIME-CONFIG-REPLICATION-SENDER"></a>
 
@@ -652,7 +652,7 @@ WAL 記錄必須保留在 standby 上，直到準備好被
 
 這些設定控制邏輯複寫訂閱端的行為。
 它們在發布端上的值無關緊要。
-詳情請參閱[29.12 節](../logical-replication/logical-replication-config.md)。
+詳情請參閱[29.13 節](../logical-replication/logical-replication-config.md)。
 
 <a id="GUC-MAX-ACTIVE-REPLICATION-ORIGINS"></a>
 
