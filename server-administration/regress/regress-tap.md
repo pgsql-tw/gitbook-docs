@@ -76,6 +76,8 @@ PG_TEST_NOCLEAN=1 make -C src/bin/pg_dump check
 將環境變數 `PG_TEST_TIMEOUT_DEFAULT`
 設為較高的數值，就能變更此預設值，以避免此問題。
 
+對於某些測試，可以設定環境變數 `PG_TEST_FILE_READ_LINES`，限制從大型輸出檔案中讀取的行數（開頭與結尾）。當測試輸出含有大量不必要的內容時，這可讓測試框架只讀取有限的行數來產生報告。
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/regress-tap.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/regress-tap.html)（原文版本：19.0；核對日期：2026-12-06）
