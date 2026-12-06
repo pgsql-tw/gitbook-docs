@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：252 頁。
+待譯頁面：251 頁。
 
 
 ## 前言
@@ -293,7 +293,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/client-authentication/auth-bsd.md` — 20.13. BSD 驗證
 - [x] `server-administration/client-authentication/auth-oauth.md` — 20.14. OAuth 授權／認證
 - [x] `server-administration/client-authentication/client-authentication-problems.md` — 20.15. 驗證問題
-- [ ] `server-administration/user-manag/README.md` — 第 21 章 資料庫角色（待核對）
+- [x] `server-administration/user-manag/README.md` — 第 21 章 資料庫角色
 - [x] `server-administration/user-manag/database-roles.md` — 21.1. 資料庫角色
 - [ ] `server-administration/user-manag/role-attributes.md` — 21.2. 角色屬性 #（待核對）
 - [ ] `server-administration/user-manag/role-membership.md` — 21.3. 角色成員資格 #（待核對）

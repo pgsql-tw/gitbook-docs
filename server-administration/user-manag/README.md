@@ -18,8 +18,8 @@ PostgreSQL 使用*角色*概念管理資料庫存取權限。角色可依設定�
 
 角色概念涵蓋「使用者」與「群組」概念。在 PostgreSQL 8.1 之前，使用者與群組是不同類型的實體；現在則只有角色。任何角色都可作為使用者、群組或兩者。
 
-本章說明如何建立與管理角色。角色權限對各種資料庫物件的影響，請參閱[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)。
+本章說明如何建立與管理角色。角色權限對各種資料庫物件的影響，請參閱[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/user-manag.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/user-manag.html)（原文版本：19.0；核對日期：2026-12-06）
