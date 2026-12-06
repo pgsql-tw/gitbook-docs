@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：475 頁。
+待譯頁面：474 頁。
 
 
 ## 前言
@@ -489,7 +489,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-sql-prepare.md` — PREPARE
 - [x] `client-interfaces/ecpg/ecpg-sql-set-autocommit.md` — SET AUTOCOMMIT
 - [x] `client-interfaces/ecpg/ecpg-sql-set-connection.md` — SET CONNECTION
-- [ ] `client-interfaces/ecpg/ecpg-sql-set-descriptor.md` — SET DESCRIPTOR（待核對）
+- [x] `client-interfaces/ecpg/ecpg-sql-set-descriptor.md` — SET DESCRIPTOR
 - [ ] `client-interfaces/ecpg/ecpg-sql-type.md` — TYPE（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sql-var.md` — VAR（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sql-whenever.md` — WHENEVER（待核對）
