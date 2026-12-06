@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：402 頁。
+待譯頁面：401 頁。
 
 
 ## 前言
@@ -426,7 +426,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/libpq/libpq-ldap.md` — 32.18. 以 LDAP 查詢連線參數
 - [x] `client-interfaces/libpq/libpq-ssl.md` — 32.19. SSL 支援
 - [ ] `client-interfaces/libpq/libpq-ssl/libpq-ssl-protection.md` — 32.19.3. 不同模式所提供的保護（待核對）
-- [ ] `client-interfaces/libpq/libpq-ssl/libpq-ssl-fileusage.md` — 32.19.4. SSL 用戶端檔案用途（待核對）
+- [x] `client-interfaces/libpq/libpq-ssl/libpq-ssl-fileusage.md` — 32.19.4. SSL 用戶端檔案用途
 - [ ] `client-interfaces/libpq/libpq-oauth.md` — 32.20. OAuth 支援 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-threading.md` — 32.21. 多執行緒程式中的行為 #（待核對）
 - [x] `client-interfaces/libpq/libpq-build.md` — 32.22. 建置 libpq 程式
