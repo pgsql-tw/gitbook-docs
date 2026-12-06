@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：430 頁。
+待譯頁面：429 頁。
 
 
 ## 前言
@@ -448,7 +448,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/ecpg/ecpg-variables-nonprimitive-c.md` — 34.4.4.3. 非基本型別的主機變數（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-variables-nonprimitive-sql.md` — 34.4.5. 處理非基本 SQL 資料型別（待核對）
 - [x] `client-interfaces/ecpg/ecpg-dynamic.md` — 34.5. 動態 SQL
-- [ ] `client-interfaces/ecpg/ecpg-pgtypes.md` — 34.6. pgtypes 函式庫 #（待核對）
+- [x] `client-interfaces/ecpg/ecpg-pgtypes.md` — 34.6. pgtypes 函式庫
 - [x] `client-interfaces/ecpg/ecpg-pgtypes-numeric.md` — 34.6.2. numeric 型別
 - [x] `client-interfaces/ecpg/ecpg-pgtypes-date.md` — 34.6.3. date 型別
 - [x] `client-interfaces/ecpg/ecpg-pgtypes-timestamp.md` — 34.6.4. timestamp 型別
