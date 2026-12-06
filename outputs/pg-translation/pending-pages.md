@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：363 頁。
+待譯頁面：362 頁。
 
 
 ## 前言
@@ -374,7 +374,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/logical-replication/logical-replication-row-filter.md` — 29.4. 資料列篩選器 #（待核對）
 - [ ] `server-administration/logical-replication/logical-replication-row-filter/logical-replication-row-filter-transformations.md` — 29.4.3. UPDATE 轉換（待核對）
 - [x] `server-administration/logical-replication/logical-replication-col-lists.md` — 29.5. 欄位清單
-- [ ] `server-administration/logical-replication/logical-replication-gencols.md` — 29.6. 產生欄位的複寫 #（待核對）
+- [x] `server-administration/logical-replication/logical-replication-gencols.md` — 29.6. 產生欄位的複寫
 - [x] `server-administration/logical-replication/logical-replication-sequences.md` — 29.7. 複寫序列
 - [x] `server-administration/logical-replication/logical-replication-conflicts.md` — 29.8. 衝突
 - [ ] `server-administration/logical-replication/logical-replication-restrictions.md` — 29.9. 限制 #（待核對）
