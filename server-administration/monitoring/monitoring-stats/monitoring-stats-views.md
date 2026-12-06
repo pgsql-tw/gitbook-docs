@@ -4,7 +4,7 @@
 
 ## 27.2.2. 檢視統計資訊 [#](#monitoring-stats-views) <a href="#monitoring-stats-views" id="monitoring-stats-views"></a>
 
-系統提供了幾個預先定義的檢視表，列於[表 27.1](#monitoring-stats-dynamic-views-table)中，可用來顯示系統目前的狀態。此外還有其他幾個檢視表，列於[表 27.2](#monitoring-stats-views-table)中，可用來顯示累計的統計資訊。另外，也可以使用底層的累計統計函式來建立自訂檢視表，詳見[第 27.2.26 節](../monitoring-stats.md#monitoring-stats-functions)中的討論。
+系統提供了幾個預先定義的檢視表，列於[表 27.1](#monitoring-stats-dynamic-views-table)中，可用來顯示系統目前的狀態。此外還有其他幾個檢視表，列於[表 27.2](#monitoring-stats-views-table)中，可用來顯示累計的統計資訊。另外，也可以使用底層的累計統計函式來建立自訂檢視表，詳見[第 27.2.29 節](../monitoring-stats.md#monitoring-stats-functions)中的討論。
 
 在使用累計統計檢視表與函式來監控所收集的資料時，必須了解這些資訊並非即時更新。每個伺服器程序會在進入閒置狀態之前，將累積的統計資訊刷寫（flush）至共享記憶體，但頻率不會超過每 `PGSTAT_MIN_INTERVAL` 毫秒一次（除非在建置伺服器時另行變更，否則預設為 1 秒）；因此仍在進行中的查詢或交易並不會影響所顯示的總計值，所顯示的資訊會落後於實際活動。然而，由 `track_activities` 所收集的目前查詢資訊則始終是最新的。
 
@@ -31,6 +31,9 @@
       </td></tr><tr><td><code class="structname">pg_stat_wal_receiver</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.3.1.2"></a></td><td>僅有一筆資料列，顯示 WAL 接收程序從其所連線伺服器接收 WAL 的相關統計資訊。
        詳情請參閱<a class="link" href="monitoring-pg-stat-wal-receiver-view.md#monitoring-pg-stat-wal-receiver-view">
 <code class="structname">pg_stat_wal_receiver</code></a>。
+      </td></tr><tr><td><code class="structname">pg_stat_recovery</code></td><td>最多一筆資料列，顯示有關復原狀態的統計資訊。
+       詳情請參閱<a class="link" href="../monitoring-stats.md#monitoring-pg-stat-recovery-view">
+<code class="structname">pg_stat_recovery</code></a>。
       </td></tr><tr><td><code class="structname">pg_stat_recovery_prefetch</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.4.1.2"></a></td><td>僅有一筆資料列，顯示有關復原期間預先擷取區塊的統計資訊。
        詳情請參閱<a class="link" href="monitoring-pg-stat-recovery-prefetch.md#monitoring-pg-stat-recovery-prefetch">
 <code class="structname">pg_stat_recovery_prefetch</code></a>。
@@ -48,13 +51,16 @@
       </td></tr><tr><td><code class="structname">pg_stat_progress_create_index</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.9.1.2"></a></td><td>每個正在執行 <code class="command">CREATE INDEX</code> 或 <code class="command">REINDEX</code> 的後端各一筆資料列，顯示目前進度。
       請參閱<a class="xref" href="../progress-reporting/create-index-progress-reporting.md#create-index-progress-reporting">第 27.4.4 節</a>。
      </td></tr><tr><td><code class="structname">pg_stat_progress_vacuum</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.10.1.2"></a></td><td>每個正在執行 <code class="command">VACUUM</code> 的後端（包括 autovacuum 工作程序）各一筆資料列，顯示目前進度。
-       請參閱<a class="xref" href="../progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting">第 27.4.5 節</a>。
-      </td></tr><tr><td><code class="structname">pg_stat_progress_cluster</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.11.1.2"></a></td><td>每個正在執行
+       請參閱<a class="xref" href="../progress-reporting/vacuum-progress-reporting.md#vacuum-progress-reporting">第 27.4.6 節</a>。
+      </td></tr><tr><td><code class="structname">pg_stat_progress_cluster</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.11.1.2"></a></td><td>每個正在執行 <code class="command">REPACK</code>、
        <code class="command">CLUSTER</code> 或 <code class="command">VACUUM FULL</code> 的後端各一筆資料列，顯示目前進度。
        請參閱<a class="xref" href="../progress-reporting/cluster-progress-reporting.md#cluster-progress-reporting">第 27.4.2 節</a>。
+      </td></tr><tr><td><code class="structname">pg_stat_progress_repack</code></td><td>每個正在執行 <code class="command">REPACK</code>、
+       <code class="command">CLUSTER</code> 或 <code class="command">VACUUM FULL</code> 的後端各一筆資料列，顯示目前進度。
+       請參閱<a class="xref" href="../progress-reporting.md#repack-progress-reporting">第 27.4.5 節</a>。
       </td></tr><tr><td><code class="structname">pg_stat_progress_basebackup</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.12.1.2"></a></td><td>每個正在串流基礎備份的 WAL 傳送程序各一筆資料列，
        顯示目前進度。
-       請參閱<a class="xref" href="../progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting">第 27.4.6 節</a>。
+       請參閱<a class="xref" href="../progress-reporting/basebackup-progress-reporting.md#basebackup-progress-reporting">第 27.4.7 節</a>。
       </td></tr><tr><td><code class="structname">pg_stat_progress_copy</code><a class="indexterm" id="id-1.6.14.7.6.7.2.2.13.1.2"></a></td><td>每個正在執行 <code class="command">COPY</code> 的後端各一筆資料列，顯示目前進度。
        請參閱<a class="xref" href="../progress-reporting/copy-progress-reporting.md#copy-progress-reporting">第 27.4.3 節</a>。
       </td></tr></tbody></table>
@@ -87,6 +93,10 @@
        包含叢集層級的 I/O 統計資訊。
        詳情請參閱<a class="link" href="../monitoring-stats.md#monitoring-pg-stat-io-view">
 <code class="structname">pg_stat_io</code></a>。
+     </td></tr><tr><td><code class="structname">pg_stat_lock</code></td><td>
+       每種鎖定類型一筆資料列，包含整個叢集的鎖定統計資訊。
+       詳情請參閱<a class="link" href="../monitoring-stats.md#monitoring-pg-stat-lock-view">
+<code class="structname">pg_stat_lock</code></a>。
      </td></tr><tr><td><code class="structname">pg_stat_replication_slots</code><a class="indexterm" id="id-1.6.14.7.6.8.2.2.7.1.2"></a></td><td>每個複寫插槽一筆資料列，顯示有關該
        複寫插槽使用情形的統計資訊。詳情請參閱
        <a class="link" href="monitoring-pg-stat-replication-slots-view.md#monitoring-pg-stat-replication-slots-view">
@@ -113,7 +123,11 @@
       本檢視表中並未提供存活資料列數、死亡資料列數，以及 vacuum 與
       analyze 動作等欄位。</td></tr><tr><td><code class="structname">pg_stat_xact_sys_tables</code><a class="indexterm" id="id-1.6.14.7.6.8.2.2.15.1.2"></a></td><td>與 <code class="structname">pg_stat_xact_all_tables</code> 相同，
       但僅顯示系統資料表。</td></tr><tr><td><code class="structname">pg_stat_xact_user_tables</code><a class="indexterm" id="id-1.6.14.7.6.8.2.2.16.1.2"></a></td><td>與 <code class="structname">pg_stat_xact_all_tables</code> 相同，
-      但僅顯示使用者資料表。</td></tr><tr><td><code class="structname">pg_stat_all_indexes</code><a class="indexterm" id="id-1.6.14.7.6.8.2.2.17.1.2"></a></td><td>
+      但僅顯示使用者資料表。</td></tr><tr><td><code class="structname">pg_stat_autovacuum_scores</code></td><td>
+       目前資料庫中的每個資料表一筆資料列，顯示該資料表目前的自動清理（autovacuum）分數。詳情請參閱
+       <a class="link" href="../monitoring-stats.md#monitoring-pg-stat-autovacuum-scores-view">
+<code class="structname">pg_stat_autovacuum_scores</code></a>。
+      </td></tr><tr><td><code class="structname">pg_stat_all_indexes</code><a class="indexterm" id="id-1.6.14.7.6.8.2.2.17.1.2"></a></td><td>
        目前資料庫中每個索引各一筆資料列，顯示有關
        該特定索引存取情形的統計資訊。
        詳情請參閱<a class="link" href="../monitoring-stats.md#monitoring-pg-stat-all-indexes-view">
@@ -161,4 +175,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
