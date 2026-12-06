@@ -135,6 +135,7 @@ su postgres -c 'pg_ctl start -D /usr/local/pgsql/data -l serverlog'
   ExecReload=/bin/kill -HUP $MAINPID
   KillMode=mixed
   KillSignal=SIGINT
+  Restart=on-failure
   TimeoutSec=infinity
 
   [Install]
@@ -286,11 +287,11 @@ socket 路徑（此處為 `/tmp`），
 `Connection refused` 並*不*代表
 伺服器收到了您的連線請求並加以拒絕。那種情況，
 會產生另一則不同的訊息，如
-[20.16 節](../client-authentication/client-authentication-problems.md)所示。）
+[20.15 節](../client-authentication/client-authentication-problems.md)所示。）
 其他錯誤訊息，例如 `Connection timed out`，
 則可能表示更根本的問題，例如網路連線不通，
 或防火牆阻擋了連線。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/server-start.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/server-start.html)（原文版本：19.0；核對日期：2026-12-06）
