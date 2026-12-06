@@ -1,12 +1,12 @@
 <a id="FUNCTIONS-EVENT-TRIGGERS"></a>
 
-## 9.30. 事件觸發程序函式 [#](#functions-event-triggers) <a href="#functions-event-triggers" id="functions-event-triggers"></a>
+## 9.31. 事件觸發程序函式 [#](#functions-event-triggers) <a href="#functions-event-triggers" id="functions-event-triggers"></a>
 
-[9.30.1. 在命令結束時擷取變更](functions-event-triggers.md#pg-event-trigger-ddl-command-end-functions)
+[9.31.1. 在命令結束時擷取變更](functions-event-triggers.md#pg-event-trigger-ddl-command-end-functions)
 
-[9.30.2. 處理被 DDL 命令刪除的物件](functions-event-triggers.md#pg-event-trigger-sql-drop-functions)
+[9.31.2. 處理被 DDL 命令刪除的物件](functions-event-triggers.md#pg-event-trigger-sql-drop-functions)
 
-[9.30.3. 處理資料表改寫事件](functions-event-triggers/pg-event-trigger-table-rewrite-functions.md#pg-event-trigger-table-rewrite-functions)
+[9.31.3. 處理資料表改寫事件](functions-event-triggers/pg-event-trigger-table-rewrite-functions.md#pg-event-trigger-table-rewrite-functions)
 
 PostgreSQL 提供了這些輔助函式，用來從事件觸發程序中取得資訊。
 
@@ -14,7 +14,7 @@ PostgreSQL 提供了這些輔助函式，用來從事件觸發程序中取得資
 
 <a id="PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS"></a>
 
-### 9.30.1. 在命令結束時擷取變更 [#](#pg-event-trigger-ddl-command-end-functions) <a href="#pg-event-trigger-ddl-command-end-functions" id="pg-event-trigger-ddl-command-end-functions"></a>
+### 9.31.1. 在命令結束時擷取變更 [#](#pg-event-trigger-ddl-command-end-functions) <a href="#pg-event-trigger-ddl-command-end-functions" id="pg-event-trigger-ddl-command-end-functions"></a>
 
 <a id="id-1.5.8.36.4.2"></a>
 
@@ -35,7 +35,7 @@ pg_event_trigger_ddl_commands () → setof record
 
 <a id="PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS"></a>
 
-### 9.30.2. 處理被 DDL 命令刪除的物件 [#](#pg-event-trigger-sql-drop-functions) <a href="#pg-event-trigger-sql-drop-functions" id="pg-event-trigger-sql-drop-functions"></a>
+### 9.31.2. 處理被 DDL 命令刪除的物件 [#](#pg-event-trigger-sql-drop-functions) <a href="#pg-event-trigger-sql-drop-functions" id="pg-event-trigger-sql-drop-functions"></a>
 
 <a id="id-1.5.8.36.5.2"></a>
 
@@ -87,11 +87,11 @@ CREATE EVENT TRIGGER test_event_trigger_for_drops
    EXECUTE FUNCTION test_event_trigger_for_drops();
 ```
 
-### 9.30.3. 處理資料表改寫事件 [#](#pg-event-trigger-table-rewrite-functions) <a href="#pg-event-trigger-table-rewrite-functions" id="pg-event-trigger-table-rewrite-functions"></a>
+### 9.31.3. 處理資料表改寫事件 [#](#pg-event-trigger-table-rewrite-functions) <a href="#pg-event-trigger-table-rewrite-functions" id="pg-event-trigger-table-rewrite-functions"></a>
 
-完整內容請見 [9.30.3. 處理資料表改寫事件](functions-event-triggers/pg-event-trigger-table-rewrite-functions.md#pg-event-trigger-table-rewrite-functions)。
+完整內容請見 [9.31.3. 處理資料表改寫事件](functions-event-triggers/pg-event-trigger-table-rewrite-functions.md#pg-event-trigger-table-rewrite-functions)。
 
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-event-triggers.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-event-triggers.html)（原文版本：19.0；核對日期：2026-12-06）
