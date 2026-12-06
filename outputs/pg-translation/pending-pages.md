@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：299 頁。
+待譯頁面：298 頁。
 
 
 ## 前言
@@ -361,7 +361,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/monitoring/dynamic-trace/trace-points.md` — 27.5.2. 內建探針
 - [x] `server-administration/monitoring/diskusage.md` — 27.6. 監控磁碟用量
 - [x] `server-administration/wal/README.md` — 第 28 章 可靠性與預寫式日誌
-- [ ] `server-administration/wal/wal-reliability.md` — 28.1. 可靠性 #（待核對）
+- [x] `server-administration/wal/wal-reliability.md` — 28.1. 可靠性
 - [x] `server-administration/wal/checksums.md` — 28.2. 資料校驗和
 - [x] `server-administration/wal/wal-intro.md` — 28.3. 預寫式日誌（Write-Ahead Logging, WAL）
 - [x] `server-administration/wal/wal-async-commit.md` — 28.4. 非同步確認
