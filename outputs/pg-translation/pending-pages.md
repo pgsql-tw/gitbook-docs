@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：168 頁。
+待譯頁面：167 頁。
 
 
 ## 前言
@@ -208,7 +208,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/textsearch/textsearch-limitations.md` — 12.11. 限制（待核對）
 - [x] `the-sql-language/mvcc/README.md` — 第 13 章 並行控制
 - [x] `the-sql-language/mvcc/mvcc-intro.md` — 13.1. 簡介
-- [ ] `the-sql-language/mvcc/transaction-iso.md` — 13.2. 交易隔離 #（待核對）
+- [x] `the-sql-language/mvcc/transaction-iso.md` — 13.2. 交易隔離
 - [x] `the-sql-language/mvcc/explicit-locking.md` — 13.3. 明確鎖定
 - [x] `the-sql-language/mvcc/explicit-locking/locking-tables.md` — 13.3.1. 資料表層級鎖定
 - [x] `the-sql-language/mvcc/explicit-locking/locking-rows.md` — 13.3.2. 資料列層級鎖定

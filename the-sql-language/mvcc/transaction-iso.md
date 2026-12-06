@@ -95,7 +95,7 @@ SQL 標準與 PostgreSQL 所實作的交易隔離等級，說明於[表 13.1](tr
 
 ### 重要
 
-有些 PostgreSQL 資料型別與函式在交易行為上有特殊的規則。特別是，對序列（因此也包括以 `serial` 宣告之欄位的計數器）所做的變更，會立即對所有其他交易可見，而且即使做出變更的交易中止，也不會被回復。請參閱[第 9.17 節](../functions/functions-sequence.md)與[第 8.1.4 節](../datatype/datatype-numeric.md#datatype-serial)。
+有些 PostgreSQL 資料型別與函式在交易行為上有特殊的規則。特別是，對序列（因此也包括以 `serial` 宣告之欄位的計數器）所做的變更，會立即對所有其他交易可見，而且即使做出變更的交易中止，也不會被回復。請參閱[第 9.18 節](../functions/functions-sequence.md)與[第 8.1.4 節](../datatype/datatype-numeric.md#datatype-serial)。
 
 <a id="XACT-READ-COMMITTED"></a>
 
@@ -108,6 +108,8 @@ SQL 標準與 PostgreSQL 所實作的交易隔離等級，說明於[表 13.1](tr
 `UPDATE`、`DELETE`、`SELECT FOR UPDATE` 與 `SELECT FOR SHARE` 命令在搜尋目標資料列方面的行為與 `SELECT` 相同：它們只會找到在命令開始時已提交的目標資料列。不過，在找到這樣的目標資料列時，它可能已經被另一個並行交易更新（或刪除、鎖定）。在這種情況下，打算進行更新的一方會等待第一個進行更新的交易提交或回復（如果它仍在進行中）。如果第一個更新者回復，它的效果就會被抵銷，第二個更新者便可以繼續更新原先找到的資料列。如果第一個更新者提交，那麼若第一個更新者刪除了該資料列，第二個更新者就會略過它；否則第二個更新者會嘗試將它的操作套用到該資料列更新後的版本上。命令的搜尋條件（`WHERE` 子句）會被重新評估，以確認該資料列更新後的版本是否仍符合搜尋條件。若是如此，第二個更新者便會使用該資料列更新後的版本繼續進行它的操作。對於 `SELECT FOR UPDATE` 與 `SELECT FOR SHARE` 而言，這表示被鎖定並回傳給用戶端的，是該資料列更新後的版本。
 
 帶有 `ON CONFLICT DO UPDATE` 子句的 `INSERT` 行為類似。在 Read Committed 模式下，每一筆打算插入的資料列不是被插入就是被更新。除非發生不相關的錯誤，否則保證會是這兩種結果之一。如果衝突來自另一個其效果尚未對該 `INSERT` 可見的交易，`UPDATE` 子句仍會影響那一筆資料列，即使該資料列可能*沒有*任何版本以一般方式對該命令可見。
+
+帶有 `ON CONFLICT DO SELECT` 子句的 `INSERT`，行為類似於 `ON CONFLICT DO UPDATE`。在 Read Committed 模式下，保證每一筆打算插入的資料列不是被插入，就是回傳衝突的資料列（除非發生不相關的錯誤）。如果衝突來自另一個其效果尚未對該 `INSERT` 可見的交易，該命令會等待那個交易提交或回復，若它已提交，就回傳衝突的資料列（即使該資料列在命令開始時並不可見）。
 
 帶有 `ON CONFLICT DO NOTHING` 子句的 `INSERT`，可能會因為另一個交易的結果（其效果對該 `INSERT` 的快照不可見）而不插入某筆資料列。同樣地，這只會發生在 Read Committed 模式下。
 
@@ -241,4 +243,4 @@ Serializable 隔離等級是以一種在學術資料庫文獻中稱為可序列�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/transaction-iso.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/transaction-iso.html)（原文版本：19.0；核對日期：2026-12-06）
