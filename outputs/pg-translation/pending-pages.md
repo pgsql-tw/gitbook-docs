@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：351 頁。
+待譯頁面：350 頁。
 
 
 ## 前言
@@ -390,7 +390,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/jit/jit-configuration.md` — 30.3. 設定
 - [x] `server-administration/jit/jit-extensibility.md` — 30.4. 可擴充性
 - [x] `server-administration/regress/README.md` — 第 31 章 迴歸測試
-- [ ] `server-administration/regress/regress-run.md` — 31.1. 執行測試 #（待核對）
+- [x] `server-administration/regress/regress-run.md` — 31.1. 執行測試
 - [x] `server-administration/regress/regress-evaluation.md` — 31.2. 測試評估
 - [ ] `server-administration/regress/regress-variant.md` — 31.3. 變體比對檔案 #（待核對）
 - [ ] `server-administration/regress/regress-tap.md` — 31.4. TAP 測試 #（待核對）

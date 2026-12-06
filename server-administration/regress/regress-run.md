@@ -6,13 +6,17 @@
 
 [31.1.2. 針對既有安裝執行測試](regress-run.md#regress-run-existing-inst)
 
-[31.1.3. 額外的測試套組](regress-run.md#regress-additional)
+[31.1.3. 執行特定測試](regress-run.md#regress-subset)
 
-[31.1.4. 地區設定與編碼](regress-run.md#regress-run-locale)
+[31.1.4. 額外的測試套組](regress-run.md#regress-additional)
 
-[31.1.5. 自訂伺服器設定](regress-run.md#regress-run-custom-settings)
+[31.1.5. 地區設定與編碼](regress-run.md#regress-run-locale)
 
-[31.1.6. 額外測試](regress-run.md#regress-run-extra-tests)
+[31.1.6. 路徑替換](regress-run.md#regress-run-path-substitution)
+
+[31.1.7. 自訂伺服器設定](regress-run.md#regress-run-custom-settings)
+
+[31.1.8. 額外測試](regress-run.md#regress-run-extra-tests)
 
 迴歸測試可以針對已安裝並正在執行的伺服器執行，
 也可以使用建置樹內的暫時安裝來執行。此外，
@@ -118,9 +122,15 @@ make installcheck-parallel
 確實存在以此方式命名的全域物件，
 請留意不要使用 `installcheck` 模式。
 
+<a id="REGRESS-SUBSET"></a>
+
+### 31.1.3. 執行特定測試 [#](#regress-subset) <a href="#regress-subset" id="regress-subset"></a>
+
+可以使用命令 `make check-tests TESTS="boolean char"` 或 `make installcheck-tests TESTS="boolean char"` 執行迴歸測試的子集。請注意，有時測試會相依於其他測試所建立的物件，這可能導致非預期的失敗。
+
 <a id="REGRESS-ADDITIONAL"></a>
 
-### 31.1.3. 額外的測試套組 [#](#regress-additional) <a href="#regress-additional" id="regress-additional"></a>
+### 31.1.4. 額外的測試套組 [#](#regress-additional) <a href="#regress-additional" id="regress-additional"></a>
 
 `make check` 與 `make installcheck`
 命令，只會執行「核心」迴歸測試，
@@ -253,10 +263,13 @@ make check-world PG_TEST_EXTRA='kerberos ldap ssl load_balance libpq_encryption'
     `pg_restore` 對迴歸資料庫進行循環測試。
     預設未啟用，因為它相當耗費資源。
 
+`saslprep`
+:   執行 `src/test/modules/test_saslprep` 底下的 TAP 測試套組。預設未啟用，因為它相當耗費資源。
+
 `sepgsql`
 :   執行 `contrib/sepgsql` 底下的測試套組。
     這需要以特定方式設定好的 SELinux 環境；請參閱
-    [F.40.3 節](../../appendixes/contrib/sepgsql.md#sepgsql-regression)。
+    [F.42.3 節](../../appendixes/contrib/sepgsql.md#sepgsql-regression)。
 
 `ssl`
 :   執行 `src/test/ssl` 底下的測試套組。
@@ -286,7 +299,7 @@ make check-world PG_TEST_EXTRA='kerberos ldap ssl load_balance libpq_encryption'
 
 <a id="REGRESS-RUN-LOCALE"></a>
 
-### 31.1.4. 地區設定與編碼 [#](#regress-run-locale) <a href="#regress-run-locale" id="regress-run-locale"></a>
+### 31.1.5. 地區設定與編碼 [#](#regress-run-locale) <a href="#regress-run-locale" id="regress-run-locale"></a>
 
 依預設，使用暫時安裝的測試，
 會使用目前環境中所定義的地區設定，
@@ -325,9 +338,37 @@ make check LANG=C ENCODING=EUC_JP
 都可以設定資料庫編碼，不過在後者的情況下，
 該編碼必須與該安裝的地區設定相容。
 
+<a id="REGRESS-RUN-PATH-SUBSTITUTION"></a>
+
+### 31.1.6. 路徑替換 [#](#regress-run-path-substitution) <a href="#regress-run-path-substitution" id="regress-run-path-substitution"></a>
+
+由 `pg_regress` 驅動的測試套組，可以使用下列環境變數進行路徑替換：
+
+`PG_ABS_SRCDIR`
+:   原始碼目錄的絕對路徑。
+
+`PG_ABS_BUILDDIR`
+:   建置目錄的絕對路徑。
+
+`PG_DLSUFFIX`
+:   可動態載入模組的副檔名（例如在 Linux 上為 `.so`）。
+
+`PG_LIBDIR`
+:   動態程式庫的絕對路徑。
+
+這些變數應在測試中以中繼命令 `\getenv` 設定，例如：
+
+```
+
+\getenv abs_builddir PG_ABS_BUILDDIR
+\getenv abs_srcdir PG_ABS_SRCDIR
+```
+
+在處理需要特定路徑才能運作的函式與物件載入時，這些變數很有用，例如 `CREATE FUNCTION` 或 `LOAD` 命令中所定義的路徑。
+
 <a id="REGRESS-RUN-CUSTOM-SETTINGS"></a>
 
-### 31.1.5. 自訂伺服器設定 [#](#regress-run-custom-settings) <a href="#regress-run-custom-settings" id="regress-run-custom-settings"></a>
+### 31.1.7. 自訂伺服器設定 [#](#regress-run-custom-settings) <a href="#regress-run-custom-settings" id="regress-run-custom-settings"></a>
 
 執行測試套組時，有幾種方式可以使用自訂的伺服器設定。
 這對於啟用額外的記錄、調整資源限制，
@@ -375,7 +416,7 @@ make check EXTRA_REGRESS_OPTS="--temp-config=test_postgresql.conf"
 
 <a id="REGRESS-RUN-EXTRA-TESTS"></a>
 
-### 31.1.6. 額外測試 [#](#regress-run-extra-tests) <a href="#regress-run-extra-tests" id="regress-run-extra-tests"></a>
+### 31.1.8. 額外測試 [#](#regress-run-extra-tests) <a href="#regress-run-extra-tests" id="regress-run-extra-tests"></a>
 
 核心迴歸測試套組中，含有少數幾個預設不會執行的測試檔案，
 原因是它們可能與平台相依，或需要非常長的時間才能執行完畢。
@@ -390,4 +431,4 @@ make check EXTRA_TESTS=numeric_big
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/regress-run.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/regress-run.html)（原文版本：19.0；核對日期：2026-12-06）
