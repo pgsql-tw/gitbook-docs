@@ -163,9 +163,7 @@ libpq 應用程式的程式設計者應該小心維持 `PGconn` 的抽象性。�
 
 <table border="0" class="simplelist" summary="Simple list"><tr><td><code class="varname">application_name</code></td><td><code class="varname">scram_iterations</code></td></tr><tr><td><code class="varname">client_encoding</code></td><td><code class="varname">search_path</code></td></tr><tr><td><code class="varname">DateStyle</code></td><td><code class="varname">server_encoding</code></td></tr><tr><td><code class="varname">default_transaction_read_only</code></td><td><code class="varname">server_version</code></td></tr><tr><td><code class="varname">in_hot_standby</code></td><td><code class="varname">session_authorization</code></td></tr><tr><td><code class="varname">integer_datetimes</code></td><td><code class="varname">standard_conforming_strings</code></td></tr><tr><td><code class="varname">IntervalStyle</code></td><td><code class="varname">TimeZone</code></td></tr><tr><td><code class="varname">is_superuser</code></td><td> </td></tr></table>
 
-（14 之前的版本不會回報 `default_transaction_read_only` 與 `in_hot_standby`；16 之前的版本不會回報 `scram_iterations`；18 之前的版本不會回報 `search_path`。）請注意，`server_version`、`server_encoding` 與 `integer_datetimes` 在啟動之後無法改變。
-
-如果沒有回報 `standard_conforming_strings` 的值，應用程式可以假定其為 `off`，也就是反斜線在字串常數中會被視為跳脫字元。此外，此參數的存在可以視為跳脫字串語法（`E'...'`）可被接受的跡象。
+（14 之前的版本不會回報 `default_transaction_read_only` 與 `in_hot_standby`；16 之前的版本不會回報 `scram_iterations`；18 之前的版本不會回報 `search_path`。）請注意，`server_version` 與 `server_encoding` 在啟動之後無法改變。此外，在 9.5 以上的版本中 `integer_datetimes` 一律為 `on`，而在 19 以上的版本中 `standard_conforming_strings` 一律為 `on`。
 
 雖然傳回的指標宣告為 `const`，但它實際上指向與 `PGconn` 結構相關聯的可變儲存空間。假定此指標在多次查詢之間仍保持有效，並不明智。
 
@@ -407,4 +405,4 @@ libpq 應用程式的程式設計者應該小心維持 `PGconn` 的抽象性。�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-status.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-status.html)（原文版本：19.0；核對日期：2026-12-06）
