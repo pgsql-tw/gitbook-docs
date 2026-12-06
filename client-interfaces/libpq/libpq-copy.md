@@ -204,4 +204,4 @@ STDOUT` 期間接收資料。若在連線不處於 `COPY_OUT` 狀態時呼叫，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-copy.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-copy.html)（原文版本：19.0；核對日期：2026-12-06）
