@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：182 頁。
+待譯頁面：181 頁。
 
 
 ## 前言
@@ -185,7 +185,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/indexes/indexes-intro.md` — 11.1. 簡介
 - [ ] `the-sql-language/indexes/indexes-types.md` — 11.2. 索引類型 #（待核對）
 - [x] `the-sql-language/indexes/indexes-multicolumn.md` — 11.3. 多欄位索引
-- [ ] `the-sql-language/indexes/indexes-ordering.md` — 11.4. 索引與 ORDER BY #（待核對）
+- [x] `the-sql-language/indexes/indexes-ordering.md` — 11.4. 索引與 `ORDER BY`
 - [x] `the-sql-language/indexes/indexes-bitmap-scans.md` — 11.5. 組合多個索引
 - [ ] `the-sql-language/indexes/indexes-unique.md` — 11.6. 唯一值索引（待核對）
 - [x] `the-sql-language/indexes/indexes-expressional.md` — 11.7. 運算式索引
