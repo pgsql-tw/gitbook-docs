@@ -1,8 +1,8 @@
-# 27.2.19. pg_stat_all_tables
+# 27.2.21. pg_stat_all_tables
 
 <a id="MONITORING-PG-STAT-ALL-TABLES-VIEW"></a>
 
-## 27.2.19. `pg_stat_all_tables` [#](#monitoring-pg-stat-all-tables-view) <a href="#monitoring-pg-stat-all-tables-view" id="monitoring-pg-stat-all-tables-view"></a>
+## 27.2.21. `pg_stat_all_tables` [#](#monitoring-pg-stat-all-tables-view) <a href="#monitoring-pg-stat-all-tables-view" id="monitoring-pg-stat-all-tables-view"></a>
 
 <a id="id-1.6.14.7.23.2"></a>
 
@@ -16,7 +16,7 @@
 
 <a id="PG-STAT-ALL-TABLES-VIEW"></a>
 
-### 表 27.29. `pg_stat_all_tables` 檢視表 [#](#pg-stat-all-tables-view) <a href="#pg-stat-all-tables-view" id="pg-stat-all-tables-view"></a>
+### 表 27.22. `pg_stat_all_tables` 檢視表 [#](#pg-stat-all-tables-view) <a href="#pg-stat-all-tables-view" id="pg-stat-all-tables-view"></a>
 
 <table border="1" class="table" summary="pg_stat_all_tables 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -194,6 +194,11 @@
        此資料表被 autovacuum 常駐程序分析（analyze） 的總時間，
        以毫秒為單位。（此欄位包含因成本延遲而休眠
        所花費的時間。）
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間
       </p></td></tr></tbody></table>
 
 <br>
@@ -202,4 +207,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
