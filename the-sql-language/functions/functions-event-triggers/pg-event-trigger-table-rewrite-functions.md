@@ -1,14 +1,14 @@
-# 9.30.3. 處理資料表改寫事件
+# 9.31.3. 處理資料表改寫事件
 
 <a id="PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS"></a>
 
-## 9.30.3. 處理資料表改寫事件 [#](#pg-event-trigger-table-rewrite-functions) <a href="#pg-event-trigger-table-rewrite-functions" id="pg-event-trigger-table-rewrite-functions"></a>
+## 9.31.3. 處理資料表改寫事件 [#](#pg-event-trigger-table-rewrite-functions) <a href="#pg-event-trigger-table-rewrite-functions" id="pg-event-trigger-table-rewrite-functions"></a>
 
-[表 9.111](#functions-event-trigger-table-rewrite) 所列的函式，提供剛觸發 `table_rewrite` 事件之資料表的相關資訊。如果在任何其他情境中呼叫，就會引發錯誤。
+[表 9.112](#functions-event-trigger-table-rewrite) 所列的函式，提供剛觸發 `table_rewrite` 事件之資料表的相關資訊。如果在任何其他情境中呼叫，就會引發錯誤。
 
 <a id="FUNCTIONS-EVENT-TRIGGER-TABLE-REWRITE"></a>
 
-### 表 9.111. 資料表改寫資訊函式 [#](#functions-event-trigger-table-rewrite) <a href="#functions-event-trigger-table-rewrite" id="functions-event-trigger-table-rewrite"></a>
+### 表 9.112. 資料表改寫資訊函式 [#](#functions-event-trigger-table-rewrite) <a href="#functions-event-trigger-table-rewrite" id="functions-event-trigger-table-rewrite"></a>
 
 <table border="1" class="table" summary="Table Rewrite Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -57,4 +57,4 @@ CREATE EVENT TRIGGER test_table_rewrite_oid
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-event-triggers.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-event-triggers.html)（原文版本：19.0；核對日期：2026-12-06）
