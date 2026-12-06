@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：454 頁。
+待譯頁面：453 頁。
 
 
 ## 前言
@@ -502,7 +502,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-develop.md` — 34.17. 內部運作
 - [ ] `client-interfaces/information-schema/README.md` — 第 35 章 資訊綱要（待核對）
 - [ ] `client-interfaces/information-schema/infoschema-schema.md` — 35.1. 資訊結構描述 #（待核對）
-- [ ] `client-interfaces/information-schema/infoschema-datatypes.md` — 35.2. 資料型別 #（待核對）
+- [x] `client-interfaces/information-schema/infoschema-datatypes.md` — 35.2. 資料型別
 - [ ] `client-interfaces/information-schema/infoschema-information-schema-catalog-name.md` — 35.3. information\_schema\_catalog\_name #（待核對）
 - [x] `client-interfaces/information-schema/infoschema-administrable-role-authorizations.md` — 35.4. `administrable_role_authorizations`
 - [x] `client-interfaces/information-schema/infoschema-applicable-roles.md` — 35.5. `applicable_roles`
