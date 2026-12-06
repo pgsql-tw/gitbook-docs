@@ -311,4 +311,4 @@ WAL 區段檔案。重新啟動點的執行頻率，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/wal-configuration.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/wal-configuration.html)（原文版本：19.0；核對日期：2026-12-06）
