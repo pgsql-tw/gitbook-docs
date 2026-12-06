@@ -10,7 +10,7 @@
 以及 RISC-V，包含 big-endian、little-endian、32 位元與 64 位元等各種變體（視適用情況而定）。
 
 PostgreSQL 可預期能在以下作業系統的目前版本上運作：Linux、Windows、
-FreeBSD、OpenBSD、NetBSD、DragonFlyBSD、macOS、Solaris 以及 illumos。
+FreeBSD、OpenBSD、NetBSD、DragonFlyBSD、macOS、AIX、Solaris 以及 illumos。
 其他類 Unix 系統也可能可以運作，但目前並未受到測試。在大多數情況下，
 特定作業系統所支援的所有 CPU 架構都能運作。請參閱下方的
 [第 17.7 節](installation-platform-notes.md)，
@@ -23,10 +23,10 @@ FreeBSD、OpenBSD、NetBSD、DragonFlyBSD、macOS、Solaris 以及 illumos。
 
 PostgreSQL 或 POSTGRES 的歷史版本也曾在包含 Alpha、Itanium、M32R、M68K、
 M88K、NS32K、PA-RISC、SuperH 以及 VAX 等 CPU 架構，
-以及包含 4.3BSD、AIX、BEOS、
+以及包含 4.3BSD、BEOS、
 BSD/OS、DG/UX、Dynix、HP-UX、IRIX、NeXTSTEP、QNX、SCO、SINIX、Sprite、SunOS、
 Tru64 UNIX 以及 ULTRIX 等作業系統上運作過。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/supported-platforms.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/supported-platforms.html)（原文版本：19.0；核對日期：2026-12-06）
