@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：394 頁。
+待譯頁面：393 頁。
 
 
 ## 前言
@@ -416,7 +416,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/libpq/libpq-fastpath.md` — 32.8. 快速路徑介面 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-notify.md` — 32.9. 非同步通知 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-copy.md` — 32.10. 與 COPY 命令相關的函式 #（待核對）
-- [ ] `client-interfaces/libpq/libpq-control.md` — 32.11. 控制函式 #（待核對）
+- [x] `client-interfaces/libpq/libpq-control.md` — 32.11. 控制函式
 - [ ] `client-interfaces/libpq/libpq-misc.md` — 32.12. 其他函式 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-notice-processing.md` — 32.13. 通知訊息處理 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-events.md` — 32.14. 事件系統 #（待核對）
