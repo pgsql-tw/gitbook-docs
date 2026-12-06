@@ -174,13 +174,13 @@
 
   - [9.27. 系統資訊函式與運算子](functions/functions-info.md)
 
-  - [9.28. 系統管理函式](functions/functions-admin.md)
+  - [9.29. 系統管理函式](functions/functions-admin.md)
 
-  - [9.29. 觸發程序函式](functions/functions-trigger.md)
+  - [9.30. 觸發程序函式](functions/functions-trigger.md)
 
-  - [9.30. 事件觸發程序函式](functions/functions-event-triggers.md)
+  - [9.31. 事件觸發程序函式](functions/functions-event-triggers.md)
 
-  - [9.31. 統計資訊函式](functions/functions-statistics.md)
+  - [9.32. 統計資訊函式](functions/functions-statistics.md)
 
 - [10. 型別轉換](typeconv/README.md)
   - [10.1. 概觀](typeconv/typeconv-overview.md)
