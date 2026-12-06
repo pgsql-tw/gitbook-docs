@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：233 頁。
+待譯頁面：232 頁。
 
 
 ## 前言
@@ -265,7 +265,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/runtime-config/runtime-config-wal/synchronous-commit.md` — synchronous_commit (enum)（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-replication.md` — 19.6. 複寫 #（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-query.md` — 19.7. 查詢規劃 #（待核對）
-- [ ] `server-administration/runtime-config/runtime-config-logging.md` — 19.8. 錯誤回報與日誌記錄 #（待核對）
+- [x] `server-administration/runtime-config/runtime-config-logging.md` — 19.8. 錯誤回報與日誌記錄
 - [ ] `server-administration/runtime-config/runtime-config-logging/runtime-config-logging-jsonlog.md` — 19.8.5. 使用 JSON 格式日誌輸出（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-statistics.md` — 19.9. 執行時期統計資訊 #（待核對）
 - [ ] `server-administration/runtime-config/runtime-config-vacuum.md` — 19.10. Vacuum 處理 #（待核對）

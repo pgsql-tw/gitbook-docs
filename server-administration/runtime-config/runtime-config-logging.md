@@ -122,12 +122,14 @@ PostgreSQL 可以記錄到 syslog 的
 
 ### 注意 [#](#runtime-config-logging-restored-note-2) <a href="#runtime-config-logging-restored-note-2" id="runtime-config-logging-restored-note-2"></a>
 
-日誌收集器的設計目標是絕不遺失訊息。這代表
+日誌收集器的設計目標是避免捨棄訊息。這代表
 在負載極高的情況下，當收集器的處理進度落後時，
 伺服器程序在嘗試傳送更多日誌訊息時可能會被阻塞。
 相較之下，syslog 在無法寫入訊息時
 傾向於直接捨棄，這代表它在這類情況下
 可能無法記錄部分訊息，但不會阻塞系統其他部分。
+
+日誌收集器並不保證日誌訊息已寫入持久性儲存裝置。系統當機、斷電，或寫入日誌檔時發生錯誤，仍可能使它遺失訊息。
 <a id="GUC-LOG-DIRECTORY"></a>
 
 `log_directory` (`string`) <a id="id-1.6.6.11.3.4.3.1.3"></a> [#](#GUC-LOG-DIRECTORY)
@@ -327,20 +329,41 @@ syslog 的方式。當此設定為 on（預設值）時，
 
 <a id="GUC-LOG-MIN-MESSAGES"></a>
 
-`log_min_messages` (`enum`) <a id="id-1.6.6.11.4.2.1.1.3"></a> [#](#GUC-LOG-MIN-MESSAGES)
-:   控制哪些[訊息層級](runtime-config-logging.md#runtime-config-severity-levels)
-    會被寫入伺服器日誌。
-    有效值為 `DEBUG5`、`DEBUG4`、
-    `DEBUG3`、`DEBUG2`、`DEBUG1`、
-    `INFO`、`NOTICE`、`WARNING`、
-    `ERROR`、`LOG`、`FATAL`，以及
-    `PANIC`。每個層級都涵蓋其後所有層級。
-    層級越晚，送到日誌的訊息就越少。
-    預設值為 `WARNING`。請注意，
-    `LOG` 在此處的層級順序，
-    與在 [client_min_messages](runtime-config-client.md#GUC-CLIENT-MIN-MESSAGES) 中不同。
-    只有超級使用者，以及具備適當 `SET`
-    權限的使用者，才能變更此設定。
+`log_min_messages` (`string`) <a id="id-1.6.6.11.4.2.1.1.3"></a> [#](#GUC-LOG-MIN-MESSAGES)
+
+控制哪些[訊息層級](runtime-config-logging.md#runtime-config-severity-levels)
+會被寫入伺服器日誌。
+其值是以逗號分隔的清單，包含零個或多個 `程序類型:層級` 項目，以及恰好一個必要的 `層級` 項目；後者會成為未列出之程序類型的預設值。有效的程序類型如下：
+
+* `archiver`
+* `autovacuum`
+* `backend`
+* `bgworker`
+* `bgwriter`
+* `checkpointer`
+* `ioworker`
+* `postmaster`
+* `slotsyncworker`
+* `startup`
+* `syslogger`
+* `walreceiver`
+* `walsender`
+* `walsummarizer`
+* `walwriter`
+
+有效的 `level` 值為 `DEBUG5`、`DEBUG4`、
+`DEBUG3`、`DEBUG2`、`DEBUG1`、
+`INFO`、`NOTICE`、`WARNING`、
+`ERROR`、`LOG`、`FATAL`，以及
+`PANIC`。每個層級都涵蓋其後所有層級。
+層級越晚，送到日誌的訊息就越少。
+預設值為 `WARNING`，會將該層級套用到所有程序類型。請注意，
+`LOG` 在此處的層級順序，
+與在 [client_min_messages](runtime-config-client.md#GUC-CLIENT-MIN-MESSAGES) 中不同。
+只有超級使用者，以及具備適當 `SET`
+權限的使用者，才能變更此設定。
+
+範例：若要讓 `walsender` 與 `autovacuum` 以 `DEBUG1` 層級記錄，其他一律以 `ERROR` 層級記錄，請將 `log_min_messages` 設為 `error, walsender:debug1, autovacuum:debug1`。
 <a id="GUC-LOG-MIN-ERROR-STATEMENT"></a>
 
 `log_min_error_statement` (`enum`) <a id="id-1.6.6.11.4.2.2.1.3"></a> [#](#GUC-LOG-MIN-ERROR-STATEMENT)
@@ -478,14 +501,14 @@ SQL 陳述式都會被納入取樣考量。當流量過高、
 以及進行 20 秒後，各會記錄一則訊息，
 但重設未記錄（unlogged）的關聯則不會記錄任何訊息。
 
-[表 19.2](runtime-config-logging.md#runtime-config-severity-levels) 說明了
+[表 19.3](runtime-config-logging.md#runtime-config-severity-levels) 說明了
 PostgreSQL 所使用的訊息嚴重性層級。若日誌輸出
 被送往 syslog 或 Windows 的
 eventlog，嚴重性層級會依表中所示進行轉換。
 
 <a id="RUNTIME-CONFIG-SEVERITY-LEVELS"></a>
 
-### 表 19.2. 訊息嚴重性層級 [#](#runtime-config-severity-levels) <a href="#runtime-config-severity-levels" id="runtime-config-severity-levels"></a>
+### 表 19.3. 訊息嚴重性層級 [#](#runtime-config-severity-levels) <a href="#runtime-config-severity-levels" id="runtime-config-severity-levels"></a>
 
 <table border="1" class="table" summary="訊息嚴重性層級"><colgroup><col class="col1"/><col class="col2"/><col class="col3"/><col class="col4"/></colgroup><thead><tr><th>嚴重性</th><th>用途</th><th><span class="systemitem">syslog</span></th><th><span class="systemitem">eventlog</span></th></tr></thead><tbody><tr><td><code class="literal">DEBUG1 .. DEBUG5</code></td><td>提供逐漸更詳細的資訊，供開發人員使用。</td><td><code class="literal">DEBUG</code></td><td><code class="literal">INFORMATION</code></td></tr><tr><td><code class="literal">INFO</code></td><td>提供使用者隱含要求的資訊，
          例如 <code class="command">VACUUM VERBOSE</code> 的輸出。</td><td><code class="literal">INFO</code></td><td><code class="literal">INFORMATION</code></td></tr><tr><td><code class="literal">NOTICE</code></td><td>提供可能對使用者有幫助的資訊，
@@ -518,12 +541,12 @@ eventlog，嚴重性層級會依表中所示進行轉換。
     可列印的 ASCII 字元。
     其他字元會被替換為
     [C 樣式十六進位逸出序列](../../the-sql-language/sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-strings-escape)。
-<a id="GUC-DEBUG-PRINT-PARSE"></a>
+<a id="GUC-DEBUG-PRINT-RAW-PARSE"></a>
 
-`debug_print_parse` (`boolean`) <a id="id-1.6.6.11.5.3.2.1.3"></a> <br>`debug_print_rewritten` (`boolean`) <a id="id-1.6.6.11.5.3.2.2.3"></a> <br>`debug_print_plan` (`boolean`) <a id="id-1.6.6.11.5.3.2.3.3"></a> [#](#GUC-DEBUG-PRINT-PARSE)
+`debug_print_raw_parse` (`boolean`) <br>`debug_print_parse` (`boolean`) <a id="id-1.6.6.11.5.3.2.1.3"></a> <br>`debug_print_rewritten` (`boolean`) <a id="id-1.6.6.11.5.3.2.2.3"></a> <br>`debug_print_plan` (`boolean`) <a id="id-1.6.6.11.5.3.2.3.3"></a> [#](#GUC-DEBUG-PRINT-RAW-PARSE)
 :   這些參數會啟用各種除錯輸出。
     設定後，它們會印出每個已執行查詢
-    所產生的剖析樹、查詢重寫器輸出，
+    所產生的原始剖析樹、剖析樹、查詢重寫器輸出，
     或執行計畫。這些訊息會以 `LOG`
     訊息層級發出，因此依預設會出現在伺服器日誌中，
     但不會傳送給用戶端。你可以透過調整
@@ -534,6 +557,7 @@ eventlog，嚴重性層級會依表中所示進行轉換。
 
 `debug_pretty_print` (`boolean`) <a id="id-1.6.6.11.5.3.3.1.3"></a> [#](#GUC-DEBUG-PRETTY-PRINT)
 :   設定後，`debug_pretty_print` 會將
+    `debug_print_raw_parse`、
     `debug_print_parse`、
     `debug_print_rewritten`，或
     `debug_print_plan` 所產生的訊息加上縮排。
@@ -542,17 +566,34 @@ eventlog，嚴重性層級會依表中所示進行轉換。
 <a id="GUC-LOG-AUTOVACUUM-MIN-DURATION"></a>
 
 `log_autovacuum_min_duration` (`integer`) <a id="id-1.6.6.11.5.3.4.1.3"></a> [#](#GUC-LOG-AUTOVACUUM-MIN-DURATION)
-:   若自動 vacuum 所執行的動作耗時達到指定的時間長度，
+:   若 autovacuum 所執行的清理動作耗時達到指定的時間長度，
     就會記錄該動作。將此值設為零會記錄
-    所有自動 vacuum 動作。`-1` 會停用
-    自動 vacuum 動作記錄。若此值未指定單位，
+    autovacuum 的所有清理動作。`-1` 會停用
+    autovacuum 清理動作的記錄。若此值未指定單位，
     則以毫秒為單位。例如，若你將此值設為
     `250ms`，則所有耗時達 250 毫秒
-    或以上的自動 vacuum 與 analyze 都會被記錄。此外，
+    或以上的自動清理都會被記錄。此外，
     當此參數設為除 `-1` 以外的任何值時，
-    若某個自動 vacuum 動作因鎖定衝突或關聯被同時捨棄
+    若 autovacuum 的某個清理動作因鎖定衝突或關聯被同時捨棄
     而被略過，也會記錄一則訊息。預設值為 `10min`。
-    啟用此參數有助於追蹤自動 vacuum 活動。
+    啟用此參數有助於追蹤 autovacuum 的清理活動。
+    此參數只能在 `postgresql.conf`
+    檔案中或伺服器命令列上設定；但可以透過變更資料表儲存參數，
+    針對個別資料表覆寫此設定。
+<a id="GUC-LOG-AUTOANALYZE-MIN-DURATION"></a>
+
+`log_autoanalyze_min_duration` (`integer`) [#](#GUC-LOG-AUTOANALYZE-MIN-DURATION)
+:   若 autovacuum 所執行的分析動作耗時達到指定的時間長度，
+    就會記錄該動作。將此值設為零會記錄
+    autovacuum 的所有分析動作。`-1` 會停用
+    autovacuum 分析動作的記錄。若此值未指定單位，
+    則以毫秒為單位。例如，若你將此值設為
+    `250ms`，則所有耗時達 250 毫秒
+    或以上的自動分析都會被記錄。此外，
+    當此參數設為除 `-1` 以外的任何值時，
+    若 autovacuum 的某個分析動作因鎖定衝突或關聯被同時捨棄
+    而被略過，也會記錄一則訊息。預設值為 `10min`。
+    啟用此參數有助於追蹤 autovacuum 的分析活動。
     此參數只能在 `postgresql.conf`
     檔案中或伺服器命令列上設定；但可以透過變更資料表儲存參數，
     針對個別資料表覆寫此設定。
@@ -575,7 +616,7 @@ eventlog，嚴重性層級會依表中所示進行轉換。
 
 <a id="LOG-CONNECTIONS-OPTIONS"></a>
 
-**表 19.3. 連線記錄選項**
+**表 19.4. 連線記錄選項**
 
 <table border="1" class="table" summary="連線記錄選項"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">receipt</code></td><td>記錄連線的接收。</td></tr><tr><td><code class="literal">authentication</code></td><td>
                 記錄驗證方法用來識別使用者的原始身分。
@@ -691,7 +732,7 @@ eventlog，嚴重性層級會依表中所示進行轉換。
 `log_line_prefix` (`string`) <a id="id-1.6.6.11.5.3.11.1.3"></a> [#](#GUC-LOG-LINE-PREFIX)
 
 這是一個 `printf` 樣式的字串，
-會輸出於每一行日誌的開頭。
+會輸出於每一筆送往 `stderr`、`syslog` 或 `eventlog` 之日誌項目的開頭。
 `%` 字元開始「逸出序列」，
 會被替換為如下所述的狀態資訊。
 無法識別的逸出序列會被忽略。其他
@@ -777,7 +818,7 @@ Syslog 會產生自己的
 :   控制當某個工作階段等待取得鎖定的時間，
     超過 [deadlock_timeout](runtime-config-locks.md#GUC-DEADLOCK-TIMEOUT)
     時，是否要產生日誌訊息。這對於判斷鎖定等待
-    是否導致效能不佳很有用。預設值為 `off`。
+    是否導致效能不佳很有用。預設值為 `on`。
     只有超級使用者，以及具備適當 `SET`
     權限的使用者，才能變更此設定。
 <a id="GUC-LOG-LOCK-FAILURES"></a>
@@ -1065,4 +1106,4 @@ COPY postgres_log FROM '/full/path/to/logfile.csv' WITH csv;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-logging.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-logging.html)（原文版本：19.0；核對日期：2026-12-06）
