@@ -432,13 +432,13 @@ SSL 壓縮如今被認為不安全，已不再建議使用。OpenSSL 1.1.0 預�
 
 ### `scram_client_key` [#](#libpq-connect-scram-client-key) <a href="#libpq-connect-scram-client-key" id="libpq-connect-scram-client-key"></a>
 
-以 base64 編碼的 SCRAM 用戶端金鑰。外部資料包裝器或類似的中介軟體可以用它來啟用 SCRAM 直通（pass-through）認證。其中一種實作請參閱[第 F.38.1.10 節](../../appendixes/contrib/postgres-fdw.md#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)。它並非供使用者或用戶端應用程式直接指定。
+以 base64 編碼的 SCRAM 用戶端金鑰。外部資料包裝器或類似的中介軟體可以用它來啟用 SCRAM 直通（pass-through）認證。其中一種實作請參閱[第 F.40.1.10 節](../../appendixes/contrib/postgres-fdw.md#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)。它並非供使用者或用戶端應用程式直接指定。
 
 <a id="LIBPQ-CONNECT-SCRAM-SERVER-KEY"></a>
 
 ### `scram_server_key` [#](#libpq-connect-scram-server-key) <a href="#libpq-connect-scram-server-key" id="libpq-connect-scram-server-key"></a>
 
-以 base64 編碼的 SCRAM 伺服器金鑰。外部資料包裝器或類似的中介軟體可以用它來啟用 SCRAM 直通（pass-through）認證。其中一種實作請參閱[第 F.38.1.10 節](../../appendixes/contrib/postgres-fdw.md#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)。它並非供使用者或用戶端應用程式直接指定。
+以 base64 編碼的 SCRAM 伺服器金鑰。外部資料包裝器或類似的中介軟體可以用它來啟用 SCRAM 直通（pass-through）認證。其中一種實作請參閱[第 F.40.1.10 節](../../appendixes/contrib/postgres-fdw.md#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT)。它並非供使用者或用戶端應用程式直接指定。
 
 <a id="LIBPQ-CONNECT-SERVICE"></a>
 
@@ -533,8 +533,16 @@ SSL 壓縮如今被認為不安全，已不再建議使用。OpenSSL 1.1.0 預�
 
 空範圍清單的意義取決於提供者。OAuth 授權伺服器可以選擇核發具有「預設範圍」（無論那恰好是什麼）的權杖，也可能完全拒絕該權杖請求。
 
+<a id="LIBPQ-CONNECT-OAUTH-CA-FILE"></a>
+
+### `oauth_ca_file` [#](#libpq-connect-oauth-ca-file) <a href="#libpq-connect-oauth-ca-file" id="libpq-connect-oauth-ca-file"></a>
+
+包含一個或多個 SSL 憑證授權單位（CA）憑證的檔案名稱，用來驗證授權伺服器及其端點的身分。預設會使用 Curl 的系統憑證組合（certificate bundle）。
+
+此參數不會影響 PostgreSQL 伺服器憑證的驗證；該驗證請參閱 [sslrootcert](libpq-paramkeywords.md#libpq-connect-sslrootcert)。
+
 [返回 32.1. 資料庫連線控制函式](libpq-connect.md#libpq-connect)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-connect.html)（原文版本：18.6；核對日期：2026-10-18）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-connect.html)（原文版本：19.0；核對日期：2026-12-06）
