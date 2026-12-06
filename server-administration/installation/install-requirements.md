@@ -29,11 +29,10 @@ PostgreSQL。
   你選擇使用 Meson，就不需要
   GNU make，但下方其他的需求仍然適用。
 
-  Meson 所需的最低版本為 0.54。
-* 你需要一套 ISO/ANSI C 編譯器（至少要
-  相容 C99）。建議使用近期
+  Meson 所需的最低版本為 0.57.2。
+* 你需要一套至少支援 C11 的 C 編譯器。建議使用近期
   版本的 GCC，但已知
-  PostgreSQL 也能以多家廠商提供的各種不同編譯器
+  PostgreSQL 也能以多家廠商提供的多種編譯器
   建置。
 * 除了 gzip 或 bzip2 之外，還需要 tar 來
   解開原始碼發行套件。
@@ -192,4 +191,4 @@ PostgreSQL。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/install-requirements.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/install-requirements.html)（原文版本：19.0；核對日期：2026-12-06）
