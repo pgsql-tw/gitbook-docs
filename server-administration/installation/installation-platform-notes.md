@@ -2,15 +2,17 @@
 
 ## 17.7. 特定平台注意事項 [#](#installation-platform-notes) <a href="#installation-platform-notes" id="installation-platform-notes"></a>
 
-[17.7.1. Cygwin](installation-platform-notes.md#installation-notes-cygwin)
+[17.7.1. AIX](installation-platform-notes.md#installation-notes-aix)
 
-[17.7.2. macOS](installation-platform-notes.md#installation-notes-macos)
+[17.7.2. Cygwin](installation-platform-notes.md#installation-notes-cygwin)
 
-[17.7.3. MinGW](installation-platform-notes.md#installation-notes-mingw)
+[17.7.3. macOS](installation-platform-notes.md#installation-notes-macos)
 
-[17.7.4. Solaris](installation-platform-notes.md#installation-notes-solaris)
+[17.7.4. MinGW](installation-platform-notes.md#installation-notes-mingw)
 
-[17.7.5. Visual Studio](installation-platform-notes.md#installation-notes-visual-studio)
+[17.7.5. Solaris](installation-platform-notes.md#installation-notes-solaris)
+
+[17.7.6. Visual Studio](installation-platform-notes.md#installation-notes-visual-studio)
 
 本節記錄安裝與設定 PostgreSQL 時，其他與特定平台相關的問題。請務必
 同時閱讀安裝說明，特別是[第 17.1 節](install-requirements.md)。此外，關於
@@ -18,9 +20,27 @@
 
 本節未涵蓋的平台，沒有已知的特定平台安裝問題。
 
+<a id="INSTALLATION-NOTES-AIX"></a>
+
+### 17.7.1. AIX [#](#installation-notes-aix) <a href="#installation-notes-aix" id="installation-notes-aix"></a>
+
+在 AIX 上建置 PostgreSQL 時必須使用 GCC。不支援 IBM 原生編譯器 `xlc`。
+
+此外，只支援 64 位元建置。以 make 為基礎的建置系統會自動建立 64 位元的執行檔與函式庫，但 meson 建置系統則要求你在建置前設定 `OBJECT_MODE`：
+
+```
+
+export OBJECT_MODE=64
+meson setup ...
+```
+
+如果沒有這麼做，通常會出現 ar 抱怨檔案的目的檔模式錯誤的訊息。
+
+PostgreSQL 社群已不再測試或支援 7.2 之前的 AIX 版本。
+
 <a id="INSTALLATION-NOTES-CYGWIN"></a>
 
-### 17.7.1. Cygwin [#](#installation-notes-cygwin) <a href="#installation-notes-cygwin" id="installation-notes-cygwin"></a>
+### 17.7.2. Cygwin [#](#installation-notes-cygwin) <a href="#installation-notes-cygwin" id="installation-notes-cygwin"></a>
 
 <a id="id-1.6.4.10.4.2"></a>
 
@@ -65,7 +85,7 @@ make` 等等），並注意以下這些 Cygwin 特有的差異：
 
 <a id="INSTALLATION-NOTES-MACOS"></a>
 
-### 17.7.2. macOS [#](#installation-notes-macos) <a href="#installation-notes-macos" id="installation-notes-macos"></a>
+### 17.7.3. macOS [#](#installation-notes-macos) <a href="#installation-notes-macos" id="installation-notes-macos"></a>
 
 <a id="id-1.6.4.10.5.2"></a>
 
@@ -131,7 +151,7 @@ install`，來繞過這個問題。不過，
 
 <a id="INSTALLATION-NOTES-MINGW"></a>
 
-### 17.7.3. MinGW [#](#installation-notes-mingw) <a href="#installation-notes-mingw" id="installation-notes-mingw"></a>
+### 17.7.4. MinGW [#](#installation-notes-mingw) <a href="#installation-notes-mingw" id="installation-notes-mingw"></a>
 
 <a id="id-1.6.4.10.6.2"></a>
 
@@ -140,7 +160,7 @@ Windows 版的 PostgreSQL 可以使用 MinGW（一個 Windows 上類似 Unix 的
 
 <a id="MINGW-CRASH-DUMPS"></a>
 
-#### 17.7.3.1. 收集當機傾印 [#](#MINGW-CRASH-DUMPS)
+#### 17.7.4.1. 收集當機傾印 [#](#MINGW-CRASH-DUMPS)
 
 如果 Windows 上的 PostgreSQL 發生當機，它具備產生迷你傾印（minidump）的能力，
 可以用來追查當機原因，類似於 Unix 上的核心傾印（core dump）。這些傾印檔案
@@ -151,7 +171,7 @@ Windows 版的 PostgreSQL 可以使用 MinGW（一個 Windows 上類似 Unix 的
 
 <a id="INSTALLATION-NOTES-SOLARIS"></a>
 
-### 17.7.4. Solaris [#](#installation-notes-solaris) <a href="#installation-notes-solaris" id="installation-notes-solaris"></a>
+### 17.7.5. Solaris [#](#installation-notes-solaris) <a href="#installation-notes-solaris" id="installation-notes-solaris"></a>
 
 <a id="id-1.6.4.10.7.2"></a>
 
@@ -160,24 +180,15 @@ PostgreSQL 在 Solaris 上獲得良好的支援。你的作業系統版本越新
 
 <a id="INSTALLATION-NOTES-SOLARIS-REQ-TOOLS"></a>
 
-#### 17.7.4.1. 必要工具 [#](#INSTALLATION-NOTES-SOLARIS-REQ-TOOLS)
+#### 17.7.5.1. 必要工具 [#](#INSTALLATION-NOTES-SOLARIS-REQ-TOOLS)
 
-你可以使用 GCC 或 Sun 的編譯器套件來建置。為了取得更好的程式碼最佳化效果，
-強烈建議在 SPARC 架構上使用 Sun 的編譯器。如果
-你使用 Sun 的編譯器，請注意不要選到
-`/usr/ucb/cc`；
-請改用 `/opt/SUNWspro/bin/cc`。
+只支援以 GCC 作為編譯器。已不再支援 Sun 的編譯器套件。
 
-你可以從 <https://www.oracle.com/technetwork/server-storage/solarisstudio/downloads/> 下載 Sun Studio。
-許多 GNU 工具已經整合進 Solaris 10 中，或是可以在 Solaris companion CD 上
-取得。如果你需要舊版 Solaris 適用的套件，可以在
-<http://www.sunfreeware.com> 找到這些工具。
-如果你偏好
-原始碼，可以參閱 <https://www.gnu.org/prep/ftp>。
+許多額外的相依套件可以透過套件管理系統安裝。
 
 <a id="INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS"></a>
 
-#### 17.7.4.2. configure 回報測試程式失敗 [#](#INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS)
+#### 17.7.5.2. configure 回報測試程式失敗 [#](#INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS)
 
 如果 `configure` 回報某個測試程式失敗，這很可能是執行期
 連結器（run-time linker）找不到某個函式庫的情況，可能是 libz、libreadline，或是
@@ -193,48 +204,15 @@ configure ... LDFLAGS="-R /usr/sfw/lib:/opt/sfw/lib:/usr/local/lib"
 更多資訊請參閱
 ld 的線上手冊（man page）。
 
-<a id="INSTALLATION-NOTES-SOLARIS-COMP-OPT-PERF"></a>
-
-#### 17.7.4.3. 為求最佳效能而編譯 [#](#INSTALLATION-NOTES-SOLARIS-COMP-OPT-PERF)
-
-在 SPARC 架構上，強烈建議使用 Sun Studio 進行編譯。可以嘗試使用
-`-xO5` 最佳化旗標，產生速度明顯較快的執行檔。請勿使用任何
-會改變浮點運算行為
-與 `errno` 處理方式的旗標（例如
-`-fast`）。
-
-如果你沒有理由必須在 SPARC 上使用 64 位元執行檔，建議優先選擇 32 位元版本。
-64 位元運算速度較慢，且
-64 位元執行檔的速度也比 32 位元版本慢。另一
-方面，32 位元程式碼在 AMD64 CPU 系列上並非原生執行，
-因此 32 位元程式碼在該 CPU 系列上的速度會明顯較慢。
-
 <a id="INSTALLATION-NOTES-SOLARIS-USING-DTRACE"></a>
 
-#### 17.7.4.4. 使用 DTrace 追蹤 PostgreSQL [#](#INSTALLATION-NOTES-SOLARIS-USING-DTRACE)
+#### 17.7.5.3. 使用 DTrace 追蹤 PostgreSQL [#](#INSTALLATION-NOTES-SOLARIS-USING-DTRACE)
 
 是的，可以使用 DTrace。詳情請參閱[第 27.5 節](../monitoring/dynamic-trace.md)。
 
-如果你發現連結 `postgres` 執行檔時，因為以下這樣的錯誤訊息而
-中止：
-
-```
-
-Undefined                       first referenced
- symbol                             in file
-AbortTransaction                    utils/probes.o
-CommitTransaction                   utils/probes.o
-ld: fatal: Symbol referencing errors. No output written to postgres
-collect2: ld returned 1 exit status
-make: *** [postgres] Error 1
-```
-
-表示你的 DTrace 安裝版本太舊，無法處理靜態函式中的探針（probe）。你需要
-Solaris 10u4 或更新版本，才能使用 DTrace。
-
 <a id="INSTALLATION-NOTES-VISUAL-STUDIO"></a>
 
-### 17.7.5. Visual Studio [#](#installation-notes-visual-studio) <a href="#installation-notes-visual-studio" id="installation-notes-visual-studio"></a>
+### 17.7.6. Visual Studio [#](#installation-notes-visual-studio) <a href="#installation-notes-visual-studio" id="installation-notes-visual-studio"></a>
 
 <a id="id-1.6.4.10.8.2"></a>
 
@@ -263,12 +241,12 @@ Microsoft 免費下載。
 
 使用 Microsoft 編譯器套件，可以建置 32 位元與 64 位元版本。
 32 位元的 PostgreSQL 建置可以使用
-Visual Studio 2015 到
+Visual Studio 2019 到
 Visual Studio 2022，
 以及 10 以上的獨立 Windows SDK 發行版。
 64 位元的 PostgreSQL 建置則支援使用
 Microsoft Windows SDK 10 以上版本，或
-Visual Studio 2015 以上版本。
+Visual Studio 2019 以上版本。
 
 如果你的建置環境沒有內建受支援版本的
 Microsoft Windows SDK，建議升級到最新版本
@@ -283,7 +261,7 @@ SDK 中的 Windows Headers and Libraries 部分。
 
 <a id="WINDOWS-REQUIREMENTS"></a>
 
-#### 17.7.5.1. 需求 [#](#WINDOWS-REQUIREMENTS)
+#### 17.7.6.1. 需求 [#](#WINDOWS-REQUIREMENTS)
 
 在 Windows 上建置
 PostgreSQL，需要以下這些額外的產品。
@@ -356,9 +334,9 @@ zlib
 
 <a id="INSTALL-WINDOWS-FULL-64-BIT"></a>
 
-#### 17.7.5.2. 64 位元 Windows 的特別考量 [#](#INSTALL-WINDOWS-FULL-64-BIT)
+#### 17.7.6.2. 64 位元 Windows 的特別考量 [#](#INSTALL-WINDOWS-FULL-64-BIT)
 
-PostgreSQL 在 64 位元 Windows 上，只能建置給 x64 架構使用。
+PostgreSQL 在 64 位元 Windows 上，只能建置給 x64 與 AArch64 架構使用。
 
 同一個建置樹中混用 32 位元與 64 位元版本，是不支援的。建置系統會自動偵測
 目前是執行在 32 位元還是 64 位元環境，並據此建置 PostgreSQL。因此，在開始
@@ -373,7 +351,7 @@ OpenSSL，這個函式庫也*必須*是
 
 <a id="WINDOWS-CRASH-DUMPS"></a>
 
-#### 17.7.5.3. 收集當機傾印 [#](#WINDOWS-CRASH-DUMPS)
+#### 17.7.6.3. 收集當機傾印 [#](#WINDOWS-CRASH-DUMPS)
 
 如果 Windows 上的 PostgreSQL 發生當機，它具備產生迷你傾印（minidump）的能力，
 可以用來追查當機原因，類似於 Unix 上的核心傾印（core dump）。這些傾印檔案
@@ -384,4 +362,4 @@ OpenSSL，這個函式庫也*必須*是
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/installation-platform-notes.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/installation-platform-notes.html)（原文版本：19.0；核對日期：2026-12-06）
