@@ -5,15 +5,15 @@
 ## 27.5.2. 內建探針 [#](#trace-points) <a href="#trace-points" id="trace-points"></a>
 
 原始碼中提供了許多標準探針，
-如[表 27.49](#dtrace-probe-point-table)所示；
-[表 27.50](#typedefs-table)
+如[表 27.45](#dtrace-probe-point-table)所示；
+[表 27.46](#typedefs-table)
 則顯示這些探針中所使用的型別。
 當然，未來也能加入更多探針，
 以增進 PostgreSQL 的可觀察性。
 
 <a id="DTRACE-PROBE-POINT-TABLE"></a>
 
-### 表 27.49. 內建 DTrace 探針 [#](#dtrace-probe-point-table) <a href="#dtrace-probe-point-table" id="dtrace-probe-point-table"></a>
+### 表 27.45. 內建 DTrace 探針 [#](#dtrace-probe-point-table) <a href="#dtrace-probe-point-table" id="dtrace-probe-point-table"></a>
 
 <table border="1" class="table" summary="Built-in DTrace Probes"><colgroup><col class="col1"/><col class="col2"/><col class="col3"/></colgroup><thead><tr><th>名稱</th><th>參數</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">transaction-start</code></td><td><code class="literal">(LocalTransactionId)</code></td><td>在新交易開始時觸發的探針。
       arg0 為交易 ID。</td></tr><tr><td><code class="literal">transaction-commit</code></td><td><code class="literal">(LocalTransactionId)</code></td><td>在交易成功完成時觸發的探針。
@@ -159,7 +159,7 @@
 
 <br><a id="TYPEDEFS-TABLE"></a>
 
-### 表 27.50. 探針參數中所使用的已定義型別 [#](#typedefs-table) <a href="#typedefs-table" id="typedefs-table"></a>
+### 表 27.46. 探針參數中所使用的已定義型別 [#](#typedefs-table) <a href="#typedefs-table" id="typedefs-table"></a>
 
 <table border="1" class="table" summary="Defined Types Used in Probe Parameters"><colgroup><col/><col/></colgroup><thead><tr><th>型別</th><th>定義</th></tr></thead><tbody><tr><td><code class="type">LocalTransactionId</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">LWLockMode</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">LOCKMODE</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">BlockNumber</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">Oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">ForkNumber</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bool</code></td><td><code class="type">unsigned char</code></td></tr></tbody></table>
 
@@ -169,4 +169,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/dynamic-trace.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/dynamic-trace.html)（原文版本：19.0；核對日期：2026-12-06）
