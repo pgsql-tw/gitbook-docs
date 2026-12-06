@@ -1,10 +1,10 @@
-# 9.28.9. 通用檔案存取函式
+# 9.29.9. 通用檔案存取函式
 
 <a id="FUNCTIONS-ADMIN-GENFILE"></a>
 
-## 9.28.9. 通用檔案存取函式 [#](#functions-admin-genfile) <a href="#functions-admin-genfile" id="functions-admin-genfile"></a>
+## 9.29.9. 通用檔案存取函式 [#](#functions-admin-genfile) <a href="#functions-admin-genfile" id="functions-admin-genfile"></a>
 
-[表 9.108](#functions-admin-genfile-table) 所列的函式提供對伺服器所在主機上檔案的原生存取。除非使用者是超級使用者或被授予 `pg_read_server_files` 角色，否則只能存取資料庫叢集目錄與 `log_directory` 之內的檔案。對於叢集目錄中的檔案，請使用相對路徑；對於日誌檔案，請使用與 `log_directory` 組態設定相符的路徑。
+[表 9.109](#functions-admin-genfile-table) 所列的函式提供對伺服器所在主機上檔案的原生存取。除非使用者是超級使用者或被授予 `pg_read_server_files` 角色，否則只能存取資料庫叢集目錄與 `log_directory` 之內的檔案。對於叢集目錄中的檔案，請使用相對路徑；對於日誌檔案，請使用與 `log_directory` 組態設定相符的路徑。
 
 請注意，授予使用者對 `pg_read_file()` 或相關函式的 EXECUTE 權限，會讓他們能夠讀取伺服器上任何資料庫伺服器程序可讀取的檔案；這些函式會略過所有資料庫內的權限檢查。這表示，舉例來說，具有這種存取權的使用者能夠讀取存放認證資訊的 `pg_authid` 資料表內容，也能讀取資料庫中的任何資料表資料。因此，授予這些函式的存取權時應審慎考慮。
 
@@ -14,7 +14,7 @@
 
 <a id="FUNCTIONS-ADMIN-GENFILE-TABLE"></a>
 
-### 表 9.108. 通用檔案存取函式 [#](#functions-admin-genfile-table) <a href="#functions-admin-genfile-table" id="functions-admin-genfile-table"></a>
+### 表 9.109. 通用檔案存取函式 [#](#functions-admin-genfile-table) <a href="#functions-admin-genfile-table" id="functions-admin-genfile-table"></a>
 
 <table border="1" class="table" summary="Generic File Access Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -185,4 +185,4 @@ SELECT convert_from(pg_read_binary_file('file_in_utf8.txt'), 'UTF8');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-06）
