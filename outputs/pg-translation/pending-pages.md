@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：297 頁。
+待譯頁面：296 頁。
 
 
 ## 前言
@@ -317,7 +317,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/maintenance/routine-vacuuming.md` — 24.1. 例行性資料庫清理 #（待核對）
 - [ ] `server-administration/maintenance/routine-reindex.md` — 24.2. 例行重新建立索引 #（待核對）
 - [ ] `server-administration/maintenance/logfile-maintenance.md` — 24.3. 日誌檔案維護 #（待核對）
-- [ ] `server-administration/backup/README.md` — 第 25 章：備份與還原（待核對）
+- [x] `server-administration/backup/README.md` — 第 25 章：備份與還原
 - [x] `server-administration/backup/backup-dump.md` — 25.1. SQL 傾印
 - [x] `server-administration/backup/backup-file.md` — 25.2. 檔案系統層級備份
 - [x] `server-administration/backup/continuous-archiving.md` — 25.3. 連續歸檔與時間點恢復（PITR）
