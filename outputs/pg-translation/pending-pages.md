@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：224 頁。
+待譯頁面：223 頁。
 
 
 ## 前言
@@ -242,7 +242,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/installation/installation-platform-notes.md` — 17.7. 特定平台注意事項
 - [ ] `server-administration/runtime/README.md` — 第 18 章 伺服器設定與操作（待核對）
 - [ ] `server-administration/runtime/postgres-user.md` — 18.1. PostgreSQL 使用者帳號（待核對）
-- [ ] `server-administration/runtime/creating-cluster.md` — 18.2. 建立資料庫叢集 #（待核對）
+- [x] `server-administration/runtime/creating-cluster.md` — 18.2. 建立資料庫叢集
 - [ ] `server-administration/runtime/server-start.md` — 18.3. 啟動資料庫伺服器 #（待核對）
 - [ ] `server-administration/runtime/kernel-resources.md` — 18.4. 管理核心資源 #（待核對）
 - [ ] `server-administration/runtime/kernel-resources/sysvipc.md` — 18.4.1. 共享記憶體與號誌（Semaphore）（待核對）
