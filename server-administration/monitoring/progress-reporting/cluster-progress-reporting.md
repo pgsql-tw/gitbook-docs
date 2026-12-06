@@ -6,15 +6,15 @@
 
 <a id="id-1.6.14.9.4.2"></a>
 
-每當 `CLUSTER` 或 `VACUUM FULL`
-正在執行時，`pg_stat_progress_cluster`
-檢視表中，就會針對每個目前正在執行其中一項命令的後端，
+每當 `REPACK`、`CLUSTER` 或 `VACUUM FULL`
+正在執行時，為了向下相容而保留的 `pg_stat_progress_cluster`
+檢視表中，就會針對每個目前正在執行這些命令之一的後端，
 各含有一列。下方的表格，
 說明了會被回報的資訊，並提供如何解讀這些資訊的說明。
 
 <a id="PG-STAT-PROGRESS-CLUSTER-VIEW"></a>
 
-### 表 27.40. `pg_stat_progress_cluster` 檢視表 [#](#pg-stat-progress-cluster-view) <a href="#pg-stat-progress-cluster-view" id="pg-stat-progress-cluster-view"></a>
+### 表 27.34. `pg_stat_progress_cluster` 檢視表 [#](#pg-stat-progress-cluster-view) <a href="#pg-stat-progress-cluster-view" id="pg-stat-progress-cluster-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_cluster View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -45,19 +45,22 @@
 <code class="structfield">command</code> <code class="type">text</code>
 </p>
 <p>
-       目前正在執行的命令。可能是 <code class="literal">CLUSTER</code>
-       或 <code class="literal">VACUUM FULL</code>。
+       目前正在執行的命令。可能是 <code class="command">CLUSTER</code>
+       或 <code class="command">VACUUM FULL</code>。
+       由於此檢視表僅為了向下相容而存在，若要求依索引排序，
+       它會將 <code class="command">REPACK</code> 命令轉換為 <code class="command">CLUSTER</code>，
+       否則轉換為 <code class="command">VACUUM FULL</code>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#cluster-phases">表 27.41</a>。
+       目前的處理階段。請參閱<a class="xref" href="#cluster-phases">表 27.35</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">cluster_index_relid</code> <code class="type">oid</code>
 </p>
 <p>
-       若此資料表正在使用索引進行掃描，
-       此欄位即為所使用索引的 OID；否則為零。
+       定義重寫後資料表排列順序之索引的 OID；
+       若未要求依索引排序，則為零。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">heap_tuples_scanned</code> <code class="type">bigint</code>
 </p>
@@ -100,7 +103,7 @@
 
 <br><a id="CLUSTER-PHASES"></a>
 
-### 表 27.41. CLUSTER 與 VACUUM FULL 各階段 [#](#cluster-phases) <a href="#cluster-phases" id="cluster-phases"></a>
+### 表 27.35. CLUSTER 與 VACUUM FULL 各階段 [#](#cluster-phases) <a href="#cluster-phases" id="cluster-phases"></a>
 
 <table border="1" class="table" summary="CLUSTER and VACUUM FULL Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此命令正在準備開始掃描堆積。預期此階段
@@ -130,4 +133,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
