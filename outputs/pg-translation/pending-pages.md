@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：259 頁。
+待譯頁面：258 頁。
 
 
 ## 前言
@@ -272,7 +272,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/runtime-config/runtime-config-client.md` — 19.11. 用戶端連線預設值
 - [ ] `server-administration/runtime-config/runtime-config-locks.md` — 19.12. 鎖定管理 #（待核對）
 - [x] `server-administration/runtime-config/runtime-config-compatible.md` — 19.13. 版本與平台相容性
-- [ ] `server-administration/runtime-config/runtime-config-error-handling.md` — 19.14. 錯誤處理 #（待核對）
+- [x] `server-administration/runtime-config/runtime-config-error-handling.md` — 19.14. 錯誤處理
 - [ ] `server-administration/runtime-config/runtime-config-preset.md` — 19.15. 預設選項 #（待核對）
 - [x] `server-administration/runtime-config/runtime-config-custom.md` — 19.16. 自訂選項
 - [x] `server-administration/runtime-config/runtime-config-developer.md` — 19.17. 開發人員選項
