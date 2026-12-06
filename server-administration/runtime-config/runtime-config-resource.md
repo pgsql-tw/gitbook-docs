@@ -8,11 +8,13 @@
 
 [19.4.3. 核心資源使用量](runtime-config-resource.md#runtime-config-resource-kernel)
 
-[19.4.4. 背景寫入程序](runtime-config-resource.md#runtime-config-resource-background-writer)
+[19.4.4. 計時](runtime-config-resource.md#runtime-config-resource-time)
 
-[19.4.5. I/O](runtime-config-resource.md#runtime-config-resource-io)
+[19.4.5. 背景寫入程序](runtime-config-resource.md#runtime-config-resource-background-writer)
 
-[19.4.6. 工作程序](runtime-config-resource.md#runtime-config-resource-worker-processes)
+[19.4.6. I/O](runtime-config-resource.md#runtime-config-resource-io)
+
+[19.4.7. 工作程序](runtime-config-resource.md#runtime-config-resource-worker-processes)
 
 <a id="RUNTIME-CONFIG-RESOURCE-MEMORY"></a>
 
@@ -264,7 +266,7 @@ INDEX` 與 `ALTER TABLE ADD FOREIGN KEY`）
 
 `logical_decoding_work_mem` (`integer`) <a id="id-1.6.6.7.2.2.11.1.3"></a> [#](#GUC-LOGICAL-DECODING-WORK-MEM)
 :   指定邏輯解碼在部分已解碼的變更被寫入本機磁碟之前，
-    所使用的最大記憶體量。這限制了邏輯串流複寫
+    所使用的最大記憶體量。這限制了串流邏輯複寫
     連線所使用的記憶體量。預設值為 64 百萬位元組
     （`64MB`）。由於每個複寫連線只使用一個
     此大小的緩衝區，且一套安裝通常不會同時
@@ -501,7 +503,7 @@ PostgreSQL 能夠判斷核心上限的平台上，
 
 `max_files_per_process` (`integer`) <a id="id-1.6.6.7.4.2.1.1.3"></a> [#](#GUC-MAX-FILES-PER-PROCESS)
 
-設定每個伺服器子程序允許同時開啟的最大檔案數量；
+設定每個伺服器子程序允許同時保持開啟的最大檔案數量；
 postmaster 中已經開啟的檔案不計入此上限。
 預設值為一千個檔案。
 
@@ -514,9 +516,31 @@ postmaster 中已經開啟的檔案不計入此上限。
 請嘗試降低此設定。
 此參數只能在伺服器啟動時設定。
 
+<a id="RUNTIME-CONFIG-RESOURCE-TIME"></a>
+
+### 19.4.4. 計時 [#](#runtime-config-resource-time) <a href="#runtime-config-resource-time" id="runtime-config-resource-time"></a>
+
+<a id="GUC-TIMING-CLOCK-SOURCE"></a>
+
+`timing_clock_source` (`enum`) [#](#GUC-TIMING-CLOCK-SOURCE)
+
+選擇使用作業系統或特殊 CPU 指令進行計時量測的方法。可能的值有：
+
+* `auto`（在支援的 x86-64 CPU 上自動選用 TSC 時脈來源，否則使用作業系統的系統時脈）
+* `system`（使用作業系統的系統時脈量測計時）
+* `tsc`（使用 CPU 指令量測計時，例如在 x86-64 上使用 `RDTSC`／`RDTSCP`）
+
+預設值為 `auto`。只有超級使用者可以變更此設定。不建議在查詢執行期間變更此設定，否則可能使區間計時大幅跳動，或產生負值。
+
+若啟用 TSC 時脈來源（以 x86-64 上的時間戳記計數器 Time-Stamp Counter 命名），量測時間區間時會使用特殊的 CPU 指令。相較於讀取作業系統的系統時脈，這能降低計時的額外負擔，並減少疊加在實際執行時間上的量測誤差，例如在 `EXPLAIN ANALYZE` 中。
+
+在 x86-64 CPU 上，TSC 時脈來源會為 `EXPLAIN ANALYZE` 使用 `RDTSC` 指令。對於需要更高精確度的計時，則會使用 `RDTSCP` 指令，以避免 CPU 指令重新排序所造成的不準確。較舊的 x86-64 CPU 與其他架構不支援 TSC 時脈來源；在使用模擬 TSC 的系統上也不建議使用，因為它很可能比系統時脈來源更慢。
+
+為協助決定要使用哪個時脈來源，你可以執行 [pg_test_timing](../../reference/reference-server/pgtesttiming.md) 工具，檢查 TSC 是否可用並進行計時量測。
+
 <a id="RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER"></a>
 
-### 19.4.4. 背景寫入程序 [#](#runtime-config-resource-background-writer) <a href="#runtime-config-resource-background-writer" id="runtime-config-resource-background-writer"></a>
+### 19.4.5. 背景寫入程序 [#](#runtime-config-resource-background-writer) <a href="#runtime-config-resource-background-writer" id="runtime-config-resource-background-writer"></a>
 
 有一個獨立的伺服器程序，稱為*背景寫入程序
 （background writer）*，其功能是發出對「髒（dirty，
@@ -610,7 +634,7 @@ postmaster 中已經開啟的檔案不計入此上限。
 
 <a id="RUNTIME-CONFIG-RESOURCE-IO"></a>
 
-### 19.4.5. I/O [#](#runtime-config-resource-io) <a href="#runtime-config-resource-io" id="runtime-config-resource-io"></a>
+### 19.4.6. I/O [#](#runtime-config-resource-io) <a href="#runtime-config-resource-io" id="runtime-config-resource-io"></a>
 
 <a id="GUC-BACKEND-FLUSH-AFTER"></a>
 
@@ -719,21 +743,54 @@ I/O 延遲。
 預設值為 `worker`。
 
 此參數只能在伺服器啟動時設定。
-<a id="GUC-IO-WORKERS"></a>
+<a id="GUC-IO-MIN-WORKERS"></a>
 
-`io_workers` (`integer`) <a id="id-1.6.6.7.6.2.8.1.3"></a> [#](#GUC-IO-WORKERS)
+`io_min_workers` (`integer`) [#](#GUC-IO-MIN-WORKERS)
 
-選擇要使用的 I/O 工作程序數量。預設值為
-3。此參數只能在
+設定 I/O 工作程序的最小數量。預設值為
+2。此參數只能在
 `postgresql.conf` 檔案中或伺服器命令
 列上設定。
 
 僅在 [io_method](runtime-config-resource.md#GUC-IO-METHOD) 設為
 `worker` 時才有效果。
+<a id="GUC-IO-MAX-WORKERS"></a>
+
+`io_max_workers` (`integer`) [#](#GUC-IO-MAX-WORKERS)
+
+設定 I/O 工作程序的最大數量。預設值為
+8。此參數只能在
+`postgresql.conf` 檔案中或伺服器命令
+列上設定。
+
+僅在 [io_method](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-IO-METHOD) 設為
+`worker` 時才有效果。
+<a id="GUC-IO-WORKER-IDLE-TIMEOUT"></a>
+
+`io_worker_idle_timeout` (`integer`) [#](#GUC-IO-WORKER-IDLE-TIMEOUT)
+
+設定完全閒置的 I/O 工作程序在經過多久之後結束，以依需求縮小集區規模。預設值為
+1 分鐘。此參數只能在
+`postgresql.conf` 檔案中或伺服器命令
+列上設定。
+
+僅在 [io_method](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-IO-METHOD) 設為
+`worker` 時才有效果。
+<a id="GUC-IO-WORKER-LAUNCH-INTERVAL"></a>
+
+`io_worker_launch_interval` (`integer`) [#](#GUC-IO-WORKER-LAUNCH-INTERVAL)
+
+設定再次啟動另一個 I/O 工作程序之前的最短時間。這可避免為短暫的活動高峰建立過多工作程序。預設值為
+100ms。此參數只能在
+`postgresql.conf` 檔案中或伺服器命令
+列上設定。
+
+僅在 [io_method](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-IO-METHOD) 設為
+`worker` 時才有效果。
 
 <a id="RUNTIME-CONFIG-RESOURCE-WORKER-PROCESSES"></a>
 
-### 19.4.6. 工作程序 [#](#runtime-config-resource-worker-processes) <a href="#runtime-config-resource-worker-processes" id="runtime-config-resource-worker-processes"></a>
+### 19.4.7. 工作程序 [#](#runtime-config-resource-worker-processes) <a href="#runtime-config-resource-worker-processes" id="runtime-config-resource-worker-processes"></a>
 
 <a id="GUC-MAX-WORKER-PROCESSES"></a>
 
@@ -749,6 +806,7 @@ I/O 延遲。
 
 變更此值時，也請一併考慮調整
 [max_parallel_workers](runtime-config-resource.md#GUC-MAX-PARALLEL-WORKERS)、
+[autovacuum_max_parallel_workers](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS)、
 [max_parallel_maintenance_workers](runtime-config-resource.md#GUC-MAX-PARALLEL-MAINTENANCE-WORKERS) 與
 [max_parallel_workers_per_gather](runtime-config-resource.md#GUC-MAX-PARALLEL-WORKERS-PER-GATHER)。
 <a id="GUC-MAX-PARALLEL-WORKERS-PER-GATHER"></a>
@@ -836,4 +894,4 @@ GIN 或 BRIN 索引時的
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-resource.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-resource.html)（原文版本：19.0；核對日期：2026-12-06）
