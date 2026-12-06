@@ -1,8 +1,8 @@
-# 27.4.5. VACUUM 進度回報
+# 27.4.6. VACUUM 進度回報
 
 <a id="VACUUM-PROGRESS-REPORTING"></a>
 
-## 27.4.5. VACUUM 進度回報 [#](#vacuum-progress-reporting) <a href="#vacuum-progress-reporting" id="vacuum-progress-reporting"></a>
+## 27.4.6. VACUUM 進度回報 [#](#vacuum-progress-reporting) <a href="#vacuum-progress-reporting" id="vacuum-progress-reporting"></a>
 
 <a id="id-1.6.14.9.7.2"></a>
 
@@ -13,15 +13,16 @@
 下方的表格，說明了會被回報的資訊，
 並提供如何解讀這些資訊的說明。
 `VACUUM FULL` 命令的進度，
-是透過 `pg_stat_progress_cluster`
-回報的，因為 `VACUUM FULL` 與
+是透過 `pg_stat_progress_repack` 回報的，
+也可以透過為了向下相容而保留的 `pg_stat_progress_cluster` 看到，
+因為 `VACUUM FULL` 與
 `CLUSTER` 都會重寫資料表，
 而一般的 `VACUUM` 則只會就地修改資料表。
-請參閱 [27.4.2 節](cluster-progress-reporting.md#cluster-progress-reporting)。
+請參閱 [27.4.5 節](../progress-reporting.md#repack-progress-reporting)與 [27.4.2 節](cluster-progress-reporting.md#cluster-progress-reporting)。
 
 <a id="PG-STAT-PROGRESS-VACUUM-VIEW"></a>
 
-### 表 27.45. `pg_stat_progress_vacuum` 檢視表 [#](#pg-stat-progress-vacuum-view) <a href="#pg-stat-progress-vacuum-view" id="pg-stat-progress-vacuum-view"></a>
+### 表 27.41. `pg_stat_progress_vacuum` 檢視表 [#](#pg-stat-progress-vacuum-view) <a href="#pg-stat-progress-vacuum-view" id="pg-stat-progress-vacuum-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_vacuum View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -52,7 +53,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前清理的處理階段。請參閱<a class="xref" href="#vacuum-phases">表 27.46</a>。
+       目前清理的處理階段。請參閱<a class="xref" href="#vacuum-phases">表 27.42</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">heap_blks_total</code> <code class="type">bigint</code>
 </p>
@@ -134,11 +135,35 @@
        休眠的時間。然而，平行工作者回報其休眠時間的頻率
        最多為每秒一次，因此所回報的值，
        可能會略微過時。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">mode</code> <code class="type">text</code>
+</p>
+<p>
+       目前這個 <code class="command">VACUUM</code> 作業執行時所處的模式。各模式的詳細說明請參閱<a class="xref" href="../../maintenance/routine-vacuuming.md#vacuum-for-wraparound">第 24.1.5 節</a>。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+<code class="literal">normal</code>：此作業正在執行標準的清理。它既不需要以積極（aggressive）模式執行，也不是在故障保護（failsafe）模式下運作。
+         </p></li><li class="listitem"><p>
+<code class="literal">aggressive</code>：此作業正在執行積極清理，必須掃描每一個未標記為全部凍結（all-frozen）的分頁。參數 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-FREEZE-TABLE-AGE">vacuum_freeze_table_age</a> 與 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-MULTIXACT-FREEZE-TABLE-AGE">vacuum_multixact_freeze_table_age</a> 決定資料表何時需要積極清理。
+         </p></li><li class="listitem"><p>
+<code class="literal">failsafe</code>：此清理已進入故障保護模式，只會執行避免交易 ID 或多重交易 ID 迴繞失敗所需的最少工作。參數 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-FAILSAFE-AGE">vacuum_failsafe_age</a> 與 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-MULTIXACT-FAILSAFE-AGE">vacuum_multixact_failsafe_age</a> 決定清理何時進入故障保護模式。清理可能一開始就處於此模式，也可能在執行期間切換到此模式；在作業期間，<code class="structfield">mode</code> 欄位的值可能會從其他模式轉變為 <code class="literal">failsafe</code>。
+         </p></li></ul></div><p>
+
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">started_by</code> <code class="type">text</code>
+</p>
+<p>
+       顯示目前這個 <code class="command">VACUUM</code> 作業是由什麼所啟動。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+<code class="literal">manual</code>：此清理是由明確的 <code class="command">VACUUM</code> 命令所啟動。
+         </p></li><li class="listitem"><p>
+<code class="literal">autovacuum</code>：此清理是由自動清理工作程序所啟動。由自動清理工作程序執行的清理可能會因鎖定衝突而被中斷。
+         </p></li><li class="listitem"><p>
+<code class="literal">autovacuum_wraparound</code>：此清理是由自動清理工作程序為了防止交易 ID 或多重交易 ID 迴繞而啟動。為防止迴繞而執行的清理不會因鎖定衝突而被中斷。
+         </p></li></ul></div><p>
+
       </p></td></tr></tbody></table>
 
 <br><a id="VACUUM-PHASES"></a>
 
-### 表 27.46. VACUUM 各階段 [#](#vacuum-phases) <a href="#vacuum-phases" id="vacuum-phases"></a>
+### 表 27.42. VACUUM 各階段 [#](#vacuum-phases) <a href="#vacuum-phases" id="vacuum-phases"></a>
 
 <table border="1" class="table" summary="VACUUM Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
 <code class="command">VACUUM</code>
@@ -194,4 +219,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
