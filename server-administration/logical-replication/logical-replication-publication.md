@@ -6,15 +6,18 @@
 
 *發佈（publication）* 可以定義在任何實體
 複寫的主要伺服器上。定義發佈的節點稱為
-*發佈者（publisher）*。發佈是由一個資料表或一組資料表
+*發佈者（publisher）*。發佈是由一個資料表、一組資料表或所有序列的目前狀態
 所產生的一組變更，也可以稱為
 變更集或複寫集。每個發佈只存在於一個資料庫中。
 
 發佈與綱要不同，也不會影響資料表的
 存取方式。若有需要，每個資料表都可以加入多個發佈。
-目前發佈只能包含資料表，以及綱要中的所有資料表。
-物件必須明確加入，除非發佈是針對
-`ALL TABLES` 建立的。
+目前發佈只能包含資料表或序列。
+物件必須明確加入，除非發佈是使用
+`FOR TABLES IN SCHEMA`、`FOR ALL TABLES` 或 `FOR ALL SEQUENCES` 建立的。
+與資料表不同，序列可以在任何時間進行同步。詳情請參閱[第 29.7 節](logical-replication-sequences.md)。
+當發佈是以 `FOR ALL TABLES` 建立時，可以使用
+[`EXCEPT`](https://www.postgresql.org/docs/19/sql-createpublication.html#SQL-CREATEPUBLICATION-PARAMS-FOR-EXCEPT-TABLE) 子句明確將某個資料表或一組資料表排除在發佈之外。
 
 發佈可以選擇將其產生的變更限制為
 `INSERT`、`UPDATE`、
@@ -75,4 +78,4 @@ INDEX` 的資料表，在被納入複寫這些動作的發佈時，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-publication.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-publication.html)（原文版本：19.0；核對日期：2026-12-06）
