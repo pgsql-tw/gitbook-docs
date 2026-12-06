@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：344 頁。
+待譯頁面：343 頁。
 
 
 ## 前言
@@ -321,7 +321,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/backup/backup-dump.md` — 25.1. SQL 傾印 #（待核對）
 - [x] `server-administration/backup/backup-file.md` — 25.2. 檔案系統層級備份
 - [x] `server-administration/backup/continuous-archiving.md` — 25.3. 連續歸檔與時間點恢復（PITR）
-- [ ] `server-administration/high-availability/README.md` — 第 26 章 高可用性、負載平衡與複寫（待核對）
+- [x] `server-administration/high-availability/README.md` — 第 26 章 高可用性、負載平衡與複寫
 - [x] `server-administration/high-availability/different-replication-solutions.md` — 26.1. 各種解決方案比較
 - [ ] `server-administration/high-availability/warm-standby.md` — 26.2. 日誌傳送待命伺服器 #（待核對）
 - [ ] `server-administration/high-availability/warm-standby-failover.md` — 26.3. 失效切換 #（待核對）

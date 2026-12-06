@@ -23,7 +23,9 @@
 
   - [26.2.8. 同步複寫](warm-standby.md#synchronous-replication)
 
-  - [26.2.9. 待命伺服器中的連續封存](warm-standby.md#continuous-archiving-in-standby)
+  - [26.2.9. 讀取自身寫入的一致性](warm-standby.md#read-your-writes-consistency)
+
+  - [26.2.10. 待命伺服器中的連續封存](warm-standby.md#continuous-archiving-in-standby)
 
 - [26.3. 容錯移轉](warm-standby-failover.md)
 
@@ -82,4 +84,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/high-availability.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/high-availability.html)（原文版本：19.0；核對日期：2026-12-06）
