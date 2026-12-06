@@ -125,6 +125,8 @@ libpq 會在需要應用程式採取動作時
 
 `PQAUTHDATA_PROMPT_OAUTH_DEVICE` <a id="id-1.7.3.27.8.3.2.3.1.1.2"></a> [#](#LIBPQ-OAUTH-AUTHDATA-PROMPT-OAUTH-DEVICE)
 
+*PostgreSQL 18 以上版本提供。*
+
 在內建裝置授權用戶端流程中取代預設的使用者提示。
 *`data`* 指向
 一個 `PGpromptOAuthDevice` 實例：
@@ -169,11 +171,17 @@ libpq 會在需要應用程式採取動作時
 
 `PQAUTHDATA_OAUTH_BEARER_TOKEN` <a id="id-1.7.3.27.8.3.2.3.2.1.2"></a> [#](#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN)
 
+*PostgreSQL 18 以上版本提供。*
+
 加入流程的自訂實作；若已[安裝](../../server-administration/installation/install-make.md#CONFIGURE-OPTION-WITH-LIBCURL)內建流程，
 則會取代內建流程。
 掛鉤應該在不阻塞即可取得權杖時，直接傳回目前
 使用者／核發者／範圍組合的持有者權杖（Bearer token）；
 否則就設定一個非同步回呼函式來取得權杖。
+
+### 注意
+
+對於 PostgreSQL 19 以上的版本，應用程式應優先使用 [`PQAUTHDATA_OAUTH_BEARER_TOKEN_V2`](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2)。
 
 *`data`* 指向一個
 `PGoauthBearerRequest` 實例，應由
@@ -253,27 +261,79 @@ libpq 不會碰觸其內容，
 應用程式可以依自己的方便使用。（請記得在權杖
 清理時釋放所有配置的記憶體。）
 
+<a id="LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2"></a>
+
+`PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` [#](#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN-V2)
+
+*PostgreSQL 19 以上版本提供。*
+
+提供 [`PQAUTHDATA_OAUTH_BEARER_TOKEN`](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN) 的所有功能，並且能夠設定自訂錯誤訊息，以及取得用戶端所信任的 OAuth 核發者 ID。
+
+*`data`* 指向一個 `PGoauthBearerRequestV2` 實例：
+
+```
+
+typedef struct
+{
+    PGoauthBearerRequest v1;    /* see the PGoauthBearerRequest struct, above */
+
+    /* Hook inputs (constant across all calls) */
+    const char *issuer;            /* the issuer identifier (RFC 9207) in use */
+
+    /* Hook outputs */
+    const char *error;             /* hook-defined error message */
+} PGoauthBearerRequestV2;
+```
+
+應用程式必須先使用 *`v1`* 結構成員，依[上文](libpq-oauth.md#LIBPQ-OAUTH-AUTHDATA-OAUTH-BEARER-TOKEN)所述實作基本 API。libpq 另外保證，傳給 *`v1.async`* 與 *`v1.cleanup`* 回呼函式的 `request` 指標，可以安全地轉型為 `(PGoauthBearerRequestV2 *)`，以使用下文所述的額外成員。
+
+### 警告
+
+只有在掛鉤類型為 `PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` 時，轉型為 `(PGoauthBearerRequestV2 *)` 才是安全的。若掛鉤實作在處理 v1（`PQAUTHDATA_OAUTH_BEARER_TOKEN`）掛鉤請求時試圖存取 v2 成員，應用程式可能會當掉或行為異常。
+
+除了版本 1 API 的功能之外，v2 結構還為掛鉤提供了一項額外的輸入與一項額外的輸出：
+
+*`issuer`* 包含目前連線所使用的核發者識別碼，其定義見 [RFC 9207](https://datatracker.ietf.org/doc/html/rfc9207)。此識別碼衍生自 [oauth_issuer](libpq-paramkeywords.md#libpq-connect-oauth-issuer)。為了避免混淆攻擊（mix-up attack），自訂流程應確保授權伺服器所提供的任何探索中繼資料都與此核發者 ID 相符。
+
+當流程失敗時，可將 *`error`* 設為指向一則自訂錯誤訊息。這則訊息會成為 [`PQerrorMessage`](libpq-status.md#libpq-pqerrormessage) 的一部分。掛鉤必須在 *`v1.cleanup`* 回呼函式中釋放所有為錯誤訊息配置的記憶體。
+
 <a id="LIBPQ-OAUTH-DEBUGGING"></a>
 
 ### 32.20.2. 除錯與開發者設定 [#](#libpq-oauth-debugging) <a href="#libpq-oauth-debugging" id="libpq-oauth-debugging"></a>
 
-可以透過設定環境變數 `PGOAUTHDEBUG=UNSAFE` 啟用
-「危險的除錯模式」。此功能僅為了方便
-本機開發與測試而提供。它會做幾件
-你不會希望正式環境系統做的事：
+針對本機的授權伺服器進行開發時，在用戶端應用程式中使用 [oauth_ca_file](https://www.postgresql.org/docs/19/libpq-connect.html#LIBPQ-CONNECT-OAUTH-CA-FILE) 連線參數（或等效的 `PGOAUTHCAFILE` 環境變數）可能會有幫助。
 
-* 允許在與 OAuth 提供者交換資料時使用未加密的 HTTP
-* 允許使用 `PGOAUTHCAFILE` 環境變數
-  完全取代系統信任的 CA 清單
-* 在 OAuth 流程期間，將 HTTP 流量（其中包含數個關鍵祕密）
-  印到標準錯誤輸出
-* 允許使用零秒的重試間隔，這可能導致
-  用戶端陷入忙碌迴圈（busy-loop），無謂地耗用 CPU
+可以透過設定環境變數 `PGOAUTHDEBUG` 啟用除錯功能。此功能是為了方便本機開發與測試而提供。這個變數接受以逗號分隔的除錯選項清單：
+
+```
+
+PGOAUTHDEBUG=option1,option2,...         for safe options only
+PGOAUTHDEBUG=UNSAFE:option1,option2,...  when using unsafe options
+PGOAUTHDEBUG=UNSAFE                      legacy format; enables all options
+```
+
+可用的除錯選項：
+
+* `http`（不安全）：允許在與 OAuth 提供者交換資料時使用未加密的 HTTP。這會讓 OAuth 憑證透過未加密的連線傳送，極度危險，只應用於本機測試。
+* `trace`（不安全）：在 OAuth 流程期間，將 HTTP 流量印到標準錯誤輸出。這份輸出包含持有者權杖、用戶端密碼、存取權杖與授權碼等關鍵祕密。絕對不要將這份輸出分享給第三方。
+* `dos-endpoint`（不安全）：允許使用零秒的重試間隔，而非一般最少一秒的間隔。這可以加快測試速度，但在正常運作時會讓用戶端陷入忙碌迴圈（busy-loop），耗用 CPU 與網路資源。
+* `call-count`（安全）：OAuth 流程完成時，將呼叫流程外掛程式的總次數印到標準錯誤輸出。這有助於開發者除錯非同步回呼函式的行為。
+* `plugin-errors`（安全）：將外掛程式載入錯誤印到標準錯誤輸出。這有助於開發者與套件維護者除錯 OAuth 外掛程式無法載入的問題。
+
+不安全的選項（`http`、`trace`、`dos-endpoint`）必須加上 `UNSAFE:` 前綴。若指定了不安全的選項卻沒有加上此前綴，或選項名稱無法辨識，就會在標準錯誤輸出印出警告，並忽略該選項；清單中其他有效的選項仍會生效。安全的選項（`call-count`、`plugin-errors`）不需要前綴即可使用。
+
+範例：
+
+```
+
+PGOAUTHDEBUG=call-count              safe options only
+PGOAUTHDEBUG=UNSAFE:http,trace       enable HTTP and traffic logging
+PGOAUTHDEBUG=UNSAFE:http,call-count  mix of unsafe and safe
+```
 
 ### 警告
 
-不要將 OAuth 流程流量的輸出分享給第三方。
-其中包含可用來攻擊你的用戶端與伺服器的祕密。
+絕對不要在正式環境中使用不安全的除錯選項。它們會暴露可用來攻擊你的用戶端與伺服器的祕密與行為。不要將 `trace` 的輸出分享給第三方。
 
 <br>
 
@@ -294,4 +354,4 @@ libpq 不會碰觸其內容，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-oauth.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-oauth.html)（原文版本：19.0；核對日期：2026-12-06）
