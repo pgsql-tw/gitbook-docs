@@ -213,6 +213,36 @@ Vacuum 也可以移除
     但可以透過變更資料表儲存參數，
     針對個別資料表覆寫此設定。
 
+<a id="GUC-AUTOVACUUM-FREEZE-SCORE-WEIGHT"></a>
+
+`autovacuum_freeze_score_weight` (`floating point`) [#](#GUC-AUTOVACUUM-FREEZE-SCORE-WEIGHT)
+:   指定 autovacuum 為決定優先順序所使用之分數中，交易 ID 年齡分項的縮放係數。預設值為 `1.0`。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。詳情請參閱[第 24.1.6.1 節](../maintenance/routine-vacuuming.md#autovacuum-priority)。
+
+<a id="GUC-AUTOVACUUM-MULTIXACT-FREEZE-SCORE-WEIGHT"></a>
+
+`autovacuum_multixact_freeze_score_weight` (`floating point`) [#](#GUC-AUTOVACUUM-MULTIXACT-FREEZE-SCORE-WEIGHT)
+:   指定 autovacuum 為決定優先順序所使用之分數中，multixact ID 年齡分項的縮放係數。預設值為 `1.0`。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。詳情請參閱[第 24.1.6.1 節](../maintenance/routine-vacuuming.md#autovacuum-priority)。
+
+<a id="GUC-AUTOVACUUM-VACUUM-SCORE-WEIGHT"></a>
+
+`autovacuum_vacuum_score_weight` (`floating point`) [#](#GUC-AUTOVACUUM-VACUUM-SCORE-WEIGHT)
+:   指定 autovacuum 為決定優先順序所使用之分數中，清理門檻分項的縮放係數。預設值為 `1.0`。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。詳情請參閱[第 24.1.6.1 節](../maintenance/routine-vacuuming.md#autovacuum-priority)。
+
+<a id="GUC-AUTOVACUUM-VACUUM-INSERT-SCORE-WEIGHT"></a>
+
+`autovacuum_vacuum_insert_score_weight` (`floating point`) [#](#GUC-AUTOVACUUM-VACUUM-INSERT-SCORE-WEIGHT)
+:   指定 autovacuum 為決定優先順序所使用之分數中，插入清理門檻分項的縮放係數。預設值為 `1.0`。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。詳情請參閱[第 24.1.6.1 節](../maintenance/routine-vacuuming.md#autovacuum-priority)。
+
+<a id="GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT"></a>
+
+`autovacuum_analyze_score_weight` (`floating point`) [#](#GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT)
+:   指定 autovacuum 為決定優先順序所使用之分數中，分析門檻分項的縮放係數。預設值為 `1.0`。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。詳情請參閱[第 24.1.6.1 節](../maintenance/routine-vacuuming.md#autovacuum-priority)。
+
+<a id="GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS"></a>
+
+`autovacuum_max_parallel_workers` (`integer`) [#](#GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS)
+:   設定單一 autovacuum 工作程序在處理索引時，最多可使用的平行工作程序數量。此上限只適用於索引清理與索引清除（cleanup）階段（各 autovacuum 階段的詳細說明，請參閱[表 27.51](../monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-phases)）。實際的平行工作程序數量還會進一步受 [max_parallel_workers](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-PARALLEL-WORKERS) 限制。這相當於 [`VACUUM`](../../reference/sql-commands/sql-vacuum.md) 命令 `PARALLEL` 選項在每個 autovacuum 工作程序上的對應設定。將此值設為 0 會停用 autovacuum 期間的平行清理。預設值為 0。此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定；但可以透過變更[對應的資料表儲存參數](https://www.postgresql.org/docs/19/sql-createtable.html#RELOPTION-AUTOVACUUM-PARALLEL-WORKERS)，針對個別資料表調降此設定。
+
 <a id="RUNTIME-CONFIG-RESOURCE-VACUUM-COST"></a>
 
 ### 19.10.2. 以成本為基礎的 Vacuum 延遲 [#](#runtime-config-resource-vacuum-cost) <a href="#runtime-config-resource-vacuum-cost" id="runtime-config-resource-vacuum-cost"></a>
@@ -294,8 +324,8 @@ Vacuum 也可以移除
 為避免在這類情況下產生無謂的長延遲，實際的
 延遲時間計算方式為 `vacuum_cost_delay` \*
 `accumulated_balance` /
-`vacuum_cost_limit`，最大值為
-`vacuum_cost_delay` \* 4。
+`vacuum_cost_limit`，對於非平行清理，最大值為
+`vacuum_cost_delay` \* 4。對於[平行清理](../maintenance/routine-vacuuming.md#parallel-vacuum)，每個程序使用上限的一部分，因此延遲時間的計算方式為 `vacuum_cost_delay` \* `accumulated_balance` \* `active_processes` / `vacuum_cost_limit`，最大值為 `vacuum_cost_delay` \* 4 \* `active_processes`，且單次延遲絕不超過一秒。
 
 <a id="RUNTIME-CONFIG-VACUUM-DEFAULT"></a>
 
@@ -452,9 +482,7 @@ autovacuum 已經執行了一段時間時，通常就會觸發
 並限制對已在下次積極 vacuum 之前又再次被修改的頁面
 進行無謂積極凍結所可能帶來的潛在缺點。
 
-此參數只能在
-`postgresql.conf` 檔案中或伺服器命令
-列上設定；但可以透過變更
+可以透過變更
 [對應的資料表儲存參數](../../reference/sql-commands/sql-createtable.md#RELOPTION-VACUUM-MAX-EAGER-FREEZE-FAILURE-RATE)，
 針對個別資料表覆寫此設定。
 有關調校 vacuum 凍結行為的更多資訊，
@@ -462,4 +490,4 @@ autovacuum 已經執行了一段時間時，通常就會觸發
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-vacuum.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-vacuum.html)（原文版本：19.0；核對日期：2026-12-06）
