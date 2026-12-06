@@ -14,6 +14,8 @@
 
 [24.1.6. Autovacuum 常駐程式](routine-vacuuming.md#autovacuum)
 
+[24.1.7. 平行清理](routine-vacuuming.md#parallel-vacuum)
+
 <a id="id-1.6.11.10.2"></a>
 
 PostgreSQL 資料庫需要定期進行稱為*清理*（vacuuming）的維護工作。對許多安裝而言，讓 *autovacuum 常駐程式*（autovacuum daemon）負責清理就已足夠，該常駐程式的說明請參閱[第 24.1.6 節](routine-vacuuming.md#autovacuum)。你可能需要調整該節所述的 autovacuum 參數，才能針對你的情況取得最佳效果。有些資料庫管理者則希望以手動管理的
@@ -72,8 +74,8 @@ PostgreSQL 的
 標準形式的 `VACUUM` 會移除資料表與索引中的死亡資料列
 版本，並將該空間標記為可供日後重複使用。不過，除了資料表末端有一
 個或多個頁面完全變空、且能夠輕易取得資料表獨占鎖定的特殊情況之外，它並不會把
-空間歸還給作業系統。相對地，`VACUUM FULL` 會主動壓實
-資料表，寫出一份完全沒有死亡空間的全新資料表檔案版本。這能把資料表縮到最小，但可能要花很長時間。
+空間歸還給作業系統。相對地，`VACUUM FULL`、`CLUSTER` 與 `REPACK` 等會重寫資料表的指令，會主動壓實
+資料表，寫出一份不含舊資料列版本所留下之死亡空間的全新資料表檔案版本。這能把資料表縮到最小，但可能要花很長時間。
 而且在作業完成之前，還需要額外的磁碟空間來存放資料表的新副本。
 
 例行性清理作業通常的目標，是夠頻繁地執行標準 `VACUUM`
@@ -82,15 +84,15 @@ autovacuum 常駐程式正是嘗試以這種方式運作，而且事實上它永
 `VACUUM FULL`。在這種做法下，目標並
 不是讓資料表維持在最小大小，而是讓磁碟空間的使用維持穩定狀態：每個資料表
 所占用的空間，等於其最小大小加上兩次清理之間所耗用的空間。
-雖然可以用 `VACUUM FULL` 把資料表縮回
+雖然可以用 `VACUUM FULL`、`CLUSTER` 與 `REPACK` 等重寫資料表的壓實操作，把資料表縮回
 最小大小並將磁碟空間歸還給作業系統，但如果資料表未來還
-會再次成長，這麼做的意義不大。因此，對於頻繁更新的資料表而言，適度頻繁地執行標準 `VACUUM`，會比偶爾執行
-`VACUUM FULL` 更好。
+會再次成長，這麼做的意義不大。因此，對於頻繁更新的資料表而言，適度頻繁地執行標準 `VACUUM`，會比偶爾使用
+這類操作更好。
 
 有些管理者偏好自行排程清理作業，例如
 把所有工作都安排在負載較低的夜間進行。
 依固定排程執行清理作業的困難之處在於：如果某個資料表的更新活動出現非預期的暴增，它可能
-膨脹到必須動用 `VACUUM FULL` 才能回收
+膨脹到可能需要動用 `VACUUM FULL` 或 `REPACK` 等重寫資料表的壓實操作，才能回收
 空間的地步。使用 autovacuum 常駐程式可以緩解這個問題，因為它會依更新
 活動動態排程清理作業。除非你的工作負載極度可預測，否則完全停用該常駐程式並不明智。一個可能的折衷做法，
 是設定常駐程式的參數，讓它只在更新活動異常
@@ -111,13 +113,14 @@ autovacuum 常駐程式正是嘗試以這種方式運作，而且事實上它永
 當資料表因大量更新或刪除活動而含有大量死亡資料列版本時，
 單純的 `VACUUM` 可能無法令人滿意。如果你的資料表遇到這種情況，且
 需要回收它所占用的多餘磁碟空間，就需要
-使用 `VACUUM FULL`，或者改用
-[`CLUSTER`](../../reference/sql-commands/sql-cluster.md)
-，或是
+使用 `VACUUM FULL`、
+[`CLUSTER`](../../reference/sql-commands/sql-cluster.md)、
+[`REPACK`](../../reference/sql-commands/sql-repack.md)，
+或是
 [`ALTER TABLE`](../../reference/sql-commands/sql-altertable.md) 的某個資料表重寫變體。
 這些指令會重寫整份資料表的全新副本，並為其建立
 新索引。以上所有選項都需要
-`ACCESS EXCLUSIVE` 鎖定。請注意，
+`ACCESS EXCLUSIVE` 鎖定，但 `REPACK` 可以搭配 `CONCURRENTLY` 執行，此時只有在交換資料表與索引檔案期間才會持有 `ACCESS EXCLUSIVE` 鎖定。請注意，
 由於舊版的資料表與索引在新版完成之前無法釋放，這些指令也會暫時使用大約等同於
 該資料表大小的額外磁碟空間。
 
@@ -391,8 +394,8 @@ XID。同樣地，資料庫在
 
 ```
 
-SELECT c.oid::regclass as table_name,
-       greatest(age(c.relfrozenxid),age(t.relfrozenxid)) as age
+SELECT c.oid::regclass AS table_name,
+       greatest(age(c.relfrozenxid), age(t.relfrozenxid)) AS age
 FROM pg_class c
 LEFT JOIN pg_class t ON c.reltoastrelid = t.oid
 WHERE c.relkind IN ('r', 'm');
@@ -439,13 +442,14 @@ autovacuum 執行的
 `VACUUM`，很快就會對該資料表強制執行一次 autovacuum。
 
 如果由於某些原因，autovacuum 未能清除資料表中的舊 XID，那麼
-當資料庫最舊的 XID 距離回捲點只剩四千萬筆交易時，系統就會開始發出如下的警告
+當資料庫最舊的 XID 距離回捲點只剩一億筆交易時，系統就會開始發出如下的警告
 訊息：
 
 ```
 
-WARNING:  database "mydb" must be vacuumed within 39985967 transactions
-HINT:  To avoid XID assignment failures, execute a database-wide VACUUM in that database.
+WARNING:  database "mydb" must be vacuumed within 99985967 transactions
+DETAIL:  Approximately 4.66% of transaction ID space remains before wraparound.
+HINT:  To avoid transaction ID assignment failures, execute a database-wide VACUUM in that database.
 ```
 
 （如提示所建議，手動執行 `VACUUM` 應該
@@ -526,8 +530,7 @@ HINT:  Execute a database-wide VACUUM in that database.
 32 位元計數器及對應的儲存機制實作，這一切都需要謹慎管理老化、清理
 儲存空間及處理回捲問題。
 另外還有一個獨立的儲存區域，用來保存每個 multixact
-中的成員清單，同樣使用 32 位元計數器，也必須
-加以管理。[表 9.84](../../the-sql-language/functions/functions-info/functions-info-snapshot.md#functions-pg-snapshot) 中所述的系統函式
+中的成員清單，這個區域不會回捲，但也必須加以管理，以控制磁碟用量。[表 9.85](../../the-sql-language/functions/functions-info/functions-info-snapshot.md#functions-pg-snapshot) 中所述的系統函式
 `pg_get_multixact_members()`，可用來檢視與
 某個 multixact ID 相關聯的交易 ID。
 
@@ -553,15 +556,27 @@ multixact 的磁碟儲存空間就可以被移除。
 
 作為一種安全機制，只要資料表的
 multixact 年齡超過 [autovacuum_multixact_freeze_max_age](../runtime-config/runtime-config-vacuum.md#GUC-AUTOVACUUM-MULTIXACT-FREEZE-MAX-AGE)，就會對該
-資料表進行積極清理掃描。此外，如果
-multixact 成員所占用的儲存空間超過約 10GB，所有資料表的積極清理
+資料表進行積極清理掃描。即使名義上停用了 autovacuum，這種積極掃描也仍會發生。此外，如果
+所建立的 multixact 成員項目數量超過約 20 億筆（在 `pg_multixact/members` 目錄中約占 10GB），所有資料表的積極清理
 掃描就會更頻繁地發生，優先從
-multixact 年齡最舊的資料表開始。這兩種
-積極掃描，即使名義上停用了 autovacuum，也都仍會發生。成員儲存區域
-最多可以成長到約 20GB，才會到達回捲。
+multixact 年齡最舊的資料表開始。
+
+[表 9.85](../../the-sql-language/functions/functions-info/functions-info-snapshot.md#functions-pg-snapshot) 中所述的 `pg_get_multixact_stats()` 函式，提供了即時監控 multixact 配置與使用模式的方法，例如：
+
+```
+
+=# SELECT *, pg_size_pretty(members_size) members_size_pretty
+     FROM pg_catalog.pg_get_multixact_stats();
+ num_mxids | num_members | members_size | oldest_multixact | members_size_pretty
+-----------+-------------+--------------+------------------+---------------------
+ 311740299 |  2785241176 |  13926205880 |                2 | 13 GB
+(1 row)
+```
+
+這個輸出顯示的系統有大量的 multixact 活動：約 3.12 億個 multixact ID，以及約 28 億筆成員項目，占用了 13 GB 的儲存空間。`num_mxids` 突然暴增，可能表示有多個工作階段正在執行帶有外鍵檢查的 `UPDATE` 陳述式、有並行的 `SELECT FOR SHARE` 操作，或是頻繁使用儲存點而造成鎖定爭用。如果 `oldest_multixact` 的值一直沒有變化，而 `num_members` 持續成長，可能表示有長時間執行的交易阻礙了清理，或是 autovacuum 跟不上工作負載。
 
 與 XID 的情況類似，如果 autovacuum 未能清除資料表中的舊 MXID，那麼
-當資料庫最舊的 MXID 距離回捲點只剩四千萬筆交易時，系統就會開始發出
+當資料庫最舊的 MXID 距離回捲點只剩一億筆交易時，系統就會開始發出
 警告訊息。而且，就跟 XID 的情況一樣，如果忽略這些
 警告，一旦距離回捲只剩不到三百萬個 MXID，系統就會拒絕產生新的
 MXID。
@@ -612,7 +627,7 @@ tuple。這些檢查會用到統計蒐集機制；
 一旦第一個工作程序完成，就會立即開始處理下一個資料庫。
 每個工作程序都會檢查其所屬資料庫中的每個資料表，
 並視需要執行 `VACUUM` 及（或）`ANALYZE`。
-可以設定 [log_autovacuum_min_duration](../runtime-config/runtime-config-logging.md#GUC-LOG-AUTOVACUUM-MIN-DURATION) 來監控
+可以設定 [log_autovacuum_min_duration](../runtime-config/runtime-config-logging.md#GUC-LOG-AUTOVACUUM-MIN-DURATION) 與 [log_autoanalyze_min_duration](https://www.postgresql.org/docs/19/runtime-config-logging.html#GUC-LOG-AUTOANALYZE-MIN-DURATION) 來監控
 autovacuum 工作程序的活動。
 
 如果短時間內有數個大型資料表同時符合清理條件，
@@ -712,7 +727,7 @@ analyze threshold = analyze base threshold + analyze scale factor * number of tu
 在執行都維持相同。不過，任何正在處理已個別設定
 `autovacuum_vacuum_cost_delay` 或
 `autovacuum_vacuum_cost_limit` 儲存參數之資料表的工作程序，
-都不會被納入這個平衡演算法的考量。
+都不會被納入這個平衡演算法的考量。對於[平行清理](routine-vacuuming.md#parallel-vacuum)，領導工作程序與其平行工作程序使用相同的成本延遲，但共用成本上限。如果領導工作程序中的這些參數有任何變更，它會將新的參數值傳遞給所有平行工作程序。
 
 Autovacuum 工作程序通常不會阻擋其他指令。如果有
 程序嘗試取得與 autovacuum 所持有的
@@ -720,7 +735,7 @@ Autovacuum 工作程序通常不會阻擋其他指令。如果有
 autovacuum。關於會衝突的鎖定模式，請參閱[表 13.2](../../the-sql-language/mvcc/explicit-locking/locking-tables.md#table-lock-compatibility)。不過，如果該 autovacuum
 是為了防止交易 ID 回捲而執行（也就是說，
 `pg_stat_activity` 檢視表中該 autovacuum 的查詢名稱
-以 `(to prevent wraparound)` 結尾），這個
+以 `(to prevent wraparound)` 結尾，或 `pg_stat_progress_vacuum` 檢視表的 `started_by` 欄位顯示 `autovacuum_wraparound` 值），這個
 autovacuum 就不會被自動中斷。
 
 <a id="AUTOVACUUM-WARNING"></a>
@@ -731,6 +746,32 @@ autovacuum 就不會被自動中斷。
 `SHARE UPDATE EXCLUSIVE` 鎖定衝突之鎖定的指令（例如 ANALYZE），
 實際上可能導致 autovacuum 永遠無法完成。
 
+<a id="AUTOVACUUM-PRIORITY"></a>
+
+#### 24.1.6.1. Autovacuum 的優先順序 [#](#autovacuum-priority) <a href="#autovacuum-priority" id="autovacuum-priority"></a>
+
+Autovacuum 分兩個步驟決定要處理什麼：先選擇資料庫，再選擇該資料庫中的資料表。autovacuum 啟動程序會優先處理有交易 ID 或 multixact ID 回捲風險的資料庫，否則就選擇最久沒有被處理的資料庫。例外情況是，除非有回捲風險，否則它會略過沒有連線，或自上次統計資訊重設以來沒有任何活動的資料庫。
+
+在資料庫內，autovacuum 工作程序會建立需要清理或分析的資料表清單，並使用評分系統加以排序。它會計算數個代表清理或分析重要條件的分項分數，並取其中的最大值作為每個資料表的分數。這些分項如下：
+
+* *交易 ID* 分項衡量資料表 `pg_class`.`relfrozenxid` 欄位的交易年齡相對於 [autovacuum_freeze_max_age](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-FREEZE-MAX-AGE) 的比例。此外，一旦年齡超過 [vacuum_failsafe_age](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-FAILSAFE-AGE)，這個分項就會大幅增加。此分項的最終值可透過 [autovacuum_freeze_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-FREEZE-SCORE-WEIGHT) 調整。請注意，提高此參數的值也會降低此分項開始積極放大的年齡，也就是說，若其值大於 `1.0`，放大的起始年齡會除以這個值。
+* *multixact ID* 分項衡量資料表 `pg_class`.`relminmxid` 欄位的 multixact 年齡相對於 [autovacuum_multixact_freeze_max_age](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MULTIXACT-FREEZE-MAX-AGE) 的比例。此外，一旦年齡超過 [vacuum_multixact_failsafe_age](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-VACUUM-MULTIXACT-FAILSAFE-AGE)，或所建立的 multixact 成員項目數量超過約 20 億筆（請參閱[第 24.1.5.1 節](https://www.postgresql.org/docs/19/routine-vacuuming.html#VACUUM-FOR-MULTIXACT-WRAPAROUND)），這個分項就會大幅增加。此分項的最終值可透過 [autovacuum_multixact_freeze_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MULTIXACT-FREEZE-SCORE-WEIGHT) 調整。請注意，提高此參數的值也會降低此分項開始積極放大的年齡，也就是說，若其值大於 `1.0`，放大的起始年齡會除以這個值。
+* *清理*分項衡量已更新或已刪除的元組數量，相對於依 [autovacuum_vacuum_threshold](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-THRESHOLD)、[autovacuum_vacuum_scale_factor](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-SCALE-FACTOR) 與 [autovacuum_vacuum_max_threshold](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-MAX-THRESHOLD) 計算出之門檻的比例。此分項的最終值可透過 [autovacuum_vacuum_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-SCORE-WEIGHT) 調整。
+* *插入清理*分項衡量已插入的元組數量，相對於依 [autovacuum_vacuum_insert_threshold](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-INSERT-THRESHOLD) 與 [autovacuum_vacuum_insert_scale_factor](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-INSERT-SCALE-FACTOR) 計算出之門檻的比例。此分項的最終值可透過 [autovacuum_vacuum_insert_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-INSERT-SCORE-WEIGHT) 調整。
+* *分析*分項衡量已插入、已更新或已刪除的元組數量，相對於依 [autovacuum_analyze_threshold](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-THRESHOLD) 與 [autovacuum_analyze_scale_factor](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-SCALE-FACTOR) 計算出之門檻的比例。此分項的最終值可透過 [autovacuum_analyze_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT) 調整。
+
+若要恢復 PostgreSQL 19 之前所使用的優先順序策略（也就是依資料表在 `pg_class` 系統目錄中列出的順序），請將上述所有「weight」參數設為 `0.0`。否則，這些「weight」參數會乘上各自的分項分數。舉例來說，將 [autovacuum_analyze_score_weight](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT) 提高為 `2.0`，實際上就會讓*分析*分項的分數加倍。
+
+[`pg_stat_autovacuum_scores`](../monitoring/monitoring-stats.md#monitoring-pg-stat-autovacuum-scores-view) 檢視表會顯示目前資料庫中所有資料表目前的分數。
+
+<a id="PARALLEL-VACUUM"></a>
+
+### 24.1.7. 平行清理 [#](#parallel-vacuum) <a href="#parallel-vacuum" id="parallel-vacuum"></a>
+
+`VACUUM` 可以使用背景工作程序，平行執行索引清理與索引清除（cleanup）階段（各清理階段的詳細說明，請參閱[表 27.51](../monitoring/progress-reporting/vacuum-progress-reporting.md#vacuum-phases)）。平行度取決於該關聯上支援平行清理的索引數量。對於手動執行的 `VACUUM`，若指定了 `PARALLEL` 選項，平行度就會受其限制，並進一步受 [max_parallel_maintenance_workers](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-PARALLEL-MAINTENANCE-WORKERS) 的上限限制。對於 autovacuum，若有指定資料表的 [autovacuum_parallel_workers](https://www.postgresql.org/docs/19/sql-createtable.html#RELOPTION-AUTOVACUUM-PARALLEL-WORKERS)，平行度就會受其限制，並進一步受 [autovacuum_max_parallel_workers](https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MAX-PARALLEL-WORKERS) 參數的上限限制。請注意，執行期間不保證會使用所計算出的平行工作程序數量。清理執行時所用的工作程序可能比指定的少，甚至完全不使用任何工作程序。
+
+只有在索引大小超過 [min_parallel_index_scan_size](https://www.postgresql.org/docs/19/runtime-config-query.html#GUC-MIN-PARALLEL-INDEX-SCAN-SIZE) 時，該索引才能參與平行清理。每個索引只能使用一個工作程序。因此，只有在資料表至少有 `2` 個索引時，才會啟動平行工作程序。清理用的工作程序會在每個階段開始前啟動，並在該階段結束時結束。這些行為在未來的版本中可能會改變。
+
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/routine-vacuuming.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/routine-vacuuming.html)（原文版本：19.0；核對日期：2026-12-06）
