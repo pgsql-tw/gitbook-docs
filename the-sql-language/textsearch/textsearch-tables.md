@@ -113,4 +113,4 @@ LIMIT 10;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/textsearch-tables.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/textsearch-tables.html)（原文版本：19.0；核對日期：2026-12-06）

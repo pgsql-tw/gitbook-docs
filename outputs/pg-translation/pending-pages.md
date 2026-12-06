@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：156 頁。
+待譯頁面：155 頁。
 
 
 ## 前言
@@ -196,7 +196,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/indexes/indexes-examine.md` — 11.12. 檢查索引的使用情形
 - [x] `the-sql-language/textsearch/README.md` — 第 12 章 全文檢索
 - [x] `the-sql-language/textsearch/textsearch-intro.md` — 12.1. 簡介
-- [ ] `the-sql-language/textsearch/textsearch-tables.md` — 12.2. 資料表與索引 #（待核對）
+- [x] `the-sql-language/textsearch/textsearch-tables.md` — 12.2. 資料表與索引
 - [x] `the-sql-language/textsearch/textsearch-controls.md` — 12.3. 控制文字搜尋
 - [x] `the-sql-language/textsearch/textsearch-features.md` — 12.4. 其他功能
 - [x] `the-sql-language/textsearch/textsearch-parsers.md` — 12.5. 剖析器
