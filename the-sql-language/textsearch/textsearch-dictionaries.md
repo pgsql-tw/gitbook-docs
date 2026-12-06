@@ -485,7 +485,9 @@ MySpell 不支援複合詞。Hunspell 對複合詞有完善的支援。目前 Po
 
 ### 12.6.6. Snowball 字典 [#](#textsearch-snowball-dictionary) <a href="#textsearch-snowball-dictionary" id="textsearch-snowball-dictionary"></a>
 
-Snowball 字典範本是以 Martin Porter 的專案為基礎，他是廣受歡迎的英文 Porter 詞幹演算法的發明者。Snowball 現在為許多語言提供詞幹演算法（更多資訊請參閱 [Snowball 網站](https://snowballstem.org/)）。每種演算法都知道如何在其語言中，將單字常見的變化形式簡化為基本或詞幹拼法。Snowball 字典需要 `language` 參數來識別要使用哪一個詞幹處理器，並可選擇指定 `stopword` 檔案名稱，提供要剔除的單字清單。（PostgreSQL 的標準停用詞清單也是由 Snowball 專案提供的。）例如，系統內建有一個等同於下列內容的定義
+Snowball 字典範本是以 Martin Porter 的專案為基礎，他是廣受歡迎的英文 Porter 詞幹演算法的發明者。Snowball 現在為許多語言提供詞幹演算法（更多資訊請參閱 [Snowball 網站](https://snowballstem.org/)）。每種演算法都知道如何在其語言中，將單字常見的變化形式簡化為基本或詞幹拼法。Snowball 字典需要 `language` 參數來識別要使用哪一個詞幹處理器，並可選擇指定 `stopword` 檔案名稱，提供要剔除的單字清單。（PostgreSQL 的標準停用詞清單也是由 Snowball 專案提供的。）
+
+`language` 參數可用的值有：`arabic`、`armenian`、`basque`、`catalan`、`danish`、`dutch`、`dutch_porter`、`english`、`esperanto`、`estonian`、`finnish`、`french`、`german`、`greek`、`hindi`、`hungarian`、`indonesian`、`irish`、`italian`、`lithuanian`、`nepali`、`norwegian`、`polish`、`porter`、`portuguese`、`romanian`、`russian`、`serbian`、`spanish`、`swedish`、`tamil`、`turkish`，以及 `yiddish`。`porter` 演算法是較舊的英文詞幹處理器，`dutch_porter` 演算法則是較舊的荷蘭文詞幹處理器（在 PostgreSQL 19 之前的版本中名為 `dutch`）。其餘則是各語言目前建議使用的詞幹處理器。除了 `porter` 與 `dutch_porter` 之外，這些演算法都有內建提供的字典，其中大多數也附有停用詞清單。例如，系統內建有一個等同於下列內容的定義
 
 ```
 
@@ -502,4 +504,4 @@ Snowball 字典會辨識所有內容，不論它是否能夠簡化該單字，�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/textsearch-dictionaries.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/textsearch-dictionaries.html)（原文版本：19.0；核對日期：2026-12-06）
