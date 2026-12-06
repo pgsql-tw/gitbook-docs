@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-ANALYZE-VIEW"></a>
 
-### 表 27.38. `pg_stat_progress_analyze` 檢視表 [#](#pg-stat-progress-analyze-view) <a href="#pg-stat-progress-analyze-view" id="pg-stat-progress-analyze-view"></a>
+### 表 27.32. `pg_stat_progress_analyze` 檢視表 [#](#pg-stat-progress-analyze-view) <a href="#pg-stat-progress-analyze-view" id="pg-stat-progress-analyze-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_analyze View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -45,7 +45,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#analyze-phases">表 27.39</a>。
+       目前的處理階段。請參閱<a class="xref" href="#analyze-phases">表 27.33</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">sample_blks_total</code> <code class="type">bigint</code>
 </p>
@@ -97,11 +97,21 @@
        而耗費在休眠上的總時間，以毫秒為單位
        （若已啟用 <a class="xref" href="../../runtime-config/runtime-config-statistics.md#GUC-TRACK-COST-DELAY-TIMING">track_cost_delay_timing</a>，
        否則為零）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">started_by</code> <code class="type">text</code>
+</p>
+<p>
+       顯示目前這個 <code class="command">ANALYZE</code> 作業是由什麼所啟動。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+<code class="literal">manual</code>：此分析是由明確的 <code class="command">ANALYZE</code>，或帶有 <code class="option">ANALYZE</code> 選項的 <code class="command">VACUUM</code> 所啟動。
+         </p></li><li class="listitem"><p>
+<code class="literal">autovacuum</code>：此分析是由自動清理（autovacuum）工作程序所啟動。
+         </p></li></ul></div><p>
+
       </p></td></tr></tbody></table>
 
 <br><a id="ANALYZE-PHASES"></a>
 
-### 表 27.39. ANALYZE 各階段 [#](#analyze-phases) <a href="#analyze-phases" id="analyze-phases"></a>
+### 表 27.33. ANALYZE 各階段 [#](#analyze-phases) <a href="#analyze-phases" id="analyze-phases"></a>
 
 <table border="1" class="table" summary="ANALYZE Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此命令正在準備開始掃描堆積。預期此階段
@@ -144,4 +154,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
