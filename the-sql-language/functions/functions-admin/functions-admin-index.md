@@ -1,14 +1,14 @@
-# 9.28.8. 索引維護函式
+# 9.29.8. 索引維護函式
 
 <a id="FUNCTIONS-ADMIN-INDEX"></a>
 
-## 9.28.8. 索引維護函式 [#](#functions-admin-index) <a href="#functions-admin-index" id="functions-admin-index"></a>
+## 9.29.8. 索引維護函式 [#](#functions-admin-index) <a href="#functions-admin-index" id="functions-admin-index"></a>
 
-[表 9.107](#functions-admin-index-table) 列出可用於索引維護工作的函式。（請注意，這些維護工作通常由 autovacuum 自動完成；只有在特殊情況下才需要使用這些函式。）這些函式不能在復原期間執行。這些函式只限超級使用者與該索引的擁有者使用。
+[表 9.108](#functions-admin-index-table) 列出可用於索引維護工作的函式。（請注意，這些維護工作通常由 autovacuum 自動完成；只有在特殊情況下才需要使用這些函式。）這些函式不能在復原期間執行。這些函式只限超級使用者與該索引的擁有者使用。
 
 <a id="FUNCTIONS-ADMIN-INDEX-TABLE"></a>
 
-### 表 9.107. 索引維護函式 [#](#functions-admin-index-table) <a href="#functions-admin-index-table" id="functions-admin-index-table"></a>
+### 表 9.108. 索引維護函式 [#](#functions-admin-index-table) <a href="#functions-admin-index-table" id="functions-admin-index-table"></a>
 
 <table border="1" class="table" summary="Index Maintenance Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -51,4 +51,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-06）
