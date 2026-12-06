@@ -1,14 +1,14 @@
-# 9.28.7. 資料庫物件管理函式
+# 9.29.7. 資料庫物件管理函式
 
 <a id="FUNCTIONS-ADMIN-DBOBJECT"></a>
 
-## 9.28.7. 資料庫物件管理函式 [#](#functions-admin-dbobject) <a href="#functions-admin-dbobject" id="functions-admin-dbobject"></a>
+## 9.29.7. 資料庫物件管理函式 [#](#functions-admin-dbobject) <a href="#functions-admin-dbobject" id="functions-admin-dbobject"></a>
 
-[表 9.102](#functions-admin-dbsize) 所列的函式會計算資料庫物件的磁碟空間使用量，或協助呈現或理解使用量的結果。`bigint` 結果以位元組為單位。如果傳給這些函式的 OID 並不代表既有的物件，就會回傳 `NULL`。
+[表 9.103](#functions-admin-dbsize) 所列的函式會計算資料庫物件的磁碟空間使用量，或協助呈現或理解使用量的結果。`bigint` 結果以位元組為單位。如果傳給這些函式的 OID 並不代表既有的物件，就會回傳 `NULL`，但 `pg_database_size` 與 `pg_tablespace_size` 例外，它們會引發錯誤。
 
 <a id="FUNCTIONS-ADMIN-DBSIZE"></a>
 
-### 表 9.102. 資料庫物件大小函式 [#](#functions-admin-dbsize) <a href="#functions-admin-dbsize" id="functions-admin-dbsize"></a>
+### 表 9.103. 資料庫物件大小函式 [#](#functions-admin-dbsize) <a href="#functions-admin-dbsize" id="functions-admin-dbsize"></a>
 
 <table border="1" class="table" summary="Database Object Size Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -46,7 +46,7 @@
         → <code class="returnvalue">bigint</code>
 </p>
 <p>
-        計算具有指定名稱或 OID 之資料庫所使用的磁碟空間總量。要使用這個函式，你必須擁有指定資料庫的 <code class="literal">CONNECT</code> 權限（預設即授予），或具有 <code class="literal">pg_read_all_stats</code> 角色的權限。
+        計算具有指定名稱或 OID 之資料庫所使用的磁碟空間總量。要使用這個函式，你必須擁有指定資料庫的 <code class="literal">CONNECT</code> 權限（預設即授予），或具有 <code class="literal">pg_read_all_stats</code> 角色的權限。如果該資料庫不存在，就會拋出錯誤。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.9.3.2.2.5.1.1.1"></a>
 <code class="function">pg_indexes_size</code> ( <code class="type">regclass</code> )
@@ -105,7 +105,7 @@
         → <code class="returnvalue">bigint</code>
 </p>
 <p>
-        計算具有指定名稱或 OID 之資料表空間所使用的磁碟空間總量。要使用這個函式，你必須擁有指定資料表空間的 <code class="literal">CREATE</code> 權限，或具有 <code class="literal">pg_read_all_stats</code> 角色的權限，除非它是目前資料庫的預設資料表空間。
+        計算具有指定名稱或 OID 之資料表空間所使用的磁碟空間總量。要使用這個函式，你必須擁有指定資料表空間的 <code class="literal">CREATE</code> 權限，或具有 <code class="literal">pg_read_all_stats</code> 角色的權限，除非它是目前資料庫的預設資料表空間。如果該資料表空間不存在，就會拋出錯誤。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.9.3.2.2.11.1.1.1"></a>
 <code class="function">pg_total_relation_size</code> ( <code class="type">regclass</code> )
@@ -119,11 +119,11 @@
 
 上述對資料表或索引進行操作的函式接受 `regclass` 引數，它就是該資料表或索引在 `pg_class` 系統目錄中的 OID。不過，你不必手動查詢 OID，因為 `regclass` 資料型別的輸入轉換器會替你完成這項工作。詳情請參閱[第 8.19 節](../../datatype/datatype-oid.md)。
 
-[表 9.103](#functions-admin-dblocation) 所列的函式可協助識別與資料庫物件相關聯的特定磁碟檔案。
+[表 9.104](#functions-admin-dblocation) 所列的函式可協助識別與資料庫物件相關聯的特定磁碟檔案。
 
 <a id="FUNCTIONS-ADMIN-DBLOCATION"></a>
 
-### 表 9.103. 資料庫物件位置函式 [#](#functions-admin-dblocation) <a href="#functions-admin-dblocation" id="functions-admin-dblocation"></a>
+### 表 9.104. 資料庫物件位置函式 [#](#functions-admin-dblocation) <a href="#functions-admin-dblocation" id="functions-admin-dblocation"></a>
 
 <table border="1" class="table" summary="Database Object Location Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -155,11 +155,11 @@
 
 <br>
 
-[表 9.104](#functions-admin-collation) 列出用於管理定序的函式。
+[表 9.105](#functions-admin-collation) 列出用於管理定序的函式。
 
 <a id="FUNCTIONS-ADMIN-COLLATION"></a>
 
-### 表 9.104. 定序管理函式 [#](#functions-admin-collation) <a href="#functions-admin-collation" id="functions-admin-collation"></a>
+### 表 9.105. 定序管理函式 [#](#functions-admin-collation) <a href="#functions-admin-collation" id="functions-admin-collation"></a>
 
 <table border="1" class="table" summary="Collation Management Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -191,7 +191,7 @@
 
 <br>
 
-[表 9.105](#functions-admin-statsmod) 列出用於操作統計資訊的函式。這些函式不能在復原期間執行。
+[表 9.106](#functions-admin-statsmod) 列出用於操作統計資訊的函式。這些函式不能在復原期間執行。
 
 ### 警告
 
@@ -199,7 +199,7 @@
 
 <a id="FUNCTIONS-ADMIN-STATSMOD"></a>
 
-### 表 9.105. 資料庫物件統計資訊操作函式 [#](#functions-admin-statsmod) <a href="#functions-admin-statsmod" id="functions-admin-statsmod"></a>
+### 表 9.106. 資料庫物件統計資訊操作函式 [#](#functions-admin-statsmod) <a href="#functions-admin-statsmod" id="functions-admin-statsmod"></a>
 
 <table border="1" class="table" summary="Database Object Statistics Manipulation Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -313,6 +313,89 @@ SELECT pg_restore_attribute_stats(
 <p>
          清除指定關聯與屬性的欄位層級統計資訊，就如同該資料表是新建立的一樣。
         </p>
+</td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">pg_restore_extended_stats</code> (
+        <code class="literal">VARIADIC</code> <em class="parameter"><code>kwargs</code></em> <code class="type">"any"</code> )
+        → <code class="returnvalue">boolean</code>
+</p>
+<p>
+         為統計資訊物件建立或更新統計資訊。通常這些統計資訊會自動收集，或作為 <a class="xref" href="../../../reference/sql-commands/sql-vacuum.md"><span class="refentrytitle">VACUUM</span></a> 或 <a class="xref" href="../../../reference/sql-commands/sql-analyze.md"><span class="refentrytitle">ANALYZE</span></a> 的一部分而更新，所以不需要呼叫這個函式。不過，在還原之後如果尚未執行 <code class="command">ANALYZE</code>，這個函式可以讓最佳化器選擇較好的執行計畫。
+        </p>
+<p>
+         所追蹤的統計資訊可能會隨版本而改變，因此引數是以 <em class="replaceable"><code>argname</code></em> 與 <em class="replaceable"><code>argvalue</code></em> 成對的方式傳入，形式如下：
+</p><pre class="programlisting">
+SELECT pg_restore_extended_stats(
+    '<em class="replaceable"><code>arg1name</code></em>', '<em class="replaceable"><code>arg1value</code></em>'::<em class="replaceable"><code>arg1type</code></em>,
+    '<em class="replaceable"><code>arg2name</code></em>', '<em class="replaceable"><code>arg2value</code></em>'::<em class="replaceable"><code>arg2type</code></em>,
+    '<em class="replaceable"><code>arg3name</code></em>', '<em class="replaceable"><code>arg3value</code></em>'::<em class="replaceable"><code>arg3type</code></em>);
+</pre><p>
+</p>
+<p>
+         例如，要為統計資訊物件 <code class="structname">myschema.mystatsobj</code> 設定一些值：
+</p><pre class="programlisting">
+SELECT pg_restore_extended_stats(
+    'schemaname',            'tab_schema',
+    'relname',               'tab_name',
+    'statistics_schemaname', 'stats_schema',
+    'statistics_name',       'stats_name',
+    'inherited',             false,
+    'n_distinct',            '[{"attributes" : [2,3], "ndistinct" : 4}]'::pg_ndistinct,
+    'dependencies',          '{"2 =&gt; 1": 1.000000, "2 =&gt; -1": 1.000000, "2 =&gt; -2": 1.000000}'::pg_dependencies,
+    'exprs',                 '[
+                               {
+                                   "avg_width": "4",
+                                   "null_frac": "0.5",
+                                   "n_distinct": "-0.75",
+                                   "correlation": "-0.6",
+                                   "histogram_bounds": "{-1,0}",
+                                   "most_common_vals": "{1}",
+                                   "most_common_elems": null,
+                                   "most_common_freqs": "{0.5}",
+                                   "elem_count_histogram": null,
+                                   "most_common_elem_freqs": null
+                               },
+                               {
+                                   "avg_width": "4",
+                                   "null_frac": "0.25",
+                                   "n_distinct": "-0.5",
+                                   "correlation": "1",
+                                   "histogram_bounds": null,
+                                   "most_common_vals": "{2}",
+                                   "most_common_elems": null,
+                                   "most_common_freqs": "{0.5}",
+                                   "elem_count_histogram": null,
+                                   "most_common_elem_freqs": null
+                               }
+                              ]'::jsonb);
+</pre><p>
+</p>
+<p>
+         必要的引數有：<code class="literal">schemaname</code>（值為 <code class="type">name</code> 型別），指定統計資訊所屬資料表的綱要；<code class="literal">relname</code>（值為 <code class="type">name</code> 型別），指定統計資訊所屬的資料表；<code class="literal">statistics_schemaname</code>（值為 <code class="type">name</code> 型別），指定統計資訊物件的綱要；<code class="literal">statistics_name</code>（值為 <code class="type">name</code> 型別），指定統計資訊物件的名稱；以及 <code class="literal">inherited</code>，用來指定統計資訊是否包含子資料表的值。
+        </p>
+<p>
+         其他引數則是對應於 <a class="link" href="../../../internals/views/view-pg-stats-ext.md"><code class="structname">pg_stats_ext</code></a> 中欄位之統計資訊的名稱與值。這個函式目前支援 <code class="literal">n_distinct</code>、<code class="literal">dependencies</code>、<code class="literal">most_common_vals</code>、<code class="literal">most_common_freqs</code> 與 <code class="literal">most_common_base_freqs</code>。若要接受擴充統計資訊物件中任何運算式的統計資訊，可以使用型別為 <code class="type">jsonb</code> 的參數 <code class="literal">exprs</code>。它應該是一個一維陣列，其中的運算式數量需符合擴充統計資訊物件的定義，並由對應 <a class="link" href="../../../internals/views/view-pg-stats-ext-exprs.md"><code class="structname">pg_stats_ext_exprs</code></a> 中各統計欄位的 json 元素組成。
+        </p>
+<p>
+         此外，這個函式還接受名為 <code class="literal">version</code>、型別為 <code class="type">integer</code> 的引數，用來指定統計資訊來源的伺服器版本。這預期有助於從較舊版本的 <span class="productname">PostgreSQL</span> 移植統計資訊。
+        </p>
+<p>
+         輕微的錯誤會以 <code class="literal">WARNING</code> 回報並予以忽略，其餘的統計資訊仍會被還原。如果所有指定的統計資訊都成功還原，就回傳 <code class="literal">true</code>，否則回傳 <code class="literal">false</code>。
+        </p>
+<p>
+         呼叫者必須擁有該資料表的 <code class="literal">MAINTAIN</code> 權限，或是資料庫的擁有者。
+        </p>
+</td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">pg_clear_extended_stats</code> (
+         <em class="parameter"><code>schemaname</code></em> <code class="type">name</code>,
+         <em class="parameter"><code>relname</code></em> <code class="type">name</code>,
+         <em class="parameter"><code>statistics_schemaname</code></em> <code class="type">name</code>,
+         <em class="parameter"><code>statistics_name</code></em> <code class="type">name</code>,
+         <em class="parameter"><code>inherited</code></em> <code class="type">boolean</code> )
+         → <code class="returnvalue">void</code>
+</p>
+<p>
+         清除擴充統計資訊物件的資料，就如同該物件是新建立的一樣。必要的引數有 <code class="literal">schemaname</code> 與 <code class="literal">relname</code>，用來指定要清除其統計資訊之關聯的綱要與資料表名稱，以及 <code class="literal">statistics_schemaname</code> 與 <code class="literal">statistics_name</code>，用來指定要清除之擴充統計資訊物件的綱要與名稱。
+        </p>
 <p>
          呼叫者必須擁有該資料表的 <code class="literal">MAINTAIN</code> 權限，或是資料庫的擁有者。
         </p>
@@ -320,11 +403,11 @@ SELECT pg_restore_attribute_stats(
 
 <br>
 
-[表 9.106](#functions-info-partition) 列出提供分割資料表結構相關資訊的函式。
+[表 9.107](#functions-info-partition) 列出提供分割資料表結構相關資訊的函式。
 
 <a id="FUNCTIONS-INFO-PARTITION"></a>
 
-### 表 9.106. 分割資訊函式 [#](#functions-info-partition) <a href="#functions-info-partition" id="functions-info-partition"></a>
+### 表 9.107. 分割資訊函式 [#](#functions-info-partition) <a href="#functions-info-partition" id="functions-info-partition"></a>
 
 <table border="1" class="table" summary="Partitioning Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -372,4 +455,4 @@ SELECT pg_size_pretty(sum(pg_relation_size(relid))) AS total_size
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-06）
