@@ -389,7 +389,7 @@
       * [32.3.3. 取得其他結果資訊](client-interfaces/libpq/libpq-exec-nonselect.md)
       * [32.3.4. 跳脫要放入 SQL 命令的字串](client-interfaces/libpq/libpq-exec-escape-string.md)
     * [32.4. 非同步命令處理 #](client-interfaces/libpq/libpq-async.md)
-    * [32.5. 管線模式 #](client-interfaces/libpq/libpq-pipeline-mode.md)
+    * [32.5. 管線模式 #](client-interfaces/libpq/libpq-pipeline-mode.md)
     * [32.6. 分塊取得查詢結果 #](client-interfaces/libpq/libpq-single-row-mode.md)
     * [32.7. 取消進行中的查詢 #](client-interfaces/libpq/libpq-cancel.md)
     * [32.8. 快速路徑介面 #](client-interfaces/libpq/libpq-fastpath.md)
