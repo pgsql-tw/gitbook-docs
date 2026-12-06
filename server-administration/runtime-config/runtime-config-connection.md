@@ -343,10 +343,20 @@ SCRAM-SHA-256 加密密碼，因為迭代次數是在
 `scram_iterations` 設為
 `postgresql.conf` 檔案或伺服器命令列上所指定值的情況下
 建立的。
+<a id="GUC-PASSWORD-EXPIRATION-WARNING-THRESHOLD"></a>
+
+`password_expiration_warning_threshold` (`integer`) [#](#GUC-PASSWORD-EXPIRATION-WARNING-THRESHOLD)
+:   當此參數大於零時，若通過驗證之角色的密碼距離到期的剩餘時間少於此時間量，
+    伺服器會在密碼驗證成功時發出 `WARNING`。
+    請注意，只有在 `CREATE ROLE` 或 `ALTER ROLE`
+    的 `VALID UNTIL` 子句中指定了日期，角色的密碼才會到期。
+    若此值指定時未帶單位，則以秒為單位。
+    預設值為 7 天。此參數只能在 `postgresql.conf`
+    檔案中或伺服器命令列上設定。
 <a id="GUC-MD5-PASSWORD-WARNINGS"></a>
 
 `md5_password_warnings` (`boolean`) <a id="id-1.6.6.6.4.2.4.1.3"></a> [#](#GUC-MD5-PASSWORD-WARNINGS)
-:   控制在 `CREATE ROLE` 或
+:   控制在使用 MD5 加密密碼驗證成功時，或在 `CREATE ROLE` 或
     `ALTER ROLE` 陳述式設定 MD5 加密密碼時，
     是否產生關於 MD5 密碼棄用的 `WARNING`。
     預設值為 `on`。
@@ -382,7 +392,7 @@ SCRAM-SHA-256 加密密碼，因為迭代次數是在
 
 `oauth_validator_libraries` (`string`) <a id="id-1.6.6.6.4.2.8.1.3"></a> [#](#GUC-OAUTH-VALIDATOR-LIBRARIES)
 
-用於驗證 OAuth 連線權杖（token）的
+設定用於驗證 OAuth 連線權杖（token）的
 程式庫。若只提供一個驗證器程式庫，
 預設將用於所有 OAuth 連線；否則，所有
 [`oauth` HBA 項目](../client-authentication/auth-oauth.md)
@@ -542,6 +552,10 @@ OpenSSL 版本的實際詳細內容。請注意，
 `postgresql.conf` 檔案中或伺服器命令列上設定。
 預設值為 `X25519:prime256v1`。
 
+### 注意
+
+當 OpenSSL 設定為 FIPS 模式時不允許使用 `X25519`，啟用 FIPS 模式時必須將它從伺服器組態中移除。
+
 最常見群組的
 OpenSSL 名稱為：
 `prime256v1`（NIST P-256）、
@@ -643,7 +657,14 @@ TLS 1.0 之前的協定版本，也就是 SSL 2 版與
 
 此參數只能在 `postgresql.conf`
 檔案中或伺服器命令列上設定。
+<a id="GUC-SSL-SNI"></a>
+
+`ssl_sni` (`boolean`) [#](#GUC-SSL-SNI)
+
+啟用 SSL 連線的 SNI 組態設定。設為 `on` 時，會使用 [hosts_file](https://www.postgresql.org/docs/19/runtime-config-file-locations.html#GUC-HOSTS-FILE) 中的主機組態設定，詳情請參閱[第 18.9.6 節](../runtime/ssl-tcp.md#ssl-sni)。
+
+此參數只能在 `postgresql.conf` 檔案中或伺服器命令列上設定。預設值為 `off`。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-connection.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-connection.html)（原文版本：19.0；核對日期：2026-12-06）
