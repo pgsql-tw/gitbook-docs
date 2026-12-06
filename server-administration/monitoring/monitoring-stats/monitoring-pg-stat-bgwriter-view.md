@@ -1,8 +1,8 @@
-# 27.2.14. pg_stat_bgwriter
+# 27.2.16. pg_stat_bgwriter
 
 <a id="MONITORING-PG-STAT-BGWRITER-VIEW"></a>
 
-## 27.2.14. `pg_stat_bgwriter` [#](#monitoring-pg-stat-bgwriter-view) <a href="#monitoring-pg-stat-bgwriter-view" id="monitoring-pg-stat-bgwriter-view"></a>
+## 27.2.16. `pg_stat_bgwriter` [#](#monitoring-pg-stat-bgwriter-view) <a href="#monitoring-pg-stat-bgwriter-view" id="monitoring-pg-stat-bgwriter-view"></a>
 
 <a id="id-1.6.14.7.18.2"></a>
 
@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-BGWRITER-VIEW"></a>
 
-### 表 27.24. `pg_stat_bgwriter` 檢視表 [#](#pg-stat-bgwriter-view) <a href="#pg-stat-bgwriter-view" id="pg-stat-bgwriter-view"></a>
+### 表 27.17. `pg_stat_bgwriter` 檢視表 [#](#pg-stat-bgwriter-view) <a href="#pg-stat-bgwriter-view" id="pg-stat-bgwriter-view"></a>
 
 <table border="1" class="table" summary="pg_stat_bgwriter 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -47,4 +47,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
