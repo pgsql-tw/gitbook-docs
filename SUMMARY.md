@@ -478,7 +478,7 @@
       * [34.15.4. 額外的函式](client-interfaces/ecpg/ecpg-informix-functions.md)
       * [34.15.5. 額外的常數](client-interfaces/ecpg/ecpg-informix-constants.md)
     * [34.16. Oracle 相容模式](client-interfaces/ecpg/ecpg-oracle-compat.md)
-    * [34.17. 內部運作 #](client-interfaces/ecpg/ecpg-develop.md)
+    * [34.17. 內部運作 #](client-interfaces/ecpg/ecpg-develop.md)
   * [第 35 章 資訊綱要](client-interfaces/information-schema/README.md)
     * [35.1. 資訊結構描述 #](client-interfaces/information-schema/infoschema-schema.md)
     * [35.2. 資料型別 #](client-interfaces/information-schema/infoschema-datatypes.md)
