@@ -27,7 +27,8 @@
 
 `backslash_quote` (`enum`) <a id="id-1.6.6.16.2.2.2.1.3"></a> <a id="id-1.6.6.16.2.2.2.1.4"></a> [#](#GUC-BACKSLASH-QUOTE)
 
-這控制字串常值中是否可以用
+此參數控制在逸出字串語法
+（`E'...'`）中是否可以用
 `\'` 表示引號。符合 SQL 標準、較建議的做法
 是將引號重複兩次（`''`）表示，但
 PostgreSQL 歷來也接受
@@ -43,22 +44,8 @@ ASCII `\` 相同的多位元組字元。如果用戶端程式碼未正確處理�
 `\` 出現在多位元組字元內時才允許）。
 `safe_encoding` 是預設設定。
 
-請注意，在符合標準的字串常值中，`\` 無論如何都僅代表
-`\` 本身。此參數只影響不符合標準字串常值的處理方式，
-包括逸出字串語法（`E'...'`）。
-<a id="GUC-ESCAPE-STRING-WARNING"></a>
-
-`escape_string_warning` (`boolean`) <a id="id-1.6.6.16.2.2.3.1.3"></a> <a id="id-1.6.6.16.2.2.3.1.4"></a> [#](#GUC-ESCAPE-STRING-WARNING)
-
-當此設定為開啟時，如果一般字串常值（`'...'`
-語法）中出現反斜線（`\`），且
-`standard_conforming_strings` 為關閉，則會發出警告。
-預設值為 `on`。
-
-希望使用反斜線作為逸出字元的應用程式應改用逸出字串語法
-（`E'...'`），因為依照 SQL 標準，
-一般字串現在預設會將反斜線視為一般字元。
-可以啟用此變數，以協助找出需要修改的程式碼。
+請注意，在一般字串常值中，`\` 無論如何都僅代表
+`\` 本身。此參數只影響逸出字串語法的處理方式。
 <a id="GUC-LO-COMPAT-PRIVILEGES"></a>
 
 `lo_compat_privileges` (`boolean`) <a id="id-1.6.6.16.2.2.4.1.3"></a> [#](#GUC-LO-COMPAT-PRIVILEGES)
@@ -84,14 +71,12 @@ ASCII `\` 相同的多位元組字元。如果用戶端程式碼未正確處理�
 <a id="GUC-STANDARD-CONFORMING-STRINGS"></a>
 
 `standard_conforming_strings` (`boolean`) <a id="id-1.6.6.16.2.2.6.1.3"></a> <a id="id-1.6.6.16.2.2.6.1.4"></a> [#](#GUC-STANDARD-CONFORMING-STRINGS)
-:   這控制一般字串常值（`'...'`）是否依照
-    SQL 標準所述，將反斜線視為一般字元處理。
-    自 PostgreSQL 9.1 起，預設值為
-    `on`（先前版本預設為 `off`）。
-    應用程式可以檢查此
-    參數，以判斷字串常值將如何處理。
-    此參數的存在也可視為支援逸出字串語法
-    （`E'...'`）的指標。
+:   自 PostgreSQL 19 起，此參數
+    永遠為 `on`。字串常值一律
+    依照 SQL 標準所述進行剖析（也就是說，
+    反斜線在字串常值中是一般字元）。
+    此參數之所以繼續存在，是因為應用程式可能會查詢它；
+    但它無法設為 `off`。
     如果應用程式希望將反斜線視為逸出字元，
     則應使用逸出字串語法（[4.1.2.2 節](../../the-sql-language/sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-strings-escape)）。
 <a id="GUC-SYNCHRONIZE-SEQSCANS"></a>
@@ -179,4 +164,4 @@ PostgreSQL 組態設定的環境而設計的。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-compatible.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-compatible.html)（原文版本：19.0；核對日期：2026-12-06）
