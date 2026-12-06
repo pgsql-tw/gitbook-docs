@@ -114,8 +114,9 @@ Snapshot 的建立時機可能是在每個查詢開始時，或是在每個交�
 （在 14 版之前的伺服器中，並不存在 `in_hot_standby`
 參數；針對較舊的伺服器，可行的替代方法是
 `SHOW transaction_read_only`。）此外，還有一組函式
-（[表 9.98](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-info-table)）
-可讓使用者取得待命伺服器的相關資訊。這些函式可讓你撰寫
+（[表 9.99](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-info-table)）
+以及 [`pg_stat_recovery`](../monitoring/monitoring-stats.md#monitoring-pg-stat-recovery-view) 檢視表，
+可讓使用者取得待命伺服器的相關資訊。這些功能可讓你撰寫
 能夠得知資料庫目前狀態的程式。它們可以用來監控復原的進度，
 或用來讓你撰寫複雜的程式，將資料庫還原到特定狀態。
 
@@ -540,4 +541,4 @@ hint bit 資訊。`CHECKPOINT` 指令在復原期間
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/hot-standby.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/hot-standby.html)（原文版本：19.0；核對日期：2026-12-06）
