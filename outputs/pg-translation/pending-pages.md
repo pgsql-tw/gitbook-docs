@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：485 頁。
+待譯頁面：484 頁。
 
 
 ## 前言
@@ -480,7 +480,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-sql-connect-target.md` — *`connection_target`*
 - [x] `client-interfaces/ecpg/ecpg-sql-deallocate-descriptor.md` — DEALLOCATE DESCRIPTOR
 - [ ] `client-interfaces/ecpg/ecpg-sql-declare.md` — DECLARE（待核對）
-- [ ] `client-interfaces/ecpg/ecpg-sql-declare-statement.md` — DECLARE STATEMENT（待核對）
+- [x] `client-interfaces/ecpg/ecpg-sql-declare-statement.md` — DECLARE STATEMENT
 - [ ] `client-interfaces/ecpg/ecpg-sql-describe.md` — DESCRIBE（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sql-disconnect.md` — DISCONNECT（待核對）
 - [ ] `client-interfaces/ecpg/ecpg-sql-execute-immediate.md` — EXECUTE IMMEDIATE（待核對）
