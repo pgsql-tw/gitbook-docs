@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：414 頁。
+待譯頁面：413 頁。
 
 
 ## 前言
@@ -465,7 +465,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `client-interfaces/ecpg/ecpg-sqlda-sqlname.md` — 34.7.2.1.3. struct sqlname 結構
 - [x] `client-interfaces/ecpg/ecpg-sqlda-example.md` — 34.7.2.4. 使用 SQLDA 的範例應用程式
 - [x] `client-interfaces/ecpg/ecpg-errors.md` — 34.8. 錯誤處理
-- [ ] `client-interfaces/ecpg/ecpg-whenever.md` — 34.8.1. 設定回呼（待核對）
+- [x] `client-interfaces/ecpg/ecpg-whenever.md` — 34.8.1. 設定回呼
 - [x] `client-interfaces/ecpg/ecpg-sqlstate-sqlcode.md` — 34.8.3. `SQLSTATE` 與 `SQLCODE` 的比較
 - [x] `client-interfaces/ecpg/ecpg-preproc.md` — 34.9. 前置處理器指令
 - [x] `client-interfaces/ecpg/ecpg-ifdef.md` — 34.9.3. ifdef、ifndef、elif、else 與 endif 指令
