@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：311 頁。
+待譯頁面：310 頁。
 
 
 ## 前言
@@ -356,7 +356,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/monitoring/progress-reporting/copy-progress-reporting.md` — 27.4.3. COPY 進度回報（待核對）
 - [ ] `server-administration/monitoring/progress-reporting/create-index-progress-reporting.md` — 27.4.4. CREATE INDEX 進度回報（待核對）
 - [ ] `server-administration/monitoring/progress-reporting/vacuum-progress-reporting.md` — 27.4.6. VACUUM 進度回報（待核對）
-- [ ] `server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md` — 27.4.7. 基礎備份進度回報（待核對）
+- [x] `server-administration/monitoring/progress-reporting/basebackup-progress-reporting.md` — 27.4.7. 基礎備份進度回報
 - [x] `server-administration/monitoring/dynamic-trace.md` — 27.5. 動態追蹤
 - [x] `server-administration/monitoring/dynamic-trace/trace-points.md` — 27.5.2. 內建探針
 - [x] `server-administration/monitoring/diskusage.md` — 27.6. 監控磁碟用量

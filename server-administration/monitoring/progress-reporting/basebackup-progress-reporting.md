@@ -1,8 +1,8 @@
-# 27.4.6. 基礎備份進度回報
+# 27.4.7. 基礎備份進度回報
 
 <a id="BASEBACKUP-PROGRESS-REPORTING"></a>
 
-## 27.4.6. 基礎備份進度回報 [#](#basebackup-progress-reporting) <a href="#basebackup-progress-reporting" id="basebackup-progress-reporting"></a>
+## 27.4.7. 基礎備份進度回報 [#](#basebackup-progress-reporting) <a href="#basebackup-progress-reporting" id="basebackup-progress-reporting"></a>
 
 <a id="id-1.6.14.9.8.2"></a>
 
@@ -17,7 +17,7 @@
 
 <a id="PG-STAT-PROGRESS-BASEBACKUP-VIEW"></a>
 
-### 表 27.47. `pg_stat_progress_basebackup` 檢視表 [#](#pg-stat-progress-basebackup-view) <a href="#pg-stat-progress-basebackup-view" id="pg-stat-progress-basebackup-view"></a>
+### 表 27.43. `pg_stat_progress_basebackup` 檢視表 [#](#pg-stat-progress-basebackup-view) <a href="#pg-stat-progress-basebackup-view" id="pg-stat-progress-basebackup-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_basebackup View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -33,13 +33,13 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前的處理階段。請參閱<a class="xref" href="#basebackup-phases">表 27.48</a>。
+       目前的處理階段。請參閱<a class="xref" href="#basebackup-phases">表 27.44</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">backup_total</code> <code class="type">bigint</code>
 </p>
 <p>
-       將被串流傳輸的資料總量。此為預估值，
-       在 <code class="literal">streaming database files</code>
+       將被串流傳輸的資料總量。這是計算任何伺服器端壓縮之前的封存資料量。
+       此預估值在 <code class="literal">streaming database files</code>
        階段開始時回報。請注意，這只是一個近似值，
        因為在 <code class="literal">streaming database files</code>
        階段期間，資料庫可能會發生變化，
@@ -55,7 +55,7 @@
 <code class="structfield">backup_streamed</code> <code class="type">bigint</code>
 </p>
 <p>
-       已串流傳輸的資料量。此計數器只會在
+       已串流傳輸的資料量。這是計算任何伺服器端壓縮之前的封存資料量。此計數器只會在
        階段為 <code class="literal">streaming database files</code>
        或 <code class="literal">transferring wal files</code>
        時才會前進。
@@ -71,11 +71,17 @@
        已串流傳輸的資料表空間數。此計數器只會在
        階段為 <code class="literal">streaming database files</code>
        時才會前進。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">backup_type</code> <code class="type">text</code>
+</p>
+<p>
+       備份類型。可能是 <code class="literal">full</code> 或
+        <code class="literal">incremental</code>。
       </p></td></tr></tbody></table>
 
 <br><a id="BASEBACKUP-PHASES"></a>
 
-### 表 27.48. 基礎備份各階段 [#](#basebackup-phases) <a href="#basebackup-phases" id="basebackup-phases"></a>
+### 表 27.44. 基礎備份各階段 [#](#basebackup-phases) <a href="#basebackup-phases" id="basebackup-phases"></a>
 
 <table border="1" class="table" summary="Base Backup Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
        此 WAL 傳送程序正在準備開始備份。
@@ -118,4 +124,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
