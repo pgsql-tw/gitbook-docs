@@ -1,6 +1,6 @@
 <a id="AUTH-OAUTH"></a>
 
-## 20.15. OAuth 授權／認證 [#](#auth-oauth) <a href="#auth-oauth" id="auth-oauth"></a>
+## 20.14. OAuth 授權／認證 [#](#auth-oauth) <a href="#auth-oauth" id="auth-oauth"></a>
 
 <a id="id-1.6.7.22.2"></a>
 
@@ -61,7 +61,7 @@ Authorization Server（授權伺服器）
 PostgreSQL 支援 bearer token（持有者權杖），定義於
 [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750)，
 這是一種用於 OAuth 2.0 的存取權杖類型，其中權杖本身是不透明的字串。存取權杖的格式屬於實作細節，
-由各授權伺服器自行選擇。
+由各授權伺服器自行選擇。持有者權杖是以明文傳送，容易遭到網路監聽。因此，OAuth 應僅透過 SSL 連線使用。
 
 OAuth 支援下列組態選項：
 
@@ -98,6 +98,26 @@ libpq 中的 OAuth 用戶端要求伺服器的 issuer 設定必須
     選用參數，但若 `oauth_validator_libraries` 中包含
     一個以上的函式庫，則此參數為必要參數。
 
+<a id="AUTH-OAUTH-VALIDATOR-OPTION"></a>
+
+`validator.option`
+:   驗證器模組可以為 `oauth` HBA 項目[定義](../../server-programming/oauth-validators/oauth-validator-hba.md)額外的組態選項。這些驗證器專屬的選項可透過 `validator.*`「命名空間」存取。舉例來說，某個模組可以註冊 `validator.foo` 與 `validator.bar` 選項，並定義它們對認證的影響。每個 *`option`* 的名稱、語法與行為並非由 PostgreSQL 決定；請參閱所使用之驗證器模組的說明文件。
+
+### 警告
+
+目前實作的一項限制是，無法辨識的 *`option`* 名稱要到連線時才會被發現。`pg_ctl reload` 會成功，但符合該行的連線將會失敗：
+
+```
+
+LOG:  connection received: host=[local]
+WARNING:  unrecognized authentication option name: "validator.bad"
+DETAIL:  The installed validator module ("my_validator") did not define an option named "bad".
+HINT:  All OAuth connections matching this line will fail. Correct the option and reload the server configuration.
+CONTEXT:  line 2 of configuration file "data/pg_hba.conf"
+```
+
+在正式環境中變更驗證器專屬的 HBA 選項時，請務必謹慎。
+
 `map`
 :   允許在 OAuth 身分識別提供者與資料庫使用者
     名稱之間進行對應。詳見[第 20.2 節](auth-username-maps.md)。若未指定
@@ -128,4 +148,4 @@ libpq 中的 OAuth 用戶端要求伺服器的 issuer 設定必須
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-oauth.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-oauth.html)（原文版本：19.0；核對日期：2026-12-06）
