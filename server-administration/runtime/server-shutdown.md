@@ -66,10 +66,10 @@ SIGKILL 會直接終止 `postgres`
 
 若要終止個別的工作階段，同時讓其他工作階段繼續執行，
 請使用 `pg_terminate_backend()`
-（請參閱[表 9.96](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal-table)），
+（請參閱[表 9.97](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal-table)），
 或者向與該工作階段關聯的子程序，
 發送 SIGTERM 信號。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/server-shutdown.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/server-shutdown.html)（原文版本：19.0；核對日期：2026-12-06）

@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：215 頁。
+待譯頁面：214 頁。
 
 
 ## 前言
@@ -246,7 +246,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/runtime/server-start.md` — 18.3. 啟動資料庫伺服器 #（待核對）
 - [x] `server-administration/runtime/kernel-resources.md` — 18.4. 管理核心資源
 - [x] `server-administration/runtime/kernel-resources/sysvipc.md` — 18.4.1. 共享記憶體與號誌（Semaphore）
-- [ ] `server-administration/runtime/server-shutdown.md` — 18.5. 關閉伺服器 #（待核對）
+- [x] `server-administration/runtime/server-shutdown.md` — 18.5. 關閉伺服器
 - [ ] `server-administration/runtime/upgrading.md` — 18.6. 升級 PostgreSQL 叢集 #（待核對）
 - [x] `server-administration/runtime/preventing-server-spoofing.md` — 18.7. 防止伺服器被偽造（Spoofing）
 - [x] `server-administration/runtime/encryption-options.md` — 18.8. 加密選項
