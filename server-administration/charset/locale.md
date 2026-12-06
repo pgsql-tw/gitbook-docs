@@ -364,13 +364,13 @@ CREATE COLLATION
 ```
 
 CREATE COLLATION mycollation5 (provider = icu, deterministic = false, locale = 'en-US-u-kn-ks-level2');
-SELECT 'aB' = 'Ab' COLLATE mycollation5 as result;
+SELECT 'aB' = 'Ab' COLLATE mycollation5 AS result;
  result
 --------
  t
 (1 row)
 
-SELECT 'N-45' < 'N-123' COLLATE mycollation5 as result;
+SELECT 'N-45' < 'N-123' COLLATE mycollation5 AS result;
  result
 --------
  t
@@ -417,4 +417,4 @@ PostgreSQL 好好地使用自己偏好的語言。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/locale.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/locale.html)（原文版本：19.0；核對日期：2026-12-06）

@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：295 頁。
+待譯頁面：294 頁。
 
 
 ## 前言
@@ -308,7 +308,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `server-administration/managing-databases/manage-ag-dropdb.md` — 22.5. 刪除資料庫（待核對）
 - [ ] `server-administration/managing-databases/manage-ag-tablespaces.md` — 22.6. 資料表空間 #（待核對）
 - [ ] `server-administration/charset/README.md` — 第 23 章 在地化（待核對）
-- [ ] `server-administration/charset/locale.md` — 23.1. 區域設定支援 #（待核對）
+- [x] `server-administration/charset/locale.md` — 23.1. 區域設定支援
 - [x] `server-administration/charset/collation.md` — 23.2. 定序支援
 - [ ] `server-administration/charset/multibyte.md` — 23.3. 字元集支援 #（待核對）
 - [ ] `server-administration/charset/multibyte/multibyte-charset-supported.md` — 23.3.1. 支援的字元集（待核對）
