@@ -10,7 +10,7 @@
 
 **運算子型別解析**
 
-<a id="OP-RESOL-SELECT"></a>1. 從 `pg_operator` 系統目錄中選出要考慮的運算子。如果使用的是未以 schema 限定的運算子名稱（一般情況），要考慮的運算子是那些名稱與參數數量相符、且在目前搜尋路徑中可見的運算子（請參閱[第 5.10.3 節](../ddl/ddl-schemas.md#ddl-schemas-path)）。如果給定的是限定名稱的運算子，則只考慮指定 schema 中的運算子。
+<a id="OP-RESOL-SELECT"></a>1. 從 `pg_operator` 系統目錄中選出要考慮的運算子。如果使用的是未以 schema 限定的運算子名稱（一般情況），要考慮的運算子是那些名稱與參數數量相符、且在目前搜尋路徑中可見的運算子（請參閱[第 5.11.3 節](../ddl/ddl-schemas.md#ddl-schemas-path)）。如果給定的是限定名稱的運算子，則只考慮指定 schema 中的運算子。
 
    1. 如果搜尋路徑中找到多個參數型別完全相同的運算子，只會考慮在路徑中最先出現的那一個。參數型別不同的運算子，則不論在搜尋路徑中的位置為何，都會一視同仁地納入考慮。
 <a id="OP-RESOL-EXACT-MATCH"></a>2. 檢查是否有運算子完全接受這些輸入參數型別。如果存在（在所考慮的運算子集合中，完全相符的只可能有一個），就使用它。在透過限定名稱呼叫
@@ -116,9 +116,9 @@ ERROR:  "-4.5e500" is out of range for type double precision
 
 SELECT ~ '20' AS "negation";
 
-ERROR:  operator is not unique: ~ "unknown"
-HINT:  Could not choose a best candidate operator. You might need to add
-explicit type casts.
+ERROR:  operator is not unique: ~ unknown
+DETAIL:  Could not choose a best candidate operator.
+HINT:  You might need to add explicit type casts.
 ```
 
 會發生這種情況，是因為系統無法決定應該優先使用幾個可能的 `~` 運算子中的哪一個。我們可以用明確的型別轉換來協助它：
@@ -141,7 +141,7 @@ SELECT ~ CAST('20' AS int8) AS "negation";
 
 ```
 
-SELECT array[1,2] <@ '{1,2,3}' as "is subset";
+SELECT ARRAY[1, 2] <@ '{1,2,3}' AS "is subset";
 
  is subset
 -----------
@@ -189,4 +189,4 @@ SELECT * FROM mytable WHERE val = text 'foo';
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/typeconv-oper.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/typeconv-oper.html)（原文版本：19.0；核對日期：2026-12-06）
