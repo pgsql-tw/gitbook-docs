@@ -34,7 +34,7 @@ WAL 傳送（Write-Ahead Log Shipping）
 非同步的，且只能套用於整個資料庫伺服器。
 
 待命伺服器可以透過檔案式日誌傳送
-（[第 26.2 節](warm-standby.md)）或串流複寫（見
+（[第 26.2 節](warm-standby.md)）或串流實體複寫（見
 [第 26.2.5 節](warm-standby.md#streaming-replication)）來實作，也可以兩者
 合併使用。關於熱備援的相關資訊，請見 [第 26.4 節](hot-standby.md)。
 
@@ -157,4 +157,4 @@ PostgreSQL 並未提供這種類型的複寫，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/different-replication-solutions.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/different-replication-solutions.html)（原文版本：19.0；核對日期：2026-12-06）
