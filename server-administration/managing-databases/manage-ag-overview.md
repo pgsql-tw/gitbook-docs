@@ -15,7 +15,7 @@
 資料庫層級的安全性有兩個組成部分：存取控制
 （請參閱[第 20.1 節](../client-authentication/auth-pg-hba-conf.md)），在連線層級管理；
 以及授權控制
-（請參閱[第 5.8 節](../../the-sql-language/ddl/ddl-priv.md)），透過授權（grant）系統管理。
+（請參閱[第 5.9 節](../../the-sql-language/ddl/ddl-priv.md)），透過授權（grant）系統管理。
 外部資料包裝器（請參閱 [postgres_fdw](../../appendixes/contrib/postgres-fdw.md)）
 可讓一個資料庫內的物件充當其他資料庫或叢集中物件的代理。
 較舊的 dblink 模組（請參閱 [dblink](../../appendixes/contrib/dblink.md)）提供類似的功能。
@@ -26,7 +26,7 @@
 如果這些專案或使用者彼此相關，因此應該能夠使用彼此的資源，則應該將它們放在同一個
 資料庫中，但或許放入不同的綱要；這樣可以提供具備命名空間隔離與授權控制
 的模組化結構。
-關於管理綱要的更多資訊，請參閱[第 5.10 節](../../the-sql-language/ddl/ddl-schemas.md)。
+關於管理綱要的更多資訊，請參閱[第 5.11 節](../../the-sql-language/ddl/ddl-schemas.md)。
 
 雖然可以在單一叢集內建立多個資料庫，但建議審慎考量其效益是否大於風險與限制，
 特別是共用 WAL（請參閱[第 28 章](../wal/README.md)）
@@ -58,4 +58,4 @@ SQL 標準將資料庫稱為「catalogs」（目錄），但在實務上
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/manage-ag-overview.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/manage-ag-overview.html)（原文版本：19.0；核對日期：2026-12-06）
