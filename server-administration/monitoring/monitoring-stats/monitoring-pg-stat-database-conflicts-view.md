@@ -1,8 +1,8 @@
-# 27.2.18. pg_stat_database_conflicts
+# 27.2.20. pg_stat_database_conflicts
 
 <a id="MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW"></a>
 
-## 27.2.18. `pg_stat_database_conflicts` [#](#monitoring-pg-stat-database-conflicts-view) <a href="#monitoring-pg-stat-database-conflicts-view" id="monitoring-pg-stat-database-conflicts-view"></a>
+## 27.2.20. `pg_stat_database_conflicts` [#](#monitoring-pg-stat-database-conflicts-view) <a href="#monitoring-pg-stat-database-conflicts-view" id="monitoring-pg-stat-database-conflicts-view"></a>
 
 <a id="id-1.6.14.7.22.2"></a>
 
@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-DATABASE-CONFLICTS-VIEW"></a>
 
-### 表 27.28. `pg_stat_database_conflicts` 檢視表 [#](#pg-stat-database-conflicts-view) <a href="#pg-stat-database-conflicts-view" id="pg-stat-database-conflicts-view"></a>
+### 表 27.21. `pg_stat_database_conflicts` 檢視表 [#](#pg-stat-database-conflicts-view) <a href="#pg-stat-database-conflicts-view" id="pg-stat-database-conflicts-view"></a>
 
 <table border="1" class="table" summary="pg_stat_database_conflicts 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -68,6 +68,11 @@
        此資料庫中因過舊快照，或主要伺服器上
        <a class="xref" href="../../runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL">wal_level</a> 設定過低而取消的
        邏輯插槽使用次數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間
       </p></td></tr></tbody></table>
 
 <br>
@@ -76,4 +81,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
