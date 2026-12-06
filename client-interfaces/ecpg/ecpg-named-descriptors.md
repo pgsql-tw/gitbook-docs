@@ -173,4 +173,4 @@ EXEC SQL GET DESCRIPTOR mydesc VALUE 1 :id = DATA;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ecpg-descriptors.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ecpg-descriptors.html)（原文版本：19.0；核對日期：2026-12-06）
