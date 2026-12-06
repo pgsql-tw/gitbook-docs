@@ -420,7 +420,47 @@ WHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;
 
 請注意，「actual time」（實際時間）的值是以實際時間的毫秒為單位，而 `cost` 估計值則以任意單位表示；因此它們不太可能相符。通常最需要注意的是，估計的資料列數是否合理地接近實際情況。在這個範例中，估計值全都完全正確，但這在實務上相當少見。
 
-在某些查詢計畫中，子計畫節點有可能被執行不只一次。例如，在上面的巢狀迴圈計畫中，內部的索引掃描會針對每一筆外部資料列各執行一次。在這種情況下，`loops` 值會回報該節點的總執行次數，而所顯示的實際時間與資料列值則是每次執行的平均值。這樣做是為了讓這些數字能與成本估計的顯示方式相互比較。將它們乘以 `loops` 值，就能得到實際花在該節點上的總時間。在上面的範例中，我們總共花了 0.030 毫秒執行對 `tenk2` 的索引掃描。
+在某些查詢計畫中，子計畫節點有可能被執行不只一次。例如，在上面的巢狀迴圈計畫中，內部的索引掃描會針對每一筆外部資料列各執行一次。在這種情況下，`loops` 值會回報該節點的總執行次數，而所顯示的實際時間與資料列值則是每次執行的平均值。這樣做是為了讓這些數字能與成本估計的顯示方式相互比較。將它們乘以 `loops` 值，就能得到實際花在該節點上的總時間，以及該節點在所有執行中處理的資料列總數。在上面的範例中，我們總共花了 0.030 毫秒執行對 `tenk2` 的索引掃描，而它們總共處理了 10 筆資料列。
+
+平行執行也會使節點被執行不只一次，這同樣會以 `loops` 值回報。我們可以變更一些規劃器設定，讓規劃器為上面的查詢選擇平行計畫：
+
+```
+
+SET min_parallel_table_scan_size = 0;
+SET parallel_tuple_cost = 0;
+SET parallel_setup_cost = 0;
+
+EXPLAIN ANALYZE SELECT *
+FROM tenk1 t1, tenk2 t2
+WHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;
+                                                                QUERY PLAN
+-------------------------------------------------------------------​-------------------------------------------------------------------​----
+ Gather  (cost=4.65..70.96 rows=10 width=488) (actual time=1.161..11.655 rows=10.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=78 read=6
+   ->  Nested Loop  (cost=4.65..70.96 rows=4 width=488) (actual time=0.247..0.317 rows=3.33 loops=3)
+         Buffers: shared hit=78 read=6
+         ->  Parallel Bitmap Heap Scan on tenk1 t1  (cost=4.36..39.31 rows=4 width=244) (actual time=0.228..0.249 rows=3.33 loops=3)
+               Recheck Cond: (unique1 < 10)
+               Heap Blocks: exact=10
+               Buffers: shared hit=54
+               ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..4.36 rows=10 width=0) (actual time=0.438..0.439 rows=10.00 loops=1)
+                     Index Cond: (unique1 < 10)
+                     Index Searches: 1
+                     Buffers: shared hit=2
+         ->  Index Scan using tenk2_unique2 on tenk2 t2  (cost=0.29..7.90 rows=1 width=244) (actual time=0.016..0.017 rows=1.00 loops=10)
+               Index Cond: (unique2 = t1.unique2)
+               Index Searches: 10
+               Buffers: shared hit=24 read=6
+ Planning:
+   Buffers: shared hit=327 read=3
+ Planning Time: 4.781 ms
+ Execution Time: 11.858 ms
+(22 rows)
+```
+
+平行點陣圖堆積掃描被拆成三次獨立的執行：一次在領導程序中（因為 [parallel_leader_participation](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-PARALLEL-LEADER-PARTICIPATION) 預設為開啟），另外在兩個已啟動的工作程序中各執行一次。與依序重複執行的情況類似，資料列數與實際時間都是每個工作程序的平均值。將它們乘以 `loops` 值，就能得到該節點在所有工作程序中處理的資料列總數。所有工作程序花費的總時間也可以用類似方式計算，但由於這些時間是並行花費的，因此並不等同於總經過時間。
 
 在某些情況下，`EXPLAIN ANALYZE` 除了計畫節點的執行時間與資料列數之外，還會顯示額外的執行統計資訊。例如，Sort 與 Hash 節點會提供額外的資訊：
 
@@ -689,4 +729,4 @@ Index Scan 節點估計的成本與資料列數，是以假設它會執行到完
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/using-explain.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/using-explain.html)（原文版本：19.0；核對日期：2026-12-06）
