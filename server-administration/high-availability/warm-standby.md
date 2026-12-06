@@ -18,7 +18,9 @@
 
 [26.2.8. 同步複寫](warm-standby.md#synchronous-replication)
 
-[26.2.9. 待命伺服器上的持續歸檔](warm-standby.md#continuous-archiving-in-standby)
+[26.2.9. 讀取自身寫入的一致性](warm-standby.md#read-your-writes-consistency)
+
+[26.2.10. 待命伺服器上的持續歸檔](warm-standby.md#continuous-archiving-in-standby)
 
 持續歸檔可用來建立*高可用性*（high
 availability，HA）的叢集組態：由一台或多台
@@ -109,7 +111,7 @@ Development Group）的政策是不在次要版本升級時
 在待命模式下，伺服器會持續套用從主要伺服器
 接收到的 WAL。待命伺服器可以從 WAL 歸檔
 （請參閱 [restore_command](../runtime-config/runtime-config-wal.md#GUC-RESTORE-COMMAND)）讀取 WAL，或透過 TCP 連線
-直接從主要伺服器讀取（串流複寫）。待命伺服器
+直接從主要伺服器讀取（串流實體複寫）。待命伺服器
 也會嘗試還原在待命叢集的
 `pg_wal` 目錄中找到的任何 WAL。這通常發生在伺服器
 重新啟動之後，待命伺服器會再次重放重新啟動之前
@@ -204,8 +206,8 @@ pg_archivecleanup 工具程式是專門設計來
 ```
 
 primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass options=''-c wal_sender_timeout=5000'''
-restore_command = 'cp /path/to/archive/%f %p'
-archive_cleanup_command = 'pg_archivecleanup /path/to/archive %r'
+restore_command = 'cp "/path/to/archive/%f" "%p"'
+archive_cleanup_command = 'pg_archivecleanup /path/to/archive "%r"'
 ```
 
 你可以擁有任意數量的待命伺服器，但如果你使用串流
@@ -222,6 +224,10 @@ archive_cleanup_command = 'pg_archivecleanup /path/to/archive %r'
 更即時的狀態。待命伺服器會連線到
 主要伺服器，主要伺服器會在 WAL 紀錄產生時就將其串流傳送給待命伺服器，
 而不必等待 WAL 檔案被填滿。
+
+### 注意
+
+此處對串流複寫的討論，是以實體複寫為前提。雖然你也可以把邏輯複寫的訂閱端當作溫備援伺服器來使用，但那會與此處所述的內容有些差異。
 
 串流複寫預設是非同步的
 （請參閱[第 26.2.8 節](warm-standby.md#synchronous-replication)），在這種情況下，從
@@ -328,8 +334,8 @@ primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
 這些位置可以分別在主要伺服器上使用
 `pg_current_wal_lsn`，以及在待命伺服器上使用
 `pg_last_wal_receive_lsn` 來取得
-（詳情請參閱[表 9.97](../../the-sql-language/functions/functions-admin/functions-admin-backup.md#functions-admin-backup-table) 與
-[表 9.98](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-info-table)）。
+（詳情請參閱[表 9.98](../../the-sql-language/functions/functions-admin/functions-admin-backup.md#functions-admin-backup-table) 與
+[表 9.99](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-info-table)）。
 待命伺服器上最後的 WAL 接收位置，也會顯示在
 WAL 接收程序的程序狀態中，可以使用
 `ps` 命令顯示（詳情請參閱[第 27.1 節](../monitoring/monitoring-ps.md)）。
@@ -346,7 +352,8 @@ WAL 接收程序的程序狀態中，可以使用
 [`pg_stat_wal_receiver`](../monitoring/monitoring-stats/monitoring-pg-stat-wal-receiver-view.md#monitoring-pg-stat-wal-receiver-view) 檢視表取得 WAL 接收程序的狀態。
 `pg_last_wal_replay_lsn` 與該
 檢視表的 `flushed_lsn` 之間的差異很大時，表示接收 WAL
-的速度比重放它的速度還快。
+的速度比重放它的速度還快。也可以透過
+[`pg_stat_recovery`](../monitoring/monitoring-stats.md#monitoring-pg-stat-recovery-view) 檢視表監控復原狀態與重放進度。
 
 <a id="STREAMING-REPLICATION-SLOTS"></a>
 
@@ -355,9 +362,9 @@ WAL 接收程序的程序狀態中，可以使用
 <a id="id-1.6.13.16.18.2"></a>
 
 複寫插槽提供一種自動化的方式，用來確保
-主要伺服器在所有待命伺服器都收到 WAL 區段之前，
+主要伺服器在所有待命伺服器／訂閱端都以實體或邏輯方式收到 WAL 區段之前，
 不會移除這些區段；並確保即使
-待命伺服器已中斷連線，主要伺服器也不會移除可能導致
+待命伺服器已中斷連線，主要伺服器也不會移除可能在實體複本上導致
 [復原衝突](hot-standby.md#hot-standby-conflict)的資料列。
 
 若不使用複寫插槽，也可以改用 [wal_keep_size](../runtime-config/runtime-config-replication.md#GUC-WAL-KEEP-SIZE)，
@@ -369,8 +376,8 @@ WAL 接收程序的程序狀態中，可以使用
 而複寫插槽只會保留已知需要的區段數量。
 
 同樣地，單獨使用 [hot_standby_feedback](../runtime-config/runtime-config-replication.md#GUC-HOT-STANDBY-FEEDBACK) 而
-不同時使用複寫插槽，可以防止相關的資料列
-被 vacuum 移除，但在待命伺服器未連線的任何時段內，
+不同時使用實體複寫插槽，可以防止相關的資料列
+被 vacuum 移除，但在實體複寫待命伺服器未連線的任何時段內，
 都無法提供保護。
 
 <a id="STREAMING-REPLICATION-SLOTS-CAUTION"></a>
@@ -398,13 +405,13 @@ WAL 接收程序的程序狀態中，可以使用
 
 插槽可以透過串流複寫
 協定（請參閱[第 54.4 節](../../internals/protocol/protocol-replication.md)）或 SQL
-函式（請參閱[第 9.28.6 節](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication)）來建立與移除。
+函式（請參閱[第 9.29.6 節](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication)）來建立與移除。
 
 <a id="STREAMING-REPLICATION-SLOTS-CONFIG"></a>
 
 #### 26.2.6.2. 組態範例 [#](#STREAMING-REPLICATION-SLOTS-CONFIG)
 
-你可以像這樣建立複寫插槽：
+你可以像這樣在主要伺服器上建立實體複寫插槽：
 
 ```
 
@@ -574,8 +581,8 @@ PostgreSQL 的串流複寫預設是非同步的。
 一致性（causal consistency）的負載平衡。
 
 如果要求快速關閉（fast shutdown），使用者就會停止等待。不過，
-與使用非同步複寫時一樣，伺服器在所有待處理的 WAL 紀錄
-都傳輸到目前已連線的待命伺服器之前，
+在使用複寫時，無論複寫是同步還是非同步，伺服器在所有待處理的 WAL 紀錄
+都傳輸到目前已連線的待命伺服器，或 [wal_sender_shutdown_timeout](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-WAL-SENDER-SHUTDOWN-TIMEOUT)（若有設定）逾時之前，
 不會完全關閉。
 
 <a id="SYNCHRONOUS-REPLICATION-MULTIPLE-STANDBYS"></a>
@@ -733,9 +740,41 @@ WAL 資料的產生速率。
 `synchronous_commit` = `off` 的工作階段中執行，否則那些
 請求將會永遠等待待命伺服器出現。
 
+<a id="READ-YOUR-WRITES-CONSISTENCY"></a>
+
+### 26.2.9. 讀取自身寫入的一致性 [#](#read-your-writes-consistency) <a href="#read-your-writes-consistency" id="read-your-writes-consistency"></a>
+
+在非同步複寫中，由於複寫延遲，主要伺服器上的變更總會有一小段時間尚未在待命伺服器上可見。當應用程式在主要伺服器上寫入資料後，立即在待命伺服器上發出讀取查詢時，就可能因此產生不一致。不過，不必改用同步複寫也能處理這個問題。
+
+為了處理這個問題，PostgreSQL 提供了讀取自身寫入（read-your-writes）一致性的機制。其關鍵在於讓待命伺服器上的 WAL 重放與主要伺服器上已知的變更點同步，以確保用戶端能看到自己的寫入。
+
+做法如下。寫入交易提交之後，應用程式使用類似下列的函式呼叫，從主要伺服器取得一個 WAL 位置。
+
+```
+
+postgres=# SELECT pg_current_wal_insert_lsn();
+pg_current_wal_insert_lsn
+---------------------------
+0/306EE20
+(1 row)
+```
+
+接著，將從主要伺服器取得的 LSN 傳遞給待命伺服器。這可以在應用程式層級處理，也可以透過連線池管理程式處理。在待命伺服器上，應用程式發出 [WAIT](../../reference/sql-commands/sql-wait.md) 命令，在待命伺服器的 WAL 重放程序到達（或超過）指定的 LSN 之前，暫停後續的處理。
+
+```
+
+postgres=# WAIT FOR LSN '0/306EE20';
+ status
+---------
+ success
+(1 row)
+```
+
+一旦此命令傳回 success 狀態，就保證直到所提供 LSN 為止的所有變更都已套用。因此，若該 LSN 是在提交之後從主要伺服器取得的，後續的讀取查詢就會反映這些更新。
+
 <a id="CONTINUOUS-ARCHIVING-IN-STANDBY"></a>
 
-### 26.2.9. 待命伺服器上的持續歸檔 [#](#continuous-archiving-in-standby) <a href="#continuous-archiving-in-standby" id="continuous-archiving-in-standby"></a>
+### 26.2.10. 待命伺服器上的持續歸檔 [#](#continuous-archiving-in-standby) <a href="#continuous-archiving-in-standby" id="continuous-archiving-in-standby"></a>
 
 <a id="id-1.6.13.16.21.2"></a>
 
@@ -769,4 +808,4 @@ WAL 檔案序列，你必須確保所有 WAL 在
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/warm-standby.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/warm-standby.html)（原文版本：19.0；核對日期：2026-12-06）
