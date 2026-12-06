@@ -25,10 +25,10 @@
 
 已棄用的函式 [`PQrequestCancel`](libpq-cancel.md#LIBPQ-PQREQUESTCANCEL) 與 [`PQoidStatus`](libpq-exec-nonselect.md#libpq-pqoidstatus) 不是執行緒安全的，不應在多執行緒程式中使用。[`PQrequestCancel`](libpq-cancel.md#LIBPQ-PQREQUESTCANCEL) 可以用 [`PQcancelBlocking`](libpq-cancel.md#LIBPQ-PQCANCELBLOCKING) 取代。[`PQoidStatus`](libpq-exec-nonselect.md#libpq-pqoidstatus) 可以用 [`PQoidValue`](libpq-exec-nonselect.md#libpq-pqoidvalue) 取代。
 
-如果你在應用程式中使用 Kerberos（除了 libpq 內部使用之外），你需要在 Kerberos 呼叫的前後進行鎖定，因為 Kerberos 函式不是執行緒安全的。請參閱 libpq 原始碼中的函式 `PQregisterThreadLock`，了解如何在 libpq 與你的應用程式之間進行協同鎖定。
+如果你在應用程式中使用 Kerberos（除了 libpq 內部使用之外），你需要在 Kerberos 呼叫的前後進行鎖定，因為 Kerberos 函式不是執行緒安全的。請參閱 libpq 原始碼中的函式 `PQregisterThreadLock`，了解如何在 libpq 與你的應用程式之間進行協同鎖定。（請注意，只有在沒有任何開啟中的連線時，呼叫 `PQregisterThreadLock` 才是安全的。）用戶端可以透過 `PQgetThreadLock` 取得目前的鎖定回呼函式；若尚未註冊自訂的回呼函式，則會使用預設的回呼函式。
 
 同樣地，如果你在應用程式中使用 Curl，*而且*在啟動新執行緒之前尚未[全域初始化 libcurl](https://curl.se/libcurl/c/curl_global_init.html)，你需要在任何可能初始化 libcurl 的程式碼前後進行協同鎖定（同樣是透過 `PQregisterThreadLock`）。對於建置時已支援執行緒安全初始化的較新版 Curl，這項限制不再適用；這類建置可以從其版本中繼資料是否宣告 `threadsafe` 功能來辨識。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/libpq-threading.html)（原文版本：18.6；核對日期：2026-10-17）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/libpq-threading.html)（原文版本：19.0；核對日期：2026-12-06）
