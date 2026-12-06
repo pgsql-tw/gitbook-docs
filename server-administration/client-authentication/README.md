@@ -24,17 +24,15 @@
 
 [20.10. LDAP 認證](auth-ldap.md)
 
-[20.11. RADIUS 認證](auth-radius.md)
+[20.11. 憑證認證](auth-cert.md)
 
-[20.12. 憑證認證](auth-cert.md)
+[20.12. PAM 認證](auth-pam.md)
 
-[20.13. PAM 認證](auth-pam.md)
+[20.13. BSD 認證](auth-bsd.md)
 
-[20.14. BSD 認證](auth-bsd.md)
+[20.14. OAuth 授權／認證](auth-oauth.md)
 
-[20.15. OAuth 授權／認證](auth-oauth.md)
-
-[20.16. 認證問題](client-authentication-problems.md)
+[20.15. 認證問題](client-authentication-problems.md)
 
 <a id="id-1.6.7.2"></a>
 
@@ -61,4 +59,4 @@ PostgreSQL 資料庫使用者名稱在邏輯上與執行伺服器的作業系統
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/client-authentication.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/client-authentication.html)（原文版本：19.0；核對日期：2026-12-06）
