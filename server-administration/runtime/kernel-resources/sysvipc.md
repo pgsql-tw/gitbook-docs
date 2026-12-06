@@ -123,6 +123,12 @@ $ postgres -D $PGDATA -C num_os_semaphores
 各使用一個號誌。在偏好使用此選項的平台上，
 對 POSIX 號誌的數量，並沒有特定的核心限制。
 
+AIX
+
+應該不需要對 `SHMMAX` 等參數做任何特殊設定，因為 AIX 看來已設定為允許所有記憶體都作為共享記憶體使用。這也是 DB/2 等其他資料庫常用的設定方式。
+
+不過，可能需要修改 `/etc/security/limits` 中的全域 `ulimit` 資訊，因為檔案大小（`fsize`）與檔案數量（`nofiles`）的預設硬性上限可能太低。
+
 FreeBSD <a id="id-1.6.5.7.3.15.1.1.2"></a>
 
 除非您已將 `shared_memory_type`
@@ -277,15 +283,8 @@ Solaris<br>illumos
 以上假設 PostgreSQL 是由 `postgres` 群組中的
 `postgres` 使用者執行的。不需要重新啟動伺服器。
 
-對於將有大量連線的資料庫伺服器而言，
-其他建議變更的核心設定包括：
-
-```
-
-    project.max-shm-ids=(priv,32768,deny)
-    project.max-sem-ids=(priv,4096,deny)
-    project.max-msg-ids=(priv,4096,deny)
-```
+若要執行非常大型的伺服器，或同時執行多個伺服器，
+可能也需要提高 `project.max-shm-ids`。
 
 此外，若您在某個 zone 中執行 PostgreSQL，
 可能也需要提高該 zone 的資源使用限制。
@@ -297,4 +296,4 @@ Solaris<br>illumos
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/kernel-resources.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/kernel-resources.html)（原文版本：19.0；核對日期：2026-12-06）
