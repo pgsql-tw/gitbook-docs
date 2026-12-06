@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：389 頁。
+待譯頁面：388 頁。
 
 
 ## 前言
@@ -405,7 +405,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/libpq/libpq-paramkeywords.md` — 32.1.2. 參數關鍵字（待核對）
 - [ ] `client-interfaces/libpq/libpq-status.md` — 32.2. 連線狀態函式 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-exec.md` — 32.3. 命令執行函式 #（待核對）
-- [ ] `client-interfaces/libpq/libpq-exec-main.md` — 32.3.1. 主要函式（待核對）
+- [x] `client-interfaces/libpq/libpq-exec-main.md` — 32.3.1. 主要函式
 - [ ] `client-interfaces/libpq/libpq-exec-select-info.md` — 32.3.2. 取得查詢結果資訊（待核對）
 - [ ] `client-interfaces/libpq/libpq-exec-nonselect.md` — 32.3.3. 取得其他結果資訊（待核對）
 - [x] `client-interfaces/libpq/libpq-exec-escape-string.md` — 32.3.4. 跳脫要放入 SQL 命令的字串
