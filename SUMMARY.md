@@ -449,7 +449,7 @@
     * [34.9. 前置處理器指令 #](client-interfaces/ecpg/ecpg-preproc.md)
       * [34.9.3. ifdef、ifndef、elif、else 與 endif 指令](client-interfaces/ecpg/ecpg-ifdef.md)
     * [34.10. 處理嵌入式 SQL 程式 #](client-interfaces/ecpg/ecpg-process.md)
-    * [34.11. 函式庫函式 #](client-interfaces/ecpg/ecpg-library.md)
+    * [34.11. 函式庫函式 #](client-interfaces/ecpg/ecpg-library.md)
     * [34.12. 大型物件 #](client-interfaces/ecpg/ecpg-lo.md)
     * [34.13. C++ 應用程式 #](client-interfaces/ecpg/ecpg-cpp.md)
       * [34.13.2. 搭配外部 C 模組開發 C++ 應用程式](client-interfaces/ecpg/ecpg-cpp-and-c.md)
