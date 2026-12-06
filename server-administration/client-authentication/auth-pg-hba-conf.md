@@ -168,7 +168,7 @@ PostgreSQL 資料庫的名稱，或是一個正規表示式。
 若資料庫名稱以斜線（`/`）開頭，則該
 名稱其餘的部分會被視為正規表示式。
 （關於 PostgreSQL 正規表示式語法的詳情，請參閱
-[第 9.7.3.1 節](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
+[第 9.7.3.2 節](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
 
 也可以在檔名前加上 `@`，指定一個內含
 資料庫名稱及／或正規表示式的獨立檔案。
@@ -193,7 +193,7 @@ PostgreSQL 資料庫的名稱，或是一個正規表示式。
 若使用者名稱以斜線（`/`）開頭，則該
 名稱其餘的部分會被視為正規表示式。
 （關於 PostgreSQL 正規表示式語法的詳情，請參閱
-[第 9.7.3.1 節](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
+[第 9.7.3.2 節](../../the-sql-language/functions/functions-matching/functions-posix-regexp.md#posix-syntax-details)。）
 
 也可以在檔名前加上 `@`，指定一個內含
 使用者名稱及／或正規表示式的獨立檔案。
@@ -383,29 +383,25 @@ CIDR 遮罩長度 32。
 
   使用 LDAP 伺服器進行認證。詳情請見 [第 20.10 節](auth-ldap.md)。
 
-- `radius`
-
-  使用 RADIUS 伺服器進行認證。詳情請見 [第 20.11 節](auth-radius.md)。
-
 - `cert`
 
   使用 SSL 用戶端憑證進行認證。詳情請見
-  [第 20.12 節](auth-cert.md)。
+  [第 20.11 節](auth-cert.md)。
 
 - `pam`
 
   使用作業系統提供的 Pluggable Authentication
-  Modules（PAM）服務進行認證。詳情請見 [第 20.13 節](auth-pam.md)。
+  Modules（PAM）服務進行認證。詳情請見 [第 20.12 節](auth-pam.md)。
 
 - `bsd`
 
   使用作業系統提供的 BSD Authentication 服務
-  進行認證。詳情請見 [第 20.14 節](auth-bsd.md)。
+  進行認證。詳情請見 [第 20.13 節](auth-bsd.md)。
 
 - `oauth`
 
   使用第三方 OAuth 2.0
-  身分識別提供者進行授權，並可選擇性地進行認證。詳情請見 [第 20.15 節](auth-oauth.md)。
+  身分識別提供者進行授權，並可選擇性地進行認證。由於持有者權杖是以明文在網路上傳送，因此不應在不受信任的網路上使用。詳情請見 [第 20.14 節](auth-oauth.md)。
 
 *`auth-options`*
 
@@ -424,7 +420,7 @@ CIDR 遮罩長度 32。
 `cn`（Common Name）
 必須與使用者名稱或某個適用的對應相符。
 此行為與 `cert` 認證方式
-（見 [第 20.12 節](auth-cert.md)）相似，但可讓你將用戶端憑證
+（見 [第 20.11 節](auth-cert.md)）相似，但可讓你將用戶端憑證
 的驗證，與任何支援 `hostssl` 項目的
 認證方法搭配使用。
 
@@ -608,4 +604,4 @@ local   db1,db2,@demodbs  all                                   scram-sha-256
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-pg-hba-conf.html)（原文版本：19.0；核對日期：2026-12-06）
