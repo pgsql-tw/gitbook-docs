@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：334 頁。
+待譯頁面：333 頁。
 
 
 ## 前言
@@ -328,7 +328,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/high-availability/hot-standby.md` — 26.4. 熱備援
 - [ ] `server-administration/monitoring/README.md` — 第 27 章 監控資料庫活動（待核對）
 - [x] `server-administration/monitoring/monitoring-ps.md` — 27.1. 標準 Unix 工具
-- [ ] `server-administration/monitoring/monitoring-stats.md` — 27.2. 累計統計系統 #（待核對）
+- [x] `server-administration/monitoring/monitoring-stats.md` — 27.2. 累計統計系統
 - [ ] `server-administration/monitoring/monitoring-stats/monitoring-stats-views.md` — 27.2.2. 檢視統計資訊（待核對）
 - [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-replication-slots-view.md` — 27.2.5. pg_stat_replication_slots（待核對）
 - [ ] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-wal-receiver-view.md` — 27.2.6. pg_stat_wal_receiver（待核對）

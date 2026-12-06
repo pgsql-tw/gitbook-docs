@@ -14,45 +14,51 @@
 
 [27.2.6. `pg_stat_wal_receiver`](monitoring-stats/monitoring-pg-stat-wal-receiver-view.md#monitoring-pg-stat-wal-receiver-view)
 
-[27.2.7. `pg_stat_recovery_prefetch`](monitoring-stats/monitoring-pg-stat-recovery-prefetch.md#monitoring-pg-stat-recovery-prefetch)
+[27.2.7. `pg_stat_recovery`](monitoring-stats.md#monitoring-pg-stat-recovery-view)
 
-[27.2.8. `pg_stat_subscription`](monitoring-stats/monitoring-pg-stat-subscription.md#monitoring-pg-stat-subscription)
+[27.2.8. `pg_stat_recovery_prefetch`](monitoring-stats/monitoring-pg-stat-recovery-prefetch.md#monitoring-pg-stat-recovery-prefetch)
 
-[27.2.9. `pg_stat_subscription_stats`](monitoring-stats/monitoring-pg-stat-subscription-stats.md#monitoring-pg-stat-subscription-stats)
+[27.2.9. `pg_stat_subscription`](monitoring-stats/monitoring-pg-stat-subscription.md#monitoring-pg-stat-subscription)
 
-[27.2.10. `pg_stat_ssl`](monitoring-stats/monitoring-pg-stat-ssl-view.md#monitoring-pg-stat-ssl-view)
+[27.2.10. `pg_stat_subscription_stats`](monitoring-stats/monitoring-pg-stat-subscription-stats.md#monitoring-pg-stat-subscription-stats)
 
-[27.2.11. `pg_stat_gssapi`](monitoring-stats/monitoring-pg-stat-gssapi-view.md#monitoring-pg-stat-gssapi-view)
+[27.2.11. `pg_stat_ssl`](monitoring-stats/monitoring-pg-stat-ssl-view.md#monitoring-pg-stat-ssl-view)
 
-[27.2.12. `pg_stat_archiver`](monitoring-stats/monitoring-pg-stat-archiver-view.md#monitoring-pg-stat-archiver-view)
+[27.2.12. `pg_stat_gssapi`](monitoring-stats/monitoring-pg-stat-gssapi-view.md#monitoring-pg-stat-gssapi-view)
 
-[27.2.13. `pg_stat_io`](monitoring-stats.md#monitoring-pg-stat-io-view)
+[27.2.13. `pg_stat_archiver`](monitoring-stats/monitoring-pg-stat-archiver-view.md#monitoring-pg-stat-archiver-view)
 
-[27.2.14. `pg_stat_bgwriter`](monitoring-stats/monitoring-pg-stat-bgwriter-view.md#monitoring-pg-stat-bgwriter-view)
+[27.2.14. `pg_stat_io`](monitoring-stats.md#monitoring-pg-stat-io-view)
 
-[27.2.15. `pg_stat_checkpointer`](monitoring-stats/monitoring-pg-stat-checkpointer-view.md#monitoring-pg-stat-checkpointer-view)
+[27.2.15. `pg_stat_lock`](monitoring-stats.md#monitoring-pg-stat-lock-view)
 
-[27.2.16. `pg_stat_wal`](monitoring-stats/monitoring-pg-stat-wal-view.md#monitoring-pg-stat-wal-view)
+[27.2.16. `pg_stat_bgwriter`](monitoring-stats/monitoring-pg-stat-bgwriter-view.md#monitoring-pg-stat-bgwriter-view)
 
-[27.2.17. `pg_stat_database`](monitoring-stats/monitoring-pg-stat-database-view.md#monitoring-pg-stat-database-view)
+[27.2.17. `pg_stat_checkpointer`](monitoring-stats/monitoring-pg-stat-checkpointer-view.md#monitoring-pg-stat-checkpointer-view)
 
-[27.2.18. `pg_stat_database_conflicts`](monitoring-stats/monitoring-pg-stat-database-conflicts-view.md#monitoring-pg-stat-database-conflicts-view)
+[27.2.18. `pg_stat_wal`](monitoring-stats/monitoring-pg-stat-wal-view.md#monitoring-pg-stat-wal-view)
 
-[27.2.19. `pg_stat_all_tables`](monitoring-stats/monitoring-pg-stat-all-tables-view.md#monitoring-pg-stat-all-tables-view)
+[27.2.19. `pg_stat_database`](monitoring-stats/monitoring-pg-stat-database-view.md#monitoring-pg-stat-database-view)
 
-[27.2.20. `pg_stat_all_indexes`](monitoring-stats.md#monitoring-pg-stat-all-indexes-view)
+[27.2.20. `pg_stat_database_conflicts`](monitoring-stats/monitoring-pg-stat-database-conflicts-view.md#monitoring-pg-stat-database-conflicts-view)
 
-[27.2.21. `pg_statio_all_tables`](monitoring-stats/monitoring-pg-statio-all-tables-view.md#monitoring-pg-statio-all-tables-view)
+[27.2.21. `pg_stat_all_tables`](monitoring-stats/monitoring-pg-stat-all-tables-view.md#monitoring-pg-stat-all-tables-view)
 
-[27.2.22. `pg_statio_all_indexes`](monitoring-stats/monitoring-pg-statio-all-indexes-view.md#monitoring-pg-statio-all-indexes-view)
+[27.2.22. `pg_stat_autovacuum_scores`](monitoring-stats.md#monitoring-pg-stat-autovacuum-scores-view)
 
-[27.2.23. `pg_statio_all_sequences`](monitoring-stats/monitoring-pg-statio-all-sequences-view.md#monitoring-pg-statio-all-sequences-view)
+[27.2.23. `pg_stat_all_indexes`](monitoring-stats.md#monitoring-pg-stat-all-indexes-view)
 
-[27.2.24. `pg_stat_user_functions`](monitoring-stats/monitoring-pg-stat-user-functions-view.md#monitoring-pg-stat-user-functions-view)
+[27.2.24. `pg_statio_all_tables`](monitoring-stats/monitoring-pg-statio-all-tables-view.md#monitoring-pg-statio-all-tables-view)
 
-[27.2.25. `pg_stat_slru`](monitoring-stats/monitoring-pg-stat-slru-view.md#monitoring-pg-stat-slru-view)
+[27.2.25. `pg_statio_all_indexes`](monitoring-stats/monitoring-pg-statio-all-indexes-view.md#monitoring-pg-statio-all-indexes-view)
 
-[27.2.26. 統計函式](monitoring-stats.md#monitoring-stats-functions)
+[27.2.26. `pg_statio_all_sequences`](monitoring-stats/monitoring-pg-statio-all-sequences-view.md#monitoring-pg-statio-all-sequences-view)
+
+[27.2.27. `pg_stat_user_functions`](monitoring-stats/monitoring-pg-stat-user-functions-view.md#monitoring-pg-stat-user-functions-view)
+
+[27.2.28. `pg_stat_slru`](monitoring-stats/monitoring-pg-stat-slru-view.md#monitoring-pg-stat-slru-view)
+
+[27.2.29. 統計函式](monitoring-stats.md#monitoring-stats-functions)
 
 <a id="id-1.6.14.7.2"></a>
 
@@ -294,9 +300,8 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
        正在其主要處理迴圈中等待活動。
        <code class="literal">wait_event</code> 將標明特定的等待點；
        請參閱<a class="xref" href="monitoring-stats.md#wait-event-activity-table">表 27.5</a>。
-      </td></tr><tr><td><code class="literal">BufferPin</code></td><td>伺服器程序正在等待對某個
-       資料緩衝區的獨占存取權。若
-       另一個程序持有某個開放游標，且該游標上次讀取資料時正是來自該緩衝區，則緩衝區釘選（pin）等待可能會拖延較長時間。請參閱<a class="xref" href="monitoring-stats.md#wait-event-bufferpin-table">表 27.6</a>。
+      </td></tr><tr><td><code class="literal">Buffer</code></td><td>伺服器程序正在等待存取某個資料緩衝區。
+      請參閱<a class="xref" href="monitoring-stats.md#wait-event-buffer-table">表 27.6</a>。
       </td></tr><tr><td><code class="literal">Client</code></td><td>伺服器程序正在等待與使用者應用程式相連之
        socket 上的活動。因此，伺服器所等待發生的事情，
        是獨立於其內部程序之外的。
@@ -337,13 +342,13 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
 
 ### 表 27.5. `Activity` 類型的等待事件 [#](#wait-event-activity-table) <a href="#wait-event-activity-table" id="wait-event-activity-table"></a>
 
-<table border="1" class="table" summary="Activity 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">Activity</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">ArchiverMain</code></td><td>正在歸檔程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">AutovacuumMain</code></td><td>正在 autovacuum 啟動程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">BgwriterHibernate</code></td><td>正在背景寫入程序中等待，處於休眠狀態。</td></tr><tr><td><code class="literal">BgwriterMain</code></td><td>正在背景寫入程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">CheckpointerMain</code></td><td>正在檢查點程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">CheckpointerShutdown</code></td><td>正在等待檢查點程序被終止。</td></tr><tr><td><code class="literal">IoWorkerMain</code></td><td>正在 IO 工作程序（IO Worker）的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalApplyMain</code></td><td>正在邏輯複寫套用程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalLauncherMain</code></td><td>正在邏輯複寫啟動程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalParallelApplyMain</code></td><td>正在邏輯複寫平行套用程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">RecoveryWalStream</code></td><td>在串流復原期間，正在啟動程序的主要迴圈中等待 WAL 送達。</td></tr><tr><td><code class="literal">ReplicationSlotsyncMain</code></td><td>正在插槽同步工作程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">ReplicationSlotsyncShutdown</code></td><td>正在等待插槽同步工作程序關閉。</td></tr><tr><td><code class="literal">SysloggerMain</code></td><td>正在系統記錄程序（syslogger）的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalReceiverMain</code></td><td>正在 WAL 接收程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalSenderMain</code></td><td>正在 WAL 傳送程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalSummarizerWal</code></td><td>WAL 摘要程序正在等待有更多 WAL 產生。</td></tr><tr><td><code class="literal">WalWriterMain</code></td><td>正在 WAL 寫入程序的主要迴圈中等待。</td></tr></tbody></table>
+<table border="1" class="table" summary="Activity 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">Activity</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">ArchiverMain</code></td><td>正在歸檔程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">AutovacuumMain</code></td><td>正在 autovacuum 啟動程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">BgwriterHibernate</code></td><td>正在背景寫入程序中等待，處於休眠狀態。</td></tr><tr><td><code class="literal">BgwriterMain</code></td><td>正在背景寫入程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">CheckpointerMain</code></td><td>正在檢查點程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">CheckpointerShutdown</code></td><td>正在等待檢查點程序被終止。</td></tr><tr><td><code class="literal">IoWorkerMain</code></td><td>正在 IO 工作程序（IO Worker）的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalApplyMain</code></td><td>正在邏輯複寫套用程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalLauncherMain</code></td><td>正在邏輯複寫啟動程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">LogicalParallelApplyMain</code></td><td>正在邏輯複寫平行套用程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">RecoveryWalStream</code></td><td>在串流復原期間，正在啟動程序的主要迴圈中等待 WAL 送達。</td></tr><tr><td><code class="literal">ReplicationSlotsyncMain</code></td><td>正在插槽同步的主要迴圈中等待。</td></tr><tr><td><code class="literal">ReplicationSlotsyncShutdown</code></td><td>正在等待插槽同步工作程序關閉。</td></tr><tr><td><code class="literal">SysloggerMain</code></td><td>正在系統記錄程序（syslogger）的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalReceiverMain</code></td><td>正在 WAL 接收程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalSenderMain</code></td><td>正在 WAL 傳送程序的主要迴圈中等待。</td></tr><tr><td><code class="literal">WalSummarizerWal</code></td><td>WAL 摘要程序正在等待有更多 WAL 產生。</td></tr><tr><td><code class="literal">WalWriterMain</code></td><td>正在 WAL 寫入程序的主要迴圈中等待。</td></tr></tbody></table>
 
-<br><a id="WAIT-EVENT-BUFFERPIN-TABLE"></a>
+<br><a id="WAIT-EVENT-BUFFER-TABLE"></a>
 
-### 表 27.6. `Bufferpin` 類型的等待事件 [#](#wait-event-bufferpin-table) <a href="#wait-event-bufferpin-table" id="wait-event-bufferpin-table"></a>
+### 表 27.6. `Buffer` 類型的等待事件 [#](#wait-event-buffer-table) <a href="#wait-event-buffer-table" id="wait-event-buffer-table"></a>
 
-<table border="1" class="table" summary="Bufferpin 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">BufferPin</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">BufferPin</code></td><td>正在等待取得緩衝區的獨占釘選（pin）。</td></tr></tbody></table>
+<table border="1" class="table" summary="Buffer 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">Buffer</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">BufferCleanup</code></td><td>正在等待取得緩衝區的獨占釘選（pin）。若另一個程序持有某個開放游標，且該游標上次讀取資料時正是來自該緩衝區，則緩衝區釘選等待可能會拖延較長時間。</td></tr><tr><td><code class="literal">BufferExclusive</code></td><td>正在等待取得緩衝區的獨占鎖。</td></tr><tr><td><code class="literal">BufferShared</code></td><td>正在等待取得緩衝區的共享鎖。</td></tr><tr><td><code class="literal">BufferShareExclusive</code></td><td>正在等待取得緩衝區的共享獨占鎖。</td></tr></tbody></table>
 
 <br><a id="WAIT-EVENT-CLIENT-TABLE"></a>
 
@@ -361,13 +366,13 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
 
 ### 表 27.9. `Io` 類型的等待事件 [#](#wait-event-io-table) <a href="#wait-event-io-table" id="wait-event-io-table"></a>
 
-<table border="1" class="table" summary="Io 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">IO</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AioIoCompletion</code></td><td>正在等待另一個程序完成 IO。</td></tr><tr><td><code class="literal">AioIoUringExecution</code></td><td>正在等待透過 io_uring 執行 IO。</td></tr><tr><td><code class="literal">AioIoUringSubmit</code></td><td>正在等待透過 io_uring 提交 IO。</td></tr><tr><td><code class="literal">BasebackupRead</code></td><td>正在等待基礎備份從檔案讀取。</td></tr><tr><td><code class="literal">BasebackupSync</code></td><td>正在等待基礎備份所寫入的資料到達持久性儲存體。</td></tr><tr><td><code class="literal">BasebackupWrite</code></td><td>正在等待基礎備份寫入檔案。</td></tr><tr><td><code class="literal">BuffileRead</code></td><td>正在等待從緩衝檔案讀取。</td></tr><tr><td><code class="literal">BuffileTruncate</code></td><td>正在等待緩衝檔案被截斷。</td></tr><tr><td><code class="literal">BuffileWrite</code></td><td>正在等待寫入緩衝檔案。</td></tr><tr><td><code class="literal">ControlFileRead</code></td><td>正在等待從 <code class="filename">pg_control</code> 檔案讀取。</td></tr><tr><td><code class="literal">ControlFileSync</code></td><td>正在等待 <code class="filename">pg_control</code> 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">ControlFileSyncUpdate</code></td><td>正在等待對 <code class="filename">pg_control</code> 檔案的更新到達持久性儲存體。</td></tr><tr><td><code class="literal">ControlFileWrite</code></td><td>正在等待寫入 <code class="filename">pg_control</code> 檔案。</td></tr><tr><td><code class="literal">ControlFileWriteUpdate</code></td><td>正在等待寫入以更新 <code class="filename">pg_control</code> 檔案。</td></tr><tr><td><code class="literal">CopyFileCopy</code></td><td>正在等待檔案複製作業。</td></tr><tr><td><code class="literal">CopyFileRead</code></td><td>在檔案複製作業期間，正在等待讀取。</td></tr><tr><td><code class="literal">CopyFileWrite</code></td><td>在檔案複製作業期間，正在等待寫入。</td></tr><tr><td><code class="literal">DataFileExtend</code></td><td>正在等待關聯資料檔案被延伸。</td></tr><tr><td><code class="literal">DataFileFlush</code></td><td>正在等待關聯資料檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">DataFileImmediateSync</code></td><td>正在等待關聯資料檔案立即同步至持久性儲存體。</td></tr><tr><td><code class="literal">DataFilePrefetch</code></td><td>正在等待從關聯資料檔案進行非同步預先擷取。</td></tr><tr><td><code class="literal">DataFileRead</code></td><td>正在等待從關聯資料檔案讀取。</td></tr><tr><td><code class="literal">DataFileSync</code></td><td>正在等待對關聯資料檔案的變更到達持久性儲存體。</td></tr><tr><td><code class="literal">DataFileTruncate</code></td><td>正在等待關聯資料檔案被截斷。</td></tr><tr><td><code class="literal">DataFileWrite</code></td><td>正在等待寫入關聯資料檔案。</td></tr><tr><td><code class="literal">DsmAllocate</code></td><td>正在等待配置動態共享記憶體區段。</td></tr><tr><td><code class="literal">DsmFillZeroWrite</code></td><td>正在等待以零值填滿動態共享記憶體後備檔案。</td></tr><tr><td><code class="literal">LockFileAddtodatadirRead</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待讀取。</td></tr><tr><td><code class="literal">LockFileAddtodatadirSync</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LockFileAddtodatadirWrite</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待寫入。</td></tr><tr><td><code class="literal">LockFileCreateRead</code></td><td>在建立資料目錄鎖定檔案時，正在等待讀取。</td></tr><tr><td><code class="literal">LockFileCreateSync</code></td><td>在建立資料目錄鎖定檔案時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LockFileCreateWrite</code></td><td>在建立資料目錄鎖定檔案時，正在等待寫入。</td></tr><tr><td><code class="literal">LockFileRecheckdatadirRead</code></td><td>在重新檢查資料目錄鎖定檔案期間，正在等待讀取。</td></tr><tr><td><code class="literal">LogicalRewriteCheckpointSync</code></td><td>在檢查點期間，正在等待邏輯重寫對應到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteMappingSync</code></td><td>在邏輯重寫期間，正在等待對應資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteMappingWrite</code></td><td>在邏輯重寫期間，正在等待寫入對應資料。</td></tr><tr><td><code class="literal">LogicalRewriteSync</code></td><td>正在等待邏輯重寫對應到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteTruncate</code></td><td>在邏輯重寫期間，正在等待截斷對應資料。</td></tr><tr><td><code class="literal">LogicalRewriteWrite</code></td><td>正在等待寫入邏輯重寫對應。</td></tr><tr><td><code class="literal">RelationMapRead</code></td><td>正在等待讀取關聯對應檔案。</td></tr><tr><td><code class="literal">RelationMapReplace</code></td><td>正在等待以持久性方式取代關聯對應檔案。</td></tr><tr><td><code class="literal">RelationMapWrite</code></td><td>正在等待寫入關聯對應檔案。</td></tr><tr><td><code class="literal">ReorderBufferRead</code></td><td>在重新排序緩衝區管理期間，正在等待讀取。</td></tr><tr><td><code class="literal">ReorderBufferWrite</code></td><td>在重新排序緩衝區管理期間，正在等待寫入。</td></tr><tr><td><code class="literal">ReorderLogicalMappingRead</code></td><td>在重新排序緩衝區管理期間，正在等待讀取邏輯對應。</td></tr><tr><td><code class="literal">ReplicationSlotRead</code></td><td>正在等待從複寫插槽控制檔案讀取。</td></tr><tr><td><code class="literal">ReplicationSlotRestoreSync</code></td><td>在將複寫插槽控制檔案還原至記憶體期間，正在等待其到達持久性儲存體。</td></tr><tr><td><code class="literal">ReplicationSlotSync</code></td><td>正在等待複寫插槽控制檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">ReplicationSlotWrite</code></td><td>正在等待寫入複寫插槽控制檔案。</td></tr><tr><td><code class="literal">SlruFlushSync</code></td><td>在檢查點或資料庫關閉期間，正在等待 SLRU 資料到達持久性儲存體。</td></tr><tr><td><code class="literal">SlruRead</code></td><td>正在等待讀取某個 SLRU 分頁。</td></tr><tr><td><code class="literal">SlruSync</code></td><td>在寫入某個分頁之後，正在等待 SLRU 資料到達持久性儲存體。</td></tr><tr><td><code class="literal">SlruWrite</code></td><td>正在等待寫入某個 SLRU 分頁。</td></tr><tr><td><code class="literal">SnapbuildRead</code></td><td>正在等待讀取序列化的歷史目錄快照。</td></tr><tr><td><code class="literal">SnapbuildSync</code></td><td>正在等待序列化的歷史目錄快照到達持久性儲存體。</td></tr><tr><td><code class="literal">SnapbuildWrite</code></td><td>正在等待寫入序列化的歷史目錄快照。</td></tr><tr><td><code class="literal">TimelineHistoryFileSync</code></td><td>正在等待透過串流複寫接收的時間軸歷史檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TimelineHistoryFileWrite</code></td><td>正在等待寫入透過串流複寫接收的時間軸歷史檔案。</td></tr><tr><td><code class="literal">TimelineHistoryRead</code></td><td>正在等待讀取時間軸歷史檔案。</td></tr><tr><td><code class="literal">TimelineHistorySync</code></td><td>正在等待新建立的時間軸歷史檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TimelineHistoryWrite</code></td><td>正在等待寫入新建立的時間軸歷史檔案。</td></tr><tr><td><code class="literal">TwophaseFileRead</code></td><td>正在等待讀取二階段狀態檔案。</td></tr><tr><td><code class="literal">TwophaseFileSync</code></td><td>正在等待二階段狀態檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TwophaseFileWrite</code></td><td>正在等待寫入二階段狀態檔案。</td></tr><tr><td><code class="literal">VersionFileSync</code></td><td>在建立資料庫期間，正在等待版本檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">VersionFileWrite</code></td><td>在建立資料庫期間，正在等待寫入版本檔案。</td></tr><tr><td><code class="literal">WalsenderTimelineHistoryRead</code></td><td>在 walsender 時間軸命令期間，正在等待讀取時間軸歷史檔案。</td></tr><tr><td><code class="literal">WalBootstrapSync</code></td><td>在自舉（bootstrapping）期間，正在等待 WAL 到達持久性儲存體。</td></tr><tr><td><code class="literal">WalBootstrapWrite</code></td><td>在自舉期間，正在等待寫入某個 WAL 分頁。</td></tr><tr><td><code class="literal">WalCopyRead</code></td><td>在透過複製既有 WAL 區段來建立新的 WAL 區段時，正在等待讀取。</td></tr><tr><td><code class="literal">WalCopySync</code></td><td>正在等待透過複製既有區段所建立的新 WAL 區段到達持久性儲存體。</td></tr><tr><td><code class="literal">WalCopyWrite</code></td><td>在透過複製既有 WAL 區段來建立新的 WAL 區段時，正在等待寫入。</td></tr><tr><td><code class="literal">WalInitSync</code></td><td>正在等待新初始化的 WAL 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">WalInitWrite</code></td><td>在初始化新的 WAL 檔案期間，正在等待寫入。</td></tr><tr><td><code class="literal">WalRead</code></td><td>正在等待從某個 WAL 檔案讀取。</td></tr><tr><td><code class="literal">WalSummaryRead</code></td><td>正在等待從某個 WAL 摘要檔案讀取。</td></tr><tr><td><code class="literal">WalSummaryWrite</code></td><td>正在等待寫入某個 WAL 摘要檔案。</td></tr><tr><td><code class="literal">WalSync</code></td><td>正在等待某個 WAL 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">WalSyncMethodAssign</code></td><td>在指定新的 WAL 同步方法時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">WalWrite</code></td><td>正在等待寫入某個 WAL 檔案。</td></tr></tbody></table>
+<table border="1" class="table" summary="Io 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">IO</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AioIoCompletion</code></td><td>正在等待另一個程序完成 IO。</td></tr><tr><td><code class="literal">AioIoUringExecution</code></td><td>正在等待透過 io_uring 執行 IO。</td></tr><tr><td><code class="literal">AioIoUringSubmit</code></td><td>正在等待透過 io_uring 提交 IO。</td></tr><tr><td><code class="literal">BasebackupRead</code></td><td>正在等待基礎備份從檔案讀取。</td></tr><tr><td><code class="literal">BasebackupSync</code></td><td>正在等待基礎備份所寫入的資料到達持久性儲存體。</td></tr><tr><td><code class="literal">BasebackupWrite</code></td><td>正在等待基礎備份寫入檔案。</td></tr><tr><td><code class="literal">BuffileRead</code></td><td>正在等待從緩衝檔案讀取。</td></tr><tr><td><code class="literal">BuffileTruncate</code></td><td>正在等待緩衝檔案被截斷。</td></tr><tr><td><code class="literal">BuffileWrite</code></td><td>正在等待寫入緩衝檔案。</td></tr><tr><td><code class="literal">ControlFileRead</code></td><td>正在等待從 <code class="filename">pg_control</code> 檔案讀取。</td></tr><tr><td><code class="literal">ControlFileSync</code></td><td>正在等待 <code class="filename">pg_control</code> 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">ControlFileSyncUpdate</code></td><td>正在等待對 <code class="filename">pg_control</code> 檔案的更新到達持久性儲存體。</td></tr><tr><td><code class="literal">ControlFileWrite</code></td><td>正在等待寫入 <code class="filename">pg_control</code> 檔案。</td></tr><tr><td><code class="literal">ControlFileWriteUpdate</code></td><td>正在等待寫入以更新 <code class="filename">pg_control</code> 檔案。</td></tr><tr><td><code class="literal">CopyFileCopy</code></td><td>正在等待檔案複製作業。</td></tr><tr><td><code class="literal">CopyFileRead</code></td><td>在檔案複製作業期間，正在等待讀取。</td></tr><tr><td><code class="literal">CopyFileWrite</code></td><td>在檔案複製作業期間，正在等待寫入。</td></tr><tr><td><code class="literal">CopyFromRead</code></td><td>在 COPY FROM 期間，正在等待從管線、檔案或程式讀取資料。</td></tr><tr><td><code class="literal">CopyToWrite</code></td><td>在 COPY TO 期間，正在等待將資料寫入管線、檔案或程式。</td></tr><tr><td><code class="literal">DataFileExtend</code></td><td>正在等待關聯資料檔案被延伸。</td></tr><tr><td><code class="literal">DataFileFlush</code></td><td>正在等待關聯資料檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">DataFileImmediateSync</code></td><td>正在等待關聯資料檔案立即同步至持久性儲存體。</td></tr><tr><td><code class="literal">DataFilePrefetch</code></td><td>正在等待從關聯資料檔案進行非同步預先擷取。</td></tr><tr><td><code class="literal">DataFileRead</code></td><td>正在等待從關聯資料檔案讀取。</td></tr><tr><td><code class="literal">DataFileSync</code></td><td>正在等待對關聯資料檔案的變更到達持久性儲存體。</td></tr><tr><td><code class="literal">DataFileTruncate</code></td><td>正在等待關聯資料檔案被截斷。</td></tr><tr><td><code class="literal">DataFileWrite</code></td><td>正在等待寫入關聯資料檔案。</td></tr><tr><td><code class="literal">DsmAllocate</code></td><td>正在等待配置動態共享記憶體區段。</td></tr><tr><td><code class="literal">DsmFillZeroWrite</code></td><td>正在等待以零值填滿動態共享記憶體後備檔案。</td></tr><tr><td><code class="literal">LockFileAddtodatadirRead</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待讀取。</td></tr><tr><td><code class="literal">LockFileAddtodatadirSync</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LockFileAddtodatadirWrite</code></td><td>在向資料目錄鎖定檔案新增一行內容時，正在等待寫入。</td></tr><tr><td><code class="literal">LockFileCreateRead</code></td><td>在建立資料目錄鎖定檔案時，正在等待讀取。</td></tr><tr><td><code class="literal">LockFileCreateSync</code></td><td>在建立資料目錄鎖定檔案時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LockFileCreateWrite</code></td><td>在建立資料目錄鎖定檔案時，正在等待寫入。</td></tr><tr><td><code class="literal">LockFileRecheckdatadirRead</code></td><td>在重新檢查資料目錄鎖定檔案期間，正在等待讀取。</td></tr><tr><td><code class="literal">LogicalRewriteCheckpointSync</code></td><td>在檢查點期間，正在等待邏輯重寫對應到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteMappingSync</code></td><td>在邏輯重寫期間，正在等待對應資料到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteMappingWrite</code></td><td>在邏輯重寫期間，正在等待寫入對應資料。</td></tr><tr><td><code class="literal">LogicalRewriteSync</code></td><td>正在等待邏輯重寫對應到達持久性儲存體。</td></tr><tr><td><code class="literal">LogicalRewriteTruncate</code></td><td>在邏輯重寫期間，正在等待截斷對應資料。</td></tr><tr><td><code class="literal">LogicalRewriteWrite</code></td><td>正在等待寫入邏輯重寫對應。</td></tr><tr><td><code class="literal">RelationMapRead</code></td><td>正在等待讀取關聯對應檔案。</td></tr><tr><td><code class="literal">RelationMapReplace</code></td><td>正在等待以持久性方式取代關聯對應檔案。</td></tr><tr><td><code class="literal">RelationMapWrite</code></td><td>正在等待寫入關聯對應檔案。</td></tr><tr><td><code class="literal">ReorderBufferRead</code></td><td>在重新排序緩衝區管理期間，正在等待讀取。</td></tr><tr><td><code class="literal">ReorderBufferWrite</code></td><td>在重新排序緩衝區管理期間，正在等待寫入。</td></tr><tr><td><code class="literal">ReorderLogicalMappingRead</code></td><td>在重新排序緩衝區管理期間，正在等待讀取邏輯對應。</td></tr><tr><td><code class="literal">ReplicationSlotRead</code></td><td>正在等待從複寫插槽控制檔案讀取。</td></tr><tr><td><code class="literal">ReplicationSlotRestoreSync</code></td><td>在將複寫插槽控制檔案還原至記憶體期間，正在等待其到達持久性儲存體。</td></tr><tr><td><code class="literal">ReplicationSlotSync</code></td><td>正在等待複寫插槽控制檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">ReplicationSlotWrite</code></td><td>正在等待寫入複寫插槽控制檔案。</td></tr><tr><td><code class="literal">SlruFlushSync</code></td><td>在檢查點或資料庫關閉期間，正在等待 SLRU 資料到達持久性儲存體。</td></tr><tr><td><code class="literal">SlruRead</code></td><td>正在等待讀取某個 SLRU 分頁。</td></tr><tr><td><code class="literal">SlruSync</code></td><td>在寫入某個分頁之後，正在等待 SLRU 資料到達持久性儲存體。</td></tr><tr><td><code class="literal">SlruWrite</code></td><td>正在等待寫入某個 SLRU 分頁。</td></tr><tr><td><code class="literal">SnapbuildRead</code></td><td>正在等待讀取序列化的歷史目錄快照。</td></tr><tr><td><code class="literal">SnapbuildSync</code></td><td>正在等待序列化的歷史目錄快照到達持久性儲存體。</td></tr><tr><td><code class="literal">SnapbuildWrite</code></td><td>正在等待寫入序列化的歷史目錄快照。</td></tr><tr><td><code class="literal">TimelineHistoryFileSync</code></td><td>正在等待透過串流複寫接收的時間軸歷史檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TimelineHistoryFileWrite</code></td><td>正在等待寫入透過串流複寫接收的時間軸歷史檔案。</td></tr><tr><td><code class="literal">TimelineHistoryRead</code></td><td>正在等待讀取時間軸歷史檔案。</td></tr><tr><td><code class="literal">TimelineHistorySync</code></td><td>正在等待新建立的時間軸歷史檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TimelineHistoryWrite</code></td><td>正在等待寫入新建立的時間軸歷史檔案。</td></tr><tr><td><code class="literal">TwophaseFileRead</code></td><td>正在等待讀取二階段狀態檔案。</td></tr><tr><td><code class="literal">TwophaseFileSync</code></td><td>正在等待二階段狀態檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">TwophaseFileWrite</code></td><td>正在等待寫入二階段狀態檔案。</td></tr><tr><td><code class="literal">VersionFileSync</code></td><td>在建立資料庫期間，正在等待版本檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">VersionFileWrite</code></td><td>在建立資料庫期間，正在等待寫入版本檔案。</td></tr><tr><td><code class="literal">WalsenderTimelineHistoryRead</code></td><td>在 walsender 時間軸命令期間，正在等待讀取時間軸歷史檔案。</td></tr><tr><td><code class="literal">WalBootstrapSync</code></td><td>在自舉（bootstrapping）期間，正在等待 WAL 到達持久性儲存體。</td></tr><tr><td><code class="literal">WalBootstrapWrite</code></td><td>在自舉期間，正在等待寫入某個 WAL 分頁。</td></tr><tr><td><code class="literal">WalCopyRead</code></td><td>在透過複製既有 WAL 區段來建立新的 WAL 區段時，正在等待讀取。</td></tr><tr><td><code class="literal">WalCopySync</code></td><td>正在等待透過複製既有區段所建立的新 WAL 區段到達持久性儲存體。</td></tr><tr><td><code class="literal">WalCopyWrite</code></td><td>在透過複製既有 WAL 區段來建立新的 WAL 區段時，正在等待寫入。</td></tr><tr><td><code class="literal">WalInitSync</code></td><td>正在等待新初始化的 WAL 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">WalInitWrite</code></td><td>在初始化新的 WAL 檔案期間，正在等待寫入。</td></tr><tr><td><code class="literal">WalRead</code></td><td>正在等待從某個 WAL 檔案讀取。</td></tr><tr><td><code class="literal">WalSummaryRead</code></td><td>正在等待從某個 WAL 摘要檔案讀取。</td></tr><tr><td><code class="literal">WalSummaryWrite</code></td><td>正在等待寫入某個 WAL 摘要檔案。</td></tr><tr><td><code class="literal">WalSync</code></td><td>正在等待某個 WAL 檔案到達持久性儲存體。</td></tr><tr><td><code class="literal">WalSyncMethodAssign</code></td><td>在指定新的 WAL 同步方法時，正在等待資料到達持久性儲存體。</td></tr><tr><td><code class="literal">WalWrite</code></td><td>正在等待寫入某個 WAL 檔案。</td></tr></tbody></table>
 
 <br><a id="WAIT-EVENT-IPC-TABLE"></a>
 
 ### 表 27.10. `Ipc` 類型的等待事件 [#](#wait-event-ipc-table) <a href="#wait-event-ipc-table" id="wait-event-ipc-table"></a>
 
-<table border="1" class="table" summary="Ipc 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">IPC</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AppendReady</code></td><td>正在等待 <code class="literal">Append</code> 規劃節點的子規劃節點就緒。</td></tr><tr><td><code class="literal">ArchiveCleanupCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-ARCHIVE-CLEANUP-COMMAND">archive_cleanup_command</a> 完成。</td></tr><tr><td><code class="literal">ArchiveCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-ARCHIVE-COMMAND">archive_command</a> 完成。</td></tr><tr><td><code class="literal">BackendTermination</code></td><td>正在等待另一個後端終止。</td></tr><tr><td><code class="literal">BackupWaitWalArchive</code></td><td>正在等待備份所需的 WAL 檔案成功歸檔。</td></tr><tr><td><code class="literal">BgworkerShutdown</code></td><td>正在等待背景工作程序關閉。</td></tr><tr><td><code class="literal">BgworkerStartup</code></td><td>正在等待背景工作程序啟動。</td></tr><tr><td><code class="literal">BtreePage</code></td><td>正在等待延續平行 B-tree 掃描所需的分頁編號變為可用。</td></tr><tr><td><code class="literal">BufferIo</code></td><td>正在等待緩衝區 I/O 完成。</td></tr><tr><td><code class="literal">CheckpointDelayComplete</code></td><td>正在等待某個阻擋檢查點完成的後端。</td></tr><tr><td><code class="literal">CheckpointDelayStart</code></td><td>正在等待某個阻擋檢查點開始的後端。</td></tr><tr><td><code class="literal">CheckpointDone</code></td><td>正在等待某個檢查點完成。</td></tr><tr><td><code class="literal">CheckpointStart</code></td><td>正在等待某個檢查點開始。</td></tr><tr><td><code class="literal">ExecuteGather</code></td><td>在執行 <code class="literal">Gather</code> 規劃節點時，正在等待來自子程序的活動。</td></tr><tr><td><code class="literal">HashBatchAllocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置雜湊表。</td></tr><tr><td><code class="literal">HashBatchElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置雜湊表。</td></tr><tr><td><code class="literal">HashBatchLoad</code></td><td>正在等待其他 Parallel Hash 參與者完成載入雜湊表。</td></tr><tr><td><code class="literal">HashBuildAllocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置初始雜湊表。</td></tr><tr><td><code class="literal">HashBuildElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置初始雜湊表。</td></tr><tr><td><code class="literal">HashBuildHashInner</code></td><td>正在等待其他 Parallel Hash 參與者完成對內部關聯進行雜湊處理。</td></tr><tr><td><code class="literal">HashBuildHashOuter</code></td><td>正在等待其他 Parallel Hash 參與者完成對外部關聯進行分割。</td></tr><tr><td><code class="literal">HashGrowBatchesDecide</code></td><td>正在等待選出一個 Parallel Hash 參與者以決定未來批次的成長方式。</td></tr><tr><td><code class="literal">HashGrowBatchesElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置更多批次。</td></tr><tr><td><code class="literal">HashGrowBatchesFinish</code></td><td>正在等待已選定的 Parallel Hash 參與者決定未來批次的成長方式。</td></tr><tr><td><code class="literal">HashGrowBatchesReallocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置更多批次。</td></tr><tr><td><code class="literal">HashGrowBatchesRepartition</code></td><td>正在等待其他 Parallel Hash 參與者完成重新分割。</td></tr><tr><td><code class="literal">HashGrowBucketsElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置更多雜湊桶（bucket）。</td></tr><tr><td><code class="literal">HashGrowBucketsReallocate</code></td><td>正在等待已選定的 Parallel Hash 參與者完成配置更多雜湊桶。</td></tr><tr><td><code class="literal">HashGrowBucketsReinsert</code></td><td>正在等待其他 Parallel Hash 參與者完成將元組（tuple）插入新的雜湊桶中。</td></tr><tr><td><code class="literal">LogicalApplySendData</code></td><td>正在等待邏輯複寫領導套用程序將資料傳送給平行套用程序。</td></tr><tr><td><code class="literal">LogicalParallelApplyStateChange</code></td><td>正在等待邏輯複寫平行套用程序變更狀態。</td></tr><tr><td><code class="literal">LogicalSyncData</code></td><td>正在等待邏輯複寫遠端伺服器傳送資料以進行初始資料表同步。</td></tr><tr><td><code class="literal">LogicalSyncStateChange</code></td><td>正在等待邏輯複寫遠端伺服器變更狀態。</td></tr><tr><td><code class="literal">MessageQueueInternal</code></td><td>正在等待另一個程序附接至共享訊息佇列。</td></tr><tr><td><code class="literal">MessageQueuePutMessage</code></td><td>正在等待將通訊協定訊息寫入共享訊息佇列。</td></tr><tr><td><code class="literal">MessageQueueReceive</code></td><td>正在等待從共享訊息佇列接收位元組。</td></tr><tr><td><code class="literal">MessageQueueSend</code></td><td>正在等待將位元組傳送至共享訊息佇列。</td></tr><tr><td><code class="literal">MultixactCreation</code></td><td>正在等待某個 multixact 建立完成。</td></tr><tr><td><code class="literal">ParallelBitmapScan</code></td><td>正在等待平行點陣圖掃描初始化完成。</td></tr><tr><td><code class="literal">ParallelCreateIndexScan</code></td><td>正在等待平行 <code class="command">CREATE INDEX</code> 工作程序完成堆積掃描。</td></tr><tr><td><code class="literal">ParallelFinish</code></td><td>正在等待平行工作程序完成計算。</td></tr><tr><td><code class="literal">ProcarrayGroupUpdate</code></td><td>正在等待群組領導者在交易結束時清除交易 ID。</td></tr><tr><td><code class="literal">ProcSignalBarrier</code></td><td>正在等待某個屏障（barrier）事件被所有後端處理完畢。</td></tr><tr><td><code class="literal">Promote</code></td><td>正在等待待命伺服器完成提升（promotion）作業。</td></tr><tr><td><code class="literal">RecoveryConflictSnapshot</code></td><td>正在等待某個 vacuum 清理作業的復原衝突解決。</td></tr><tr><td><code class="literal">RecoveryConflictTablespace</code></td><td>正在等待卸除某個資料表空間的復原衝突解決。</td></tr><tr><td><code class="literal">RecoveryEndCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-RECOVERY-END-COMMAND">recovery_end_command</a> 完成。</td></tr><tr><td><code class="literal">RecoveryPause</code></td><td>正在等待復原被恢復執行。</td></tr><tr><td><code class="literal">ReplicationOriginDrop</code></td><td>正在等待某個複寫來源（origin）變為非活躍狀態，以便將其卸除。</td></tr><tr><td><code class="literal">ReplicationSlotDrop</code></td><td>正在等待某個複寫插槽變為非活躍狀態，以便將其卸除。</td></tr><tr><td><code class="literal">RestoreCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-RESTORE-COMMAND">restore_command</a> 完成。</td></tr><tr><td><code class="literal">SafeSnapshot</code></td><td>正在等待為某個 <code class="literal">READ ONLY DEFERRABLE</code> 交易取得有效的快照。</td></tr><tr><td><code class="literal">SyncRep</code></td><td>在同步複寫期間，正在等待來自遠端伺服器的確認。</td></tr><tr><td><code class="literal">WalReceiverExit</code></td><td>正在等待 WAL 接收程序結束。</td></tr><tr><td><code class="literal">WalReceiverUpstreamCatchup</code></td><td>正在等待上游伺服器的 WAL 刷寫位置追上所要求的起始點。</td></tr><tr><td><code class="literal">WalReceiverWaitStart</code></td><td>正在等待啟動程序傳送用於串流複寫的初始資料。</td></tr><tr><td><code class="literal">WalSummaryReady</code></td><td>正在等待產生新的 WAL 摘要。</td></tr><tr><td><code class="literal">XactGroupUpdate</code></td><td>正在等待群組領導者在交易結束時更新交易狀態。</td></tr></tbody></table>
+<table border="1" class="table" summary="Ipc 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">IPC</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AppendReady</code></td><td>正在等待 <code class="literal">Append</code> 規劃節點的子規劃節點就緒。</td></tr><tr><td><code class="literal">ArchiveCleanupCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-ARCHIVE-CLEANUP-COMMAND">archive_cleanup_command</a> 完成。</td></tr><tr><td><code class="literal">ArchiveCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-ARCHIVE-COMMAND">archive_command</a> 完成。</td></tr><tr><td><code class="literal">BackendTermination</code></td><td>正在等待另一個後端終止。</td></tr><tr><td><code class="literal">BackupWaitWalArchive</code></td><td>正在等待備份所需的 WAL 檔案成功歸檔。</td></tr><tr><td><code class="literal">BgworkerShutdown</code></td><td>正在等待背景工作程序關閉。</td></tr><tr><td><code class="literal">BgworkerStartup</code></td><td>正在等待背景工作程序啟動。</td></tr><tr><td><code class="literal">BtreePage</code></td><td>正在等待延續平行 B-tree 掃描所需的分頁編號變為可用。</td></tr><tr><td><code class="literal">BufferIo</code></td><td>正在等待緩衝區 I/O 完成。</td></tr><tr><td><code class="literal">CheckpointDelayComplete</code></td><td>正在等待某個阻擋檢查點完成的後端。</td></tr><tr><td><code class="literal">CheckpointDelayStart</code></td><td>正在等待某個阻擋檢查點開始的後端。</td></tr><tr><td><code class="literal">CheckpointDone</code></td><td>正在等待某個檢查點完成。</td></tr><tr><td><code class="literal">CheckpointStart</code></td><td>正在等待某個檢查點開始。</td></tr><tr><td><code class="literal">ExecuteGather</code></td><td>在執行 <code class="literal">Gather</code> 規劃節點時，正在等待來自子程序的活動。</td></tr><tr><td><code class="literal">HashBatchAllocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置雜湊表。</td></tr><tr><td><code class="literal">HashBatchElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置雜湊表。</td></tr><tr><td><code class="literal">HashBatchLoad</code></td><td>正在等待其他 Parallel Hash 參與者完成載入雜湊表。</td></tr><tr><td><code class="literal">HashBuildAllocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置初始雜湊表。</td></tr><tr><td><code class="literal">HashBuildElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置初始雜湊表。</td></tr><tr><td><code class="literal">HashBuildHashInner</code></td><td>正在等待其他 Parallel Hash 參與者完成對內部關聯進行雜湊處理。</td></tr><tr><td><code class="literal">HashBuildHashOuter</code></td><td>正在等待其他 Parallel Hash 參與者完成對外部關聯進行分割。</td></tr><tr><td><code class="literal">HashGrowBatchesDecide</code></td><td>正在等待選出一個 Parallel Hash 參與者以決定未來批次的成長方式。</td></tr><tr><td><code class="literal">HashGrowBatchesElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置更多批次。</td></tr><tr><td><code class="literal">HashGrowBatchesFinish</code></td><td>正在等待已選定的 Parallel Hash 參與者決定未來批次的成長方式。</td></tr><tr><td><code class="literal">HashGrowBatchesReallocate</code></td><td>正在等待已選定的 Parallel Hash 參與者配置更多批次。</td></tr><tr><td><code class="literal">HashGrowBatchesRepartition</code></td><td>正在等待其他 Parallel Hash 參與者完成重新分割。</td></tr><tr><td><code class="literal">HashGrowBucketsElect</code></td><td>正在等待選出一個 Parallel Hash 參與者以配置更多雜湊桶（bucket）。</td></tr><tr><td><code class="literal">HashGrowBucketsReallocate</code></td><td>正在等待已選定的 Parallel Hash 參與者完成配置更多雜湊桶。</td></tr><tr><td><code class="literal">HashGrowBucketsReinsert</code></td><td>正在等待其他 Parallel Hash 參與者完成將元組（tuple）插入新的雜湊桶中。</td></tr><tr><td><code class="literal">LogicalApplySendData</code></td><td>正在等待邏輯複寫領導套用程序將資料傳送給平行套用程序。</td></tr><tr><td><code class="literal">LogicalParallelApplyStateChange</code></td><td>正在等待邏輯複寫平行套用程序變更狀態。</td></tr><tr><td><code class="literal">LogicalSyncData</code></td><td>正在等待邏輯複寫遠端伺服器傳送資料以進行初始資料表同步。</td></tr><tr><td><code class="literal">LogicalSyncStateChange</code></td><td>正在等待邏輯複寫遠端伺服器變更狀態。</td></tr><tr><td><code class="literal">MessageQueueInternal</code></td><td>正在等待另一個程序附接至共享訊息佇列。</td></tr><tr><td><code class="literal">MessageQueuePutMessage</code></td><td>正在等待將通訊協定訊息寫入共享訊息佇列。</td></tr><tr><td><code class="literal">MessageQueueReceive</code></td><td>正在等待從共享訊息佇列接收位元組。</td></tr><tr><td><code class="literal">MessageQueueSend</code></td><td>正在等待將位元組傳送至共享訊息佇列。</td></tr><tr><td><code class="literal">MultixactCreation</code></td><td>正在等待某個 multixact 建立完成。</td></tr><tr><td><code class="literal">ParallelBitmapScan</code></td><td>正在等待平行點陣圖掃描初始化完成。</td></tr><tr><td><code class="literal">ParallelCreateIndexScan</code></td><td>正在等待平行 <code class="command">CREATE INDEX</code> 工作程序完成堆積掃描。</td></tr><tr><td><code class="literal">ParallelFinish</code></td><td>正在等待平行工作程序完成計算。</td></tr><tr><td><code class="literal">ProcarrayGroupUpdate</code></td><td>正在等待群組領導者在交易結束時清除交易 ID。</td></tr><tr><td><code class="literal">ProcSignalBarrier</code></td><td>正在等待某個屏障（barrier）事件被所有後端處理完畢。</td></tr><tr><td><code class="literal">Promote</code></td><td>正在等待待命伺服器完成提升（promotion）作業。</td></tr><tr><td><code class="literal">RecoveryConflictSnapshot</code></td><td>正在等待某個 vacuum 清理作業的復原衝突解決。</td></tr><tr><td><code class="literal">RecoveryConflictTablespace</code></td><td>正在等待卸除某個資料表空間的復原衝突解決。</td></tr><tr><td><code class="literal">RecoveryEndCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-RECOVERY-END-COMMAND">recovery_end_command</a> 完成。</td></tr><tr><td><code class="literal">RecoveryPause</code></td><td>正在等待復原被恢復執行。</td></tr><tr><td><code class="literal">RepackWorkerExport</code></td><td>正在等待解碼工作程序匯出新的輸出檔案。</td></tr><tr><td><code class="literal">ReplicationOriginDrop</code></td><td>正在等待某個複寫來源（origin）變為非活躍狀態，以便將其卸除。</td></tr><tr><td><code class="literal">ReplicationSlotDrop</code></td><td>正在等待某個複寫插槽變為非活躍狀態，以便將其卸除。</td></tr><tr><td><code class="literal">RestoreCommand</code></td><td>正在等待 <a class="xref" href="../runtime-config/runtime-config-wal.md#GUC-RESTORE-COMMAND">restore_command</a> 完成。</td></tr><tr><td><code class="literal">SafeSnapshot</code></td><td>正在等待為某個 <code class="literal">READ ONLY DEFERRABLE</code> 交易取得有效的快照。</td></tr><tr><td><code class="literal">SyncRep</code></td><td>在同步複寫期間，正在等待來自遠端伺服器的確認。</td></tr><tr><td><code class="literal">WaitForWalFlush</code></td><td>正在等待 WAL 刷寫到達主要伺服器或備援伺服器上的目標 LSN。</td></tr><tr><td><code class="literal">WaitForWalReplay</code></td><td>正在等待 WAL 重播到達備援伺服器上的目標 LSN。</td></tr><tr><td><code class="literal">WaitForWalWrite</code></td><td>正在等待 WAL 寫入到達備援伺服器上的目標 LSN。</td></tr><tr><td><code class="literal">WalReceiverExit</code></td><td>正在等待 WAL 接收程序結束。</td></tr><tr><td><code class="literal">WalReceiverUpstreamCatchup</code></td><td>正在等待上游伺服器的 WAL 刷寫位置追上所要求的起始點。</td></tr><tr><td><code class="literal">WalReceiverWaitStart</code></td><td>正在等待啟動程序傳送用於串流複寫的初始資料。</td></tr><tr><td><code class="literal">WalSummaryReady</code></td><td>正在等待產生新的 WAL 摘要。</td></tr><tr><td><code class="literal">XactGroupUpdate</code></td><td>正在等待群組領導者在交易結束時更新交易狀態。</td></tr></tbody></table>
 
 <br><a id="WAIT-EVENT-LOCK-TABLE"></a>
 
@@ -379,13 +384,13 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
 
 ### 表 27.12. `Lwlock` 類型的等待事件 [#](#wait-event-lwlock-table) <a href="#wait-event-lwlock-table" id="wait-event-lwlock-table"></a>
 
-<table border="1" class="table" summary="Lwlock 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">LWLock</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AddinShmemInit</code></td><td>正在等待管理擴充功能在共享記憶體中的空間配置。</td></tr><tr><td><code class="literal">AioUringCompletion</code></td><td>正在等待另一個程序透過 io_uring 完成 IO。</td></tr><tr><td><code class="literal">AioWorkerSubmissionQueue</code></td><td>正在等待存取 AIO 工作程序提交佇列。</td></tr><tr><td><code class="literal">AutoFile</code></td><td>正在等待更新 <code class="filename">postgresql.auto.conf</code> 檔案。</td></tr><tr><td><code class="literal">Autovacuum</code></td><td>正在等待讀取或更新 autovacuum 工作程序目前狀態。</td></tr><tr><td><code class="literal">AutovacuumSchedule</code></td><td>正在等待確認已選定進行 autovacuum 的資料表仍然需要被 vacuum。</td></tr><tr><td><code class="literal">BackgroundWorker</code></td><td>正在等待讀取或更新背景工作程序狀態。</td></tr><tr><td><code class="literal">BtreeVacuum</code></td><td>正在等待讀取或更新 B-tree 索引相關的 vacuum 資訊。</td></tr><tr><td><code class="literal">BufferContent</code></td><td>正在等待存取記憶體中的某個資料分頁。</td></tr><tr><td><code class="literal">BufferMapping</code></td><td>正在等待將某個資料區塊與緩衝池中的緩衝區建立關聯。</td></tr><tr><td><code class="literal">CheckpointerComm</code></td><td>正在等待管理 fsync 要求。</td></tr><tr><td><code class="literal">CommitTs</code></td><td>正在等待讀取或更新交易提交時間戳記所設定的最後一個值。</td></tr><tr><td><code class="literal">CommitTsBuffer</code></td><td>正在等待提交時間戳記 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">CommitTsSLRU</code></td><td>正在等待存取提交時間戳記 SLRU 快取。</td></tr><tr><td><code class="literal">ControlFile</code></td><td>正在等待讀取或更新 <code class="filename">pg_control</code> 檔案，或建立新的 WAL 檔案。</td></tr><tr><td><code class="literal">DSMRegistry</code></td><td>正在等待讀取或更新動態共享記憶體登錄表。</td></tr><tr><td><code class="literal">DSMRegistryDSA</code></td><td>正在等待存取動態共享記憶體登錄表的動態共享記憶體配置器。</td></tr><tr><td><code class="literal">DSMRegistryHash</code></td><td>正在等待存取動態共享記憶體登錄表的共享雜湊表。</td></tr><tr><td><code class="literal">DynamicSharedMemoryControl</code></td><td>正在等待讀取或更新動態共享記憶體配置資訊。</td></tr><tr><td><code class="literal">InjectionPoint</code></td><td>正在等待讀取或更新與注入點相關的資訊。</td></tr><tr><td><code class="literal">LockFastPath</code></td><td>正在等待讀取或更新某個程序的快速路徑鎖資訊。</td></tr><tr><td><code class="literal">LockManager</code></td><td>正在等待讀取或更新有關「重量級」鎖的資訊。</td></tr><tr><td><code class="literal">LogicalRepLauncherDSA</code></td><td>正在等待存取邏輯複寫啟動程序的動態共享記憶體配置器。</td></tr><tr><td><code class="literal">LogicalRepLauncherHash</code></td><td>正在等待存取邏輯複寫啟動程序的共享雜湊表。</td></tr><tr><td><code class="literal">LogicalRepWorker</code></td><td>正在等待讀取或更新邏輯複寫工作程序的狀態。</td></tr><tr><td><code class="literal">MultiXactGen</code></td><td>正在等待讀取或更新共享 multixact 狀態。</td></tr><tr><td><code class="literal">MultiXactMemberBuffer</code></td><td>正在等待 multixact 成員 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">MultiXactMemberSLRU</code></td><td>正在等待存取 multixact 成員 SLRU 快取。</td></tr><tr><td><code class="literal">MultiXactOffsetBuffer</code></td><td>正在等待 multixact 位移 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">MultiXactOffsetSLRU</code></td><td>正在等待存取 multixact 位移 SLRU 快取。</td></tr><tr><td><code class="literal">MultiXactTruncation</code></td><td>正在等待讀取或截斷 multixact 資訊。</td></tr><tr><td><code class="literal">NotifyBuffer</code></td><td>正在等待 <code class="command">NOTIFY</code> 訊息 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">NotifyQueue</code></td><td>正在等待讀取或更新 <code class="command">NOTIFY</code> 訊息。</td></tr><tr><td><code class="literal">NotifyQueueTail</code></td><td>正在等待更新 <code class="command">NOTIFY</code> 訊息儲存空間的限制。</td></tr><tr><td><code class="literal">NotifySLRU</code></td><td>正在等待存取 <code class="command">NOTIFY</code> 訊息 SLRU 快取。</td></tr><tr><td><code class="literal">OidGen</code></td><td>正在等待配置新的 OID。</td></tr><tr><td><code class="literal">ParallelAppend</code></td><td>在執行 Parallel Append 規劃期間，正在等待選出下一個子規劃。</td></tr><tr><td><code class="literal">ParallelBtreeScan</code></td><td>在執行 Parallel B-tree 掃描規劃期間，正在等待同步工作程序。</td></tr><tr><td><code class="literal">ParallelHashJoin</code></td><td>在執行 Parallel Hash Join 規劃期間，正在等待同步工作程序。</td></tr><tr><td><code class="literal">ParallelQueryDSA</code></td><td>正在等待平行查詢的動態共享記憶體配置。</td></tr><tr><td><code class="literal">ParallelVacuumDSA</code></td><td>正在等待平行 vacuum 的動態共享記憶體配置。</td></tr><tr><td><code class="literal">PerSessionDSA</code></td><td>正在等待平行查詢的動態共享記憶體配置。</td></tr><tr><td><code class="literal">PerSessionRecordType</code></td><td>正在等待存取平行查詢中有關複合型別的資訊。</td></tr><tr><td><code class="literal">PerSessionRecordTypmod</code></td><td>正在等待存取平行查詢中有關用來識別匿名記錄型別之型別修飾詞的資訊。</td></tr><tr><td><code class="literal">PerXactPredicateList</code></td><td>在平行查詢期間，正在等待存取目前可序列化交易所持有的謂詞鎖（predicate lock）清單。</td></tr><tr><td><code class="literal">PgStatsData</code></td><td>正在等待存取共享記憶體統計資料。</td></tr><tr><td><code class="literal">PgStatsDSA</code></td><td>正在等待存取統計動態共享記憶體配置器。</td></tr><tr><td><code class="literal">PgStatsHash</code></td><td>正在等待存取統計共享記憶體雜湊表。</td></tr><tr><td><code class="literal">PredicateLockManager</code></td><td>正在等待存取可序列化交易所使用的謂詞鎖（predicate lock）資訊。</td></tr><tr><td><code class="literal">ProcArray</code></td><td>正在等待存取共享的每程序資料結構（通常是為了取得快照，或回報某個工作階段的交易 ID）。</td></tr><tr><td><code class="literal">RelationMapping</code></td><td>正在等待讀取或更新 <code class="filename">pg_filenode.map</code> 檔案（用於追蹤某些系統目錄的檔案節點指派情形）。</td></tr><tr><td><code class="literal">RelCacheInit</code></td><td>正在等待讀取或更新 <code class="filename">pg_internal.init</code> 關聯快取初始化檔案。</td></tr><tr><td><code class="literal">ReplicationOrigin</code></td><td>正在等待建立、卸除或使用某個複寫來源。</td></tr><tr><td><code class="literal">ReplicationOriginState</code></td><td>正在等待讀取或更新某個複寫來源的進度。</td></tr><tr><td><code class="literal">ReplicationSlotAllocation</code></td><td>正在等待配置或釋放複寫插槽。</td></tr><tr><td><code class="literal">ReplicationSlotControl</code></td><td>正在等待讀取或更新複寫插槽狀態。</td></tr><tr><td><code class="literal">ReplicationSlotIO</code></td><td>正在等待複寫插槽上的 I/O。</td></tr><tr><td><code class="literal">SerialBuffer</code></td><td>正在等待可序列化交易衝突 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">SerialControl</code></td><td>正在等待讀取或更新共享的 <code class="filename">pg_serial</code> 狀態。</td></tr><tr><td><code class="literal">SerializableFinishedList</code></td><td>正在等待存取已完成之可序列化交易清單。</td></tr><tr><td><code class="literal">SerializablePredicateList</code></td><td>正在等待存取可序列化交易所持有的謂詞鎖（predicate lock）清單。</td></tr><tr><td><code class="literal">SerializableXactHash</code></td><td>正在等待讀取或更新有關可序列化交易的資訊。</td></tr><tr><td><code class="literal">SerialSLRU</code></td><td>正在等待存取可序列化交易衝突 SLRU 快取。</td></tr><tr><td><code class="literal">SharedTidBitmap</code></td><td>在平行點陣圖索引掃描期間，正在等待存取共享的 TID 點陣圖。</td></tr><tr><td><code class="literal">SharedTupleStore</code></td><td>在平行查詢期間，正在等待存取共享的元組儲存區。</td></tr><tr><td><code class="literal">ShmemIndex</code></td><td>正在等待於共享記憶體中尋找或配置空間。</td></tr><tr><td><code class="literal">SInvalRead</code></td><td>正在等待從共享目錄失效佇列擷取訊息。</td></tr><tr><td><code class="literal">SInvalWrite</code></td><td>正在等待將訊息新增至共享目錄失效佇列。</td></tr><tr><td><code class="literal">SubtransBuffer</code></td><td>正在等待子交易 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">SubtransSLRU</code></td><td>正在等待存取子交易 SLRU 快取。</td></tr><tr><td><code class="literal">SyncRep</code></td><td>正在等待讀取或更新有關同步複寫狀態的資訊。</td></tr><tr><td><code class="literal">SyncScan</code></td><td>正在等待選擇同步資料表掃描的起始位置。</td></tr><tr><td><code class="literal">TablespaceCreate</code></td><td>正在等待建立或卸除資料表空間。</td></tr><tr><td><code class="literal">TwoPhaseState</code></td><td>正在等待讀取或更新已備妥交易（prepared transaction）的狀態。</td></tr><tr><td><code class="literal">WaitEventCustom</code></td><td>正在等待讀取或更新自訂等待事件的資訊。</td></tr><tr><td><code class="literal">WALBufMapping</code></td><td>正在等待替換 WAL 緩衝區中的某個分頁。</td></tr><tr><td><code class="literal">WALInsert</code></td><td>正在等待將 WAL 資料插入記憶體緩衝區。</td></tr><tr><td><code class="literal">WALSummarizer</code></td><td>正在等待讀取或更新 WAL 摘要化狀態。</td></tr><tr><td><code class="literal">WALWrite</code></td><td>正在等待 WAL 緩衝區被寫入磁碟。</td></tr><tr><td><code class="literal">WrapLimitsVacuum</code></td><td>正在等待更新交易 ID 與 multixact 消耗量的限制。</td></tr><tr><td><code class="literal">XactBuffer</code></td><td>正在等待交易狀態 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">XactSLRU</code></td><td>正在等待存取交易狀態 SLRU 快取。</td></tr><tr><td><code class="literal">XactTruncation</code></td><td>正在等待執行 <code class="function">pg_xact_status</code>，或更新其可用的最舊交易 ID。</td></tr><tr><td><code class="literal">XidGen</code></td><td>正在等待配置新的交易 ID。</td></tr></tbody></table>
+<table border="1" class="table" summary="Lwlock 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">LWLock</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">AddinShmemInit</code></td><td>正在等待管理擴充功能在共享記憶體中的空間配置。</td></tr><tr><td><code class="literal">AioUringCompletion</code></td><td>正在等待另一個程序透過 io_uring 完成 IO。</td></tr><tr><td><code class="literal">AioWorkerControl</code></td><td>正在等待更新 AIO 工作程序資訊。</td></tr><tr><td><code class="literal">AioWorkerSubmissionQueue</code></td><td>正在等待存取 AIO 工作程序提交佇列。</td></tr><tr><td><code class="literal">AutoFile</code></td><td>正在等待更新 <code class="filename">postgresql.auto.conf</code> 檔案。</td></tr><tr><td><code class="literal">Autovacuum</code></td><td>正在等待讀取或更新 autovacuum 工作程序目前狀態。</td></tr><tr><td><code class="literal">AutovacuumSchedule</code></td><td>正在等待確認已選定進行 autovacuum 的資料表仍然需要被 vacuum。</td></tr><tr><td><code class="literal">BackgroundWorker</code></td><td>正在等待讀取或更新背景工作程序狀態。</td></tr><tr><td><code class="literal">BtreeVacuum</code></td><td>正在等待讀取或更新 B-tree 索引相關的 vacuum 資訊。</td></tr><tr><td><code class="literal">BufferMapping</code></td><td>正在等待將某個資料區塊與緩衝池中的緩衝區建立關聯。</td></tr><tr><td><code class="literal">CheckpointerComm</code></td><td>正在等待管理 fsync 要求。</td></tr><tr><td><code class="literal">CommitTs</code></td><td>正在等待讀取或更新交易提交時間戳記所設定的最後一個值。</td></tr><tr><td><code class="literal">CommitTsBuffer</code></td><td>正在等待提交時間戳記 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">CommitTsSLRU</code></td><td>正在等待存取提交時間戳記 SLRU 快取。</td></tr><tr><td><code class="literal">ControlFile</code></td><td>正在等待讀取或更新 <code class="filename">pg_control</code> 檔案，或建立新的 WAL 檔案。</td></tr><tr><td><code class="literal">DSMRegistry</code></td><td>正在等待讀取或更新動態共享記憶體登錄表。</td></tr><tr><td><code class="literal">DSMRegistryDSA</code></td><td>正在等待存取動態共享記憶體登錄表的動態共享記憶體配置器。</td></tr><tr><td><code class="literal">DSMRegistryHash</code></td><td>正在等待存取動態共享記憶體登錄表的共享雜湊表。</td></tr><tr><td><code class="literal">DynamicSharedMemoryControl</code></td><td>正在等待讀取或更新動態共享記憶體配置資訊。</td></tr><tr><td><code class="literal">InjectionPoint</code></td><td>正在等待讀取或更新與注入點相關的資訊。</td></tr><tr><td><code class="literal">LockFastPath</code></td><td>正在等待讀取或更新某個程序的快速路徑鎖資訊。</td></tr><tr><td><code class="literal">LockManager</code></td><td>正在等待讀取或更新有關「重量級」鎖的資訊。</td></tr><tr><td><code class="literal">LogicalDecodingControl</code></td><td>正在等待讀取或更新邏輯解碼狀態資訊。</td></tr><tr><td><code class="literal">LogicalRepLauncherDSA</code></td><td>正在等待存取邏輯複寫啟動程序的動態共享記憶體配置器。</td></tr><tr><td><code class="literal">LogicalRepLauncherHash</code></td><td>正在等待存取邏輯複寫啟動程序的共享雜湊表。</td></tr><tr><td><code class="literal">LogicalRepWorker</code></td><td>正在等待讀取或更新邏輯複寫工作程序的狀態。</td></tr><tr><td><code class="literal">MultiXactGen</code></td><td>正在等待讀取或更新共享 multixact 狀態。</td></tr><tr><td><code class="literal">MultiXactMemberBuffer</code></td><td>正在等待 multixact 成員 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">MultiXactMemberSLRU</code></td><td>正在等待存取 multixact 成員 SLRU 快取。</td></tr><tr><td><code class="literal">MultiXactOffsetBuffer</code></td><td>正在等待 multixact 位移 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">MultiXactOffsetSLRU</code></td><td>正在等待存取 multixact 位移 SLRU 快取。</td></tr><tr><td><code class="literal">MultiXactTruncation</code></td><td>正在等待讀取或截斷 multixact 資訊。</td></tr><tr><td><code class="literal">NotifyBuffer</code></td><td>正在等待 <code class="command">NOTIFY</code> 訊息 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">NotifyChannelHash</code></td><td>正在等待存取 <code class="command">NOTIFY</code> 頻道雜湊表。</td></tr><tr><td><code class="literal">NotifyQueue</code></td><td>正在等待讀取或更新 <code class="command">NOTIFY</code> 訊息。</td></tr><tr><td><code class="literal">NotifyQueueTail</code></td><td>正在等待更新 <code class="command">NOTIFY</code> 訊息儲存空間的限制。</td></tr><tr><td><code class="literal">NotifySLRU</code></td><td>正在等待存取 <code class="command">NOTIFY</code> 訊息 SLRU 快取。</td></tr><tr><td><code class="literal">OidGen</code></td><td>正在等待配置新的 OID。</td></tr><tr><td><code class="literal">ParallelAppend</code></td><td>在執行 Parallel Append 規劃期間，正在等待選出下一個子規劃。</td></tr><tr><td><code class="literal">ParallelBtreeScan</code></td><td>在執行 Parallel B-tree 掃描規劃期間，正在等待同步工作程序。</td></tr><tr><td><code class="literal">ParallelHashJoin</code></td><td>在執行 Parallel Hash Join 規劃期間，正在等待同步工作程序。</td></tr><tr><td><code class="literal">ParallelQueryDSA</code></td><td>正在等待平行查詢的動態共享記憶體配置。</td></tr><tr><td><code class="literal">ParallelVacuumDSA</code></td><td>正在等待平行 vacuum 的動態共享記憶體配置。</td></tr><tr><td><code class="literal">PerSessionDSA</code></td><td>正在等待平行查詢的動態共享記憶體配置。</td></tr><tr><td><code class="literal">PerSessionRecordType</code></td><td>正在等待存取平行查詢中有關複合型別的資訊。</td></tr><tr><td><code class="literal">PerSessionRecordTypmod</code></td><td>正在等待存取平行查詢中有關用來識別匿名記錄型別之型別修飾詞的資訊。</td></tr><tr><td><code class="literal">PerXactPredicateList</code></td><td>在平行查詢期間，正在等待存取目前可序列化交易所持有的謂詞鎖（predicate lock）清單。</td></tr><tr><td><code class="literal">PgStatsData</code></td><td>正在等待存取共享記憶體統計資料。</td></tr><tr><td><code class="literal">PgStatsDSA</code></td><td>正在等待存取統計動態共享記憶體配置器。</td></tr><tr><td><code class="literal">PgStatsHash</code></td><td>正在等待存取統計共享記憶體雜湊表。</td></tr><tr><td><code class="literal">PredicateLockManager</code></td><td>正在等待存取可序列化交易所使用的謂詞鎖（predicate lock）資訊。</td></tr><tr><td><code class="literal">ProcArray</code></td><td>正在等待存取共享的每程序資料結構（通常是為了取得快照，或回報某個工作階段的交易 ID）。</td></tr><tr><td><code class="literal">RelationMapping</code></td><td>正在等待讀取或更新 <code class="filename">pg_filenode.map</code> 檔案（用於追蹤某些系統目錄的檔案節點指派情形）。</td></tr><tr><td><code class="literal">RelCacheInit</code></td><td>正在等待讀取或更新 <code class="filename">pg_internal.init</code> 關聯快取初始化檔案。</td></tr><tr><td><code class="literal">ReplicationOrigin</code></td><td>正在等待建立、卸除或使用某個複寫來源。</td></tr><tr><td><code class="literal">ReplicationOriginState</code></td><td>正在等待讀取或更新某個複寫來源的進度。</td></tr><tr><td><code class="literal">ReplicationSlotAllocation</code></td><td>正在等待配置或釋放複寫插槽。</td></tr><tr><td><code class="literal">ReplicationSlotControl</code></td><td>正在等待讀取或更新複寫插槽狀態。</td></tr><tr><td><code class="literal">ReplicationSlotIO</code></td><td>正在等待複寫插槽上的 I/O。</td></tr><tr><td><code class="literal">SerialBuffer</code></td><td>正在等待可序列化交易衝突 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">SerialControl</code></td><td>正在等待讀取或更新共享的 <code class="filename">pg_serial</code> 狀態。</td></tr><tr><td><code class="literal">SerializableFinishedList</code></td><td>正在等待存取已完成之可序列化交易清單。</td></tr><tr><td><code class="literal">SerializablePredicateList</code></td><td>正在等待存取可序列化交易所持有的謂詞鎖（predicate lock）清單。</td></tr><tr><td><code class="literal">SerializableXactHash</code></td><td>正在等待讀取或更新有關可序列化交易的資訊。</td></tr><tr><td><code class="literal">SerialSLRU</code></td><td>正在等待存取可序列化交易衝突 SLRU 快取。</td></tr><tr><td><code class="literal">SharedTidBitmap</code></td><td>在平行點陣圖索引掃描期間，正在等待存取共享的 TID 點陣圖。</td></tr><tr><td><code class="literal">SharedTupleStore</code></td><td>在平行查詢期間，正在等待存取共享的元組儲存區。</td></tr><tr><td><code class="literal">ShmemIndex</code></td><td>正在等待於共享記憶體中尋找或配置空間。</td></tr><tr><td><code class="literal">SInvalRead</code></td><td>正在等待從共享目錄失效佇列擷取訊息。</td></tr><tr><td><code class="literal">SInvalWrite</code></td><td>正在等待將訊息新增至共享目錄失效佇列。</td></tr><tr><td><code class="literal">SubtransBuffer</code></td><td>正在等待子交易 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">SubtransSLRU</code></td><td>正在等待存取子交易 SLRU 快取。</td></tr><tr><td><code class="literal">SyncRep</code></td><td>正在等待讀取或更新有關同步複寫狀態的資訊。</td></tr><tr><td><code class="literal">SyncScan</code></td><td>正在等待選擇同步資料表掃描的起始位置。</td></tr><tr><td><code class="literal">TablespaceCreate</code></td><td>正在等待建立或卸除資料表空間。</td></tr><tr><td><code class="literal">TwoPhaseState</code></td><td>正在等待讀取或更新已備妥交易（prepared transaction）的狀態。</td></tr><tr><td><code class="literal">WaitEventCustom</code></td><td>正在等待讀取或更新自訂等待事件的資訊。</td></tr><tr><td><code class="literal">WaitLSN</code></td><td>正在等待讀取或更新共享的 Wait-for-LSN 狀態。</td></tr><tr><td><code class="literal">WALBufMapping</code></td><td>正在等待替換 WAL 緩衝區中的某個分頁。</td></tr><tr><td><code class="literal">WALInsert</code></td><td>正在等待將 WAL 資料插入記憶體緩衝區。</td></tr><tr><td><code class="literal">WALSummarizer</code></td><td>正在等待讀取或更新 WAL 摘要化狀態。</td></tr><tr><td><code class="literal">WALWrite</code></td><td>正在等待 WAL 緩衝區被寫入磁碟。</td></tr><tr><td><code class="literal">WrapLimitsVacuum</code></td><td>正在等待更新交易 ID 與 multixact 消耗量的限制。</td></tr><tr><td><code class="literal">XactBuffer</code></td><td>正在等待交易狀態 SLRU 緩衝區上的 I/O。</td></tr><tr><td><code class="literal">XactSLRU</code></td><td>正在等待存取交易狀態 SLRU 快取。</td></tr><tr><td><code class="literal">XactTruncation</code></td><td>正在等待執行 <code class="function">pg_xact_status</code>，或更新其可用的最舊交易 ID。</td></tr><tr><td><code class="literal">XidGen</code></td><td>正在等待配置新的交易 ID。</td></tr></tbody></table>
 
 <br><a id="WAIT-EVENT-TIMEOUT-TABLE"></a>
 
 ### 表 27.13. `Timeout` 類型的等待事件 [#](#wait-event-timeout-table) <a href="#wait-event-timeout-table" id="wait-event-timeout-table"></a>
 
-<table border="1" class="table" summary="Timeout 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">Timeout</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">BaseBackupThrottle</code></td><td>在基礎備份期間，因節流（throttling）活動而正在等待。</td></tr><tr><td><code class="literal">CheckpointWriteDelay</code></td><td>在執行檢查點期間，正在各次寫入之間等待。</td></tr><tr><td><code class="literal">PgSleep</code></td><td>因呼叫 <code class="function">pg_sleep</code> 或其同系列函式而正在等待。</td></tr><tr><td><code class="literal">RecoveryApplyDelay</code></td><td>因延遲設定，在復原期間正在等待套用 WAL。</td></tr><tr><td><code class="literal">RecoveryRetrieveRetryInterval</code></td><td>在復原期間，當任何來源（<code class="filename">pg_wal</code>、歸檔或串流）皆無可用的 WAL 資料時，正在等待。</td></tr><tr><td><code class="literal">RegisterSyncRequest</code></td><td>因要求佇列已滿，在向檢查點程序傳送同步要求時正在等待。</td></tr><tr><td><code class="literal">SpinDelay</code></td><td>在取得有爭用的自旋鎖（spinlock）時正在等待。</td></tr><tr><td><code class="literal">VacuumDelay</code></td><td>正在以成本為基礎的 vacuum 延遲點上等待。</td></tr><tr><td><code class="literal">VacuumTruncate</code></td><td>正在等待取得獨占鎖，以截斷所 vacuum 資料表結尾處的任何空白分頁。</td></tr><tr><td><code class="literal">WalSummarizerError</code></td><td>在 WAL 摘要程序發生錯誤之後正在等待。</td></tr></tbody></table>
+<table border="1" class="table" summary="Timeout 類型的等待事件"><colgroup><col/><col/></colgroup><thead><tr><th><code class="literal">Timeout</code> 等待事件</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">BaseBackupThrottle</code></td><td>在基礎備份期間，因節流（throttling）活動而正在等待。</td></tr><tr><td><code class="literal">CheckpointWriteDelay</code></td><td>在執行檢查點期間，正在各次寫入之間等待。</td></tr><tr><td><code class="literal">CommitDelay</code></td><td>正在等待 WAL 刷寫前的提交延遲。</td></tr><tr><td><code class="literal">PgSleep</code></td><td>因呼叫 <code class="function">pg_sleep</code> 或其同系列函式而正在等待。</td></tr><tr><td><code class="literal">RecoveryApplyDelay</code></td><td>因延遲設定，在復原期間正在等待套用 WAL。</td></tr><tr><td><code class="literal">RecoveryRetrieveRetryInterval</code></td><td>在復原期間，當任何來源（<code class="filename">pg_wal</code>、歸檔或串流）皆無可用的 WAL 資料時，正在等待。</td></tr><tr><td><code class="literal">RegisterSyncRequest</code></td><td>因要求佇列已滿，在向檢查點程序傳送同步要求時正在等待。</td></tr><tr><td><code class="literal">SpinDelay</code></td><td>在取得有爭用的自旋鎖（spinlock）時正在等待。</td></tr><tr><td><code class="literal">VacuumDelay</code></td><td>正在以成本為基礎的 vacuum 延遲點上等待。</td></tr><tr><td><code class="literal">VacuumTruncate</code></td><td>正在等待取得獨占鎖，以截斷所 vacuum 資料表結尾處的任何空白分頁。</td></tr><tr><td><code class="literal">WalSummarizerError</code></td><td>在 WAL 摘要程序發生錯誤之後正在等待。</td></tr></tbody></table>
 
 <br>
 
@@ -393,7 +398,7 @@ PostgreSQL 也支援回報動態資訊，說明系統目前正在進行的確切
 
 ```
 
-SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event is NOT NULL;
+SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event IS NOT NULL;
  pid  | wait_event_type | wait_event
 ------+-----------------+------------
  2540 | Lock            | relation
@@ -407,7 +412,7 @@ SELECT a.pid, a.wait_event, w.description
   FROM pg_stat_activity a JOIN
        pg_wait_events w ON (a.wait_event_type = w.type AND
                             a.wait_event = w.name)
-  WHERE a.wait_event is NOT NULL and a.state = 'active';
+  WHERE a.wait_event IS NOT NULL AND a.state = 'active';
 -[ RECORD 1 ]------------------------------------------------------​------------
 pid         | 686674
 wait_event  | WALInitSync
@@ -421,11 +426,7 @@ description | Waiting for a newly initialized WAL file to reach durable storage
 擴充功能可以將 `Extension`、
 `InjectionPoint` 及 `LWLock` 事件
 新增至[表 27.8](monitoring-stats.md#wait-event-extension-table)與
-[表 27.12](monitoring-stats.md#wait-event-lwlock-table)所示的清單中。在某些情況下，
-由擴充功能指派的 `LWLock` 名稱在所有伺服器程序中
-並非都能取得。它可能僅被回報為
-「`extension`」，而非
-擴充功能所指派的名稱。
+[表 27.12](monitoring-stats.md#wait-event-lwlock-table)所示的清單中。
 
 <a id="MONITORING-PG-STAT-REPLICATION-VIEW"></a>
 
@@ -440,7 +441,7 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 
 <a id="PG-STAT-REPLICATION-VIEW"></a>
 
-**表 27.14. `pg_stat_replication` 檢視表**
+**表 27.5. `pg_stat_replication` 檢視表**
 
 <table border="1" class="table" summary="pg_stat_replication 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -496,6 +497,9 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 <p>
        此待命伺服器透過
        <a class="xref" href="../runtime-config/runtime-config-replication.md#GUC-HOT-STANDBY-FEEDBACK">hot_standby_feedback</a> 所回報的 <code class="literal">xmin</code> 界限。
+       若使用了複寫插槽（此時待命伺服器的 <code class="literal">xmin</code> 會顯示在
+       <a class="link" href="../../internals/views/view-pg-replication-slots.md">pg_replication_slots</a> 中），
+       或停用了 <code class="varname">hot_standby_feedback</code>，此欄位將為 null。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">state</code> <code class="type">text</code>
 </p>
@@ -624,33 +628,104 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 
 完整內容請見 [27.2.6. pg_stat_wal_receiver](monitoring-stats/monitoring-pg-stat-wal-receiver-view.md#monitoring-pg-stat-wal-receiver-view)。
 
-### 27.2.7. `pg_stat_recovery_prefetch` [#](#monitoring-pg-stat-recovery-prefetch) <a href="#monitoring-pg-stat-recovery-prefetch" id="monitoring-pg-stat-recovery-prefetch"></a>
+<a id="MONITORING-PG-STAT-RECOVERY-VIEW"></a>
 
-完整內容請見 [27.2.7. pg_stat_recovery_prefetch](monitoring-stats/monitoring-pg-stat-recovery-prefetch.md#monitoring-pg-stat-recovery-prefetch)。
+### 27.2.7. `pg_stat_recovery` [#](#monitoring-pg-stat-recovery-view) <a href="#monitoring-pg-stat-recovery-view" id="monitoring-pg-stat-recovery-view"></a>
 
-### 27.2.8. `pg_stat_subscription` [#](#monitoring-pg-stat-subscription) <a href="#monitoring-pg-stat-subscription" id="monitoring-pg-stat-subscription"></a>
+`pg_stat_recovery` 檢視表最多只會有一筆資料列，顯示有關啟動程序之復原狀態的統計資訊。當伺服器不在復原中，或使用者不具有 `pg_read_all_stats` 角色的權限時，此檢視表不會傳回任何資料列。
 
-完整內容請見 [27.2.8. pg_stat_subscription](monitoring-stats/monitoring-pg-stat-subscription.md#monitoring-pg-stat-subscription)。
+<a id="PG-STAT-RECOVERY-VIEW"></a>
 
-### 27.2.9. `pg_stat_subscription_stats` [#](#monitoring-pg-stat-subscription-stats) <a href="#monitoring-pg-stat-subscription-stats" id="monitoring-pg-stat-subscription-stats"></a>
+### 表 27.8. `pg_stat_recovery` 檢視表 [#](#pg-stat-recovery-view) <a href="#pg-stat-recovery-view" id="pg-stat-recovery-view"></a>
 
-完整內容請見 [27.2.9. pg_stat_subscription_stats](monitoring-stats/monitoring-pg-stat-subscription-stats.md#monitoring-pg-stat-subscription-stats)。
+<table border="1" class="table" summary="pg_stat_recovery 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry">
+<p class="column_definition">
+        欄位類型
+       </p>
+<p>
+        說明
+       </p>
+</th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">promote_triggered</code> <code class="type">boolean</code>
+</p>
+<p>
+       若已觸發提升（promotion），則為 true。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">last_replayed_read_lsn</code> <code class="type">pg_lsn</code>
+</p>
+<p>
+       最後一筆成功重播之 WAL 紀錄的起始預寫式日誌位置。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">last_replayed_end_lsn</code> <code class="type">pg_lsn</code>
+</p>
+<p>
+       最後一筆成功重播之 WAL 紀錄的結束預寫式日誌位置加一。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">last_replayed_tli</code> <code class="type">integer</code>
+</p>
+<p>
+       最後一筆成功重播之 WAL 紀錄的時間軸。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">replay_end_lsn</code> <code class="type">pg_lsn</code>
+</p>
+<p>
+       目前正在重播之紀錄的預寫式日誌位置（結束位置加一）。若沒有正在重播的紀錄，則等於 <code class="structfield">last_replayed_end_lsn</code>。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">replay_end_tli</code> <code class="type">integer</code>
+</p>
+<p>
+       目前正在重播之 WAL 紀錄的時間軸。若沒有正在重播的紀錄，則等於 <code class="structfield">last_replayed_tli</code>。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">recovery_last_xact_time</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       復原期間最後重播之交易提交或中止紀錄的時間戳記。這是該交易的提交或中止 WAL 紀錄在主要伺服器上產生的時間。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">current_chunk_start_time</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       啟動程序觀察到重播已追上從串流複寫接收到之最新 WAL 區塊的時間。用於復原衝突的計時，以及重播／套用延遲的診斷。若尚未接收到串流 WAL，或無法取得此時間，則為 NULL。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">pause_state</code> <code class="type">text</code>
+</p>
+<p>
+       復原暫停狀態。可能的值有：</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+<code class="literal">not paused</code>：復原正常進行中。
+         </p></li><li class="listitem"><p>
+<code class="literal">pause requested</code>：已要求暫停，但復原尚未暫停。
+         </p></li><li class="listitem"><p>
+<code class="literal">paused</code>：復原已暫停。
+         </p></li></ul></div><p>
 
-### 27.2.10. `pg_stat_ssl` [#](#monitoring-pg-stat-ssl-view) <a href="#monitoring-pg-stat-ssl-view" id="monitoring-pg-stat-ssl-view"></a>
+      </p></td></tr></tbody></table>
 
-完整內容請見 [27.2.10. pg_stat_ssl](monitoring-stats/monitoring-pg-stat-ssl-view.md#monitoring-pg-stat-ssl-view)。
+### 27.2.8. `pg_stat_recovery_prefetch` [#](#monitoring-pg-stat-recovery-prefetch) <a href="#monitoring-pg-stat-recovery-prefetch" id="monitoring-pg-stat-recovery-prefetch"></a>
 
-### 27.2.11. `pg_stat_gssapi` [#](#monitoring-pg-stat-gssapi-view) <a href="#monitoring-pg-stat-gssapi-view" id="monitoring-pg-stat-gssapi-view"></a>
+完整內容請見 [27.2.8. pg_stat_recovery_prefetch](monitoring-stats/monitoring-pg-stat-recovery-prefetch.md#monitoring-pg-stat-recovery-prefetch)。
 
-完整內容請見 [27.2.11. pg_stat_gssapi](monitoring-stats/monitoring-pg-stat-gssapi-view.md#monitoring-pg-stat-gssapi-view)。
+### 27.2.9. `pg_stat_subscription` [#](#monitoring-pg-stat-subscription) <a href="#monitoring-pg-stat-subscription" id="monitoring-pg-stat-subscription"></a>
 
-### 27.2.12. `pg_stat_archiver` [#](#monitoring-pg-stat-archiver-view) <a href="#monitoring-pg-stat-archiver-view" id="monitoring-pg-stat-archiver-view"></a>
+完整內容請見 [27.2.9. pg_stat_subscription](monitoring-stats/monitoring-pg-stat-subscription.md#monitoring-pg-stat-subscription)。
 
-完整內容請見 [27.2.12. pg_stat_archiver](monitoring-stats/monitoring-pg-stat-archiver-view.md#monitoring-pg-stat-archiver-view)。
+### 27.2.10. `pg_stat_subscription_stats` [#](#monitoring-pg-stat-subscription-stats) <a href="#monitoring-pg-stat-subscription-stats" id="monitoring-pg-stat-subscription-stats"></a>
+
+完整內容請見 [27.2.10. pg_stat_subscription_stats](monitoring-stats/monitoring-pg-stat-subscription-stats.md#monitoring-pg-stat-subscription-stats)。
+
+### 27.2.11. `pg_stat_ssl` [#](#monitoring-pg-stat-ssl-view) <a href="#monitoring-pg-stat-ssl-view" id="monitoring-pg-stat-ssl-view"></a>
+
+完整內容請見 [27.2.11. pg_stat_ssl](monitoring-stats/monitoring-pg-stat-ssl-view.md#monitoring-pg-stat-ssl-view)。
+
+### 27.2.12. `pg_stat_gssapi` [#](#monitoring-pg-stat-gssapi-view) <a href="#monitoring-pg-stat-gssapi-view" id="monitoring-pg-stat-gssapi-view"></a>
+
+完整內容請見 [27.2.12. pg_stat_gssapi](monitoring-stats/monitoring-pg-stat-gssapi-view.md#monitoring-pg-stat-gssapi-view)。
+
+### 27.2.13. `pg_stat_archiver` [#](#monitoring-pg-stat-archiver-view) <a href="#monitoring-pg-stat-archiver-view" id="monitoring-pg-stat-archiver-view"></a>
+
+完整內容請見 [27.2.13. pg_stat_archiver](monitoring-stats/monitoring-pg-stat-archiver-view.md#monitoring-pg-stat-archiver-view)。
 
 <a id="MONITORING-PG-STAT-IO-VIEW"></a>
 
-### 27.2.13. `pg_stat_io` [#](#monitoring-pg-stat-io-view) <a href="#monitoring-pg-stat-io-view" id="monitoring-pg-stat-io-view"></a>
+### 27.2.14. `pg_stat_io` [#](#monitoring-pg-stat-io-view) <a href="#monitoring-pg-stat-io-view" id="monitoring-pg-stat-io-view"></a>
 
 <a id="id-1.6.14.7.17.2"></a>
 
@@ -664,7 +739,7 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
 
 <a id="PG-STAT-IO-VIEW"></a>
 
-### 表 27.23. `pg_stat_io` 檢視表 [#](#pg-stat-io-view) <a href="#pg-stat-io-view" id="pg-stat-io-view"></a>
+### 表 27.15. `pg_stat_io` 檢視表 [#](#pg-stat-io-view) <a href="#pg-stat-io-view" id="pg-stat-io-view"></a>
 
 <table border="1" class="table" summary="pg_stat_io 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry">
 <p class="column_definition">
@@ -753,7 +828,8 @@ WAL 傳送程序都會有一筆資料列，顯示有關該
         <code class="varname">object</code> 不是 <code class="literal">wal</code>，
         或者若啟用了 <a class="xref" href="../runtime-config/runtime-config-statistics.md#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a>
         且 <code class="varname">object</code> 為 <code class="literal">wal</code>；
-        否則為零）
+        否則為零）。這可能包含等待由另一個後端所發起之讀取的時間。在此情況下，
+        <code class="structfield">reads</code> 可能仍為零。
        </p>
 </td></tr><tr><td class="catalog_table_entry">
 <p class="column_definition">
@@ -936,33 +1012,158 @@ writer` 的資料列中，`reads` 將
 
 譯註：上述說法有例外：pg_stat_io 中 WAL 相關 I/O 的等待時間由 track_wal_io_timing 控制，因此即使未啟用 track_io_timing，這些欄位仍可能為非零值。比較 WAL 作業次數與時間時，同樣要留意 track_wal_io_timing 在統計期間是否一直啟用。
 
-### 27.2.14. `pg_stat_bgwriter` [#](#monitoring-pg-stat-bgwriter-view) <a href="#monitoring-pg-stat-bgwriter-view" id="monitoring-pg-stat-bgwriter-view"></a>
+<a id="MONITORING-PG-STAT-LOCK-VIEW"></a>
 
-完整內容請見 [27.2.14. pg_stat_bgwriter](monitoring-stats/monitoring-pg-stat-bgwriter-view.md#monitoring-pg-stat-bgwriter-view)。
+### 27.2.15. `pg_stat_lock` [#](#monitoring-pg-stat-lock-view) <a href="#monitoring-pg-stat-lock-view" id="monitoring-pg-stat-lock-view"></a>
 
-### 27.2.15. `pg_stat_checkpointer` [#](#monitoring-pg-stat-checkpointer-view) <a href="#monitoring-pg-stat-checkpointer-view" id="monitoring-pg-stat-checkpointer-view"></a>
+`pg_stat_lock` 檢視表中，每種鎖定類型各會有一筆資料列，顯示整個叢集的鎖定統計資訊。
 
-完整內容請見 [27.2.15. pg_stat_checkpointer](monitoring-stats/monitoring-pg-stat-checkpointer-view.md#monitoring-pg-stat-checkpointer-view)。
+<a id="PG-STAT-LOCK-VIEW"></a>
 
-### 27.2.16. `pg_stat_wal` [#](#monitoring-pg-stat-wal-view) <a href="#monitoring-pg-stat-wal-view" id="monitoring-pg-stat-wal-view"></a>
+### 表 27.16. `pg_stat_lock` 檢視表 [#](#pg-stat-lock-view) <a href="#pg-stat-lock-view" id="pg-stat-lock-view"></a>
 
-完整內容請見 [27.2.16. pg_stat_wal](monitoring-stats/monitoring-pg-stat-wal-view.md#monitoring-pg-stat-wal-view)。
+<table border="1" class="table" summary="pg_stat_lock 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry">
+<p class="column_definition">
+        欄位類型
+       </p>
+<p>
+        說明
+       </p>
+</th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">locktype</code> <code class="type">text</code>
+</p>
+<p>
+       可鎖定物件的類型。詳情請參閱 <a class="link" href="../../internals/views/view-pg-locks.md"><code class="structname">pg_locks</code></a>。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">waits</code> <code class="type">bigint</code>
+</p>
+<p>
+       此類型的鎖定因衝突的鎖定而必須等待的次數。只有在等待超過 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT">deadlock_timeout</a> 之後成功取得鎖定時，才會遞增。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">wait_time</code> <code class="type">double precision</code>
+</p>
+<p>
+       等待此類型鎖定所花費的總時間，以毫秒為單位。只有在等待超過 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT">deadlock_timeout</a> 之後成功取得鎖定時，才會遞增。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">fastpath_exceeded</code> <code class="type">bigint</code>
+</p>
+<p>
+       因超過快速路徑（fast path）插槽上限，而無法透過快速路徑取得此類型鎖定的次數。增加 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-locks.html#GUC-MAX-LOCKS-PER-TRANSACTION">max_locks_per_transaction</a> 可以減少此數值。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間。
+      </p></td></tr></tbody></table>
 
-### 27.2.17. `pg_stat_database` [#](#monitoring-pg-stat-database-view) <a href="#monitoring-pg-stat-database-view" id="monitoring-pg-stat-database-view"></a>
+### 27.2.16. `pg_stat_bgwriter` [#](#monitoring-pg-stat-bgwriter-view) <a href="#monitoring-pg-stat-bgwriter-view" id="monitoring-pg-stat-bgwriter-view"></a>
 
-完整內容請見 [27.2.17. pg_stat_database](monitoring-stats/monitoring-pg-stat-database-view.md#monitoring-pg-stat-database-view)。
+完整內容請見 [27.2.16. pg_stat_bgwriter](monitoring-stats/monitoring-pg-stat-bgwriter-view.md#monitoring-pg-stat-bgwriter-view)。
 
-### 27.2.18. `pg_stat_database_conflicts` [#](#monitoring-pg-stat-database-conflicts-view) <a href="#monitoring-pg-stat-database-conflicts-view" id="monitoring-pg-stat-database-conflicts-view"></a>
+### 27.2.17. `pg_stat_checkpointer` [#](#monitoring-pg-stat-checkpointer-view) <a href="#monitoring-pg-stat-checkpointer-view" id="monitoring-pg-stat-checkpointer-view"></a>
 
-完整內容請見 [27.2.18. pg_stat_database_conflicts](monitoring-stats/monitoring-pg-stat-database-conflicts-view.md#monitoring-pg-stat-database-conflicts-view)。
+完整內容請見 [27.2.17. pg_stat_checkpointer](monitoring-stats/monitoring-pg-stat-checkpointer-view.md#monitoring-pg-stat-checkpointer-view)。
 
-### 27.2.19. `pg_stat_all_tables` [#](#monitoring-pg-stat-all-tables-view) <a href="#monitoring-pg-stat-all-tables-view" id="monitoring-pg-stat-all-tables-view"></a>
+### 27.2.18. `pg_stat_wal` [#](#monitoring-pg-stat-wal-view) <a href="#monitoring-pg-stat-wal-view" id="monitoring-pg-stat-wal-view"></a>
 
-完整內容請見 [27.2.19. pg_stat_all_tables](monitoring-stats/monitoring-pg-stat-all-tables-view.md#monitoring-pg-stat-all-tables-view)。
+完整內容請見 [27.2.18. pg_stat_wal](monitoring-stats/monitoring-pg-stat-wal-view.md#monitoring-pg-stat-wal-view)。
+
+### 27.2.19. `pg_stat_database` [#](#monitoring-pg-stat-database-view) <a href="#monitoring-pg-stat-database-view" id="monitoring-pg-stat-database-view"></a>
+
+完整內容請見 [27.2.19. pg_stat_database](monitoring-stats/monitoring-pg-stat-database-view.md#monitoring-pg-stat-database-view)。
+
+### 27.2.20. `pg_stat_database_conflicts` [#](#monitoring-pg-stat-database-conflicts-view) <a href="#monitoring-pg-stat-database-conflicts-view" id="monitoring-pg-stat-database-conflicts-view"></a>
+
+完整內容請見 [27.2.20. pg_stat_database_conflicts](monitoring-stats/monitoring-pg-stat-database-conflicts-view.md#monitoring-pg-stat-database-conflicts-view)。
+
+### 27.2.21. `pg_stat_all_tables` [#](#monitoring-pg-stat-all-tables-view) <a href="#monitoring-pg-stat-all-tables-view" id="monitoring-pg-stat-all-tables-view"></a>
+
+完整內容請見 [27.2.21. pg_stat_all_tables](monitoring-stats/monitoring-pg-stat-all-tables-view.md#monitoring-pg-stat-all-tables-view)。
+
+<a id="MONITORING-PG-STAT-AUTOVACUUM-SCORES-VIEW"></a>
+
+### 27.2.22. `pg_stat_autovacuum_scores` [#](#monitoring-pg-stat-autovacuum-scores-view) <a href="#monitoring-pg-stat-autovacuum-scores-view" id="monitoring-pg-stat-autovacuum-scores-view"></a>
+
+`pg_stat_autovacuum_scores` 檢視表中，目前資料庫的每個資料表（包括 TOAST 資料表）各會有一筆資料列，顯示該資料表目前的自動清理（autovacuum）分數。自動清理會依據 `score` 來決定符合處理條件之資料表的優先順序，分數越高代表優先權越高。詳情請參閱[第 24.1.6.1 節](https://www.postgresql.org/docs/19/routine-vacuuming.html#AUTOVACUUM-PRIORITY)。
+
+雖然此檢視表產生結果的方式與自動清理工作程序相同，但它使用的是目前的來源資訊，這可能與自動清理工作程序收集待處理資料表清單時所看到的來源資訊不同。因此，此檢視表並不是完全可靠的指標，無法確切指出自動清理會處理哪些資料表，以及以何種順序處理。
+
+<a id="PG-STAT-AUTOVACUUM-SCORES-VIEW"></a>
+
+### 表 27.23. `pg_stat_autovacuum_scores` 檢視表 [#](#pg-stat-autovacuum-scores-view) <a href="#pg-stat-autovacuum-scores-view" id="pg-stat-autovacuum-scores-view"></a>
+
+<table border="1" class="table" summary="pg_stat_autovacuum_scores 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry">
+<p class="column_definition">
+        欄位類型
+       </p>
+<p>
+        說明
+       </p>
+</th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">relid</code> <code class="type">oid</code>
+</p>
+<p>
+       資料表的 OID。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">schemaname</code> <code class="type">name</code>
+</p>
+<p>
+       資料表所在綱要的名稱。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">relname</code> <code class="type">name</code>
+</p>
+<p>
+       資料表的名稱。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">score</code> <code class="type">double precision</code>
+</p>
+<p>
+       所有分項分數中的最大值。這是自動清理用來排序待處理資料表清單的值。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">xid_score</code> <code class="type">double precision</code>
+</p>
+<p>
+       交易 ID 年齡的分項分數。分數大於 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-FREEZE-SCORE-WEIGHT">autovacuum_freeze_score_weight</a> 表示自動清理會為了防止交易 ID 迴繞而清理該資料表。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">mxid_score</code> <code class="type">double precision</code>
+</p>
+<p>
+       多重交易（multixact）ID 年齡的分項分數。分數大於 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-MULTIXACT-FREEZE-SCORE-WEIGHT">autovacuum_multixact_freeze_score_weight</a> 表示自動清理會為了防止多重交易 ID 迴繞而清理該資料表。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">vacuum_score</code> <code class="type">double precision</code>
+</p>
+<p>
+       清理的分項分數。分數大於 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-SCORE-WEIGHT">autovacuum_vacuum_score_weight</a> 表示自動清理會清理該資料表（除非自動清理已停用）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">vacuum_insert_score</code> <code class="type">double precision</code>
+</p>
+<p>
+       插入觸發清理的分項分數。分數大於 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-VACUUM-INSERT-SCORE-WEIGHT">autovacuum_vacuum_insert_score_weight</a> 表示自動清理會清理該資料表（除非自動清理已停用）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">analyze_score</code> <code class="type">double precision</code>
+</p>
+<p>
+       分析的分項分數。分數大於 <a class="xref" href="https://www.postgresql.org/docs/19/runtime-config-vacuum.html#GUC-AUTOVACUUM-ANALYZE-SCORE-WEIGHT">autovacuum_analyze_score_weight</a> 表示自動清理會分析該資料表（除非自動清理已停用）。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">do_vacuum</code> <code class="type">bool</code>
+</p>
+<p>
+       自動清理是否會清理該資料表。請注意，即使各分項分數顯示自動清理會清理該資料表，若自動清理已停用，此值仍可能為 <code class="literal">false</code>。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">do_analyze</code> <code class="type">bool</code>
+</p>
+<p>
+       自動清理是否會分析該資料表。請注意，即使各分項分數顯示自動清理會分析該資料表，若自動清理已停用，此值仍可能為 <code class="literal">false</code>。
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">for_wraparound</code> <code class="type">bool</code>
+</p>
+<p>
+       自動清理是否會為了防止迴繞而清理該資料表。
+      </p></td></tr></tbody></table>
 
 <a id="MONITORING-PG-STAT-ALL-INDEXES-VIEW"></a>
 
-### 27.2.20. `pg_stat_all_indexes` [#](#monitoring-pg-stat-all-indexes-view) <a href="#monitoring-pg-stat-all-indexes-view" id="monitoring-pg-stat-all-indexes-view"></a>
+### 27.2.23. `pg_stat_all_indexes` [#](#monitoring-pg-stat-all-indexes-view) <a href="#monitoring-pg-stat-all-indexes-view" id="monitoring-pg-stat-all-indexes-view"></a>
 
 <a id="id-1.6.14.7.24.2"></a>
 
@@ -976,7 +1177,7 @@ writer` 的資料列中，`reads` 將
 
 <a id="PG-STAT-ALL-INDEXES-VIEW"></a>
 
-**表 27.30. `pg_stat_all_indexes` 檢視表**
+**表 27.24. `pg_stat_all_indexes` 檢視表**
 
 <table border="1" class="table" summary="pg_stat_all_indexes 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -1029,6 +1230,11 @@ writer` 的資料列中，`reads` 將
 </p>
 <p>
        使用此索引的簡單索引掃描所擷取的存活資料表資料列數
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+<code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+</p>
+<p>
+       這些統計資訊上次重設的時間
       </p></td></tr></tbody></table>
 
 <br>
@@ -1066,7 +1272,7 @@ writer` 的資料列中，`reads` 將
 
 這種情況可能發生於使用特定 SQL 結構，
 以搜尋符合多個純量值清單或陣列中任一值之資料列的查詢
-（請參閱[第 9.25 節](../../the-sql-language/functions/functions-comparisons.md)）。這種情況
+（請參閱[第 9.26 節](../../the-sql-language/functions/functions-comparisons.md)）。這種情況
 也可能發生於使用
 `column_name =
 value1 OR
@@ -1084,29 +1290,29 @@ value2 ...` 結構的查詢，
 索引搜尋總次數。有關此運作方式的範例，
 請參閱[第 14.1.2 節](../../the-sql-language/performance-tips/using-explain.md#using-explain-analyze)。
 
-### 27.2.21. `pg_statio_all_tables` [#](#monitoring-pg-statio-all-tables-view) <a href="#monitoring-pg-statio-all-tables-view" id="monitoring-pg-statio-all-tables-view"></a>
+### 27.2.24. `pg_statio_all_tables` [#](#monitoring-pg-statio-all-tables-view) <a href="#monitoring-pg-statio-all-tables-view" id="monitoring-pg-statio-all-tables-view"></a>
 
-完整內容請見 [27.2.21. pg_statio_all_tables](monitoring-stats/monitoring-pg-statio-all-tables-view.md#monitoring-pg-statio-all-tables-view)。
+完整內容請見 [27.2.24. pg_statio_all_tables](monitoring-stats/monitoring-pg-statio-all-tables-view.md#monitoring-pg-statio-all-tables-view)。
 
-### 27.2.22. `pg_statio_all_indexes` [#](#monitoring-pg-statio-all-indexes-view) <a href="#monitoring-pg-statio-all-indexes-view" id="monitoring-pg-statio-all-indexes-view"></a>
+### 27.2.25. `pg_statio_all_indexes` [#](#monitoring-pg-statio-all-indexes-view) <a href="#monitoring-pg-statio-all-indexes-view" id="monitoring-pg-statio-all-indexes-view"></a>
 
-完整內容請見 [27.2.22. pg_statio_all_indexes](monitoring-stats/monitoring-pg-statio-all-indexes-view.md#monitoring-pg-statio-all-indexes-view)。
+完整內容請見 [27.2.25. pg_statio_all_indexes](monitoring-stats/monitoring-pg-statio-all-indexes-view.md#monitoring-pg-statio-all-indexes-view)。
 
-### 27.2.23. `pg_statio_all_sequences` [#](#monitoring-pg-statio-all-sequences-view) <a href="#monitoring-pg-statio-all-sequences-view" id="monitoring-pg-statio-all-sequences-view"></a>
+### 27.2.26. `pg_statio_all_sequences` [#](#monitoring-pg-statio-all-sequences-view) <a href="#monitoring-pg-statio-all-sequences-view" id="monitoring-pg-statio-all-sequences-view"></a>
 
-完整內容請見 [27.2.23. pg_statio_all_sequences](monitoring-stats/monitoring-pg-statio-all-sequences-view.md#monitoring-pg-statio-all-sequences-view)。
+完整內容請見 [27.2.26. pg_statio_all_sequences](monitoring-stats/monitoring-pg-statio-all-sequences-view.md#monitoring-pg-statio-all-sequences-view)。
 
-### 27.2.24. `pg_stat_user_functions` [#](#monitoring-pg-stat-user-functions-view) <a href="#monitoring-pg-stat-user-functions-view" id="monitoring-pg-stat-user-functions-view"></a>
+### 27.2.27. `pg_stat_user_functions` [#](#monitoring-pg-stat-user-functions-view) <a href="#monitoring-pg-stat-user-functions-view" id="monitoring-pg-stat-user-functions-view"></a>
 
-完整內容請見 [27.2.24. pg_stat_user_functions](monitoring-stats/monitoring-pg-stat-user-functions-view.md#monitoring-pg-stat-user-functions-view)。
+完整內容請見 [27.2.27. pg_stat_user_functions](monitoring-stats/monitoring-pg-stat-user-functions-view.md#monitoring-pg-stat-user-functions-view)。
 
-### 27.2.25. `pg_stat_slru` [#](#monitoring-pg-stat-slru-view) <a href="#monitoring-pg-stat-slru-view" id="monitoring-pg-stat-slru-view"></a>
+### 27.2.28. `pg_stat_slru` [#](#monitoring-pg-stat-slru-view) <a href="#monitoring-pg-stat-slru-view" id="monitoring-pg-stat-slru-view"></a>
 
-完整內容請見 [27.2.25. pg_stat_slru](monitoring-stats/monitoring-pg-stat-slru-view.md#monitoring-pg-stat-slru-view)。
+完整內容請見 [27.2.28. pg_stat_slru](monitoring-stats/monitoring-pg-stat-slru-view.md#monitoring-pg-stat-slru-view)。
 
 <a id="MONITORING-STATS-FUNCTIONS"></a>
 
-### 27.2.26. 統計函式 [#](#monitoring-stats-functions) <a href="#monitoring-stats-functions" id="monitoring-stats-functions"></a>
+### 27.2.29. 統計函式 [#](#monitoring-stats-functions) <a href="#monitoring-stats-functions" id="monitoring-stats-functions"></a>
 
 透過撰寫使用上述標準檢視表所使用之相同底層統計資訊存取函式的查詢，
 也可以建立其他檢視統計資訊的方式。有關函式名稱等
@@ -1120,11 +1326,11 @@ value2 ...` 結構的查詢，
 資料表、索引與函式。
 
 有關累計統計系統的其他函式，列於
-[表 27.36](monitoring-stats.md#monitoring-stats-funcs-table)中。
+[表 27.30](monitoring-stats.md#monitoring-stats-funcs-table)中。
 
 <a id="MONITORING-STATS-FUNCS-TABLE"></a>
 
-### 表 27.36. 其他統計函式 [#](#monitoring-stats-funcs-table) <a href="#monitoring-stats-funcs-table" id="monitoring-stats-funcs-table"></a>
+### 表 27.30. 其他統計函式 [#](#monitoring-stats-funcs-table) <a href="#monitoring-stats-funcs-table" id="monitoring-stats-funcs-table"></a>
 
 <table border="1" class="table" summary="其他統計函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -1246,6 +1452,9 @@ value2 ...` 結構的查詢，
 <code class="literal">io</code>：重設
           <code class="structname">pg_stat_io</code> 檢視表中所顯示的所有計數器。
          </p></li><li class="listitem"><p>
+<code class="literal">lock</code>：重設
+          <code class="structname">pg_stat_lock</code> 檢視表中所顯示的所有計數器。
+         </p></li><li class="listitem"><p>
 <code class="literal">recovery_prefetch</code>：重設
           <code class="structname">pg_stat_recovery_prefetch</code> 檢視表中所顯示的所有計數器。
          </p></li><li class="listitem"><p>
@@ -1270,6 +1479,7 @@ value2 ...` 結構的查詢，
 <p>
         將目前資料庫中或整個叢集所有資料庫共享的單一
         資料表或索引的統計資訊重設為零。
+        它也會重設目前資料庫中單一序列或具體化檢視表的統計資訊。
        </p>
 <p>
         此函式預設僅限超級使用者使用，但可以將 EXECUTE 權限
@@ -1369,7 +1579,7 @@ value2 ...` 結構的查詢，
 包含每個後端程序所有可用資訊的記錄。
 有時候，僅取得這些資訊的一部分可能較為方便。
 在這種情況下，可以使用另一組逐後端統計資訊
-存取函式；這些函式列於[表 27.37](monitoring-stats.md#monitoring-stats-backend-funcs-table)中。
+存取函式；這些函式列於[表 27.31](monitoring-stats.md#monitoring-stats-backend-funcs-table)中。
 這些存取函式使用的是工作階段的後端 ID 編號，這是一個
 小型整數（>= 0），與任何並行工作階段的後端 ID 不同，
 不過某個工作階段結束後，其 ID 可能會立即被回收再利用。
@@ -1389,7 +1599,7 @@ FROM pg_stat_get_backend_idset() AS backendid;
 
 <a id="MONITORING-STATS-BACKEND-FUNCS-TABLE"></a>
 
-### 表 27.37. 逐後端統計函式 [#](#monitoring-stats-backend-funcs-table) <a href="#monitoring-stats-backend-funcs-table" id="monitoring-stats-backend-funcs-table"></a>
+### 表 27.31. 逐後端統計函式 [#](#monitoring-stats-backend-funcs-table) <a href="#monitoring-stats-backend-funcs-table" id="monitoring-stats-backend-funcs-table"></a>
 
 <table border="1" class="table" summary="逐後端統計函式"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -1462,7 +1672,7 @@ FROM pg_stat_get_backend_idset() AS backendid;
         資訊記錄。
         所回傳的欄位有 <em class="parameter"><code>subxact_count</code></em>（此後端
         子交易快取中的子交易數量），
-        以及 <em class="parameter"><code>subxact_overflow</code></em>（表示
+        以及 <em class="parameter"><code>subxact_overflowed</code></em>（表示
         此後端的子交易快取是否已溢位）。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.6.14.7.30.7.2.2.10.1.1.1"></a>
@@ -1501,4 +1711,4 @@ FROM pg_stat_get_backend_idset() AS backendid;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
