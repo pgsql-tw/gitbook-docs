@@ -1,6 +1,6 @@
 <a id="LOGICAL-REPLICATION-CONFLICTS"></a>
 
-## 29.7. 衝突 [#](#logical-replication-conflicts) <a href="#logical-replication-conflicts" id="logical-replication-conflicts"></a>
+## 29.8. 衝突 [#](#logical-replication-conflicts) <a href="#logical-replication-conflicts" id="logical-replication-conflicts"></a>
 
 邏輯複寫的行為與一般 DML 操作類似：即使資料在訂閱端本機已被變更，
 資料仍然會被更新。若接收到的資料違反任何限制條件，複寫就會停止。
@@ -40,6 +40,10 @@
     限制條件，導致該資料列被插入到新的分割區中，而新資料列若違反
     `NOT DEFERRABLE` 唯一值限制條件，就可能出現
     `insert_exists` 衝突。
+<a id="CONFLICT-UPDATE-DELETED"></a>
+
+`update_deleted`
+:   要更新的資料列已被另一個來源並行刪除。在這種情況下，更新會被直接略過。請注意，只有在啟用 [`track_commit_timestamp`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP) 與 [`retain_dead_tuples`](../../reference/sql-commands/sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples) 時，才能偵測到這種衝突。請注意，若因資料表被截斷而找不到資料列，只會發生 `update_missing` 衝突。此外，若該資料列是由同一個來源刪除，也會發生 `update_missing` 衝突。
 <a id="CONFLICT-UPDATE-MISSING"></a>
 
 `update_missing` [#](#CONFLICT-UPDATE-MISSING)
@@ -74,13 +78,12 @@
 ```
 
 LOG:  conflict detected on relation "schemaname.tablename": conflict=conflict_type
-DETAIL:  detailed_explanation.
-{detail_values [; ... ]}.
+DETAIL:  detailed_explanation[: detail_values [, ... ]].
 
 where detail_values is one of:
 
-    Key (column_name [, ...])=(column_value [, ...])
-    existing local row [(column_name [, ...])=](column_value [, ...])
+    key (column_name [, ...])=(column_value [, ...])
+    local row [(column_name [, ...])=](column_value [, ...])
     remote row [(column_name [, ...])=](column_value [, ...])
     replica identity {(column_name [, ...])=(column_value [, ...]) | full [(column_name [, ...])=](column_value [, ...])}
 ```
@@ -95,13 +98,13 @@ where detail_values is one of:
 
 `DETAIL`
 :   * *`detailed_explanation`* 包含
-      修改該既有本機資料列的交易的來源、交易 ID 與提交時間戳記
+      修改該本機資料列的交易的來源、交易 ID 與提交時間戳記
       （若有的話）。
-    * `Key` 區段包含違反唯一值限制條件的本機
+    * `key` 區段包含違反唯一值限制條件的本機
       資料列鍵值，適用於
       `insert_exists`、`update_exists` 或
       `multiple_unique_conflicts` 衝突。
-    * `existing local row` 區段包含本機
+    * `local row` 區段包含本機
       資料列，適用於以下情況：其來源與遠端資料列不同，適用於
       `update_origin_differs` 或 `delete_origin_differs`
       衝突；或者其鍵值與遠端資料列衝突，適用於
@@ -117,7 +120,7 @@ where detail_values is one of:
       [`REPLICA IDENTITY FULL`](../../reference/sql-commands/sql-altertable-replica-identity.md#sql-altertable-replica-identity-full)，
       這裡可能會包含完整的資料列值。
     * *`column_name`* 是欄位名稱。
-      對於 `existing local row`、`remote row`
+      對於 `local row`、`remote row`
       與 `replica identity full` 的情況，只有在使用者
       沒有權限存取資料表所有欄位時，才會記錄欄位名稱。若有記錄欄位名稱，
       它們出現的順序會與對應的欄位值相同。
@@ -148,17 +151,17 @@ where detail_values is one of:
 ```
 
 ERROR:  conflict detected on relation "public.test": conflict=insert_exists
-DETAIL:  Key already exists in unique index "t_pkey", which was modified locally in transaction 740 at 2024-06-26 10:47:04.727375+08.
-Key (c)=(1); existing local row (1, 'local'); remote row (1, 'remote').
-CONTEXT:  processing remote data for replication origin "pg_16395" during "INSERT" for replication target relation "public.test" in transaction 725 finished at 0/14C0378
+DETAIL:  Could not apply remote change: remote row (1, 'remote').
+Key already exists in unique index "test_pkey", modified locally in transaction 800 at 2026-01-16 18:15:25.652759+09: key (c)=(1), local row (1, 'local').
+CONTEXT:  processing remote data for replication origin "pg_16395" during "INSERT" for replication target relation "public.test" in transaction 725 finished at 0/014C0378
 ```
 
 違反限制條件之變更所屬交易的 LSN，以及複寫來源名稱，都可以從伺服器日誌中
-找到（在上例中為 LSN 0/14C0378 與複寫來源
+找到（在上例中為 LSN 0/014C0378 與複寫來源
 `pg_16395`）。你可以使用
 [`ALTER SUBSCRIPTION ... SKIP`](../../reference/sql-commands/sql-altersubscription.md#SQL-ALTERSUBSCRIPTION-PARAMS-SKIP)
 搭配結束 LSN（finish LSN）
-（即 LSN 0/14C0378）來略過造成衝突的交易。結束 LSN 可以是該交易
+（即 LSN 0/014C0378）來略過造成衝突的交易。結束 LSN 可以是該交易
 在發布端上提交或準備妥當（prepared）時所對應的 LSN。此外，
 也可以透過呼叫
 [`pg_replication_origin_advance()`](../../the-sql-language/functions/functions-admin/functions-replication.md#functions-replication-table)
@@ -167,7 +170,7 @@ CONTEXT:  processing remote data for replication origin "pg_16395" during "INSER
 暫時停用該訂閱，或者該訂閱也可以搭配使用
 [`disable_on_error`](../../reference/sql-commands/sql-createsubscription-parameters.md#sql-createsubscription-params-with-disable-on-error)
 選項。接著，你就可以使用 *`node_name`*（即
-`pg_16395`）與結束 LSN 的下一個 LSN（即 0/14C0379），
+`pg_16395`）與結束 LSN 的下一個 LSN（即 0/014C0379），
 來呼叫 `pg_replication_origin_advance()`
 函式。各個來源目前的位置，可以在
 [`pg_replication_origin_status`](../../internals/views/view-pg-replication-origin-status.md)
@@ -193,4 +196,4 @@ SKIP`](../../reference/sql-commands/sql-altersubscription.md)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-conflicts.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-conflicts.html)（原文版本：19.0；核對日期：2026-12-06）
