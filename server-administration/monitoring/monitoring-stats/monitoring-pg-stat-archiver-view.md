@@ -1,8 +1,8 @@
-# 27.2.12. pg_stat_archiver
+# 27.2.13. pg_stat_archiver
 
 <a id="MONITORING-PG-STAT-ARCHIVER-VIEW"></a>
 
-## 27.2.12. `pg_stat_archiver` [#](#monitoring-pg-stat-archiver-view) <a href="#monitoring-pg-stat-archiver-view" id="monitoring-pg-stat-archiver-view"></a>
+## 27.2.13. `pg_stat_archiver` [#](#monitoring-pg-stat-archiver-view) <a href="#monitoring-pg-stat-archiver-view" id="monitoring-pg-stat-archiver-view"></a>
 
 <a id="id-1.6.14.7.16.2"></a>
 
@@ -11,7 +11,7 @@
 
 <a id="PG-STAT-ARCHIVER-VIEW"></a>
 
-### 表 27.22. `pg_stat_archiver` 檢視表 [#](#pg-stat-archiver-view) <a href="#pg-stat-archiver-view" id="pg-stat-archiver-view"></a>
+### 表 27.14. `pg_stat_archiver` 檢視表 [#](#pg-stat-archiver-view) <a href="#pg-stat-archiver-view" id="pg-stat-archiver-view"></a>
 
 <table border="1" class="table" summary="pg_stat_archiver 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -66,4 +66,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
