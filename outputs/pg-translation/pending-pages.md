@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：203 頁。
+待譯頁面：202 頁。
 
 
 ## 前言
@@ -221,7 +221,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/performance-tips/planner-stats.md` — 14.2. 規劃器使用的統計資訊 #（待核對）
 - [x] `the-sql-language/performance-tips/explicit-joins.md` — 14.3. 以明確的 `JOIN` 子句控制規劃器
 - [ ] `the-sql-language/performance-tips/populate.md` — 14.4. 填入資料庫 #（待核對）
-- [ ] `the-sql-language/performance-tips/non-durability.md` — 14.5. 非持久性設定 #（待核對）
+- [x] `the-sql-language/performance-tips/non-durability.md` — 14.5. 非持久性設定
 - [x] `the-sql-language/parallel-query/README.md` — 第 15 章 平行查詢
 - [x] `the-sql-language/parallel-query/how-parallel-query-works.md` — 15.1. 平行查詢的運作方式
 - [x] `the-sql-language/parallel-query/when-can-parallel-query-be-used.md` — 15.2. 何時可以使用平行查詢？
