@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：256 頁。
+待譯頁面：255 頁。
 
 
 ## 前言
@@ -276,7 +276,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/runtime-config/runtime-config-preset.md` — 19.15. 預設選項
 - [x] `server-administration/runtime-config/runtime-config-custom.md` — 19.16. 自訂選項
 - [x] `server-administration/runtime-config/runtime-config-developer.md` — 19.17. 開發人員選項
-- [ ] `server-administration/runtime-config/runtime-config-short.md` — 19.18. 簡短選項 #（待核對）
+- [x] `server-administration/runtime-config/runtime-config-short.md` — 19.18. 簡短選項
 - [x] `server-administration/client-authentication/README.md` — 第 20 章 用戶端認證
 - [x] `server-administration/client-authentication/auth-pg-hba-conf.md` — 20.1. `pg_hba.conf` 檔案
 - [x] `server-administration/client-authentication/auth-username-maps.md` — 20.2. 使用者名稱對應
