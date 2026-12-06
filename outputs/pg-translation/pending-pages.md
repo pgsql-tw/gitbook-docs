@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：200 頁。
+待譯頁面：199 頁。
 
 
 ## 前言
@@ -216,7 +216,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/mvcc/mvcc-serialization-failure-handling.md` — 13.5. 序列化失敗的處理 #（待核對）
 - [ ] `the-sql-language/mvcc/mvcc-caveats.md` — 13.6. 注意事項 #（待核對）
 - [ ] `the-sql-language/mvcc/locking-indexes.md` — 13.7. 鎖定與索引 #（待核對）
-- [ ] `the-sql-language/performance-tips/README.md` — 第 14 章 效能提示（待核對）
+- [x] `the-sql-language/performance-tips/README.md` — 第 14 章 效能提示
 - [ ] `the-sql-language/performance-tips/using-explain.md` — 14.1. 使用 EXPLAIN #（待核對）
 - [x] `the-sql-language/performance-tips/planner-stats.md` — 14.2. 規劃器使用的統計資訊
 - [x] `the-sql-language/performance-tips/explicit-joins.md` — 14.3. 以明確的 `JOIN` 子句控制規劃器
