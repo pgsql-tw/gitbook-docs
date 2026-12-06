@@ -1,6 +1,6 @@
 <a id="AUTH-PAM"></a>
 
-## 20.13. PAM 驗證 [#](#auth-pam) <a href="#auth-pam" id="auth-pam"></a>
+## 20.12. PAM 驗證 [#](#auth-pam) <a href="#auth-pam" id="auth-pam"></a>
 
 <a id="id-1.6.7.20.2"></a>
 
@@ -37,4 +37,4 @@ PAM 支援下列設定選項：
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-pam.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-pam.html)（原文版本：19.0；核對日期：2026-12-06）
