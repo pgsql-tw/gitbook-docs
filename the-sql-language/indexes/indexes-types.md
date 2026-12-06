@@ -109,7 +109,7 @@ GIN 索引是「反向索引」（inverted index），適用於包含多個組�
 <@   @>   =   &&
 ```
 
-（這些運算子的意義請參閱[第 9.19 節](../functions/functions-array.md)。）標準發行版本中所包含的 GIN 運算子類別，記載於[表 65.3](../../internals/indextypes/gin/gin-builtin-opclasses.md#gin-builtin-opclasses-table)。還有許多其他的 GIN 運算子類別，可以在 `contrib` 集合中或以獨立專案的形式取得。更多資訊請參閱[第 65.4 節](../../internals/indextypes/gin.md)。
+（這些運算子的意義請參閱[第 9.20 節](../functions/functions-array.md)。）標準發行版本中所包含的 GIN 運算子類別，記載於[表 65.3](../../internals/indextypes/gin/gin-builtin-opclasses.md#gin-builtin-opclasses-table)。還有許多其他的 GIN 運算子類別，可以在 `contrib` 集合中或以獨立專案的形式取得。更多資訊請參閱[第 65.4 節](../../internals/indextypes/gin.md)。
 
 <a id="INDEXES-TYPES-BRIN"></a>
 
@@ -128,4 +128,4 @@ BRIN 索引（Block Range INdexes，區塊範圍索引的簡稱）儲存的是�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/indexes-types.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/indexes-types.html)（原文版本：19.0；核對日期：2026-12-06）
