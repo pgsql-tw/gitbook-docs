@@ -426,7 +426,7 @@
         * [34.4.4.2. 存取特殊資料型別](client-interfaces/ecpg/ecpg-variables-special-types.md)
         * [34.4.4.3. 非基本型別的主機變數](client-interfaces/ecpg/ecpg-variables-nonprimitive-c.md)
       * [34.4.5. 處理非基本 SQL 資料型別](client-interfaces/ecpg/ecpg-variables-nonprimitive-sql.md)
-    * [34.5. 動態 SQL #](client-interfaces/ecpg/ecpg-dynamic.md)
+    * [34.5. 動態 SQL #](client-interfaces/ecpg/ecpg-dynamic.md)
     * [34.6. pgtypes 函式庫 #](client-interfaces/ecpg/ecpg-pgtypes.md)
       * [34.6.2. numeric 型別](client-interfaces/ecpg/ecpg-pgtypes-numeric.md)
       * [34.6.3. date 型別](client-interfaces/ecpg/ecpg-pgtypes-date.md)
