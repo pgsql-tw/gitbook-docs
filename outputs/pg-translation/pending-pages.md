@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：398 頁。
+待譯頁面：397 頁。
 
 
 ## 前言
@@ -409,7 +409,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `client-interfaces/libpq/libpq-exec-select-info.md` — 32.3.2. 取得查詢結果資訊（待核對）
 - [ ] `client-interfaces/libpq/libpq-exec-nonselect.md` — 32.3.3. 取得其他結果資訊（待核對）
 - [ ] `client-interfaces/libpq/libpq-exec-escape-string.md` — 32.3.4. 跳脫要放入 SQL 命令的字串（待核對）
-- [ ] `client-interfaces/libpq/libpq-async.md` — 32.4. 非同步命令處理 #（待核對）
+- [x] `client-interfaces/libpq/libpq-async.md` — 32.4. 非同步命令處理
 - [ ] `client-interfaces/libpq/libpq-pipeline-mode.md` — 32.5. 管線模式 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-single-row-mode.md` — 32.6. 分塊取得查詢結果 #（待核對）
 - [ ] `client-interfaces/libpq/libpq-cancel.md` — 32.7. 取消進行中的查詢 #（待核對）
