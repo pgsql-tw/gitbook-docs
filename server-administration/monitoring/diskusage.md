@@ -27,7 +27,7 @@ PostgreSQL 資料庫系統的磁碟用量。
 [第 66.1 節](../../internals/storage/storage-file-layout.md)。
 
 你可以透過三種方式監控磁碟空間：
-使用[表 9.102](../../the-sql-language/functions/functions-admin/functions-admin-dbobject.md#functions-admin-dbsize)所列的 SQL 函式、
+使用[表 9.103](../../the-sql-language/functions/functions-admin/functions-admin-dbobject.md#functions-admin-dbsize)所列的 SQL 函式、
 使用 [oid2name](../../appendixes/contrib-prog/oid2name.md) 模組，或
 以手動方式檢查系統目錄。
 SQL 函式最容易使用，一般也建議使用它們。
@@ -131,4 +131,4 @@ ORDER BY relpages DESC;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/diskusage.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/diskusage.html)（原文版本：19.0；核對日期：2026-12-06）
