@@ -270,7 +270,7 @@
     * [20.8. Ident 認證 #](server-administration/client-authentication/auth-ident.md)
     * [20.9. Peer 驗證](server-administration/client-authentication/auth-peer.md)
     * [20.10. LDAP 認證 #](server-administration/client-authentication/auth-ldap.md)
-    * [20.11. 憑證驗證](server-administration/client-authentication/auth-cert.md)
+    * [20.11. 憑證驗證](server-administration/client-authentication/auth-cert.md)
     * [20.12. PAM 驗證 #](server-administration/client-authentication/auth-pam.md)
     * [20.13. BSD 驗證](server-administration/client-authentication/auth-bsd.md)
     * [20.14. OAuth 授權／認證 #](server-administration/client-authentication/auth-oauth.md)
