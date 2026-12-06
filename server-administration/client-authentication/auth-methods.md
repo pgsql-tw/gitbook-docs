@@ -14,7 +14,6 @@ PostgreSQL 提供多種驗證使用者的方法：
   服務。（在本機 Unix-socket 連線上，這會被視為 peer 認證。）
 * [Peer 認證](auth-peer.md)，依賴作業系統機制來識別本機連線另一端的程序。此方法不支援遠端連線。
 * [LDAP 認證](auth-ldap.md)，依賴 LDAP 認證伺服器。
-* [RADIUS 認證](auth-radius.md)，依賴 RADIUS 認證伺服器。
 * [憑證認證](auth-cert.md)，要求使用 SSL 連線，並透過檢查使用者傳送的
   SSL 憑證來進行驗證。
 * [PAM 認證](auth-pam.md)，依賴 PAM（可插拔認證模組）函式庫。
@@ -31,4 +30,4 @@ Peer 認證通常適合用於本機連線，不過在某些情況下 trust 認�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/auth-methods.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/auth-methods.html)（原文版本：19.0；核對日期：2026-12-06）
