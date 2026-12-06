@@ -34,15 +34,17 @@
 - [17.6. 受支援的平台](supported-platforms.md)
 
 - [17.7. 特定平台注意事項](installation-platform-notes.md)
-  - [17.7.1. Cygwin](installation-platform-notes.md#installation-notes-cygwin)
+  - [17.7.1. AIX](installation-platform-notes.md#installation-notes-aix)
 
-  - [17.7.2. macOS](installation-platform-notes.md#installation-notes-macos)
+  - [17.7.2. Cygwin](installation-platform-notes.md#installation-notes-cygwin)
 
-  - [17.7.3. MinGW](installation-platform-notes.md#installation-notes-mingw)
+  - [17.7.3. macOS](installation-platform-notes.md#installation-notes-macos)
 
-  - [17.7.4. Solaris](installation-platform-notes.md#installation-notes-solaris)
+  - [17.7.4. MinGW](installation-platform-notes.md#installation-notes-mingw)
 
-  - [17.7.5. Visual Studio](installation-platform-notes.md#installation-notes-visual-studio)
+  - [17.7.5. Solaris](installation-platform-notes.md#installation-notes-solaris)
+
+  - [17.7.6. Visual Studio](installation-platform-notes.md#installation-notes-visual-studio)
 
 <a id="id-1.6.4.2"></a>
 
@@ -53,4 +55,4 @@ PostgreSQL。如果你要安裝的是預先封裝好的發行版，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/installation.html)（原文版本：18.6；核對日期：2026-10-10）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/installation.html)（原文版本：19.0；核對日期：2026-12-06）
