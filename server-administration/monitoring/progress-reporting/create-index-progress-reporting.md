@@ -14,7 +14,7 @@
 
 <a id="PG-STAT-PROGRESS-CREATE-INDEX-VIEW"></a>
 
-### 表 27.43. `pg_stat_progress_create_index` 檢視表 [#](#pg-stat-progress-create-index-view) <a href="#pg-stat-progress-create-index-view" id="pg-stat-progress-create-index-view"></a>
+### 表 27.37. `pg_stat_progress_create_index` 檢視表 [#](#pg-stat-progress-create-index-view) <a href="#pg-stat-progress-create-index-view" id="pg-stat-progress-create-index-view"></a>
 
 <table border="1" class="table" summary="pg_stat_progress_create_index View"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位型別
@@ -59,7 +59,7 @@
 <code class="structfield">phase</code> <code class="type">text</code>
 </p>
 <p>
-       目前建立索引的處理階段。請參閱<a class="xref" href="#create-index-phases">表 27.44</a>。
+       目前建立索引的處理階段。請參閱<a class="xref" href="#create-index-phases">表 27.38</a>。
       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
 <code class="structfield">lockers_total</code> <code class="type">bigint</code>
 </p>
@@ -115,7 +115,7 @@
 
 <br><a id="CREATE-INDEX-PHASES"></a>
 
-### 表 27.44. CREATE INDEX 各階段 [#](#create-index-phases) <a href="#create-index-phases" id="create-index-phases"></a>
+### 表 27.38. CREATE INDEX 各階段 [#](#create-index-phases) <a href="#create-index-phases" id="create-index-phases"></a>
 
 <table border="1" class="table" summary="CREATE INDEX Phases"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th>階段</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">initializing</code></td><td>
 <code class="command">CREATE INDEX</code> 或 <code class="command">REINDEX</code>
@@ -201,4 +201,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/progress-reporting.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/progress-reporting.html)（原文版本：19.0；核對日期：2026-12-06）
