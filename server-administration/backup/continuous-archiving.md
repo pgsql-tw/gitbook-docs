@@ -131,7 +131,7 @@ PostgreSQL 盡量不對歸檔方式做任何
 
 ```
 
-archive_command = 'test ! -f /mnt/server/archivedir/%f && cp %p /mnt/server/archivedir/%f'  # Unix
+archive_command = 'test ! -f "/mnt/server/archivedir/%f" && cp "%p" "/mnt/server/archivedir/%f"'  # Unix
 archive_command = 'copy "%p" "C:\\server\\archivedir\\%f"'  # Windows
 ```
 
@@ -342,6 +342,8 @@ WAL 就不會包含足以供歸檔恢復使用的資訊。（當機恢復不受
 自較早那次備份以來已變更的區塊，
 以及足以重建該檔案目前版本所需的中繼資料。
 
+先前的備份可以位於伺服器歷史中較早的時間軸上，但不得需要超出伺服器離開該時間軸那一點之後的 WAL。否則，請改用另一個先前的備份，或製作新的完整備份。
+
 為了判斷哪些區塊需要備份，伺服器會使用儲存在
 資料目錄中、位於
 `pg_wal/summaries` 目錄下的 WAL 摘要。若
@@ -439,7 +441,7 @@ pg_basebackup 方法多了幾個
    通常較好，因為它能將對正在運作中系統的影響降到最低。若你
    想盡快開始備份，可以將 `true` 作為
    `pg_backup_start` 的第二個參數傳入，它便會
-   請求立即進行一次檢查點，該檢查點會盡可能使用
+   請求一次快速檢查點，該檢查點會盡可能使用
    最多的 I/O，並盡快完成。
 3. 使用任何方便的檔案系統備份工具
    （例如 tar 或 cpio，而非
@@ -670,7 +672,7 @@ pg_basebackup 方法多了幾個
 
 ```
 
-restore_command = 'cp /mnt/server/archivedir/%f %p'
+restore_command = 'cp "/mnt/server/archivedir/%f" "%p"'
 ```
 
 這會從 `/mnt/server/archivedir`
@@ -841,14 +843,14 @@ gzip 壓縮歸檔檔案：
 
 ```
 
-archive_command = 'gzip < %p > /mnt/server/archivedir/%f.gz'
+archive_command = 'gzip < "%p" > "/mnt/server/archivedir/%f.gz"'
 ```
 
 接著在恢復時，你就需要使用 gunzip：
 
 ```
 
-restore_command = 'gunzip < /mnt/server/archivedir/%f.gz > %p'
+restore_command = 'gunzip < "/mnt/server/archivedir/%f.gz" > "%p"'
 ```
 
 <a id="BACKUP-SCRIPTS"></a>
@@ -931,4 +933,4 @@ WAL 資料。在此之前，管理者或許會希望盡可能地
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/continuous-archiving.html)（原文版本：18.6；核對日期：2026-09-28）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/continuous-archiving.html)（原文版本：19.0；核對日期：2026-12-06）
