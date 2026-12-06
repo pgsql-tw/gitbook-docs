@@ -379,7 +379,7 @@
     * [31.5. 測試涵蓋率檢驗 #](server-administration/regress/regress-coverage.md)
 * [第四部分：用戶端介面](client-interfaces/README.md)
   * [第 32 章 libpq — C 函式庫](client-interfaces/libpq/README.md)
-    * [32.1. 資料庫連線控制函式 #](client-interfaces/libpq/libpq-connect.md)
+    * [32.1. 資料庫連線控制函式 #](client-interfaces/libpq/libpq-connect.md)
       * [32.1.1. 連線字串](client-interfaces/libpq/libpq-connstring.md)
       * [32.1.2. 參數關鍵字](client-interfaces/libpq/libpq-paramkeywords.md)
     * [32.2. 連線狀態函式 #](client-interfaces/libpq/libpq-status.md)
