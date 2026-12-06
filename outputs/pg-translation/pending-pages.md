@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：313 頁。
+待譯頁面：312 頁。
 
 
 ## 前言
@@ -350,7 +350,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-user-functions-view.md` — 27.2.27. pg_stat_user_functions
 - [x] `server-administration/monitoring/monitoring-stats/monitoring-pg-stat-slru-view.md` — 27.2.28. pg_stat_slru
 - [x] `server-administration/monitoring/monitoring-locks.md` — 27.3. 檢視鎖定
-- [ ] `server-administration/monitoring/progress-reporting.md` — 27.4. 進度回報 #（待核對）
+- [x] `server-administration/monitoring/progress-reporting.md` — 27.4. 進度回報
 - [ ] `server-administration/monitoring/progress-reporting/analyze-progress-reporting.md` — 27.4.1. ANALYZE 進度回報（待核對）
 - [ ] `server-administration/monitoring/progress-reporting/cluster-progress-reporting.md` — 27.4.2. CLUSTER 進度回報（待核對）
 - [ ] `server-administration/monitoring/progress-reporting/copy-progress-reporting.md` — 27.4.3. COPY 進度回報（待核對）
