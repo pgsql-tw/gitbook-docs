@@ -42,14 +42,19 @@ STATISTICS` 增加為特定欄位收集的統計資訊量。
 `enable_distinct_reordering` (`boolean`) <a id="id-1.6.6.10.2.3.3.1.3"></a> [#](#GUC-ENABLE-DISTINCT-REORDERING)
 :   啟用或停用查詢規劃器重新排序 DISTINCT
     鍵值以符合輸入路徑之路徑鍵值的能力。預設值為 `on`。
+<a id="GUC-ENABLE-EAGER-AGGREGATE"></a>
+
+`enable_eager_aggregate` (`boolean`) [#](#GUC-ENABLE-EAGER-AGGREGATE)
+:   啟用或停用查詢規劃器將聚合部分推移到聯結之前執行，
+    並在所有關聯都聯結完成後再完成聚合的能力。預設值為 `on`。
 <a id="GUC-ENABLE-GATHERMERGE"></a>
 
 `enable_gathermerge` (`boolean`) <a id="id-1.6.6.10.2.3.4.1.3"></a> [#](#GUC-ENABLE-GATHERMERGE)
 :   啟用或停用查詢規劃器使用 gather
     merge 計畫類型。預設值為 `on`。
-<a id="GUC-ENABLE-GROUPBY-REORDERING"></a>
+<a id="GUC-ENABLE-GROUP-BY-REORDERING"></a>
 
-`enable_group_by_reordering` (`boolean`) <a id="id-1.6.6.10.2.3.5.1.3"></a> [#](#GUC-ENABLE-GROUPBY-REORDERING)
+`enable_group_by_reordering` (`boolean`) <a id="id-1.6.6.10.2.3.5.1.3"></a> [#](#GUC-ENABLE-GROUP-BY-REORDERING)
 :   控制查詢規劃器是否會產生一個計畫，使
     `GROUP BY` 鍵值依照計畫子節點
     （例如索引掃描）的鍵值順序排序。停用時，
@@ -134,7 +139,7 @@ STATISTICS` 增加為特定欄位收集的統計資訊量。
     分割區的能力。這也控制規劃器產生查詢計畫的能力，
     使查詢執行器可以在查詢執行期間移除（忽略）分割區。
     預設值為 `on`。
-    詳情請參閱[5.12.4 節](../../the-sql-language/ddl/ddl-partitioning.md#ddl-partition-pruning)。
+    詳情請參閱[5.13.4 節](../../the-sql-language/ddl/ddl-partitioning.md#ddl-partition-pruning)。
 <a id="GUC-ENABLE-PARTITIONWISE-JOIN"></a>
 
 `enable_partitionwise_join` (`boolean`) <a id="id-1.6.6.10.2.3.18.1.3"></a> [#](#GUC-ENABLE-PARTITIONWISE-JOIN)
@@ -351,6 +356,12 @@ random_page_cost 值來建模。相對地，如果你的資料
     預設值為 4 十億位元組（`4GB`）。
     （若 `BLCKSZ` 不是 8kB，預設值會依比例
     縮放。）
+<a id="GUC-MIN-EAGER-AGG-GROUP-SIZE"></a>
+
+`min_eager_agg_group_size` (`floating point`) [#](#GUC-MIN-EAGER-AGG-GROUP-SIZE)
+:   設定考慮套用 eager 聚合所需的最小平均群組大小。
+    當 eager 聚合無法顯著減少資料列數量時，
+    這有助於避免其額外負擔。預設值為 `8`。
 <a id="GUC-JIT-ABOVE-COST"></a>
 
 `jit_above_cost` (`floating point`) <a id="id-1.6.6.10.3.4.11.1.3"></a> [#](#GUC-JIT-ABOVE-COST)
@@ -495,8 +506,8 @@ random_page_cost 值來建模。相對地，如果你的資料
 ```
 
     CREATE TABLE parent(key integer, ...);
-    CREATE TABLE child1000(check (key between 1000 and 1999)) INHERITS(parent);
-    CREATE TABLE child2000(check (key between 2000 and 2999)) INHERITS(parent);
+    CREATE TABLE child1000(CHECK (key BETWEEN 1000 AND 1999)) INHERITS(parent);
+    CREATE TABLE child2000(CHECK (key BETWEEN 2000 AND 2999)) INHERITS(parent);
     ...
     SELECT * FROM parent WHERE key = 2400;
 ```
@@ -515,7 +526,7 @@ random_page_cost 值來建模。相對地，如果你的資料
 [enable_partition_pruning](runtime-config-query.md#GUC-ENABLE-PARTITION-PRUNING) 控制的。）
 
 有關使用限制條件排除實作分割的更多資訊，
-請參閱[5.12.5 節](../../the-sql-language/ddl/ddl-partitioning.md#ddl-partitioning-constraint-exclusion)。
+請參閱[5.13.5 節](../../the-sql-language/ddl/ddl-partitioning.md#ddl-partitioning-constraint-exclusion)。
 <a id="GUC-CURSOR-TUPLE-FRACTION"></a>
 
 `cursor_tuple_fraction` (`floating point`) <a id="id-1.6.6.10.5.2.3.1.3"></a> [#](#GUC-CURSOR-TUPLE-FRACTION)
@@ -546,7 +557,7 @@ random_page_cost 值來建模。相對地，如果你的資料
 `jit` (`boolean`) <a id="id-1.6.6.10.5.2.5.1.3"></a> [#](#GUC-JIT)
 :   決定 PostgreSQL 是否可以使用 JIT 編譯
     （若可用，參閱[第 30 章](../jit/README.md)）。
-    預設值為 `on`。
+    預設值為 `off`。
 <a id="GUC-JOIN-COLLAPSE-LIMIT"></a>
 
 `join_collapse_limit` (`integer`) <a id="id-1.6.6.10.5.2.6.1.3"></a> [#](#GUC-JOIN-COLLAPSE-LIMIT)
@@ -604,4 +615,4 @@ random_page_cost 值來建模。相對地，如果你的資料
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-query.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-query.html)（原文版本：19.0；核對日期：2026-12-06）
