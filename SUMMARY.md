@@ -172,7 +172,7 @@
     * [11.3. 多欄位索引 #](the-sql-language/indexes/indexes-multicolumn.md)
     * [11.4. 索引與 `ORDER BY` #](the-sql-language/indexes/indexes-ordering.md)
     * [11.5. 組合多個索引 #](the-sql-language/indexes/indexes-bitmap-scans.md)
-    * [11.6. 唯一值索引](the-sql-language/indexes/indexes-unique.md)
+    * [11.6. 唯一值索引](the-sql-language/indexes/indexes-unique.md)
     * [11.7. 運算式索引 #](the-sql-language/indexes/indexes-expressional.md)
     * [11.8. 部分索引 #](the-sql-language/indexes/indexes-partial.md)
     * [11.9. 僅索引掃描與涵蓋索引 #](the-sql-language/indexes/indexes-index-only-scans.md)
