@@ -23,6 +23,7 @@
 * 在*平行循序掃描*（parallel sequential scan）中，資料表的區塊會被分成若干範圍，並由各協作程序分擔。每個工作程序會先完成所分配區塊範圍的掃描，再要求另一個區塊範圍。
 * 在*平行 bitmap heap 掃描*（parallel bitmap heap scan）中，會選出一個程序作為領導程序。該程序會掃描一個或多個索引，並建立一個點陣圖，指出需要走訪哪些資料表區塊。接著，這些區塊會像平行循序掃描一樣，分配給各協作程序。換句話說，heap 掃描是平行執行的，但底層的索引掃描則不是。
 * 在*平行索引掃描*（parallel index scan）或*平行僅索引掃描*（parallel index-only scan）中，各協作程序會輪流從索引讀取資料。目前只有 btree 索引支援平行索引掃描。每個程序會認領一個索引區塊，並掃描並回傳該區塊所參照的所有 tuple；其他程序可以同時回傳來自其他索引區塊的 tuple。平行 btree 掃描的結果在每個工作程序內會以排序好的順序回傳。
+* 在*平行 TID 範圍掃描*（parallel tid range scan）中，區塊範圍會被細分為較小的範圍，由各協作程序共用。每個工作程序會先完成所分配區塊範圍的掃描，再要求另一個區塊範圍。
 
 其他掃描類型（例如非 btree 索引的掃描）未來可能會支援平行掃描。
 
@@ -68,4 +69,4 @@ PostgreSQL 以兩個階段進行彙總來支援平行彙總。首先，參與查
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/parallel-plans.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/parallel-plans.html)（原文版本：19.0；核對日期：2026-12-06）

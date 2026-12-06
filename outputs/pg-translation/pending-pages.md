@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：208 頁。
+待譯頁面：207 頁。
 
 
 ## 前言
@@ -225,7 +225,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/parallel-query/README.md` — 第 15 章 平行查詢（待核對）
 - [x] `the-sql-language/parallel-query/how-parallel-query-works.md` — 15.1. 平行查詢的運作方式
 - [ ] `the-sql-language/parallel-query/when-can-parallel-query-be-used.md` — 15.2. 何時可以使用平行查詢？ #（待核對）
-- [ ] `the-sql-language/parallel-query/parallel-plans.md` — 15.3. 平行計畫 #（待核對）
+- [x] `the-sql-language/parallel-query/parallel-plans.md` — 15.3. 平行計畫
 - [ ] `the-sql-language/parallel-query/parallel-safety.md` — 15.4. 平行安全性 #（待核對）
 
 ## 第 III 部：伺服器管理
