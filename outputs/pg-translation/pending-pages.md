@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：187 頁。
+待譯頁面：186 頁。
 
 
 ## 前言
@@ -188,7 +188,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/indexes/indexes-ordering.md` — 11.4. 索引與 ORDER BY #（待核對）
 - [x] `the-sql-language/indexes/indexes-bitmap-scans.md` — 11.5. 組合多個索引
 - [ ] `the-sql-language/indexes/indexes-unique.md` — 11.6. 唯一值索引（待核對）
-- [ ] `the-sql-language/indexes/indexes-expressional.md` — 11.7. 運算式索引 #（待核對）
+- [x] `the-sql-language/indexes/indexes-expressional.md` — 11.7. 運算式索引
 - [ ] `the-sql-language/indexes/indexes-partial.md` — 11.8. 部分索引 #（待核對）
 - [ ] `the-sql-language/indexes/indexes-index-only-scans.md` — 11.9. 僅索引掃描與涵蓋索引 #（待核對）
 - [ ] `the-sql-language/indexes/indexes-opclass.md` — 11.10. 運算子類別與運算子族系 #（待核對）
