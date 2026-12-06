@@ -1,19 +1,19 @@
 <a id="LOGICAL-REPLICATION-UPGRADE"></a>
 
-## 29.13. 升級 [#](#logical-replication-upgrade) <a href="#logical-replication-upgrade" id="logical-replication-upgrade"></a>
+## 29.14. 升級 [#](#logical-replication-upgrade) <a href="#logical-replication-upgrade" id="logical-replication-upgrade"></a>
 
-[29.13.1. 準備升級發佈者](logical-replication-upgrade.md#prepare-publisher-upgrades)
+[29.14.1. 準備升級發佈者](logical-replication-upgrade.md#prepare-publisher-upgrades)
 
-[29.13.2. 準備升級訂閱者](logical-replication-upgrade.md#prepare-subscriber-upgrades)
+[29.14.2. 準備升級訂閱者](logical-replication-upgrade.md#prepare-subscriber-upgrades)
 
-[29.13.3. 升級邏輯複寫叢集](logical-replication-upgrade.md#upgrading-logical-replication-clusters)
+[29.14.3. 升級邏輯複寫叢集](logical-replication-upgrade.md#upgrading-logical-replication-clusters)
 
 只有當舊邏輯複寫叢集的所有成員版本都是 17.0 或更新版本時，才能遷移
 [*邏輯複寫叢集*](../../appendixes/glossary/README.md#glossary-logical-replication-cluster)。
 
 <a id="PREPARE-PUBLISHER-UPGRADES"></a>
 
-### 29.13.1. 準備升級發佈者 [#](#prepare-publisher-upgrades) <a href="#prepare-publisher-upgrades" id="prepare-publisher-upgrades"></a>
+### 29.14.1. 準備升級發佈者 [#](#prepare-publisher-upgrades) <a href="#prepare-publisher-upgrades" id="prepare-publisher-upgrades"></a>
 
 pg_upgrade 會嘗試遷移邏輯複寫插槽。
 這樣可以避免你必須在新的發佈者上手動重新定義相同的
@@ -30,7 +30,7 @@ pg_upgrade 要能夠升級邏輯複寫插槽，需要滿足一些前置條件。
 
 * 新叢集的
   [`wal_level`](../runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL) 必須設為
-  `logical`。
+  `replica` 或 `logical`。
 * 新叢集的
   [`max_replication_slots`](../runtime-config/runtime-config-replication.md#GUC-MAX-REPLICATION-SLOTS)
   必須設定為大於或等於舊叢集中現有插槽數量的值。
@@ -39,17 +39,16 @@ pg_upgrade 要能夠升級邏輯複寫插槽，需要滿足一些前置條件。
   [output_plugin_libraries](../runtime-config/runtime-config-replication.md#GUC-OUTPUT-PLUGIN-LIBRARIES) 之中；
   安全性相關資訊請參閱該參數的說明文件。
 * 舊叢集已將所有交易與邏輯解碼訊息複寫給訂閱者。
-* 舊叢集上所有插槽都必須可用，也就是說，不能有任何插槽的
+* 舊叢集中所有插槽都必須可用，也就是說，它們的
   [pg_replication_slots](../../internals/views/view-pg-replication-slots.md).`conflicting`
-  不是 `true`。（譯註：原文此處的否定有誤：照字面是要求所有插槽的 conflicting 都為 true，也就是全部都已衝突失效；正確條件應是不得有任何 conflicting 為 true 的邏輯插槽，也就是所有邏輯插槽的 conflicting 都為 false（實體插槽的 conflicting 一律為 NULL，不在此條件範圍內）。）
-* 新叢集不得有永久性邏輯複寫插槽，也就是說，
-  不能有任何插槽的
+  為 `false`。
+* 新叢集不得有任何永久性邏輯複寫插槽，也就是說，任何既有的邏輯插槽，其
   [pg_replication_slots](../../internals/views/view-pg-replication-slots.md).`temporary`
-  是 `false`。
+  都必須設為 `true`。
 
 <a id="PREPARE-SUBSCRIBER-UPGRADES"></a>
 
-### 29.13.2. 準備升級訂閱者 [#](#prepare-subscriber-upgrades) <a href="#prepare-subscriber-upgrades" id="prepare-subscriber-upgrades"></a>
+### 29.14.2. 準備升級訂閱者 [#](#prepare-subscriber-upgrades) <a href="#prepare-subscriber-upgrades" id="prepare-subscriber-upgrades"></a>
 
 在新的訂閱者上設定好 [訂閱者組態](logical-replication-config.md#logical-replication-config-subscriber)。
 pg_upgrade 會嘗試遷移訂閱相依項目，
@@ -59,6 +58,10 @@ pg_upgrade 會嘗試遷移訂閱相依項目，
 這樣一來，新訂閱者上的邏輯複寫就能從舊訂閱者先前所在的位置
 繼續進行。只有當舊叢集版本是 17.0 或更新版本時，才支援遷移
 訂閱相依項目。17.0 之前版本叢集上的訂閱相依項目會被靜默忽略。
+
+### 注意
+
+升級過程中不會保留提交時間戳記與來源資料。因此，即使啟用了 [`retain_dead_tuples`](../../reference/sql-commands/sql-createsubscription-parameters.md#sql-createsubscription-params-with-retain-dead-tuples)，升級後的訂閱者在套用升級前發生於發佈者的變更時，可能無法偵測衝突，也無法記錄相關的提交時間戳記與來源。此外，在升級完成後，清理（vacuum）可能會立即移除偵測衝突所需的已刪除資料列。這可能會影響升級前尚未複寫的變更。為了確保衝突追蹤的一致性，使用者應在開始升級之前，確認所有可能產生衝突的變更都已複寫到訂閱者。
 
 pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 若未滿足這些條件，就會回報錯誤。
@@ -75,10 +78,12 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 * 新叢集的
   [`max_active_replication_origins`](../runtime-config/runtime-config-replication.md#GUC-MAX-ACTIVE-REPLICATION-ORIGINS)
   必須設定為大於或等於舊叢集中現有訂閱數量的值。
+* 若有啟用 retain_dead_tuples 的訂閱，新叢集中不得存在保留的複寫插槽「`pg_conflict_detection`」。此外，新叢集的
+  [`wal_level`](../runtime-config/runtime-config-wal.md#GUC-WAL-LEVEL) 必須設為 `replica` 或 `logical`。
 
 <a id="UPGRADING-LOGICAL-REPLICATION-CLUSTERS"></a>
 
-### 29.13.3. 升級邏輯複寫叢集 [#](#upgrading-logical-replication-clusters) <a href="#upgrading-logical-replication-clusters" id="upgrading-logical-replication-clusters"></a>
+### 29.14.3. 升級邏輯複寫叢集 [#](#upgrading-logical-replication-clusters) <a href="#upgrading-logical-replication-clusters" id="upgrading-logical-replication-clusters"></a>
 
 在升級訂閱者的過程中，發佈者仍然可以執行寫入操作。
 這些變更會在訂閱者升級完成後，複寫到訂閱者。
@@ -86,13 +91,13 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 ### 注意
 
 邏輯複寫的限制，同樣也適用於邏輯複寫叢集升級。
-詳情請參閱[第 29.8 節](logical-replication-restrictions.md)。
+詳情請參閱[第 29.9 節](logical-replication-restrictions.md)。
 
 發佈者升級的前置條件，同樣也適用於邏輯複寫叢集升級。
-詳情請參閱[第 29.13.1 節](logical-replication-upgrade.md#prepare-publisher-upgrades)。
+詳情請參閱[第 29.14.1 節](logical-replication-upgrade.md#prepare-publisher-upgrades)。
 
 訂閱者升級的前置條件，同樣也適用於邏輯複寫叢集升級。
-詳情請參閱[第 29.13.2 節](logical-replication-upgrade.md#prepare-subscriber-upgrades)。
+詳情請參閱[第 29.14.2 節](logical-replication-upgrade.md#prepare-subscriber-upgrades)。
 
 ### 警告
 
@@ -104,16 +109,16 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 
 以下詳細說明升級下列各類邏輯複寫叢集的步驟：
 
-* 依照 [第 29.13.3.1 節](logical-replication-upgrade.md#STEPS-TWO-NODE-LOGICAL-REPLICATION-CLUSTER)
+* 依照 [第 29.14.3.1 節](logical-replication-upgrade.md#STEPS-TWO-NODE-LOGICAL-REPLICATION-CLUSTER)
   所列步驟，升級雙節點邏輯複寫叢集。
-* 依照 [第 29.13.3.2 節](logical-replication-upgrade.md#STEPS-CASCADED-LOGICAL-REPLICATION-CLUSTER)
+* 依照 [第 29.14.3.2 節](logical-replication-upgrade.md#STEPS-CASCADED-LOGICAL-REPLICATION-CLUSTER)
   所列步驟，升級串接（cascaded）邏輯複寫叢集。
-* 依照 [第 29.13.3.3 節](logical-replication-upgrade.md#STEPS-TWO-NODE-CIRCULAR-LOGICAL-REPLICATION-CLUSTER)
+* 依照 [第 29.14.3.3 節](logical-replication-upgrade.md#STEPS-TWO-NODE-CIRCULAR-LOGICAL-REPLICATION-CLUSTER)
   所列步驟，升級雙節點環狀（circular）邏輯複寫叢集。
 
 <a id="STEPS-TWO-NODE-LOGICAL-REPLICATION-CLUSTER"></a>
 
-#### 29.13.3.1. 升級雙節點邏輯複寫叢集的步驟 [#](#STEPS-TWO-NODE-LOGICAL-REPLICATION-CLUSTER)
+#### 29.14.3.1. 升級雙節點邏輯複寫叢集的步驟 [#](#STEPS-TWO-NODE-LOGICAL-REPLICATION-CLUSTER)
 
 假設發佈者在 `node1`、訂閱者在
 `node2`。訂閱者 `node2` 有一個
@@ -213,7 +218,7 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 
 <a id="STEPS-CASCADED-LOGICAL-REPLICATION-CLUSTER"></a>
 
-#### 29.13.3.2. 升級串接邏輯複寫叢集的步驟 [#](#STEPS-CASCADED-LOGICAL-REPLICATION-CLUSTER)
+#### 29.14.3.2. 升級串接邏輯複寫叢集的步驟 [#](#STEPS-CASCADED-LOGICAL-REPLICATION-CLUSTER)
 
 假設我們有一個串接邏輯複寫設定，
 `node1`->`node2`->`node3`。
@@ -373,7 +378,7 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 
 <a id="STEPS-TWO-NODE-CIRCULAR-LOGICAL-REPLICATION-CLUSTER"></a>
 
-#### 29.13.3.3. 升級雙節點環狀邏輯複寫叢集的步驟 [#](#STEPS-TWO-NODE-CIRCULAR-LOGICAL-REPLICATION-CLUSTER)
+#### 29.14.3.3. 升級雙節點環狀邏輯複寫叢集的步驟 [#](#STEPS-TWO-NODE-CIRCULAR-LOGICAL-REPLICATION-CLUSTER)
 
 假設我們有一個環狀邏輯複寫設定，
 `node1`->`node2` 及
@@ -512,4 +517,4 @@ pg_upgrade 要能夠升級訂閱，需要滿足一些前置條件。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/logical-replication-upgrade.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/logical-replication-upgrade.html)（原文版本：19.0；核對日期：2026-12-06）
