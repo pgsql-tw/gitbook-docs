@@ -498,7 +498,7 @@
     * [35.16. `column_udt_usage` #](client-interfaces/information-schema/infoschema-column-udt-usage.md)
     * [35.17. `columns` #](client-interfaces/information-schema/infoschema-columns.md)
     * [35.18. `constraint_column_usage` #](client-interfaces/information-schema/infoschema-constraint-column-usage.md)
-    * [35.19. constraint\_table\_usage #](client-interfaces/information-schema/infoschema-constraint-table-usage.md)
+    * [35.19. `constraint_table_usage` #](client-interfaces/information-schema/infoschema-constraint-table-usage.md)
     * [35.20. data\_type\_privileges #](client-interfaces/information-schema/infoschema-data-type-privileges.md)
     * [35.21. domain\_constraints #](client-interfaces/information-schema/infoschema-domain-constraints.md)
     * [35.22. domain\_udt\_usage #](client-interfaces/information-schema/infoschema-domain-udt-usage.md)
