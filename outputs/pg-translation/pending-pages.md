@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：152 頁。
+待譯頁面：151 頁。
 
 
 ## 前言
@@ -175,7 +175,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-event-triggers/pg-event-trigger-table-rewrite-functions.md` — 9.31.3. 處理資料表改寫事件
 - [x] `the-sql-language/functions/functions-statistics.md` — 9.32. 統計資訊函式
 - [x] `the-sql-language/typeconv/README.md` — 第 10 章 型別轉換
-- [ ] `the-sql-language/typeconv/typeconv-overview.md` — 10.1. 概觀 #（待核對）
+- [x] `the-sql-language/typeconv/typeconv-overview.md` — 10.1. 概觀
 - [x] `the-sql-language/typeconv/typeconv-oper.md` — 10.2. 運算子
 - [x] `the-sql-language/typeconv/typeconv-func.md` — 10.3. 函式
 - [ ] `the-sql-language/typeconv/typeconv-query.md` — 10.4. 值的儲存 #（待核對）
