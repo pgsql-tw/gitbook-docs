@@ -26,4 +26,4 @@ PostgreSQL 可以設計出能運用多個 CPU 的查詢計畫，以便更快地�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/parallel-query.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/parallel-query.html)（原文版本：19.0；核對日期：2026-12-06）
