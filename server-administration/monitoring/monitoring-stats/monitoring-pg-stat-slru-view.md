@@ -1,8 +1,8 @@
-# 27.2.25. pg_stat_slru
+# 27.2.28. pg_stat_slru
 
 <a id="MONITORING-PG-STAT-SLRU-VIEW"></a>
 
-## 27.2.25. `pg_stat_slru` [#](#monitoring-pg-stat-slru-view) <a href="#monitoring-pg-stat-slru-view" id="monitoring-pg-stat-slru-view"></a>
+## 27.2.28. `pg_stat_slru` [#](#monitoring-pg-stat-slru-view) <a href="#monitoring-pg-stat-slru-view" id="monitoring-pg-stat-slru-view"></a>
 
 <a id="id-1.6.14.7.29.2"></a><a id="id-1.6.14.7.29.3"></a>
 
@@ -18,7 +18,7 @@ PostgreSQL 透過 `SLRU`（*simple least-recently-used*）
 
 <a id="PG-STAT-SLRU-VIEW"></a>
 
-### 表 27.35. `pg_stat_slru` 檢視表 [#](#pg-stat-slru-view) <a href="#pg-stat-slru-view" id="pg-stat-slru-view"></a>
+### 表 27.29. `pg_stat_slru` 檢視表 [#](#pg-stat-slru-view) <a href="#pg-stat-slru-view" id="pg-stat-slru-view"></a>
 
 <table border="1" class="table" summary="pg_stat_slru 檢視表"><colgroup><col/></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
        欄位類型
@@ -80,4 +80,4 @@ PostgreSQL 透過 `SLRU`（*simple least-recently-used*）
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/monitoring-stats.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/monitoring-stats.html)（原文版本：19.0；核對日期：2026-12-06）
