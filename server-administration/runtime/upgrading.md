@@ -114,7 +114,7 @@ pg_dump 與 pg_dumpall 程式，
    pg_dumpall 指令；詳情請參閱
    [25.1.2 節](../backup/backup-dump.md#backup-dump-all)。
    不過，為了獲得最佳結果，請盡量使用
-   PostgreSQL 18.6 版所附帶的
+   PostgreSQL 19.0 版所附帶的
    pg_dumpall 指令，因為此版本，
    包含了對舊版本的錯誤修正與改進。雖然這項建議，
    在您尚未安裝新版本時，可能顯得有些奇怪，
@@ -226,4 +226,4 @@ pglogical、Slony、Londiste
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/upgrading.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/upgrading.html)（原文版本：19.0；核對日期：2026-12-06）
