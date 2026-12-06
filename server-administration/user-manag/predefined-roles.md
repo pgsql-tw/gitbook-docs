@@ -56,6 +56,7 @@ GRANT pg_signal_backend TO admin_user;
     [`VACUUM`](../../reference/sql-commands/sql-vacuum.md)、
     [`ANALYZE`](../../reference/sql-commands/sql-analyze.md)、
     [`CLUSTER`](../../reference/sql-commands/sql-cluster.md)、
+    [`REPACK`](../../reference/sql-commands/sql-repack.md)、
     [`REFRESH MATERIALIZED VIEW`](../../reference/sql-commands/sql-refreshmaterializedview.md)、
     [`REINDEX`](../../reference/sql-commands/sql-reindex.md)
     以及 [`LOCK TABLE`](../../reference/sql-commands/sql-lock.md)，
@@ -92,7 +93,7 @@ GRANT pg_signal_backend TO admin_user;
 `pg_read_all_data`<br>`pg_write_all_data` [#](#PREDEFINED-ROLE-PG-READ-ALL-DATA)
 
 `pg_read_all_data` 允許讀取所有資料
-（資料表、檢視表、序列），如同對這些物件具有
+（資料表、檢視表、序列、大型物件），如同對這些物件具有
 `SELECT` 權限、並對所有 schema 具有
 `USAGE` 權限一般。此角色不會略過
 資料列層級安全性（RLS）政策。若有使用 RLS，
@@ -100,7 +101,7 @@ GRANT pg_signal_backend TO admin_user;
 另外設定 `BYPASSRLS`。
 
 `pg_write_all_data` 允許寫入所有資料
-（資料表、檢視表、序列），如同對這些物件具有
+（資料表、檢視表、序列、大型物件），如同對這些物件具有
 `INSERT`、`UPDATE` 與
 `DELETE` 權限、並對所有 schema 具有
 `USAGE` 權限一般。此角色不會略過
@@ -136,14 +137,14 @@ GRANT pg_signal_backend TO admin_user;
 :   `pg_signal_autovacuum_worker` 允許發送信號給
     autovacuum 工作程序，以取消目前資料表的 vacuum 操作，
     或終止其工作階段。請參閱
-    [9.28.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。
+    [9.29.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。
 <a id="PREDEFINED-ROLE-PG-SIGNAL-BACKEND"></a>
 
 `pg_signal_backend` [#](#PREDEFINED-ROLE-PG-SIGNAL-BACKEND)
 :   `pg_signal_backend` 允許發送信號給另一個後端程序，
     以取消查詢或終止其工作階段。請注意，此角色不允許
     對超級使用者所擁有的後端程序發送信號。請參閱
-    [9.28.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。
+    [9.29.2 節](../../the-sql-language/functions/functions-admin/functions-admin-signal.md#functions-admin-signal)。
 <a id="PREDEFINED-ROLE-PG-USE-RESERVED-CONNECTIONS"></a>
 
 `pg_use_reserved_connections` [#](#PREDEFINED-ROLE-PG-USE-RESERVED-CONNECTIONS)
@@ -153,4 +154,4 @@ GRANT pg_signal_backend TO admin_user;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/predefined-roles.html)（原文版本：18.6；核對日期：2026-09-24）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/predefined-roles.html)（原文版本：19.0；核對日期：2026-12-06）
