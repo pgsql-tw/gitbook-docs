@@ -51,6 +51,8 @@
 
   - [18.9.5. 建立憑證](ssl-tcp.md#ssl-certificate-creation)
 
+  - [18.9.6. SNI 組態設定](ssl-tcp.md#ssl-sni)
+
 - [18.10. 使用 GSSAPI 加密的安全 TCP/IP 連線](gssapi-enc.md)
   - [18.10.1. 基本設定](gssapi-enc.md#gssapi-setup)
 
@@ -71,4 +73,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime.html)（原文版本：19.0；核對日期：2026-12-06）
