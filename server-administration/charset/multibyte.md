@@ -19,7 +19,7 @@ PostgreSQL 的字元集支援
 編碼）來儲存文字，包括
 單位元組字元集（例如 ISO 8859 系列）以及
 多位元組字元集（例如 EUC（Extended Unix
-Code）、UTF-8 及 Mule 內部編碼）。所有支援的字元集
+Code）及 UTF-8）。所有支援的字元集
 都可以被用戶端透明地使用，但其中少數幾種不支援
 在伺服器內部使用（也就是不能作為伺服器端編碼）。
 預設字元集會在使用 `initdb` 初始化
@@ -222,4 +222,4 @@ PostgreSQL 支援在許多字元
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/multibyte.html)（原文版本：18.6；核對日期：2026-10-23）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/multibyte.html)（原文版本：19.0；核對日期：2026-12-06）
