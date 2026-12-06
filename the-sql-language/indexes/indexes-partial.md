@@ -67,21 +67,21 @@ WHERE url = '/index.html' AND client_ip = inet '192.168.100.23';
 ```
 
 CREATE INDEX orders_unbilled_index ON orders (order_nr)
-    WHERE billed is not true;
+    WHERE billed IS NOT TRUE;
 ```
 
 一個可能使用這個索引的查詢如下：
 
 ```
 
-SELECT * FROM orders WHERE billed is not true AND order_nr < 10000;
+SELECT * FROM orders WHERE billed IS NOT TRUE AND order_nr < 10000;
 ```
 
 不過，這個索引也可以用於完全不涉及 `order_nr` 的查詢，例如：
 
 ```
 
-SELECT * FROM orders WHERE billed is not true AND amount > 5000.00;
+SELECT * FROM orders WHERE billed IS NOT TRUE AND amount > 5000.00;
 ```
 
 這不如在 `amount` 欄位上建立部分索引那樣有效率，因為系統必須掃描整個索引。然而，如果未開帳單的訂單相對較少，只用這個部分索引來找出未開帳單的訂單，可能還是划算的。
@@ -152,7 +152,7 @@ CREATE INDEX mytable_cat_data ON mytable (category, data);
 
 （把分類欄位放在前面，理由如[第 11.3 節](indexes-multicolumn.md)所述。）雖然在這個較大的索引中搜尋，可能比在較小的索引中搜尋多往下走幾層樹，但這幾乎可以肯定會比規劃器從部分索引中選出適當的那一個所需的工作便宜。問題的核心在於，系統並不了解這些部分索引之間的關係，因此會費力地逐一測試每個索引，看它是否適用於目前的查詢。
 
-如果你的資料表大到單一索引真的不是好主意，你應該改為考慮使用分割（請參閱[第 5.12 節](../ddl/ddl-partitioning.md)）。透過這個機制，系統確實能夠了解資料表與索引之間互不重疊，因此可能獲得好得多的效能。
+如果你的資料表大到單一索引真的不是好主意，你應該改為考慮使用分割（請參閱[第 5.13 節](../ddl/ddl-partitioning.md)）。透過這個機制，系統確實能夠了解資料表與索引之間互不重疊，因此可能獲得好得多的效能。
 
 <br>
 
@@ -160,4 +160,4 @@ CREATE INDEX mytable_cat_data ON mytable (category, data);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/indexes-partial.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/indexes-partial.html)（原文版本：19.0；核對日期：2026-12-06）
