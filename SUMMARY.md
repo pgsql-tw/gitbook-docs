@@ -453,7 +453,7 @@
     * [34.12. 大型物件 #](client-interfaces/ecpg/ecpg-lo.md)
     * [34.13. C++ 應用程式 #](client-interfaces/ecpg/ecpg-cpp.md)
       * [34.13.2. 搭配外部 C 模組開發 C++ 應用程式](client-interfaces/ecpg/ecpg-cpp-and-c.md)
-    * [34.14. 嵌入式 SQL 命令 #](client-interfaces/ecpg/ecpg-sql-commands.md)
+    * [34.14. 嵌入式 SQL 命令 #](client-interfaces/ecpg/ecpg-sql-commands.md)
       * [ALLOCATE DESCRIPTOR](client-interfaces/ecpg/ecpg-sql-allocate-descriptor.md)
       * [CONNECT](client-interfaces/ecpg/ecpg-sql-connect.md)
         * [CONNECT：connection_target](client-interfaces/ecpg/ecpg-sql-connect-target.md)
