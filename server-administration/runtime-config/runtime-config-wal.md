@@ -58,6 +58,8 @@
 `REPLICA IDENTITY FULL`，且執行了大量的
 `UPDATE` 與 `DELETE` 陳述式時。
 
+特別要注意的是，當 `wal_level` 設為 `replica` 時，實際生效的 WAL 層級會依[邏輯複寫插槽](../../server-programming/logicaldecoding/logicaldecoding-explanation.md#logicaldecoding-replication-slots)是否存在而自動改變。建立第一個邏輯複寫插槽時，系統會自動將實際生效的 WAL 層級提高為 `logical`；捨棄或失效最後一個邏輯複寫插槽時，則會降回 `replica`。目前實際生效的 WAL 層級，可以透過 [effective_wal_level](runtime-config-preset.md#guc-effective-wal-level) 參數監控。
+
 在 9.6 之前的版本中，此參數也接受
 `archive` 與 `hot_standby` 這兩個值。
 這些值目前仍會被接受，但會對應為 `replica`。
@@ -174,12 +176,13 @@
 （例如當 [full_page_writes](runtime-config-wal.md#GUC-FULL-PAGE-WRITES) 為 on、
 進行基礎備份時等）。
 壓縮過的頁面映像會在 WAL 重播時解壓縮。
-支援的方法有 `pglz`、
+支援的方法有 `off`、`on`、
+`zstd`（若 PostgreSQL 是以
+`--with-zstd` 編譯的）、
 `lz4`（若 PostgreSQL 是以
 `--with-lz4` 編譯的），
-以及 `zstd`（若 PostgreSQL 是以
-`--with-zstd` 編譯的）。
-值 `on` 是 `pglz` 的舊式拼法。
+以及 `pglz`。
+值 `on` 會選用 `zstd`、`lz4`、`pglz` 中第一個可用的方法。
 預設值為 `off`。
 只有超級使用者，以及具備適當 `SET`
 權限的使用者，才能變更此設定。
@@ -402,8 +405,8 @@ WAL 緩衝區的內容會在每次交易提交時寫出至磁碟，
 在正常運作期間，這兩種模式並無差異，但設為 `always`
 時，WAL 歸檔器在歸檔復原或待命模式期間也會啟用。
 在 `always` 模式下，所有從歸檔還原，
-或透過串流複寫傳輸的檔案，都會（再次）被歸檔。詳情請參閱
-[26.2.9 節](../high-availability/warm-standby.md#continuous-archiving-in-standby)。
+或透過串流實體複寫傳輸的檔案，都會（再次）被歸檔。詳情請參閱
+[26.2.10 節](../high-availability/warm-standby.md#continuous-archiving-in-standby)。
 
 `archive_mode` 是與
 `archive_command` 及
@@ -479,7 +482,7 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
     使用非常短的 `archive_timeout` 並不明智——
     這會使你的歸檔儲存體膨脹。`archive_timeout`
     設為約一分鐘左右通常是合理的。若你希望資料能比這更快地
-    從主要伺服器複寫出去，應考慮使用串流複寫，
+    從主要伺服器複寫出去，應考慮使用串流實體複寫，
     而非歸檔。
     若此值未指定單位，則以秒為單位。
     此參數只能在
@@ -492,7 +495,7 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
 <a id="id-1.6.6.8.6.2"></a>
 
 本節說明適用於一般復原情境的設定，
-會影響當機復原、串流複寫，以及以歸檔為基礎的複寫。
+會影響當機復原、串流實體複寫，以及以歸檔為基礎的複寫。
 
 <a id="GUC-RECOVERY-PREFETCH"></a>
 
@@ -559,7 +562,7 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
 `restore_command` (`string`) <a id="id-1.6.6.8.7.7.1.1.3"></a> [#](#GUC-RESTORE-COMMAND)
 
 用於從 WAL 檔案序列中取回已歸檔區段的本機 shell 命令。
-此參數為歸檔復原所必須，但對串流複寫而言為選用。
+此參數為歸檔復原所必須，但對串流實體複寫而言為選用。
 字串中的任何 `%f` 都會被替換為
 要從歸檔取回之檔案的名稱，任何
 `%p` 則會被替換為伺服器上的複本目的地路徑名稱。
@@ -579,7 +582,7 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
 
 ```
 
-    restore_command = 'cp /mnt/server/archivedir/%f "%p"'
+    restore_command = 'cp "/mnt/server/archivedir/%f" "%p"'
     restore_command = 'copy "C:\\server\\archivedir\\%f" "%p"'  # Windows
 ```
 
@@ -608,7 +611,7 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
 `archive_cleanup_command`，例如：
 
 ```
-    archive_cleanup_command = 'pg_archivecleanup /mnt/server/archivedir %r'
+    archive_cleanup_command = 'pg_archivecleanup /mnt/server/archivedir "%r"'
 ```
 
 然而請注意，若有多個待命伺服器正從同一個歸檔目錄還原，
@@ -689,14 +692,19 @@ postmaster 會重新啟動 WAL 歸檔程序。更多資訊請參閱
 <a id="GUC-RECOVERY-TARGET-XID"></a>
 
 `recovery_target_xid` (`string`) <a id="id-1.6.6.8.8.3.4.1.3"></a> [#](#GUC-RECOVERY-TARGET-XID)
-:   此參數指定復原要進行到的交易 ID。請留意，
-    雖然交易 ID 是在交易開始時依序指派的，
-    但交易完成的數值順序可能會不同。
-    會被復原的交易，是那些在指定的交易之前
-    （且可選擇是否包含指定的交易本身）提交的交易。
-    確切的停止點也會受
-    [recovery_target_inclusive](runtime-config-wal.md#GUC-RECOVERY-TARGET-INCLUSIVE)
-    影響。
+
+此參數指定復原要進行到的交易 ID。請留意，
+雖然交易 ID 是在交易開始時依序指派的，
+但交易完成的數值順序可能會不同。
+會被復原的交易，是那些在指定的交易之前
+（且可選擇是否包含指定的交易本身）提交的交易。
+確切的停止點也會受
+[recovery_target_inclusive](runtime-config-wal.md#GUC-RECOVERY-TARGET-INCLUSIVE)
+影響。
+
+此值可以指定為 32 位元交易 ID，或 64 位元交易 ID（由 epoch 與 32 位元 ID 組成），例如 `pg_current_xact_id()` 所傳回的值。提供 64 位元交易 ID 時，只會使用其 32 位元交易 ID 部分作為復原目標。例如，值 4294968296（epoch 1）與 8589935592（epoch 2）都指向同一個 32 位元交易 ID，也就是 1000。
+
+實際生效的交易 ID（32 位元部分）必須大於或等於 3。
 <a id="GUC-RECOVERY-TARGET-LSN"></a>
 
 `recovery_target_lsn` (`pg_lsn`) <a id="id-1.6.6.8.8.3.5.1.3"></a> [#](#GUC-RECOVERY-TARGET-LSN)
@@ -760,7 +768,7 @@ WAL 檔案名稱或歷史檔案中擷取而來），
 執行查詢，以檢查此復原目標是否是最理想的復原停止點。
 可以透過使用 `pg_wal_replay_resume()`
 （請參閱
-[表 9.99](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-control-table)）
+[表 9.100](../../the-sql-language/functions/functions-admin/functions-recovery-control.md#functions-recovery-control-table)）
 來繼續已暫停的狀態，如此便會使復原結束。
 若此復原目標並非所需的停止點，
 請關閉伺服器、將復原目標設定變更為更晚的目標，
@@ -833,4 +841,4 @@ WAL 摘要化可以在主要伺服器或待命伺服器上啟用。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/runtime-config-wal.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/runtime-config-wal.html)（原文版本：19.0；核對日期：2026-12-06）
