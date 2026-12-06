@@ -16,4 +16,4 @@ Repeatable Read 與 Serializable 隔離等級都可能產生旨在防止序列�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/mvcc-serialization-failure-handling.html)（原文版本：19.0；核對日期：2026-12-06）
