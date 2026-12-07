@@ -291,7 +291,7 @@ SELECT * FROM inventory_item c ORDER BY c.*;
 SELECT * FROM inventory_item c ORDER BY ROW(c.*);
 ```
 
-所有這些 `ORDER BY` 子句指定的都是資料列的複合值，因此會依照[第 9.25.6 節](../functions/functions-comparisons.md#composite-type-comparison)所述的規則來排序資料列。不過，如果 `inventory_item` 含有一個名為 `c` 的欄位，第一種情況就會與其他幾種不同，因為它會變成只依該欄位排序。就前面所列出的欄位名稱而言，下列這些查詢也與上面那些等價：
+所有這些 `ORDER BY` 子句指定的都是資料列的複合值，因此會依照[第 9.26.6 節](../functions/functions-comparisons.md#composite-type-comparison)所述的規則來排序資料列。不過，如果 `inventory_item` 含有一個名為 `c` 的欄位，第一種情況就會與其他幾種不同，因為它會變成只依該欄位排序。就前面所列出的欄位名稱而言，下列這些查詢也與上面那些等價：
 
 ```
 
@@ -346,21 +346,10 @@ SELECT c.somefunc FROM inventory_item c;
 
 如果欄位值是空字串，或含有小括號、逗號、雙引號、反斜線或空白字元，複合型別的輸出常式就會在該欄位值前後加上雙引號。（對空白字元這麼做並非必要，但有助於閱讀。）欄位值中所內嵌的雙引號與反斜線會被寫成兩個。
 
-### 注意
-
-請記得，你在 SQL 指令中所寫的內容會先被解讀成字串常數，然後才被解讀成複合值。這會讓你需要的反斜線數量加倍（假設使用的是跳脫字串語法）。例如，若要在複合值中插入一個含有雙引號與反斜線的 `text` 欄位，你必須寫成：
-
-```
-
-INSERT ... VALUES ('("\"\\")');
-```
-
-字串常數的處理程式會移除一層反斜線，因此傳到複合值剖析器的內容看起來會是 `("\"\\")`。接著，餵給 `text` 資料型別輸入常式的字串就變成 `"\`。（如果我們處理的資料型別其輸入常式也對反斜線做特殊處理，例如 `bytea`，那麼我們在指令中可能需要多達八個反斜線，才能讓一個反斜線進到儲存的複合欄位中。）使用錢字號引號標示（請參閱[第 4.1.2.4 節](../sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-dollar-quoting)）可以避免必須把反斜線寫成兩倍。
-
 ### 提示
 
 在 SQL 指令中寫出複合值時，`ROW` 建構子語法通常比複合字面值語法更容易使用。在 `ROW` 中，個別欄位值的寫法就跟它們不是複合值成員時的寫法完全相同。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/rowtypes.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/rowtypes.html)（原文版本：19.0；核對日期：2026-12-07）
