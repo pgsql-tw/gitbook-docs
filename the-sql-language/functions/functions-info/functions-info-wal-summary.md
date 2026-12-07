@@ -1,14 +1,14 @@
-# 9.27.12. WAL 摘要資訊函式
+# 9.28.12. WAL 摘要資訊函式
 
 <a id="FUNCTIONS-INFO-WAL-SUMMARY"></a>
 
-## 9.27.12. WAL 摘要資訊函式 [#](#functions-info-wal-summary) <a href="#functions-info-wal-summary" id="functions-info-wal-summary"></a>
+## 9.28.12. WAL 摘要資訊函式 [#](#functions-info-wal-summary) <a href="#functions-info-wal-summary" id="functions-info-wal-summary"></a>
 
-[表 9.94](#functions-wal-summary) 所列的函式會輸出 WAL 摘要的狀態資訊。請參閱 [summarize_wal](../../../server-administration/runtime-config/runtime-config-wal.md#GUC-SUMMARIZE-WAL)。
+[表 9.95](#functions-wal-summary) 所列的函式會輸出 WAL 摘要的狀態資訊。請參閱 [summarize_wal](../../../server-administration/runtime-config/runtime-config-wal.md#GUC-SUMMARIZE-WAL)。
 
 <a id="FUNCTIONS-WAL-SUMMARY"></a>
 
-### 表 9.94. WAL 摘要資訊函式 [#](#functions-wal-summary) <a href="#functions-wal-summary" id="functions-wal-summary"></a>
+### 表 9.95. WAL 摘要資訊函式 [#](#functions-wal-summary) <a href="#functions-wal-summary" id="functions-wal-summary"></a>
 
 <table border="1" class="table" summary="WAL Summarization Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -48,7 +48,7 @@
         <em class="parameter"><code>summarizer_pid</code></em> <code class="type">int</code> )
        </p>
 <p>
-        回傳 WAL 摘要程序（WAL summarizer）進度的資訊。如果自執行個體啟動以來 WAL 摘要程序從未執行過，則 <code class="literal">summarized_tli</code> 與 <code class="literal">summarized_lsn</code> 分別為 <code class="literal">0</code> 與 <code class="literal">0/0</code>；否則，它們會是最後一個寫入磁碟之 WAL 摘要檔的 TLI 與結束 LSN。如果 WAL 摘要程序目前正在執行，<code class="literal">pending_lsn</code> 會是它最後處理完之紀錄的結束 LSN，其值必定大於或等於 <code class="literal">summarized_lsn</code>；如果 WAL 摘要程序沒有在執行，它會等於 <code class="literal">summarized_lsn</code>。<code class="literal">summarizer_pid</code> 是 WAL 摘要程序的 PID（如果它正在執行），否則為 NULL。
+        回傳 WAL 摘要程序（WAL summarizer）進度的資訊。如果自執行個體啟動以來 WAL 摘要程序從未執行過，則 <code class="literal">summarized_tli</code> 與 <code class="literal">summarized_lsn</code> 分別為 <code class="literal">0</code> 與 <code class="literal">0/00000000</code>；否則，它們會是最後一個寫入磁碟之 WAL 摘要檔的 TLI 與結束 LSN。如果 WAL 摘要程序目前正在執行，<code class="literal">pending_lsn</code> 會是它最後處理完之紀錄的結束 LSN，其值必定大於或等於 <code class="literal">summarized_lsn</code>；如果 WAL 摘要程序沒有在執行，它會等於 <code class="literal">summarized_lsn</code>。<code class="literal">summarizer_pid</code> 是 WAL 摘要程序的 PID（如果它正在執行），否則為 NULL。
        </p>
 <p>
         作為特殊的例外，如果 WAL 是在 <code class="literal">wal_level=minimal</code> 設定下產生的，WAL 摘要程序會拒絕為其產生 WAL 摘要檔，因為這樣的摘要若作為增量備份的基礎並不安全。在這種情況下，上述欄位仍會像正在產生摘要一樣持續推進，但不會有任何內容寫入磁碟。一旦摘要程序處理到 <code class="literal">wal_level</code> 設定為 <code class="literal">replica</code> 或更高層級時所產生的 WAL，它就會恢復將摘要寫入磁碟。
@@ -60,4 +60,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
