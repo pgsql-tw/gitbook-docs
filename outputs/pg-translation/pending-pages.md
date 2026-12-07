@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：37 頁。
+待譯頁面：36 頁。
 
 
 ## 前言
@@ -56,7 +56,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/ddl/README.md` — 第 5 章 資料定義（待核對）
 - [x] `the-sql-language/ddl/ddl-basics.md` — 5.1. 資料表基礎
 - [x] `the-sql-language/ddl/ddl-default.md` — 5.2. 預設值
-- [ ] `the-sql-language/ddl/ddl-identity-columns.md` — 5.3. 識別欄位 #（待核對）
+- [x] `the-sql-language/ddl/ddl-identity-columns.md` — 5.3. 識別欄位
 - [x] `the-sql-language/ddl/ddl-generated-columns.md` — 5.4. 產生欄位
 - [x] `the-sql-language/ddl/ddl-constraints.md` — 5.5. 限制條件
 - [ ] `the-sql-language/ddl/ddl-system-columns.md` — 5.6. 系統欄位 #（待核對）
