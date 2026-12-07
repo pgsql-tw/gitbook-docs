@@ -160,7 +160,7 @@
         將 <em class="parameter"><code>bits</code></em> 中從第 <em class="parameter"><code>start</code></em> 個位元開始、延伸 <em class="parameter"><code>count</code></em> 個位元的子字串，替換為 <em class="parameter"><code>newsubstring</code></em>。如果省略 <em class="parameter"><code>count</code></em>，預設為 <em class="parameter"><code>newsubstring</code></em> 的長度。
        </p>
 <p>
-<code class="literal">overlay(B'01010101010101010' placing B'11111' from 2 for 3)</code>
+<code class="literal">overlay(B'01010101010101010' PLACING B'11111' FROM 2 FOR 3)</code>
         → <code class="returnvalue">0111110101010101010</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.12.6.2.2.6.1.1.1"></a>
@@ -171,7 +171,7 @@
         回傳指定的 <em class="parameter"><code>substring</code></em> 在 <em class="parameter"><code>bits</code></em> 中第一次出現的起始索引；如果不存在則回傳零。
        </p>
 <p>
-<code class="literal">position(B'010' in B'000001101011')</code>
+<code class="literal">position(B'010' IN B'000001101011')</code>
         → <code class="returnvalue">8</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.12.6.2.2.7.1.1.1"></a>
@@ -182,7 +182,7 @@
         擷取 <em class="parameter"><code>bits</code></em> 的子字串：如果有指定，就從第 <em class="parameter"><code>start</code></em> 個位元開始；如果有指定，就在 <em class="parameter"><code>count</code></em> 個位元之後停止。<em class="parameter"><code>start</code></em> 與 <em class="parameter"><code>count</code></em> 至少要提供其中一個。
        </p>
 <p>
-<code class="literal">substring(B'110010111111' from 3 for 2)</code>
+<code class="literal">substring(B'110010111111' FROM 3 FOR 2)</code>
         → <code class="returnvalue">00</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.12.6.2.2.8.1.1.1"></a>
@@ -219,7 +219,7 @@
 
 44::bit(10)                    0000101100
 44::bit(3)                     100
-cast(-44 as bit(12))           111111010100
+cast(-44 AS bit(12))           111111010100
 '1110'::bit(4)::integer        14
 ```
 
@@ -227,4 +227,4 @@ cast(-44 as bit(12))           111111010100
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-bitstring.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-bitstring.html)（原文版本：19.0；核對日期：2026-12-07）
