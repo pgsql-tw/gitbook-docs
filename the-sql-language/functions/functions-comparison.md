@@ -355,6 +355,20 @@ boolean_expression IS NOT UNKNOWN
 <p>
         範例
        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">error_on_null</code> ( <code class="type">anyelement</code> )
+        → <code class="returnvalue">anyelement</code>
+</p>
+<p>
+        檢查輸入是否為 null 值，若是則產生錯誤；否則回傳輸入值。
+       </p>
+<p>
+<code class="literal">error_on_null(42)</code>
+        → <code class="returnvalue">42</code>
+</p>
+<p>
+<code class="literal">error_on_null(row(null,null))</code>
+        → <code class="returnvalue">(,)</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.8.21.2.2.1.1.1.1"></a>
 <code class="function">num_nonnulls</code> ( <code class="literal">VARIADIC</code> <code class="type">"any"</code> )
         → <code class="returnvalue">integer</code>
@@ -382,4 +396,4 @@ boolean_expression IS NOT UNKNOWN
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-comparison.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-comparison.html)（原文版本：19.0；核對日期：2026-12-07）
