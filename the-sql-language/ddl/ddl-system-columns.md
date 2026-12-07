@@ -12,7 +12,7 @@
 
 <a id="id-1.5.4.8.4.1.2.1"></a>
 
-包含這筆資料列之資料表的 OID。對於從分割資料表（請參閱[第 5.12 節](ddl-partitioning.md)）或繼承階層（請參閱[第 5.11 節](ddl-inherit.md)）中選取資料的查詢，這個欄位特別方便，因為沒有它的話，就很難分辨某筆資料列來自哪一個個別的資料表。可以將 `tableoid` 與 `pg_class` 的 `oid` 欄位聯結，以取得資料表名稱。
+包含這筆資料列之資料表的 OID。對於從分割資料表（請參閱[第 5.13 節](ddl-partitioning.md)）或繼承階層（請參閱[第 5.12 節](ddl-inherit.md)）中選取資料的查詢，這個欄位特別方便，因為沒有它的話，就很難分辨某筆資料列來自哪一個個別的資料表。可以將 `tableoid` 與 `pg_class` 的 `oid` 欄位聯結，以取得資料表名稱。
 <a id="DDL-SYSTEM-COLUMNS-XMIN"></a>
 
 `xmin` [#](#DDL-SYSTEM-COLUMNS-XMIN)
@@ -26,7 +26,7 @@
 
 <a id="id-1.5.4.8.4.3.2.1"></a>
 
-在執行插入的交易中的命令識別碼（從零開始）。
+最初，`cmin` 與 `cmax` 是兩個獨立的欄位。`cmin` 是執行插入之命令在執行插入的交易中的命令識別碼（從零開始），而 `cmax` 則是執行刪除之命令在執行刪除的交易中的命令識別碼；如果尚未嘗試刪除，則為零。如今這兩個欄位參照的是同一個欄位，讀出的值永遠相同。這個值可能是執行插入之命令的命令識別碼、執行刪除之命令的命令識別碼，或者，當這兩個動作發生在同一個交易中時，則是同時反映兩者的「combocid」。
 <a id="DDL-SYSTEM-COLUMNS-XMAX"></a>
 
 `xmax` [#](#DDL-SYSTEM-COLUMNS-XMAX)
@@ -40,14 +40,14 @@
 
 <a id="id-1.5.4.8.4.5.2.1"></a>
 
-在執行刪除的交易中的命令識別碼，或為零。
+請參閱 `cmin`。
 <a id="DDL-SYSTEM-COLUMNS-CTID"></a>
 
 `ctid` [#](#DDL-SYSTEM-COLUMNS-CTID)
 
 <a id="id-1.5.4.8.4.6.2.1"></a>
 
-資料列版本在其資料表中的實體位置。請注意，雖然 `ctid` 可以用來非常快速地找到資料列版本，但如果資料列被更新或被 `VACUUM FULL` 移動，它的 `ctid` 就會改變。因此，`ctid` 不應該用作資料列識別碼。應該使用主鍵來識別邏輯資料列。
+資料列版本在其資料表中的實體位置。請注意，雖然 `ctid` 可以用來非常快速地找到資料列版本，但如果資料列被更新，或被 `VACUUM FULL`、`CLUSTER` 或 `REPACK` 等會重寫資料表的操作移動，它的 `ctid` 就會改變。因此，`ctid` 不應該用作資料列識別碼。應該使用主鍵來識別邏輯資料列。
 
 交易識別碼也是 32 位元的數值。在長期運作的資料庫中，交易 ID 有可能發生迴繞（wraparound）。只要有適當的維護程序，這並不是致命的問題；詳情請參閱[第 24 章](../../server-administration/maintenance/README.md)。不過，長期依賴交易 ID 的唯一性（超過十億筆交易）是不明智的。
 
@@ -55,4 +55,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-system-columns.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-system-columns.html)（原文版本：19.0；核對日期：2026-12-07）
