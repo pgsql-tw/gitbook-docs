@@ -132,7 +132,7 @@ PostgreSQL 允許 `numeric` 型別宣告中的小數位數為 -1000 到 1000 範
 SELECT x,
   round(x::numeric) AS num_round,
   round(x::double precision) AS dbl_round
-FROM generate_series(-3.5, 3.5, 1) as x;
+FROM generate_series(-3.5, 3.5, 1) AS x;
   x   | num_round | dbl_round
 ------+-----------+-----------
  -3.5 |        -4 |        -4
@@ -227,7 +227,7 @@ ALTER SEQUENCE tablename_colname_seq OWNED BY tablename.colname;
 
 ### 注意
 
-由於 `smallserial`、`serial` 與 `bigserial` 是以序列來實作的，即使從未刪除過任何資料列，該欄位中出現的值序列仍可能會有「洞」或空隙。從序列取得的值即使從未成功插入資料表欄位中，仍然算是被「用掉」了。舉例來說，當進行插入的交易被回復時，就可能發生這種情況。詳情請參閱[第 9.17 節](../functions/functions-sequence.md)中的 `nextval()`。
+由於 `smallserial`、`serial` 與 `bigserial` 是以序列來實作的，即使從未刪除過任何資料列，該欄位中出現的值序列仍可能會有「洞」或空隙。從序列取得的值即使從未成功插入資料表欄位中，仍然算是被「用掉」了。舉例來說，當進行插入的交易被回復時，就可能發生這種情況。詳情請參閱[第 9.18 節](../functions/functions-sequence.md)中的 `nextval()`。
 
 要把序列的下一個值插入 `serial` 欄位，請指定該 `serial` 欄位應被指派其預設值。做法是在 `INSERT` 陳述式的欄位清單中排除該欄位，或是使用 `DEFAULT` 關鍵字。
 
@@ -237,4 +237,4 @@ ALTER SEQUENCE tablename_colname_seq OWNED BY tablename.colname;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-numeric.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-numeric.html)（原文版本：19.0；核對日期：2026-12-07）
