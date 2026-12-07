@@ -1,16 +1,16 @@
-# 9.27.1. 工作階段資訊函式
+# 9.28.1. 工作階段資訊函式
 
 <a id="FUNCTIONS-INFO-SESSION"></a>
 
-## 9.27.1. 工作階段資訊函式 [#](#functions-info-session) <a href="#functions-info-session" id="functions-info-session"></a>
+## 9.28.1. 工作階段資訊函式 [#](#functions-info-session) <a href="#functions-info-session" id="functions-info-session"></a>
 
-[表 9.71](#functions-info-session-table) 列出了幾個擷取工作階段與系統資訊的函式。
+[表 9.72](#functions-info-session-table) 列出了幾個擷取工作階段與系統資訊的函式。
 
 除了本節所列的函式之外，還有一些與統計系統相關的函式也會提供系統資訊。詳情請參閱[第 27.2.29 節](../../../server-administration/monitoring/monitoring-stats.md#monitoring-stats-functions)。
 
 <a id="FUNCTIONS-INFO-SESSION-TABLE"></a>
 
-### 表 9.71. 工作階段資訊函式 [#](#functions-info-session-table) <a href="#functions-info-session-table" id="functions-info-session-table"></a>
+### 表 9.72. 工作階段資訊函式 [#](#functions-info-session-table) <a href="#functions-info-session-table" id="functions-info-session-table"></a>
 
 <table border="1" class="table" summary="Session Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -115,7 +115,10 @@
         回傳一個陣列，內容為阻擋指定程序 ID 之伺服器程序取得鎖的那些工作階段的程序 ID；如果沒有這樣的伺服器程序，或者它並未被阻擋，則回傳空陣列。
        </p>
 <p>
-        一個伺服器程序會阻擋另一個伺服器程序的情形有兩種：它持有與被阻擋程序的鎖請求相衝突的鎖（硬性阻擋），或者它正在等待一個會與被阻擋程序的鎖請求相衝突的鎖，且在等待佇列中排在被阻擋程序之前（軟性阻擋）。使用平行查詢時，即使實際的鎖是由子工作程序持有或等待，結果中列出的一律是用戶端可見的程序 ID（也就是 <code class="function">pg_backend_pid</code> 的結果）。因此，結果中可能會有重複的 PID。另請注意，當一個已預備的交易持有相衝突的鎖時，會以程序 ID 零來表示。
+        一個伺服器程序會阻擋另一個伺服器程序的情形有兩種：它持有與被阻擋程序的鎖請求相衝突的鎖（硬性阻擋），或者它正在等待一個會與被阻擋程序的鎖請求相衝突的鎖，且在等待佇列中排在被阻擋程序之前（軟性阻擋）。持有相衝突之鎖的已預備交易，會以程序 ID 零來表示。
+       </p>
+<p>
+        使用平行查詢時，即使實際的鎖是由子工作程序持有或等待，結果中列出的一律是用戶端可見的程序 ID（也就是 <code class="function">pg_backend_pid</code> 的結果）。因此，結果中可能會有重複的 PID。請注意，平行查詢的各個程序可能會因關聯擴充鎖（<a class="link" href="../../../internals/views/view-pg-locks.md"><code class="structname">pg_locks</code></a> 中鎖類型為 <code class="literal">extend</code>）而互相阻擋，此時結果會包含被阻擋之工作階段自己的程序 ID。
        </p>
 <p>
         頻繁呼叫這個函式可能會對資料庫效能造成一些影響，因為它需要短暫地獨占存取鎖管理器的共享狀態。
@@ -253,4 +256,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
