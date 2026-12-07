@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：105 頁。
+待譯頁面：104 頁。
 
 
 ## 前言
@@ -128,7 +128,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-enum.md` — 9.10. 列舉支援函式
 - [x] `the-sql-language/functions/functions-geometry.md` — 9.11. 幾何函式與運算子
 - [x] `the-sql-language/functions/functions-net.md` — 9.12. 網路位址函式與運算子
-- [ ] `the-sql-language/functions/functions-textsearch.md` — 9.13. 文字搜尋函式與運算子 #（待核對）
+- [x] `the-sql-language/functions/functions-textsearch.md` — 9.13. 文字搜尋函式與運算子
 - [x] `the-sql-language/functions/functions-tid.md` — 9.14. TID 函式
 - [ ] `the-sql-language/functions/functions-uuid.md` — 9.15. UUID 函式 #（待核對）
 - [ ] `the-sql-language/functions/functions-xml.md` — 9.16. XML 函式 #（待核對）

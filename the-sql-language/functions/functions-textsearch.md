@@ -506,7 +506,7 @@
         將 <code class="type">tsvector</code> 展開成一組資料列，每個詞素一筆。
        </p>
 <p>
-<code class="literal">select * from unnest('cat:3 fat:2,4 rat:5A'::tsvector)</code>
+<code class="literal">SELECT * FROM unnest('cat:3 fat:2,4 rat:5A'::tsvector)</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  lexeme | positions | weights
@@ -570,26 +570,26 @@
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.19.10.2.2.3.1.1.1"></a>
 <code class="function">ts_parse</code> ( <em class="parameter"><code>parser_name</code></em> <code class="type">text</code>,
-        <em class="parameter"><code>document</code></em> <code class="type">text</code> )
+        <em class="parameter"><code>txt</code></em> <code class="type">text</code> )
         → <code class="returnvalue">setof record</code>
         ( <em class="parameter"><code>tokid</code></em> <code class="type">integer</code>,
         <em class="parameter"><code>token</code></em> <code class="type">text</code> )
        </p>
 <p>
-        使用指定名稱的剖析器，從 <em class="parameter"><code>document</code></em> 中擷取語彙單元。詳情請參閱<a class="xref" href="../textsearch/textsearch-debugging.md#textsearch-parser-testing">第 12.8.2 節</a>。
+        使用指定名稱的剖析器，從文件 <em class="parameter"><code>txt</code></em> 中擷取語彙單元。詳情請參閱<a class="xref" href="../textsearch/textsearch-debugging.md#textsearch-parser-testing">第 12.8.2 節</a>。
        </p>
 <p>
 <code class="literal">ts_parse('default', 'foo - bar')</code>
         → <code class="returnvalue">(1,foo) ...</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="function">ts_parse</code> ( <em class="parameter"><code>parser_oid</code></em> <code class="type">oid</code>,
-        <em class="parameter"><code>document</code></em> <code class="type">text</code> )
+        <em class="parameter"><code>txt</code></em> <code class="type">text</code> )
         → <code class="returnvalue">setof record</code>
         ( <em class="parameter"><code>tokid</code></em> <code class="type">integer</code>,
         <em class="parameter"><code>token</code></em> <code class="type">text</code> )
        </p>
 <p>
-        使用以 OID 指定的剖析器，從 <em class="parameter"><code>document</code></em> 中擷取語彙單元。詳情請參閱<a class="xref" href="../textsearch/textsearch-debugging.md#textsearch-parser-testing">第 12.8.2 節</a>。
+        使用以 OID 指定的剖析器，從文件 <em class="parameter"><code>txt</code></em> 中擷取語彙單元。詳情請參閱<a class="xref" href="../textsearch/textsearch-debugging.md#textsearch-parser-testing">第 12.8.2 節</a>。
        </p>
 <p>
 <code class="literal">ts_parse(3722, 'foo - bar')</code>
@@ -623,7 +623,7 @@
         → <code class="returnvalue">(1,asciiword,"Word, all ASCII") ...</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.19.10.2.2.7.1.1.1"></a>
-<code class="function">ts_stat</code> ( <em class="parameter"><code>sqlquery</code></em> <code class="type">text</code>
+<code class="function">ts_stat</code> ( <em class="parameter"><code>query</code></em> <code class="type">text</code>
         [<span class="optional">, <em class="parameter"><code>weights</code></em> <code class="type">text</code> </span>] )
         → <code class="returnvalue">setof record</code>
         ( <em class="parameter"><code>word</code></em> <code class="type">text</code>,
@@ -631,7 +631,7 @@
         <em class="parameter"><code>nentry</code></em> <code class="type">integer</code> )
        </p>
 <p>
-        執行 <em class="parameter"><code>sqlquery</code></em>（它必須回傳單一 <code class="type">tsvector</code> 欄位），並回傳資料中所包含之每個相異詞素的統計資訊。詳情請參閱<a class="xref" href="../textsearch/textsearch-features.md#textsearch-statistics">第 12.4.4 節</a>。
+        執行 <em class="parameter"><code>query</code></em>（它必須回傳單一 <code class="type">tsvector</code> 欄位），並回傳資料中所包含之每個相異詞素的統計資訊。詳情請參閱<a class="xref" href="../textsearch/textsearch-features.md#textsearch-statistics">第 12.4.4 節</a>。
        </p>
 <p>
 <code class="literal">ts_stat('SELECT vector FROM apod')</code>
@@ -642,4 +642,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-textsearch.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-textsearch.html)（原文版本：19.0；核對日期：2026-12-07）
