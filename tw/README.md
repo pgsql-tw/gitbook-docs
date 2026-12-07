@@ -4,7 +4,7 @@ description: 本使用手冊由台灣 PostgreSQL 社群提供，翻譯自 Postgr
 
 # 首頁
 
-本使用手冊由台灣 PostgreSQL 使用者社群提供，編譯自 PostgreSQL 官方使用手冊，以推廣 PostgreSQL 於台灣的應用。
+本使用手冊由台灣 PostgreSQL 使用者社群提供，編譯自 [PostgreSQL 官方使用手冊](https://www.postgresql.org/docs/)，以推廣 PostgreSQL 於台灣的應用。
 
 目前本站所提供的手冊版本為：
 
