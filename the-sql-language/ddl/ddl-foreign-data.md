@@ -1,6 +1,6 @@
 <a id="DDL-FOREIGN-DATA"></a>
 
-## 5.13. 外部資料 [#](#ddl-foreign-data) <a href="#ddl-foreign-data" id="ddl-foreign-data"></a>
+## 5.14. 外部資料 [#](#ddl-foreign-data) <a href="#ddl-foreign-data" id="ddl-foreign-data"></a>
 
 <a id="id-1.5.4.15.2"></a><a id="id-1.5.4.15.3"></a><a id="id-1.5.4.15.4"></a>
 
@@ -21,4 +21,4 @@ PostgreSQL 實作了 SQL/MED 規範的一部分，讓你可以使用一般的 SQ
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-foreign-data.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-foreign-data.html)（原文版本：19.0；核對日期：2026-12-07）
