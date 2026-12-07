@@ -399,24 +399,24 @@
          → <code class="returnvalue">2 days 03:00:00</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.15.6.2.2.17.1.1.1"></a>
-<code class="function">extract</code> ( <em class="parameter"><code>field</code></em> <code class="literal">from</code> <code class="type">timestamp</code> )
+<code class="function">extract</code> ( <em class="parameter"><code>field</code></em> <code class="literal">FROM</code> <code class="type">timestamp</code> )
          → <code class="returnvalue">numeric</code>
 </p>
 <p>
          取得時間戳記的子欄位；請參閱<a class="xref" href="functions-datetime.md#functions-datetime-extract">第 9.9.1 節</a>
 </p>
 <p>
-<code class="literal">extract(hour from timestamp '2001-02-16 20:38:40')</code>
+<code class="literal">extract(hour FROM timestamp '2001-02-16 20:38:40')</code>
          → <code class="returnvalue">20</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-<code class="function">extract</code> ( <em class="parameter"><code>field</code></em> <code class="literal">from</code> <code class="type">interval</code> )
+<code class="function">extract</code> ( <em class="parameter"><code>field</code></em> <code class="literal">FROM</code> <code class="type">interval</code> )
          → <code class="returnvalue">numeric</code>
 </p>
 <p>
          取得時間間隔的子欄位；請參閱<a class="xref" href="functions-datetime.md#functions-datetime-extract">第 9.9.1 節</a>
 </p>
 <p>
-<code class="literal">extract(month from interval '2 years 3 months')</code>
+<code class="literal">extract(month FROM interval '2 years 3 months')</code>
          → <code class="returnvalue">3</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.15.6.2.2.19.1.1.1"></a>
@@ -571,7 +571,7 @@
 <a class="indexterm" id="id-1.5.8.15.6.2.2.32.1.1.1"></a>
 <code class="function">make_timestamp</code> ( <em class="parameter"><code>year</code></em> <code class="type">int</code>,
          <em class="parameter"><code>month</code></em> <code class="type">int</code>,
-         <em class="parameter"><code>day</code></em> <code class="type">int</code>,
+         <em class="parameter"><code>mday</code></em> <code class="type">int</code>,
          <em class="parameter"><code>hour</code></em> <code class="type">int</code>,
          <em class="parameter"><code>min</code></em> <code class="type">int</code>,
          <em class="parameter"><code>sec</code></em> <code class="type">double precision</code> )
@@ -587,7 +587,7 @@
 <a class="indexterm" id="id-1.5.8.15.6.2.2.33.1.1.1"></a>
 <code class="function">make_timestamptz</code> ( <em class="parameter"><code>year</code></em> <code class="type">int</code>,
          <em class="parameter"><code>month</code></em> <code class="type">int</code>,
-         <em class="parameter"><code>day</code></em> <code class="type">int</code>,
+         <em class="parameter"><code>mday</code></em> <code class="type">int</code>,
          <em class="parameter"><code>hour</code></em> <code class="type">int</code>,
          <em class="parameter"><code>min</code></em> <code class="type">int</code>,
          <em class="parameter"><code>sec</code></em> <code class="type">double precision</code>
@@ -615,6 +615,31 @@
 <p>
 <code class="literal">now()</code>
          → <code class="returnvalue">2019-12-23 14:39:53.662522-05</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">random</code> ( <em class="parameter"><code>min</code></em> <code class="type">date</code>, <em class="parameter"><code>max</code></em> <code class="type">date</code> )
+         → <code class="returnvalue">date</code>
+</p>
+<p class="func_signature">
+<code class="function">random</code> ( <em class="parameter"><code>min</code></em> <code class="type">timestamp</code>, <em class="parameter"><code>max</code></em> <code class="type">timestamp</code> )
+         → <code class="returnvalue">timestamp</code>
+</p>
+<p class="func_signature">
+<code class="function">random</code> ( <em class="parameter"><code>min</code></em> <code class="type">timestamptz</code>, <em class="parameter"><code>max</code></em> <code class="type">timestamptz</code> )
+         → <code class="returnvalue">timestamptz</code>
+</p>
+<p>
+         回傳介於 <em class="parameter"><code>min</code></em> &lt;= x &lt;= <em class="parameter"><code>max</code></em> 範圍內的隨機值。
+        </p>
+<p>
+         請注意，這些函式使用與<a class="xref" href="functions-math.md#functions-math-random-table">表 9.6</a>所列函式相同的虛擬隨機數產生器，並以相同的方式回應 <a class="link" href="https://www.postgresql.org/docs/19/functions-math.html#FUNCTION-SETSEED"><code class="function">setseed()</code></a> 的呼叫。
+        </p>
+<p>
+<code class="literal">random('1979-02-08'::date,'2025-07-03'::date)</code>
+         → <code class="returnvalue">1983-04-21</code>
+</p>
+<p>
+<code class="literal">random('2000-01-01'::timestamptz, now())</code>
+         → <code class="returnvalue">2015-09-27 09:11:33.732707+00</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.15.6.2.2.35.1.1.1"></a>
 <code class="function">statement_timestamp</code> ( )
@@ -1199,4 +1224,4 @@ SELECT pg_sleep_until('tomorrow 03:00');
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-datetime.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-datetime.html)（原文版本：19.0；核對日期：2026-12-07）
