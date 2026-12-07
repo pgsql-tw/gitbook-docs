@@ -17,4 +17,4 @@ PostgreSQL 伺服器可以同時處理來自用戶端的多個連線。為此，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tutorial-arch.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tutorial-arch.html)（原文版本：19.0；核對日期：2026-12-07）
