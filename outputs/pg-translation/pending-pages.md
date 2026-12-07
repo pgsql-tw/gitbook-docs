@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：81 頁。
+待譯頁面：80 頁。
 
 
 ## 前言
@@ -99,7 +99,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/datatype/datatype-enum.md` — 8.7. 列舉型別
 - [x] `the-sql-language/datatype/datatype-geometric.md` — 8.8. 幾何型別
 - [x] `the-sql-language/datatype/datatype-net-types.md` — 8.9. 網路位址型別
-- [ ] `the-sql-language/datatype/datatype-net-types/datatype-cidr.md` — 8.9.2. cidr（待核對）
+- [x] `the-sql-language/datatype/datatype-net-types/datatype-cidr.md` — 8.9.2. cidr
 - [x] `the-sql-language/datatype/datatype-bit.md` — 8.10. 位元字串型別
 - [ ] `the-sql-language/datatype/datatype-textsearch.md` — 8.11. 全文檢索型別 #（待核對）
 - [ ] `the-sql-language/datatype/datatype-uuid.md` — 8.12. UUID 型別 #（待核對）
