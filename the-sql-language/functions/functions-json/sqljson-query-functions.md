@@ -1,14 +1,14 @@
-# 9.16.3. SQL/JSON 查詢函式
+# 9.17.3. SQL/JSON 查詢函式
 
 <a id="SQLJSON-QUERY-FUNCTIONS"></a>
 
-## 9.16.3. SQL/JSON 查詢函式 [#](#sqljson-query-functions) <a href="#sqljson-query-functions" id="sqljson-query-functions"></a>
+## 9.17.3. SQL/JSON 查詢函式 [#](#sqljson-query-functions) <a href="#sqljson-query-functions" id="sqljson-query-functions"></a>
 
-[表 9.54](#functions-sqljson-querying) 所述的 SQL/JSON 函式 `JSON_EXISTS()`、`JSON_QUERY()` 與 `JSON_VALUE()` 可用來查詢 JSON 文件。這些函式都會將 *`path_expression`*（SQL/JSON 路徑查詢）套用到 *`context_item`*（文件）上。關於 *`path_expression`* 可以包含哪些內容的詳細資訊，請參閱[第 9.16.2 節](functions-sqljson-path.md#functions-sqljson-path)。*`path_expression`* 也可以參照變數，變數的值是透過每個函式都支援的 `PASSING` 子句，以其各自的名稱來指定。*`context_item`* 可以是 `jsonb` 值，或是可以成功轉換為 `jsonb` 的字元字串。
+[表 9.55](#functions-sqljson-querying) 所述的 SQL/JSON 函式 `JSON_EXISTS()`、`JSON_QUERY()` 與 `JSON_VALUE()` 可用來查詢 JSON 文件。這些函式都會將 *`path_expression`*（SQL/JSON 路徑查詢）套用到 *`context_item`*（文件）上。關於 *`path_expression`* 可以包含哪些內容的詳細資訊，請參閱[第 9.17.2 節](functions-sqljson-path.md#functions-sqljson-path)。*`path_expression`* 也可以參照變數，變數的值是透過每個函式都支援的 `PASSING` 子句，以其各自的名稱來指定。*`context_item`* 可以是 `jsonb` 值，或是可以成功轉換為 `jsonb` 的字元字串。
 
 <a id="FUNCTIONS-SQLJSON-QUERYING"></a>
 
-### 表 9.54. SQL/JSON 查詢函式 [#](#functions-sqljson-querying) <a href="#functions-sqljson-querying" id="functions-sqljson-querying"></a>
+### 表 9.55. SQL/JSON 查詢函式 [#](#functions-sqljson-querying) <a href="#functions-sqljson-querying" id="functions-sqljson-querying"></a>
 
 <table border="1" class="table" summary="SQL/JSON Query Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式簽章
@@ -128,7 +128,7 @@ DETAIL:  Missing "]" after array dimensions.
         → <code class="returnvalue">2015-02-01</code>
 </p>
 <p>
-<code class="literal">JSON_VALUE(jsonb '[1,2]', 'strict $[$off]' PASSING 1 as off)</code>
+<code class="literal">JSON_VALUE(jsonb '[1,2]', 'strict $[$off]' PASSING 1 AS off)</code>
         → <code class="returnvalue">2</code>
 </p>
 <p>
@@ -151,4 +151,4 @@ DETAIL:  Missing "]" after array dimensions.
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-json.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-json.html)（原文版本：19.0；核對日期：2026-12-07）
