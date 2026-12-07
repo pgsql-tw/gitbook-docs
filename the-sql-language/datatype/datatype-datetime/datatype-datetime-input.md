@@ -7,6 +7,7 @@
 日期與時間輸入，幾乎能接受任何合理的格式，包括
 ISO 8601、SQL 相容格式、
 傳統的 POSTGRES 格式，以及其他格式。
+（PostgreSQL 不支援 ISO 8601 中選用的帶正負號年份。）
 對於某些格式而言，日期輸入中日、月、年的順序
 是模糊的，因此系統支援指定
 這些欄位預期的順序。將
@@ -189,8 +190,8 @@ Time）*](../../../appendixes/glossary/README.md#glossary-utc)）。
 並使用該
 `timezone` 時區的偏移量，轉換為 UTC。
 無論哪一種情況，該值都會以 UTC 的形式，
-儲存在內部，而原本陳述或假設的時區，
-並不會被保留。
+儲存在內部。原本陳述或假設的時區，
+並不會被保留，之後也*無法*再取回。
 
 當輸出 `timestamp with time
 zone` 值時，永遠會從 UTC 轉換為
@@ -260,4 +261,4 @@ SQL 函式，在資料輸入字串中，*不會*被識別。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-datetime.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-datetime.html)（原文版本：19.0；核對日期：2026-12-07）
