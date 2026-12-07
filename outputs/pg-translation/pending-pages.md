@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：99 頁。
+待譯頁面：98 頁。
 
 
 ## 前言
@@ -134,7 +134,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-xml.md` — 9.16. XML 函式
 - [x] `the-sql-language/functions/functions-json.md` — 9.17. JSON 函式與運算子
 - [x] `the-sql-language/functions/functions-json/functions-json-processing.md` — 9.17.1. 處理與建立 JSON 資料
-- [ ] `the-sql-language/functions/functions-json/functions-sqljson-path.md` — 9.17.2. SQL/JSON 路徑語言（待核對）
+- [x] `the-sql-language/functions/functions-json/functions-sqljson-path.md` — 9.17.2. SQL/JSON 路徑語言
 - [x] `the-sql-language/functions/functions-json/sqljson-query-functions.md` — 9.17.3. SQL/JSON 查詢函式
 - [x] `the-sql-language/functions/functions-sequence.md` — 9.18. 序列操作函式
 - [x] `the-sql-language/functions/functions-conditional.md` — 9.19. 條件運算式

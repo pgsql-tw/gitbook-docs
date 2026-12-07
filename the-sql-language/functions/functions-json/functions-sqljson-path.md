@@ -1,8 +1,8 @@
-# 9.16.2. SQL/JSON 路徑語言
+# 9.17.2. SQL/JSON 路徑語言
 
 <a id="FUNCTIONS-SQLJSON-PATH"></a>
 
-## 9.16.2. SQL/JSON 路徑語言 [#](#functions-sqljson-path) <a href="#functions-sqljson-path" id="functions-sqljson-path"></a>
+## 9.17.2. SQL/JSON 路徑語言 [#](#functions-sqljson-path) <a href="#functions-sqljson-path" id="functions-sqljson-path"></a>
 
 <a id="id-1.5.8.22.9.2"></a>
 
@@ -42,7 +42,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments');
+=> SELECT jsonb_path_query(:'json', '$.track.segments');
                                                                          jsonb_path_query
 -----------------------------------------------------------​-----------------------------------------------------------​---------------------------------------------
  [{"HR": 73, "location": [47.763, 13.4034], "start time": "2018-10-14 10:05:14"}, {"HR": 135, "location": [47.706, 13.2635], "start time": "2018-10-14 10:39:21"}]
@@ -52,7 +52,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*].location');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*].location');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
@@ -65,23 +65,23 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[0].location');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[0].location');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
 ```
 
-每個路徑求值步驟的結果，都可以由[第 9.16.2.3 節](#functions-sqljson-path-operators)所列的一個或多個 `jsonpath` 運算子與方法加以處理。每個方法名稱前面都必須加上一個句點。例如，你可以取得陣列的大小：
+每個路徑求值步驟的結果，都可以由[第 9.17.2.3 節](#functions-sqljson-path-operators)所列的一個或多個 `jsonpath` 運算子與方法加以處理。每個方法名稱前面都必須加上一個句點。例如，你可以取得陣列的大小：
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments.size()');
+=> SELECT jsonb_path_query(:'json', '$.track.segments.size()');
  jsonb_path_query
 ------------------
  2
 ```
 
-在路徑運算式中使用 `jsonpath` 運算子與方法的更多範例，請見下方的[第 9.16.2.3 節](#functions-sqljson-path-operators)。
+在路徑運算式中使用 `jsonpath` 運算子與方法的更多範例，請見下方的[第 9.17.2.3 節](#functions-sqljson-path-operators)。
 
 路徑中也可以包含*篩選運算式*，其作用類似於 SQL 中的 `WHERE` 子句。篩選運算式以問號開頭，並在括號中提供條件：
 
@@ -92,13 +92,13 @@ SELECT '{
 
 篩選運算式必須緊接在它所要套用的路徑求值步驟之後撰寫。該步驟的結果會經過篩選，只保留滿足所提供條件的項目。SQL/JSON 定義了三值邏輯，因此條件可以產生 `true`、`false` 或 `unknown`。`unknown` 值扮演與 SQL `NULL` 相同的角色，並且可以用 `is unknown` 述詞來測試。後續的路徑求值步驟只會使用篩選運算式回傳 `true` 的那些項目。
 
-可以在篩選運算式中使用的函式與運算子列於[表 9.53](#functions-sqljson-filter-ex-table)。在篩選運算式中，`@` 變數代表正在考量的值（也就是前一個路徑步驟的其中一個結果）。你可以在 `@` 之後撰寫存取子運算子來取出其組成項目。
+可以在篩選運算式中使用的函式與運算子列於[表 9.54](#functions-sqljson-filter-ex-table)。在篩選運算式中，`@` 變數代表正在考量的值（也就是前一個路徑步驟的其中一個結果）。你可以在 `@` 之後撰寫存取子運算子來取出其組成項目。
 
 例如，假設你想要取出所有高於 130 的心率值。你可以這樣做：
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*].HR ? (@ > 130)');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*].HR ? (@ > 130)');
  jsonb_path_query
 ------------------
  135
@@ -108,7 +108,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*] ? (@.HR > 130)."start time"');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*] ? (@.HR > 130)."start time"');
    jsonb_path_query
 -----------------------
  "2018-10-14 10:39:21"
@@ -118,7 +118,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*] ? (@.location[1] < 13.4) ? (@.HR > 130)."start time"');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*] ? (@.location[1] < 13.4) ? (@.HR > 130)."start time"');
    jsonb_path_query
 -----------------------
  "2018-10-14 10:39:21"
@@ -128,7 +128,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*] ? (@.location[1] < 13.4).HR ? (@ > 130)');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*] ? (@.location[1] < 13.4).HR ? (@ > 130)');
  jsonb_path_query
 ------------------
  135
@@ -138,7 +138,7 @@ SELECT '{
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track ? (exists(@.segments[*] ? (@.HR > 130))).segments.size()');
+=> SELECT jsonb_path_query(:'json', '$.track ? (exists(@.segments[*] ? (@.HR > 130))).segments.size()');
  jsonb_path_query
 ------------------
  2
@@ -146,19 +146,19 @@ SELECT '{
 
 <a id="FUNCTIONS-SQLJSON-DEVIATIONS"></a>
 
-### 9.16.2.1. 與 SQL 標準的差異 [#](#functions-sqljson-deviations) <a href="#functions-sqljson-deviations" id="functions-sqljson-deviations"></a>
+### 9.17.2.1. 與 SQL 標準的差異 [#](#functions-sqljson-deviations) <a href="#functions-sqljson-deviations" id="functions-sqljson-deviations"></a>
 
 PostgreSQL 對 SQL/JSON 路徑語言的實作與 SQL/JSON 標準有下列差異。
 
 <a id="FUNCTIONS-SQLJSON-CHECK-EXPRESSIONS"></a>
 
-### 9.16.2.1.1. 布林述詞檢查運算式 [#](#functions-sqljson-check-expressions) <a href="#functions-sqljson-check-expressions" id="functions-sqljson-check-expressions"></a>
+### 9.17.2.1.1. 布林述詞檢查運算式 [#](#functions-sqljson-check-expressions) <a href="#functions-sqljson-check-expressions" id="functions-sqljson-check-expressions"></a>
 
 作為 SQL 標準的延伸，PostgreSQL 的路徑運算式可以是布林述詞，而 SQL 標準只允許在篩選中使用述詞。SQL 標準的路徑運算式會回傳所查詢 JSON 值的相關元素，而述詞檢查運算式則會回傳述詞的單一三值 `jsonb` 結果：`true`、`false` 或 `null`。例如，我們可以撰寫這個符合 SQL 標準的篩選運算式：
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments ?(@[*].HR > 130)');
+=> SELECT jsonb_path_query(:'json', '$.track.segments ?(@[*].HR > 130)');
                                 jsonb_path_query
 -----------------------------------------------------------​----------------------
  {"HR": 135, "location": [47.706, 13.2635], "start time": "2018-10-14 10:39:21"}
@@ -168,7 +168,7 @@ PostgreSQL 對 SQL/JSON 路徑語言的實作與 SQL/JSON 標準有下列差異�
 
 ```
 
-=> select jsonb_path_query(:'json', '$.track.segments[*].HR > 130');
+=> SELECT jsonb_path_query(:'json', '$.track.segments[*].HR > 130');
  jsonb_path_query
 ------------------
  true
@@ -180,13 +180,13 @@ PostgreSQL 對 SQL/JSON 路徑語言的實作與 SQL/JSON 標準有下列差異�
 
 <a id="FUNCTIONS-SQLJSON-REGULAR-EXPRESSION-DEVIATION"></a>
 
-### 9.16.2.1.2. 正規表示式的解讀 [#](#functions-sqljson-regular-expression-deviation) <a href="#functions-sqljson-regular-expression-deviation" id="functions-sqljson-regular-expression-deviation"></a>
+### 9.17.2.1.2. 正規表示式的解讀 [#](#functions-sqljson-regular-expression-deviation) <a href="#functions-sqljson-regular-expression-deviation" id="functions-sqljson-regular-expression-deviation"></a>
 
-在 `like_regex` 篩選中使用的正規表示式模式，其解讀方式有一些細微差異，如[第 9.16.2.4 節](#jsonpath-regular-expressions)所述。
+在 `like_regex` 篩選中使用的正規表示式模式，其解讀方式有一些細微差異，如[第 9.17.2.4 節](#jsonpath-regular-expressions)所述。
 
 <a id="FUNCTIONS-SQLJSON-STRICT-AND-LAX-MODES"></a>
 
-### 9.16.2.2. 嚴格模式與寬鬆模式 [#](#functions-sqljson-strict-and-lax-modes) <a href="#functions-sqljson-strict-and-lax-modes" id="functions-sqljson-strict-and-lax-modes"></a>
+### 9.17.2.2. 嚴格模式與寬鬆模式 [#](#functions-sqljson-strict-and-lax-modes) <a href="#functions-sqljson-strict-and-lax-modes" id="functions-sqljson-strict-and-lax-modes"></a>
 
 查詢 JSON 資料時，路徑運算式可能與實際的 JSON 資料結構不相符。嘗試存取物件中不存在的成員或陣列中不存在的元素，被定義為結構錯誤。SQL/JSON 路徑運算式有兩種處理結構錯誤的模式：
 
@@ -202,7 +202,7 @@ PostgreSQL 對 SQL/JSON 路徑語言的實作與 SQL/JSON 標準有下列差異�
 
 ```
 
-=> select jsonb_path_query(:'json', 'lax $.track.segments.location');
+=> SELECT jsonb_path_query(:'json', 'lax $.track.segments.location');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
@@ -213,7 +213,7 @@ PostgreSQL 對 SQL/JSON 路徑語言的實作與 SQL/JSON 標準有下列差異�
 
 ```
 
-=> select jsonb_path_query(:'json', 'strict $.track.segments.location');
+=> SELECT jsonb_path_query(:'json', 'strict $.track.segments.location');
 ERROR:  jsonpath member accessor can only be applied to an object
 ```
 
@@ -221,7 +221,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'strict $.track.segments[*].location');
+=> SELECT jsonb_path_query(:'json', 'strict $.track.segments[*].location');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
@@ -232,7 +232,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'lax $.**.HR');
+=> SELECT jsonb_path_query(:'json', 'lax $.**.HR');
  jsonb_path_query
 ------------------
  73
@@ -245,7 +245,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'strict $.**.HR');
+=> SELECT jsonb_path_query(:'json', 'strict $.**.HR');
  jsonb_path_query
 ------------------
  73
@@ -256,7 +256,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'lax $.track.segments[*].location');
+=> SELECT jsonb_path_query(:'json', 'lax $.track.segments[*].location');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
@@ -268,7 +268,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'lax $.track.segments[*].location ?(@[*] > 15)');
+=> SELECT jsonb_path_query(:'json', 'lax $.track.segments[*].location ?(@[*] > 15)');
  jsonb_path_query
 ------------------
  47.763
@@ -280,7 +280,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 ```
 
-=> select jsonb_path_query(:'json', 'strict $.track.segments[*].location ?(@[*] > 15)');
+=> SELECT jsonb_path_query(:'json', 'strict $.track.segments[*].location ?(@[*] > 15)');
  jsonb_path_query
 -------------------
  [47.763, 13.4034]
@@ -290,13 +290,13 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 <a id="FUNCTIONS-SQLJSON-PATH-OPERATORS"></a>
 
-### 9.16.2.3. SQL/JSON 路徑運算子與方法 [#](#functions-sqljson-path-operators) <a href="#functions-sqljson-path-operators" id="functions-sqljson-path-operators"></a>
+### 9.17.2.3. SQL/JSON 路徑運算子與方法 [#](#functions-sqljson-path-operators) <a href="#functions-sqljson-path-operators" id="functions-sqljson-path-operators"></a>
 
-[表 9.52](#functions-sqljson-op-table) 列出了 `jsonpath` 中可用的運算子與方法。請注意，一元運算子與方法可以套用在前一個路徑步驟所產生的多個值上，而二元運算子（加法等）只能套用在單一值上。在寬鬆模式下，套用在陣列上的方法會對陣列中的每個值執行。例外的是 `.type()` 與 `.size()`，它們會套用在陣列本身。
+[表 9.53](#functions-sqljson-op-table) 列出了 `jsonpath` 中可用的運算子與方法。請注意，一元運算子與方法可以套用在前一個路徑步驟所產生的多個值上，而二元運算子（加法等）只能套用在單一值上。在寬鬆模式下，套用在陣列上的方法會對陣列中的每個值執行。例外的是 `.type()` 與 `.size()`，它們會套用在陣列本身。
 
 <a id="FUNCTIONS-SQLJSON-OP-TABLE"></a>
 
-### 表 9.52. `jsonpath` 運算子與方法 [#](#functions-sqljson-op-table) <a href="#functions-sqljson-op-table" id="functions-sqljson-op-table"></a>
+### 表 9.53. `jsonpath` 運算子與方法 [#](#functions-sqljson-op-table) <a href="#functions-sqljson-op-table" id="functions-sqljson-op-table"></a>
 
 <table border="1" class="table" summary="jsonpath Operators and Methods"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         Operator/Method
@@ -618,6 +618,102 @@ ERROR:  jsonpath member accessor can only be applied to an object
 <p>
 <code class="literal">jsonb_path_query_array('{"x": "20", "y": 32}', '$.keyvalue()')</code>
         → <code class="returnvalue">[{"id": 0, "key": "x", "value": "20"}, {"id": 0, "key": "y", "value": 32}]</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">lower()</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        依照資料庫區域設定的規則，將字串全部轉換為小寫。
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"TOM"', '$.lower()')</code>
+        → <code class="returnvalue">"tom"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">upper()</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        依照資料庫區域設定的規則，將字串全部轉換為大寫。
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"tom"', '$.upper()')</code>
+        → <code class="returnvalue">"TOM"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">initcap()</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        依照資料庫區域設定的規則，將字串中每個單字的第一個字母轉換為大寫。單字是由非英數字元分隔的英數字元序列。
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"hi THOMAS"', '$.initcap()')</code>
+        → <code class="returnvalue">"Hi Thomas"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">replace(<em class="replaceable"><code>from</code></em>, <em class="replaceable"><code>to</code></em>)</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        將字串中所有出現的子字串 <em class="replaceable"><code>from</code></em> 替換為子字串 <em class="replaceable"><code>to</code></em>。
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"abcdefabcdef"', '$.replace("cd", "XX")')</code>
+        → <code class="returnvalue">"abXXefabXXef"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">split_part(<em class="replaceable"><code>delimiter</code></em>, <em class="replaceable"><code>n</code></em>)</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        在 <em class="replaceable"><code>delimiter</code></em> 出現的位置分割字串，並回傳第 <em class="replaceable"><code>n</code></em> 個欄位（從 1 開始計算）；當 <em class="replaceable"><code>n</code></em> 為負數時，則回傳倒數第 |<em class="replaceable"><code>n</code></em>| 個欄位。
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"abc~@~def~@~ghi"', '$.split_part("~@~", 2)')</code>
+        → <code class="returnvalue">"def"</code>
+</p>
+<p>
+<code class="literal">jsonb_path_query('"abc,def,ghi,jkl"', '$.split_part(",", 3)')</code>
+        → <code class="returnvalue">"ghi"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">ltrim([ <em class="replaceable"><code>characters</code></em> ])</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        從 <em class="replaceable"><code>string</code></em> 的開頭移除只包含空白（或 <em class="replaceable"><code>characters</code></em> 中字元）的最長字串後所得的字串
+       </p>
+<p>
+<code class="literal">jsonb_path_query('" hello"', '$.ltrim()')</code>
+        → <code class="returnvalue">"hello"</code>
+</p>
+<p>
+<code class="literal">jsonb_path_query('"zzzytest"', '$.ltrim("xyz")')</code>
+        → <code class="returnvalue">"test"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">rtrim([ <em class="replaceable"><code>characters</code></em> ])</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        從 <em class="replaceable"><code>string</code></em> 的結尾移除只包含空白（或 <em class="replaceable"><code>characters</code></em> 中字元）的最長字串後所得的字串
+       </p>
+<p>
+<code class="literal">jsonb_path_query('"hello "', '$.rtrim()')</code>
+        → <code class="returnvalue">"hello"</code>
+</p>
+<p>
+<code class="literal">jsonb_path_query('"testxxzx"', '$.rtrim("xyz")')</code>
+        → <code class="returnvalue">"test"</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<em class="replaceable"><code>string</code></em> <code class="literal">.</code> <code class="literal">btrim([ <em class="replaceable"><code>characters</code></em> ])</code>
+        → <code class="returnvalue"><em class="replaceable"><code>string</code></em></code>
+</p>
+<p>
+        從 <em class="replaceable"><code>string</code></em> 的開頭與結尾移除只包含空白（或 <em class="replaceable"><code>characters</code></em> 中字元）的最長字串後所得的字串
+       </p>
+<p>
+<code class="literal">jsonb_path_query('" hello "', '$.btrim()')</code>
+        → <code class="returnvalue">"hello"</code>
+</p>
+<p>
+<code class="literal">jsonb_path_query('"xyxtrimyyx"', '$.btrim("xyz")')</code>
+        → <code class="returnvalue">"trim"</code>
 </p></td></tr></tbody></table>
 
 <br>
@@ -634,11 +730,11 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 如果需要比較不同的日期／時間型別，會套用隱含的型別轉換。`date` 值可以轉換為 `timestamp` 或 `timestamptz`，`timestamp` 可以轉換為 `timestamptz`，而 `time` 可以轉換為 `timetz`。不過，除了第一種以外，這些轉換都取決於目前的 [TimeZone](../../../server-administration/runtime-config/runtime-config-client.md#GUC-TIMEZONE) 設定，因此只能在具時區感知能力的 `jsonpath` 函式中執行。同樣地，其他將字串轉換為日期／時間型別之日期／時間相關方法也會進行這種型別轉換，而這可能涉及目前的 [TimeZone](../../../server-administration/runtime-config/runtime-config-client.md#GUC-TIMEZONE) 設定。因此，這些轉換也只能在具時區感知能力的 `jsonpath` 函式中執行。
 
-[表 9.53](#functions-sqljson-filter-ex-table) 列出了可用的篩選運算式元素。
+[表 9.54](#functions-sqljson-filter-ex-table) 列出了可用的篩選運算式元素。
 
 <a id="FUNCTIONS-SQLJSON-FILTER-EX-TABLE"></a>
 
-### 表 9.53. `jsonpath` 篩選運算式元素 [#](#functions-sqljson-filter-ex-table) <a href="#functions-sqljson-filter-ex-table" id="functions-sqljson-filter-ex-table"></a>
+### 表 9.54. `jsonpath` 篩選運算式元素 [#](#functions-sqljson-filter-ex-table) <a href="#functions-sqljson-filter-ex-table" id="functions-sqljson-filter-ex-table"></a>
 
 <table border="1" class="table" summary="jsonpath Filter Expression Elements"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         Predicate/Value
@@ -781,7 +877,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 <code class="literal">jsonb_path_query('[1, 3, 7]', '$[*] ? (!(@ &lt; 5))')</code>
         → <code class="returnvalue">7</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-<em class="replaceable"><code>boolean</code></em> <code class="literal">is unknown</code>
+<em class="replaceable"><code>boolean</code></em> <code class="literal">IS UNKNOWN</code>
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
@@ -795,7 +891,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
-        測試第一個運算元是否符合第二個運算元所給的正規表示式，並可選擇性地套用由 <code class="literal">flag</code> 字元字串所描述的修改（請參閱<a class="xref" href="#jsonpath-regular-expressions">第 9.16.2.4 節</a>）。
+        測試第一個運算元是否符合第二個運算元所給的正規表示式，並可選擇性地套用由 <code class="literal">flag</code> 字元字串所描述的修改（請參閱<a class="xref" href="#jsonpath-regular-expressions">第 9.17.2.4 節</a>）。
        </p>
 <p>
 <code class="literal">jsonb_path_query_array('["abc", "abd", "aBdC", "abdacb", "babc"]', '$[*] ? (@ like_regex "^ab.*c")')</code>
@@ -834,7 +930,7 @@ ERROR:  jsonpath member accessor can only be applied to an object
 
 <a id="JSONPATH-REGULAR-EXPRESSIONS"></a>
 
-### 9.16.2.4. SQL/JSON 正規表示式 [#](#jsonpath-regular-expressions) <a href="#jsonpath-regular-expressions" id="jsonpath-regular-expressions"></a>
+### 9.17.2.4. SQL/JSON 正規表示式 [#](#jsonpath-regular-expressions) <a href="#jsonpath-regular-expressions" id="jsonpath-regular-expressions"></a>
 
 <a id="id-1.5.8.22.9.23.2"></a>
 
@@ -847,7 +943,7 @@ $[*] ? (@ like_regex "^[aeiou]" flag "i")
 
 選用的 `flag` 字串可以包含下列一個或多個字元：`i` 表示不區分大小寫的比對，`m` 允許 `^` 與 `$` 在換行處比對，`s` 允許 `.` 比對換行字元，而 `q` 則將整個模式加上引號（使行為簡化為單純的子字串比對）。
 
-SQL/JSON 標準的正規表示式定義借用自 `LIKE_REGEX` 運算子，而該運算子又使用 XQuery 標準。PostgreSQL 目前並不支援 `LIKE_REGEX` 運算子。因此，`like_regex` 篩選是使用[第 9.7.3 節](../functions-matching/functions-posix-regexp.md#functions-posix-regexp)所述的 POSIX 正規表示式引擎實作的。這導致了與標準 SQL/JSON 行為之間的各種細微差異，這些差異整理於[第 9.7.3.8 節](../functions-matching/functions-posix-regexp.md#posix-vs-xquery)。不過請注意，該處所述的旗標字母不相容問題並不適用於 SQL/JSON，因為它會將 XQuery 的旗標字母轉換為 POSIX 引擎所預期的形式。
+SQL/JSON 標準的正規表示式定義借用自 `LIKE_REGEX` 運算子，而該運算子又使用 XQuery 標準。PostgreSQL 目前並不支援 `LIKE_REGEX` 運算子。因此，`like_regex` 篩選是使用[第 9.7.3.2 節](../functions-matching/functions-posix-regexp.md#posix-syntax-details)所述的 POSIX 正規表示式引擎實作的。這導致了與標準 SQL/JSON 行為之間的各種細微差異，這些差異整理於[第 9.7.3.9 節](../functions-matching/functions-posix-regexp.md#posix-vs-xquery)。不過請注意，該處所述的旗標字母不相容問題並不適用於 SQL/JSON，因為它會將 XQuery 的旗標字母轉換為 POSIX 引擎所預期的形式。
 
 請記住，`like_regex` 的模式引數是一個 JSON 路徑字串字面值，依照[第 8.14.7 節](../../datatype/datatype-json/datatype-jsonpath.md#datatype-jsonpath)所述的規則撰寫。這特別意味著，你想在正規表示式中使用的任何反斜線都必須重複兩次。例如，要比對根文件中只包含數字的字串值：
 
@@ -860,4 +956,4 @@ $.* ? (@ like_regex "^\\d+$")
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-json.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-json.html)（原文版本：19.0；核對日期：2026-12-07）
