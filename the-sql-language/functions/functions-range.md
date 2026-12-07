@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-RANGE"></a>
 
-## 9.20. 範圍／多重範圍函式與運算子 [#](#functions-range) <a href="#functions-range" id="functions-range"></a>
+## 9.21. 範圍／多重範圍函式與運算子 [#](#functions-range) <a href="#functions-range" id="functions-range"></a>
 
 範圍型別的概觀請參閱[第 8.17 節](../datatype/rangetypes.md)。
 
-[表 9.58](functions-range.md#range-operators-table) 列出了可用於範圍型別的特殊運算子。[表 9.59](functions-range.md#multirange-operators-table) 列出了可用於多重範圍型別的特殊運算子。除此之外，範圍與多重範圍型別也可以使用[表 9.1](functions-comparison.md#functions-comparison-table) 所列的一般比較運算子。比較運算子會先依範圍的下界排序，只有在下界相等時才比較上界。多重範圍運算子會逐一比較每個範圍，直到遇到不相等的範圍為止。這通常不會產生有用的整體排序，但提供這些運算子是為了能在範圍上建立唯一索引。
+[表 9.59](functions-range.md#range-operators-table) 列出了可用於範圍型別的特殊運算子。[表 9.60](functions-range.md#multirange-operators-table) 列出了可用於多重範圍型別的特殊運算子。除此之外，範圍與多重範圍型別也可以使用[表 9.1](functions-comparison.md#functions-comparison-table) 所列的一般比較運算子。比較運算子會先依範圍的下界排序，只有在下界相等時才比較上界。多重範圍運算子會逐一比較每個範圍，直到遇到不相等的範圍為止。這通常不會產生有用的整體排序，但提供這些運算子是為了能在範圍上建立唯一索引。
 
 <a id="RANGE-OPERATORS-TABLE"></a>
 
-### 表 9.58. 範圍運算子 [#](#range-operators-table) <a href="#range-operators-table" id="range-operators-table"></a>
+### 表 9.59. 範圍運算子 [#](#range-operators-table) <a href="#range-operators-table" id="range-operators-table"></a>
 
 <table border="1" class="table" summary="Range Operators"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -152,7 +152,7 @@
 
 <br><a id="MULTIRANGE-OPERATORS-TABLE"></a>
 
-### 表 9.59. 多重範圍運算子 [#](#multirange-operators-table) <a href="#multirange-operators-table" id="multirange-operators-table"></a>
+### 表 9.60. 多重範圍運算子 [#](#multirange-operators-table) <a href="#multirange-operators-table" id="multirange-operators-table"></a>
 
 <table border="1" class="table" summary="Multirange Operators"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -462,11 +462,11 @@
 
 如果結果範圍需要包含兩個不相交的子範圍，範圍的聯集與差集運算子就會失敗，因為這樣的範圍無法表示。另外有一組接受多重範圍參數並回傳多重範圍的聯集與差集運算子，即使它們的引數不相交也不會失敗。所以，如果你需要對可能不相交的範圍進行聯集或差集運算，可以先將範圍轉換為多重範圍來避免錯誤。
 
-[表 9.60](functions-range.md#range-functions-table) 列出了可用於範圍型別的函式。[表 9.61](functions-range.md#multirange-functions-table) 列出了可用於多重範圍型別的函式。
+[表 9.61](functions-range.md#range-functions-table) 列出了可用於範圍型別的函式。[表 9.62](functions-range.md#multirange-functions-table) 列出了可用於多重範圍型別的函式。
 
 <a id="RANGE-FUNCTIONS-TABLE"></a>
 
-### 表 9.60. 範圍函式 [#](#range-functions-table) <a href="#range-functions-table" id="range-functions-table"></a>
+### 表 9.61. 範圍函式 [#](#range-functions-table) <a href="#range-functions-table" id="range-functions-table"></a>
 
 <table border="1" class="table" summary="Range Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -564,11 +564,25 @@
 <p>
 <code class="literal">range_merge('[1,2)'::int4range, '[3,4)'::int4range)</code>
         → <code class="returnvalue">[1,4)</code>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">range_minus_multi</code> ( <code class="type">anyrange</code>, <code class="type">anyrange</code> )
+        → <code class="returnvalue">setof anyrange</code>
+</p>
+<p>
+        回傳從第一個範圍減去第二個範圍之後所剩下的非空範圍。每個範圍各回傳一列，因此如果第二個範圍將第一個範圍分成兩部分，就會有兩個結果。如果相減的結果是空範圍，則不會回傳任何資料列。
+       </p>
+<p>
+<code class="literal">range_minus_multi('[0,10)'::int4range, '[3,4)'::int4range)</code>
+        → <code class="returnvalue"></code>
+</p><pre class="programlisting">
+ [0,3)
+ [4,10)
+</pre><p>
 </p></td></tr></tbody></table>
 
 <br><a id="MULTIRANGE-FUNCTIONS-TABLE"></a>
 
-### 表 9.61. 多重範圍函式 [#](#multirange-functions-table) <a href="#multirange-functions-table" id="multirange-functions-table"></a>
+### 表 9.62. 多重範圍函式 [#](#multirange-functions-table) <a href="#multirange-functions-table" id="multirange-functions-table"></a>
 
 <table border="1" class="table" summary="Multirange Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -692,6 +706,16 @@
  [1,2)
  [3,4)
 </pre><p>
+</p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">multirange_minus_multi</code> ( <code class="type">anymultirange</code>, <code class="type">anymultirange</code> )
+        → <code class="returnvalue">setof anymultirange</code>
+</p>
+<p>
+        回傳從第一個多重範圍減去第二個多重範圍之後所剩下的非空多重範圍。如果相減的結果是空的多重範圍，則不會回傳任何資料列。由於單一多重範圍永遠能容納任何結果，因此絕不會回傳兩列。
+       </p>
+<p>
+<code class="literal">multirange_minus_multi('{[0,10)}'::int4multirange, '{[3,4)}'::int4multirange)</code>
+        → <code class="returnvalue">{[0,3), [4,10)}</code>
 </p></td></tr></tbody></table>
 
 <br>
@@ -700,4 +724,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-range.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-range.html)（原文版本：19.0；核對日期：2026-12-07）
