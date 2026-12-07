@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：30 頁。
+待譯頁面：29 頁。
 
 
 ## 前言
@@ -47,7 +47,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 ## 第二部分：SQL 語言
 
 - [x] `the-sql-language/README.md` — 第二部分：SQL 語言
-- [ ] `the-sql-language/sql-syntax/README.md` — 第 4 章 SQL 語法（待核對）
+- [x] `the-sql-language/sql-syntax/README.md` — 第 4 章 SQL 語法
 - [ ] `the-sql-language/sql-syntax/sql-syntax-lexical.md` — 4.1. 詞彙結構 #（待核對）
 - [ ] `the-sql-language/sql-syntax/sql-syntax-lexical/sql-syntax-constants.md` — 4.1.2. 常數（待核對）
 - [ ] `the-sql-language/sql-syntax/sql-syntax-lexical/sql-precedence.md` — 4.1.6. 運算子優先順序（待核對）
