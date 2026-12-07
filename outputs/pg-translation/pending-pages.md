@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：106 頁。
+待譯頁面：105 頁。
 
 
 ## 前言
@@ -143,7 +143,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-aggregate.md` — 9.22. 彙總函式
 - [ ] `the-sql-language/functions/functions-window.md` — 9.23. Window 函式 #（待核對）
 - [x] `the-sql-language/functions/functions-merge-support.md` — 9.24. 合併支援函式
-- [ ] `the-sql-language/functions/functions-subquery.md` — 9.25. 子查詢運算式 #（待核對）
+- [x] `the-sql-language/functions/functions-subquery.md` — 9.25. 子查詢運算式
 - [x] `the-sql-language/functions/functions-comparisons.md` — 9.26. 資料列與陣列比較
 - [x] `the-sql-language/functions/functions-srf.md` — 9.27. 集合回傳函式
 - [x] `the-sql-language/functions/functions-info.md` — 9.28. 系統資訊函式與運算子
