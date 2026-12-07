@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：88 頁。
+待譯頁面：87 頁。
 
 
 ## 前言
@@ -94,7 +94,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/datatype/datatype-datetime/datatype-datetime-input.md` — 8.5.1. 日期／時間輸入
 - [x] `the-sql-language/datatype/datatype-datetime/datatype-datetime-output.md` — 8.5.2. 日期／時間輸出
 - [x] `the-sql-language/datatype/datatype-datetime/datatype-interval-input.md` — 8.5.4. 時間區間輸入
-- [ ] `the-sql-language/datatype/datatype-datetime/datatype-interval-output.md` — 8.5.5. 時間區間輸出（待核對）
+- [x] `the-sql-language/datatype/datatype-datetime/datatype-interval-output.md` — 8.5.5. 時間區間輸出
 - [x] `the-sql-language/datatype/datatype-boolean.md` — 8.6. 布林型別
 - [ ] `the-sql-language/datatype/datatype-enum.md` — 8.7. 列舉型別 #（待核對）
 - [ ] `the-sql-language/datatype/datatype-geometric.md` — 8.8. 幾何型別 #（待核對）

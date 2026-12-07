@@ -54,7 +54,7 @@ SQL 標準對 interval 常值字串規格的輸出。
 
 ### 表 8.18. 時間區間輸出風格範例 [#](#interval-style-output-table) <a href="#interval-style-output-table" id="interval-style-output-table"></a>
 
-<table border="1" class="table" summary="時間區間輸出樣式範例"><colgroup><col/><col/><col/><col/></colgroup><thead><tr><th>風格規格</th><th>年-月時間區間</th><th>日-時時間區間</th><th>混合時間區間</th></tr></thead><tbody><tr><td><code class="literal">sql_standard</code></td><td>1-2</td><td>3 4:05:06</td><td>-1-2 +3 -4:05:06</td></tr><tr><td><code class="literal">postgres</code></td><td>1 year 2 mons</td><td>3 days 04:05:06</td><td>-1 year -2 mons +3 days -04:05:06</td></tr><tr><td><code class="literal">postgres_verbose</code></td><td>@ 1 year 2 mons</td><td>@ 3 days 4 hours 5 mins 6 secs</td><td>@ 1 year 2 mons -3 days 4 hours 5 mins 6 secs ago</td></tr><tr><td><code class="literal">iso_8601</code></td><td>P1Y2M</td><td>P3DT4H5M6S</td><td>P-1Y-2M3D​T-4H-5M-6S</td></tr></tbody></table>
+<table border="1" class="table" summary="時間區間輸出樣式範例"><colgroup><col/><col/><col/><col/></colgroup><thead><tr><th>風格規格</th><th>年-月時間區間</th><th>日-時時間區間</th><th>混合時間區間</th></tr></thead><tbody><tr><td><code class="literal">sql_standard</code></td><td>1-2</td><td>3 4:05:06</td><td>-1-2 +3 -4:05:06</td></tr><tr><td><code class="literal">postgres</code></td><td>1 year 2 mons</td><td>3 days 04:05:06</td><td>-1 year -2 mons +3 days -04:05:06</td></tr><tr><td><code class="literal">postgres_verbose</code></td><td>@ 1 year 2 mons</td><td>@ 3 days 4 hours 5 mins 6 secs</td><td>@ 1 year 2 mons -3 days 4 hours 5 mins 6 secs ago</td></tr><tr><td><code class="literal">iso_8601</code></td><td>P1Y2M</td><td>P3DT4H5M6S</td><td>P-1Y-2M3DT-4H-5M-6S</td></tr></tbody></table>
 
 <br>
 
@@ -62,4 +62,4 @@ SQL 標準對 interval 常值字串規格的輸出。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-datetime.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-datetime.html)（原文版本：19.0；核對日期：2026-12-07）
