@@ -1,14 +1,14 @@
-# 9.27.11. 版本資訊函式
+# 9.28.11. 版本資訊函式
 
 <a id="FUNCTIONS-INFO-VERSION"></a>
 
-## 9.27.11. 版本資訊函式 [#](#functions-info-version) <a href="#functions-info-version" id="functions-info-version"></a>
+## 9.28.11. 版本資訊函式 [#](#functions-info-version) <a href="#functions-info-version" id="functions-info-version"></a>
 
-[表 9.93](#functions-version) 所列的函式會輸出版本資訊。
+[表 9.94](#functions-version) 所列的函式會輸出版本資訊。
 
 <a id="FUNCTIONS-VERSION"></a>
 
-### 表 9.93. 版本資訊函式 [#](#functions-version) <a href="#functions-version" id="functions-version"></a>
+### 表 9.94. 版本資訊函式 [#](#functions-version) <a href="#functions-version" id="functions-version"></a>
 
 <table border="1" class="table" summary="Version Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -43,4 +43,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
