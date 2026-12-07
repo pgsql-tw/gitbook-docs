@@ -28,8 +28,16 @@ a0ee-bc99-9c0b-4ef8-bb6d-6bb9-bd38-0a11
 
 輸出一律採用標準形式。
 
-關於如何在 PostgreSQL 中產生 UUID，請參閱[第 9.14 節](../functions/functions-uuid.md)。
+可以將 `uuid` 值與 `bytea` 型別互相轉型。這在對 UUID 值使用 `encode()` 與 `decode()` 等函式時很有用。例如：
+
+```
+
+encode('1ea3d64c-bc40-4cc3-84bb-6b11ee31e5c2'::uuid::bytea, 'base64')
+decode('HqPWTLxATMOEu2sR7jHlwg==', 'base64')::uuid
+```
+
+關於如何在 PostgreSQL 中產生 UUID，請參閱[第 9.15 節](../functions/functions-uuid.md)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-uuid.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-uuid.html)（原文版本：19.0；核對日期：2026-12-07）
