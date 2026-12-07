@@ -64,7 +64,7 @@
 
 <br>
 
-POSIX 正規表示式提供了比 `LIKE` 與 `SIMILAR TO` 運算子更強大的模式比對方法。許多 Unix 工具，例如 `egrep`、`sed` 或 `awk`，都使用與這裡所述類似的模式比對語言。
+POSIX 正規表示式提供了比 `LIKE` 與 `SIMILAR TO` 運算子更強大的模式比對方法。許多 Unix 工具，例如 `grep -E`、`sed` 或 `awk`，都使用與這裡所述類似的模式比對語言。
 
 正規表示式是一個字元序列，它是一組字串（一個*正規集合*（regular set））的簡略定義。如果一個字串是某個正規表示式所描述之正規集合的成員，就稱該字串符合這個正規表示式。與 `LIKE` 一樣，除非模式字元是正規表示式語言中的特殊字元，否則模式字元會與字串字元完全相符——但正規表示式使用的特殊字元與 `LIKE` 不同。與 `LIKE` 模式不同的是，正規表示式可以符合字串內的任何位置，除非該正規表示式明確地錨定在字串的開頭或結尾。
 
@@ -80,19 +80,46 @@ POSIX 正規表示式提供了比 `LIKE` 與 `SIMILAR TO` 運算子更強大的�
 'abcd' ~ '^(b|c)' false — would match except for anchoring
 ```
 
-POSIX 模式語言會在下方更詳細地說明。
+POSIX 模式語言在[第 9.7.3.2 節](#posix-syntax-details)中有更詳細的說明。
 
-具有兩個參數的 `substring` 函式，`substring(string from pattern)`，可擷取符合 POSIX 正規表示式模式的子字串。如果沒有符合，它會回傳 NULL；否則回傳文字中第一個符合模式的部分。但如果模式包含任何括號，則會回傳符合第一個括號子運算式（左括號最先出現的那一個）的文字部分。如果你想在運算式中使用括號而又不觸發這項例外，可以在整個運算式外面加上括號。如果你需要在要擷取的子運算式之前的模式中使用括號，請參閱下方所述的非擷取括號。
+<a id="FUNCTIONS-POSIX-LIST"></a>
+
+### 9.7.3.1. POSIX 正規表示式函式 [#](#functions-posix-list) <a href="#functions-posix-list" id="functions-posix-list"></a>
+
+本節說明可用來以 POSIX 正規表示式進行模式比對的函式。
+
+<a id="FUNCTIONS-POSIX-SUBSTRING"></a>
+
+#### 9.7.3.1.1. `substring` [#](#functions-posix-substring) <a href="#functions-posix-substring" id="functions-posix-substring"></a>
+
+具有兩個參數的 `substring` 函式，可擷取符合 POSIX 正規表示式模式的子字串。其語法為：
+
+```
+substring(string from pattern) → text
+substring(string, pattern) → text
+```
+
+（使用 `from` 的語法是 SQL 標準，但 PostgreSQL 也接受逗號。）如果沒有符合，它會回傳 NULL；否則回傳文字中第一個符合模式的部分。但如果模式包含任何括號，則會回傳符合第一個括號子運算式（左括號最先出現的那一個）的文字部分。如果你想在運算式中使用括號而又不觸發這項例外，可以在整個運算式外面加上括號。如果你需要在要擷取的子運算式之前的模式中使用括號，請參閱[表 9.17](#posix-atoms-table) 中所述的非擷取括號。
 
 一些範例：
 
 ```
 
-substring('foobar' from 'o.b')     oob
-substring('foobar' from 'o(.)b')   o
+substring('foobar' FROM 'o.b')     oob
+substring('foobar' FROM 'o(.)b')   o
 ```
 
-`regexp_count` 函式會計算 POSIX 正規表示式模式在字串中符合的位置數量。其語法為 `regexp_count`(*`string`*, *`pattern`* [, *`start`* [, *`flags`* ]])。*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。例如，在 *`flags`* 中包含 `i` 表示進行不區分大小寫的比對。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。
+<a id="FUNCTIONS-POSIX-REGEXP-COUNT"></a>
+
+#### 9.7.3.1.2. `regexp_count` [#](#functions-posix-regexp-count) <a href="#functions-posix-regexp-count" id="functions-posix-regexp-count"></a>
+
+`regexp_count` 函式會計算 POSIX 正規表示式模式在字串中符合的位置數量。其語法為：
+
+```
+regexp_count(string, pattern [, start [, flags ]]) → integer
+```
+
+*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。例如，在 *`flags`* 中包含 `i` 表示進行不區分大小寫的比對。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。
 
 一些範例：
 
@@ -102,7 +129,17 @@ regexp_count('ABCABCAXYaxy', 'A.')          3
 regexp_count('ABCABCAXYaxy', 'A.', 1, 'i')  4
 ```
 
-`regexp_instr` 函式會回傳 POSIX 正規表示式模式在字串中第 *`N`* 次符合的開始或結束位置；如果沒有這樣的符合則回傳零。其語法為 `regexp_instr`(*`string`*, *`pattern`* [, *`start`* [, *`N`* [, *`endoption`* [, *`flags`* [, *`subexpr`* ]]]]])。*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。如果指定了 *`N`*，就會找出模式的第 *`N`* 次符合，否則找出第一次符合。如果省略 *`endoption`* 參數或將其指定為零，函式會回傳符合部分第一個字元的位置。否則，*`endoption`* 必須為一，函式會回傳符合部分之後那個字元的位置。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。對於包含括號子運算式的模式，*`subexpr`* 是一個整數，指出感興趣的是哪一個子運算式：結果會指出符合該子運算式之子字串的位置。子運算式依其左括號出現的順序編號。當 *`subexpr`* 省略或為零時，結果會指出整個符合部分的位置，不論是否有括號子運算式。
+<a id="FUNCTIONS-POSIX-REGEXP-INSTR"></a>
+
+#### 9.7.3.1.3. `regexp_instr` [#](#functions-posix-regexp-instr) <a href="#functions-posix-regexp-instr" id="functions-posix-regexp-instr"></a>
+
+`regexp_instr` 函式會回傳 POSIX 正規表示式模式在字串中第 *`N`* 次符合的開始或結束位置；如果沒有這樣的符合則回傳零。其語法為：
+
+```
+regexp_instr(string, pattern [, start [, N [, endoption [, flags [, subexpr ]]]]]) → integer
+```
+
+*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。如果指定了 *`N`*，就會找出模式的第 *`N`* 次符合，否則找出第一次符合。如果省略 *`endoption`* 參數或將其指定為零，函式會回傳符合部分第一個字元的位置。否則，*`endoption`* 必須為一，函式會回傳符合部分之後那個字元的位置。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。對於包含括號子運算式的模式，*`subexpr`* 是一個整數，指出感興趣的是哪一個子運算式：結果會指出符合該子運算式之子字串的位置。子運算式依其左括號出現的順序編號。當 *`subexpr`* 省略或為零時，結果會指出整個符合部分的位置，不論是否有括號子運算式。
 
 一些範例：
 
@@ -114,7 +151,17 @@ regexp_instr(string=>'ABCDEFGHI', pattern=>'(c..)(...)', start=>1, "N"=>1, endop
                                    6
 ```
 
-`regexp_like` 函式會檢查字串中是否出現 POSIX 正規表示式模式的符合，回傳布林值 true 或 false。其語法為 `regexp_like`(*`string`*, *`pattern`* [, *`flags`* ])。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。如果沒有指定旗標，這個函式的結果與 `~` 運算子相同。如果只指定了 `i` 旗標，其結果與 `~*` 運算子相同。
+<a id="FUNCTIONS-POSIX-REGEXP-LIKE"></a>
+
+#### 9.7.3.1.4. `regexp_like` [#](#functions-posix-regexp-like) <a href="#functions-posix-regexp-like" id="functions-posix-regexp-like"></a>
+
+`regexp_like` 函式會檢查字串中是否出現 POSIX 正規表示式模式的符合，回傳布林值 true 或 false。其語法為：
+
+```
+regexp_like(string, pattern [, flags ]) → boolean
+```
+
+*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。如果沒有指定旗標，這個函式的結果與 `~` 運算子相同。如果只指定了 `i` 旗標，其結果與 `~*` 運算子相同。
 
 一些範例：
 
@@ -124,7 +171,17 @@ regexp_like('Hello World', 'world')       false
 regexp_like('Hello World', 'world', 'i')  true
 ```
 
-`regexp_match` 函式會回傳一個文字陣列，內容為 POSIX 正規表示式模式在字串中第一次符合時所符合的子字串。其語法為 `regexp_match`(*`string`*, *`pattern`* [, *`flags`* ])。如果沒有符合，結果為 `NULL`。如果找到符合，且 *`pattern`* 不含括號子運算式，則結果為單一元素的文字陣列，包含符合整個模式的子字串。如果找到符合，且 *`pattern`* 包含括號子運算式，則結果為一個文字陣列，其第 *`n`* 個元素是符合 *`pattern`* 第 *`n`* 個括號子運算式的子字串（不計入「非擷取」括號；詳情請見下文）。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。
+<a id="FUNCTIONS-POSIX-REGEXP-MATCH"></a>
+
+#### 9.7.3.1.5. `regexp_match` [#](#functions-posix-regexp-match) <a href="#functions-posix-regexp-match" id="functions-posix-regexp-match"></a>
+
+`regexp_match` 函式會回傳一個文字陣列，內容為 POSIX 正規表示式模式在字串中第一次符合時所符合的子字串。其語法為：
+
+```
+regexp_match(string, pattern [, flags ]) → text[]
+```
+
+如果沒有符合，結果為 `NULL`。如果找到符合，且 *`pattern`* 不含括號子運算式，則結果為單一元素的文字陣列，包含符合整個模式的子字串。如果找到符合，且 *`pattern`* 包含括號子運算式，則結果為一個文字陣列，其第 *`n`* 個元素是符合 *`pattern`* 第 *`n`* 個括號子運算式的子字串（不計入「非擷取」括號；詳情請參閱[表 9.17](#posix-atoms-table)）。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。
 
 一些範例：
 
@@ -156,7 +213,17 @@ SELECT (regexp_match('foobarbequebaz', 'bar.*que'))[1];
 (1 row)
 ```
 
-`regexp_matches` 函式會回傳一組文字陣列，內容為 POSIX 正規表示式模式在字串中各次符合時所符合的子字串。其語法與 `regexp_match` 相同。如果沒有符合，這個函式不會回傳任何資料列；如果有符合且未指定 `g` 旗標，回傳一列；如果有 *`N`* 次符合且指定了 `g` 旗標，則回傳 *`N`* 列。每一個回傳的資料列都是一個文字陣列，包含整個符合的子字串，或是符合 *`pattern`* 中括號子運算式的各個子字串，就如同上面對 `regexp_match` 的說明。`regexp_matches` 接受[表 9.24](#posix-embedded-options-table) 中所列的所有旗標，另外還有 `g` 旗標，指示它回傳所有的符合，而不只是第一個。
+<a id="FUNCTIONS-POSIX-REGEXP-MATCHES"></a>
+
+#### 9.7.3.1.6. `regexp_matches` [#](#functions-posix-regexp-matches) <a href="#functions-posix-regexp-matches" id="functions-posix-regexp-matches"></a>
+
+`regexp_matches` 函式會回傳一組文字陣列，內容為 POSIX 正規表示式模式在字串中各次符合時所符合的子字串。其語法為：
+
+```
+regexp_matches(string, pattern [, flags ]) → setof text[]
+```
+
+參數與 [regexp_match](#functions-posix-regexp-match) 相同。如果沒有符合，這個函式不會回傳任何資料列；如果有符合且未指定 `g` 旗標，回傳一列；如果有 *`N`* 次符合且指定了 `g` 旗標，則回傳 *`N`* 列。每一個回傳的資料列都是一個文字陣列，包含整個符合的子字串，或是符合 *`pattern`* 中括號子運算式的各個子字串，就如同上面對 `regexp_match` 的說明。`regexp_matches` 接受[表 9.24](#posix-embedded-options-table) 中所列的所有旗標，另外還有 `g` 旗標，指示它回傳所有的符合，而不只是第一個。
 
 一些範例：
 
@@ -186,7 +253,18 @@ SELECT col1, (SELECT regexp_matches(col2, '(bar)(beque)')) FROM tab;
 
 如果有符合，這會產生一個文字陣列；如果沒有則產生 `NULL`，與 `regexp_match()` 的做法相同。如果沒有使用子查詢，對於沒有符合的資料表資料列，這個查詢將完全不會產生任何輸出，而這通常不是我們想要的行為。
 
-`regexp_replace` 函式可將符合 POSIX 正規表示式模式的子字串替換為新的文字。其語法為 `regexp_replace`(*`string`*, *`pattern`*, *`replacement`* [, *`flags`* ]) 或 `regexp_replace`(*`string`*, *`pattern`*, *`replacement`*, *`start`* [, *`N`* [, *`flags`* ]])。如果 *`pattern`* 沒有任何符合，來源 *`string`* 會原封不動地回傳。如果有符合，回傳的 *`string`* 中符合的子字串會被 *`replacement`* 字串取代。*`replacement`* 字串可以包含 `\`*`n`*（其中 *`n`* 為 1 到 9），表示應插入符合模式中第 *`n`* 個括號子運算式的來源子字串；也可以包含 `\&`，表示應插入符合整個模式的子字串。如果你需要在替換文字中放入字面上的反斜線，請寫成 `\\`。*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。預設情況下，只會替換模式的第一個符合。如果指定了 *`N`* 且大於零，就會替換模式的第 *`N`* 個符合。如果指定了 `g` 旗標，或指定了 *`N`* 且為零，則位於 *`start`* 位置或其後的所有符合都會被替換。（指定 *`N`* 時，會忽略 `g` 旗標。）*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標（但不包括 `g`）說明於[表 9.24](#posix-embedded-options-table)。
+<a id="FUNCTIONS-POSIX-REGEXP-REPLACE"></a>
+
+#### 9.7.3.1.7. `regexp_replace` [#](#functions-posix-regexp-replace) <a href="#functions-posix-regexp-replace" id="functions-posix-regexp-replace"></a>
+
+`regexp_replace` 函式可將符合 POSIX 正規表示式模式的子字串替換為新的文字。其語法為：
+
+```
+regexp_replace(string, pattern, replacement [, flags ]) → text
+regexp_replace(string, pattern, replacement, start [, N [, flags ]]) → text
+```
+
+如果 *`pattern`* 沒有任何符合，來源 *`string`* 會原封不動地回傳。如果有符合，回傳的 *`string`* 中符合的子字串會被 *`replacement`* 字串取代。*`replacement`* 字串可以包含 `\`*`n`*（其中 *`n`* 為 1 到 9），表示應插入符合模式中第 *`n`* 個括號子運算式的來源子字串；也可以包含 `\&`，表示應插入符合整個模式的子字串。如果你需要在替換文字中放入字面上的反斜線，請寫成 `\\`。*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。預設情況下，只會替換模式的第一個符合。如果指定了 *`N`* 且大於零，就會替換模式的第 *`N`* 個符合。如果指定了 `g` 旗標，或指定了 *`N`* 且為零，則位於 *`start`* 位置或其後的所有符合都會被替換。（指定 *`N`* 時，會忽略 `g` 旗標。）*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標（但不包括 `g`）說明於[表 9.24](#posix-embedded-options-table)。
 
 一些範例：
 
@@ -204,9 +282,17 @@ regexp_replace(string=>'A PostgreSQL function', pattern=>'a|e|i|o|u', replacemen
                                    A PostgrXSQL function
 ```
 
-`regexp_split_to_table` 函式會以 POSIX 正規表示式模式作為分隔符號來分割字串。其語法為 `regexp_split_to_table`(*`string`*, *`pattern`* [, *`flags`* ])。如果 *`pattern`* 沒有任何符合，函式會回傳 *`string`*。如果至少有一個符合，對於每個符合，它會回傳從上一個符合的結尾（或字串的開頭）到該符合開頭之間的文字。當沒有更多符合時，它會回傳從最後一個符合的結尾到字串結尾的文字。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。`regexp_split_to_table` 支援[表 9.24](#posix-embedded-options-table) 中所述的旗標。
+<a id="FUNCTIONS-POSIX-REGEXP-SPLIT-TO-TABLE"></a>
 
-`regexp_split_to_array` 函式的行為與 `regexp_split_to_table` 相同，差別在於 `regexp_split_to_array` 會以 `text` 陣列的形式回傳結果。其語法為 `regexp_split_to_array`(*`string`*, *`pattern`* [, *`flags`* ])。參數與 `regexp_split_to_table` 相同。
+#### 9.7.3.1.8. `regexp_split_to_table` [#](#functions-posix-regexp-split-to-table) <a href="#functions-posix-regexp-split-to-table" id="functions-posix-regexp-split-to-table"></a>
+
+`regexp_split_to_table` 函式會以 POSIX 正規表示式模式作為分隔符號來分割字串。其語法為：
+
+```
+regexp_split_to_table(string, pattern [, flags ]) → setof text
+```
+
+如果 *`pattern`* 沒有任何符合，函式會回傳 *`string`*。如果至少有一個符合，對於每個符合，它會回傳從上一個符合的結尾（或字串的開頭）到該符合開頭之間的文字。當沒有更多符合時，它會回傳從最後一個符合的結尾到字串結尾的文字。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。`regexp_split_to_table` 支援[表 9.24](#posix-embedded-options-table) 中所述的旗標。
 
 一些範例：
 
@@ -225,12 +311,6 @@ SELECT foo FROM regexp_split_to_table('the quick brown fox jumps over the lazy d
  lazy
  dog
 (9 rows)
-
-SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', '\s+');
-              regexp_split_to_array
------------------------------------------------
- {the,quick,brown,fox,jumps,over,the,lazy,dog}
-(1 row)
 
 SELECT foo FROM regexp_split_to_table('the quick brown fox', '\s*') AS foo;
  foo
@@ -254,9 +334,42 @@ SELECT foo FROM regexp_split_to_table('the quick brown fox', '\s*') AS foo;
 (16 rows)
 ```
 
-如最後一個範例所示，regexp 分割函式會忽略出現在字串開頭或結尾、或緊接在前一個符合之後的零長度符合。這與其他 regexp 函式所實作的 regexp 比對嚴格定義相反，但在實務上通常是最方便的行為。其他軟體系統（例如 Perl）也使用類似的定義。
+如最後一個範例所示，`regexp_split_to_table` 會忽略出現在字串開頭或結尾、或緊接在前一個符合之後的零長度符合。這與其他 regexp 函式所實作的 regexp 比對嚴格定義相反，但在實務上通常是最方便的行為。其他軟體系統（例如 Perl）也使用類似的定義。
 
-`regexp_substr` 函式會回傳符合 POSIX 正規表示式模式的子字串；如果沒有符合，則回傳 `NULL`。其語法為 `regexp_substr`(*`string`*, *`pattern`* [, *`start`* [, *`N`* [, *`flags`* [, *`subexpr`* ]]]])。*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。如果指定了 *`N`*，就回傳模式的第 *`N`* 個符合，否則回傳第一個符合。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。對於包含括號子運算式的模式，*`subexpr`* 是一個整數，指出感興趣的是哪一個子運算式：結果為符合該子運算式的子字串。子運算式依其左括號出現的順序編號。當 *`subexpr`* 省略或為零時，結果為整個符合部分，不論是否有括號子運算式。
+<a id="FUNCTIONS-POSIX-REGEXP-SPLIT-TO-ARRAY"></a>
+
+#### 9.7.3.1.9. `regexp_split_to_array` [#](#functions-posix-regexp-split-to-array) <a href="#functions-posix-regexp-split-to-array" id="functions-posix-regexp-split-to-array"></a>
+
+`regexp_split_to_array` 函式的行為與 [regexp_split_to_table](#functions-posix-regexp-split-to-table) 相同，差別在於 `regexp_split_to_array` 會以 `text` 陣列而非集合的形式回傳結果。其語法為：
+
+```
+regexp_split_to_array(string, pattern [, flags ]) → text[]
+```
+
+參數與 `regexp_split_to_table` 相同。
+
+範例：
+
+```
+
+SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', '\s+');
+              regexp_split_to_array
+-----------------------------------------------
+ {the,quick,brown,fox,jumps,over,the,lazy,dog}
+(1 row)
+```
+
+<a id="FUNCTIONS-POSIX-REGEXP-SUBSTR"></a>
+
+#### 9.7.3.1.10. `regexp_substr` [#](#functions-posix-regexp-substr) <a href="#functions-posix-regexp-substr" id="functions-posix-regexp-substr"></a>
+
+`regexp_substr` 函式會回傳符合 POSIX 正規表示式模式的子字串；如果沒有符合，則回傳 `NULL`。其語法為：
+
+```
+regexp_substr(string, pattern [, start [, N [, flags [, subexpr ]]]]) → text
+```
+
+*`pattern`* 會在 *`string`* 中搜尋，通常從字串的開頭開始，但如果提供了 *`start`* 參數，就從該字元索引開始。如果指定了 *`N`*，就回傳模式的第 *`N`* 個符合，否則回傳第一個符合。*`flags`* 參數是一個選用的文字字串，包含零個或多個會改變函式行為的單字母旗標。支援的旗標說明於[表 9.24](#posix-embedded-options-table)。對於包含括號子運算式的模式，*`subexpr`* 是一個整數，指出感興趣的是哪一個子運算式：結果為符合該子運算式的子字串。子運算式依其左括號出現的順序編號。當 *`subexpr`* 省略或為零時，結果為整個符合部分，不論是否有括號子運算式。
 
 一些範例：
 
@@ -270,15 +383,15 @@ regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
 
 <a id="POSIX-SYNTAX-DETAILS"></a>
 
-### 9.7.3.1. 正規表示式細節 [#](#posix-syntax-details) <a href="#posix-syntax-details" id="posix-syntax-details"></a>
+### 9.7.3.2. POSIX 正規表示式細節 [#](#posix-syntax-details) <a href="#posix-syntax-details" id="posix-syntax-details"></a>
 
 PostgreSQL 的正規表示式是使用 Henry Spencer 撰寫的軟體套件實作的。下面對正規表示式的說明，有很大一部分是逐字取自他的使用手冊。
 
-POSIX 1003.2 所定義的正規表示式（RE）有兩種形式：*延伸* RE，即 ERE（大致相當於 `egrep` 所用的），以及*基本* RE，即 BRE（大致相當於 `ed` 所用的）。PostgreSQL 支援這兩種形式，並且還實作了一些不在 POSIX 標準中、但因為在 Perl 與 Tcl 等程式語言中可用而被廣泛使用的延伸功能。使用這些非 POSIX 延伸功能的 RE，在本文件中稱為*進階* RE，即 ARE。ARE 幾乎是 ERE 的完整超集合，但 BRE 則有若干表示法上的不相容之處（而且功能也受限許多）。我們首先說明 ARE 與 ERE 形式，並註明只適用於 ARE 的功能，然後再說明 BRE 有何不同。
+POSIX 1003.2 所定義的正規表示式（RE）有兩種形式：*延伸* RE，即 ERE（大致相當於 `grep -E` 所用的），以及*基本* RE，即 BRE（大致相當於 `ed` 所用的）。PostgreSQL 支援這兩種形式，並且還實作了一些不在 POSIX 標準中、但因為在 Perl 與 Tcl 等程式語言中可用而被廣泛使用的延伸功能。使用這些非 POSIX 延伸功能的 RE，在本文件中稱為*進階* RE，即 ARE。ARE 幾乎是 ERE 的完整超集合，但 BRE 則有若干表示法上的不相容之處（而且功能也受限許多）。我們首先說明 ARE 與 ERE 形式，並註明只適用於 ARE 的功能，然後再說明 BRE 有何不同。
 
 ### 注意 [#](#zhu-yi-1) <a href="#zhu-yi-1" id="zhu-yi-1"></a>
 
-PostgreSQL 一開始總是假定正規表示式遵循 ARE 規則。不過，可以如[第 9.7.3.4 節](#posix-metasyntax)所述，在 RE 模式前面加上*嵌入選項*，以選擇較受限的 ERE 或 BRE 規則。這對於需要與完全遵循 POSIX 1003.2 規則的應用程式相容時很有用。
+PostgreSQL 一開始總是假定正規表示式遵循 ARE 規則。不過，可以如[第 9.7.3.5 節](#posix-metasyntax)所述，在 RE 模式前面加上*嵌入選項*，以選擇較受限的 ERE 或 BRE 規則。這對於需要與完全遵循 POSIX 1003.2 規則的應用程式相容時很有用。
 
 正規表示式定義為一個或多個以 `|` 分隔的*分支*。凡是符合其中任一分支的內容，都符合該正規表示式。
 
@@ -292,15 +405,11 @@ PostgreSQL 一開始總是假定正規表示式遵循 ARE 規則。不過，可�
 
 ### 表 9.17. 正規表示式原子 [#](#posix-atoms-table) <a href="#posix-atoms-table" id="posix-atoms-table"></a>
 
-<table border="1" class="table" summary="Regular Expression Atoms"><colgroup><col/><col/></colgroup><thead><tr><th>原子</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">(</code><em class="replaceable"><code>re</code></em><code class="literal">)</code> </td><td> （其中 <em class="replaceable"><code>re</code></em> 是任何正規表示式）符合 <em class="replaceable"><code>re</code></em> 的一次符合，並記錄該符合以供可能的回報 </td></tr><tr><td> <code class="literal">(?:</code><em class="replaceable"><code>re</code></em><code class="literal">)</code> </td><td> 同上，但不記錄該符合以供回報（一組<span class="quote">「<span class="quote">非擷取</span>」</span>括號）（僅限 ARE） </td></tr><tr><td> <code class="literal">.</code> </td><td> 符合任何單一字元 </td></tr><tr><td> <code class="literal">[</code><em class="replaceable"><code>chars</code></em><code class="literal">]</code> </td><td> <em class="firstterm">方括號運算式</em>，符合 <em class="replaceable"><code>chars</code></em> 中的任何一個（詳情請參閱<a class="xref" href="#posix-bracket-expressions">第 9.7.3.2 節</a>） </td></tr><tr><td> <code class="literal">\</code><em class="replaceable"><code>k</code></em> </td><td> （其中 <em class="replaceable"><code>k</code></em> 是非英數字元）將該字元視為一般字元來比對，例如 <code class="literal">\\</code> 符合一個反斜線字元 </td></tr><tr><td> <code class="literal">\</code><em class="replaceable"><code>c</code></em> </td><td> 其中 <em class="replaceable"><code>c</code></em> 是英數字元（後面可能接著其他字元），這是一個<em class="firstterm">跳脫</em>，請參閱<a class="xref" href="#posix-escape-sequences">第 9.7.3.3 節</a>（僅限 ARE；在 ERE 與 BRE 中，這會符合 <em class="replaceable"><code>c</code></em>） </td></tr><tr><td> <code class="literal">{</code> </td><td> 後面接著數字以外的字元時，符合左大括號字元 <code class="literal">{</code>；後面接著數字時，它是<em class="replaceable"><code>bound</code></em>（界限）的開頭（請參閱下文） </td></tr><tr><td> <em class="replaceable"><code>x</code></em> </td><td> 其中 <em class="replaceable"><code>x</code></em> 是沒有其他意義的單一字元，符合該字元 </td></tr></tbody></table>
+<table border="1" class="table" summary="Regular Expression Atoms"><colgroup><col/><col/></colgroup><thead><tr><th>原子</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">(</code><em class="replaceable"><code>re</code></em><code class="literal">)</code> </td><td> （其中 <em class="replaceable"><code>re</code></em> 是任何正規表示式）符合 <em class="replaceable"><code>re</code></em> 的一次符合，並記錄該符合以供可能的回報 </td></tr><tr><td> <code class="literal">(?:</code><em class="replaceable"><code>re</code></em><code class="literal">)</code> </td><td> 同上，但不記錄該符合以供回報（一組<span class="quote">「<span class="quote">非擷取</span>」</span>括號）（僅限 ARE） </td></tr><tr><td> <code class="literal">.</code> </td><td> 符合任何單一字元 </td></tr><tr><td> <code class="literal">[</code><em class="replaceable"><code>chars</code></em><code class="literal">]</code> </td><td> <em class="firstterm">方括號運算式</em>，符合 <em class="replaceable"><code>chars</code></em> 中的任何一個（詳情請參閱<a class="xref" href="#posix-bracket-expressions">第 9.7.3.3 節</a>） </td></tr><tr><td> <code class="literal">\</code><em class="replaceable"><code>k</code></em> </td><td> （其中 <em class="replaceable"><code>k</code></em> 是非英數字元）將該字元視為一般字元來比對，例如 <code class="literal">\\</code> 符合一個反斜線字元 </td></tr><tr><td> <code class="literal">\</code><em class="replaceable"><code>c</code></em> </td><td> 其中 <em class="replaceable"><code>c</code></em> 是英數字元（後面可能接著其他字元），這是一個<em class="firstterm">跳脫</em>，請參閱<a class="xref" href="#posix-escape-sequences">第 9.7.3.4 節</a>（僅限 ARE；在 ERE 與 BRE 中，這會符合 <em class="replaceable"><code>c</code></em>） </td></tr><tr><td> <code class="literal">{</code> </td><td> 後面接著數字以外的字元時，符合左大括號字元 <code class="literal">{</code>；後面接著數字時，它是<em class="replaceable"><code>bound</code></em>（界限）的開頭（請參閱下文） </td></tr><tr><td> <em class="replaceable"><code>x</code></em> </td><td> 其中 <em class="replaceable"><code>x</code></em> 是沒有其他意義的單一字元，符合該字元 </td></tr></tbody></table>
 
 <br>
 
 RE 不能以反斜線（`\`）結尾。
-
-### 注意 [#](#zhu-yi-2) <a href="#zhu-yi-2" id="zhu-yi-2"></a>
-
-如果你關閉了 [standard_conforming_strings](../../../server-administration/runtime-config/runtime-config-compatible.md#GUC-STANDARD-CONFORMING-STRINGS)，你在字面字串常數中寫的所有反斜線都需要重複寫兩次。詳情請參閱[第 4.1.2.1 節](../../sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-strings)。
 
 <a id="POSIX-QUANTIFIERS-TABLE"></a>
 
@@ -314,7 +423,7 @@ RE 不能以反斜線（`\`）結尾。
 
 使用 `{`*`...`*`}` 的形式稱為*界限*（bound）。界限中的數字 *`m`* 與 *`n`* 是無號十進位整數，允許的值為 0 到 255（含）。
 
-*非貪婪*量詞（僅適用於 ARE）與其對應的一般（*貪婪*）量詞符合相同的可能性，但偏好最少而非最多的符合次數。詳情請參閱[第 9.7.3.5 節](#posix-matching-rules)。
+*非貪婪*量詞（僅適用於 ARE）與其對應的一般（*貪婪*）量詞符合相同的可能性，但偏好最少而非最多的符合次數。詳情請參閱[第 9.7.3.6 節](#posix-matching-rules)。
 
 ### 注意 [#](#zhu-yi-3) <a href="#zhu-yi-3" id="zhu-yi-3"></a>
 
@@ -328,11 +437,11 @@ RE 不能以反斜線（`\`）結尾。
 
 <br>
 
-前瞻（lookahead）與後顧（lookbehind）限制不能包含*反向參照*（請參閱[第 9.7.3.3 節](#posix-escape-sequences)），而且其中所有的括號都被視為非擷取的。
+前瞻（lookahead）與後顧（lookbehind）限制不能包含*反向參照*（請參閱[第 9.7.3.4 節](#posix-escape-sequences)），而且其中所有的括號都被視為非擷取的。
 
 <a id="POSIX-BRACKET-EXPRESSIONS"></a>
 
-### 9.7.3.2. 方括號運算式 [#](#posix-bracket-expressions) <a href="#posix-bracket-expressions" id="posix-bracket-expressions"></a>
+### 9.7.3.3. 方括號運算式 [#](#posix-bracket-expressions) <a href="#posix-bracket-expressions" id="posix-bracket-expressions"></a>
 
 *方括號運算式*是以 `[]` 括起來的字元清單。它通常符合清單中的任何單一字元（但請參閱下文）。如果清單以 `^` 開頭，則它符合清單其餘部分以外的任何單一字元（*不*在清單中的字元）。如果清單中的兩個字元以 `-` 分隔，這是定序順序中介於這兩個字元之間（含）完整字元範圍的簡寫，例如在 ASCII 中，`[0-9]` 符合任何十進位數字。兩個範圍共用同一個端點是不合法的，例如 `a-c-e`。範圍與定序順序高度相關，因此可攜式的程式應避免依賴它們。
 
@@ -352,7 +461,7 @@ PostgreSQL 目前不支援多字元定序元素。此處的資訊描述的是未
 
 <a id="POSIX-ESCAPE-SEQUENCES"></a>
 
-### 9.7.3.3. 正規表示式跳脫 [#](#posix-escape-sequences) <a href="#posix-escape-sequences" id="posix-escape-sequences"></a>
+### 9.7.3.4. 正規表示式跳脫 [#](#posix-escape-sequences) <a href="#posix-escape-sequences" id="posix-escape-sequences"></a>
 
 *跳脫*是以 `\` 開頭、後接一個英數字元的特殊序列。跳脫有幾種類型：字元輸入、類別簡寫、限制跳脫與反向參照。在 ARE 中，`\` 後接英數字元但不構成有效跳脫的情況是不合法的。在 ERE 中沒有跳脫：在方括號運算式之外，`\` 後接英數字元僅代表該字元本身（作為一般字元）；而在方括號運算式之內，`\` 是一般字元。（後者是 ERE 與 ARE 之間唯一真正的不相容之處。）
 
@@ -395,7 +504,7 @@ PostgreSQL 目前不支援多字元定序元素。此處的資訊描述的是未
 
 ### 表 9.22. 正規表示式限制跳脫 [#](#posix-constraint-escapes-table) <a href="#posix-constraint-escapes-table" id="posix-constraint-escapes-table"></a>
 
-<table border="1" class="table" summary="Regular Expression Constraint Escapes"><colgroup><col/><col/></colgroup><thead><tr><th>跳脫</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">\A</code> </td><td> 只在字串的開頭處符合（與 <code class="literal">^</code> 有何不同，請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>） </td></tr><tr><td> <code class="literal">\m</code> </td><td> 只在單字的開頭處符合 </td></tr><tr><td> <code class="literal">\M</code> </td><td> 只在單字的結尾處符合 </td></tr><tr><td> <code class="literal">\y</code> </td><td> 只在單字的開頭或結尾處符合 </td></tr><tr><td> <code class="literal">\Y</code> </td><td> 只在不是單字開頭或結尾的位置符合 </td></tr><tr><td> <code class="literal">\Z</code> </td><td> 只在字串的結尾處符合（與 <code class="literal">$</code> 有何不同，請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>） </td></tr></tbody></table>
+<table border="1" class="table" summary="Regular Expression Constraint Escapes"><colgroup><col/><col/></colgroup><thead><tr><th>跳脫</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">\A</code> </td><td> 只在字串的開頭處符合（與 <code class="literal">^</code> 有何不同，請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>） </td></tr><tr><td> <code class="literal">\m</code> </td><td> 只在單字的開頭處符合 </td></tr><tr><td> <code class="literal">\M</code> </td><td> 只在單字的結尾處符合 </td></tr><tr><td> <code class="literal">\y</code> </td><td> 只在單字的開頭或結尾處符合 </td></tr><tr><td> <code class="literal">\Y</code> </td><td> 只在不是單字開頭或結尾的位置符合 </td></tr><tr><td> <code class="literal">\Z</code> </td><td> 只在字串的結尾處符合（與 <code class="literal">$</code> 有何不同，請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>） </td></tr></tbody></table>
 
 <br>
 
@@ -415,7 +524,7 @@ PostgreSQL 目前不支援多字元定序元素。此處的資訊描述的是未
 
 <a id="POSIX-METASYNTAX"></a>
 
-### 9.7.3.4. 正規表示式後設語法 [#](#posix-metasyntax) <a href="#posix-metasyntax" id="posix-metasyntax"></a>
+### 9.7.3.5. 正規表示式後設語法 [#](#posix-metasyntax) <a href="#posix-metasyntax" id="posix-metasyntax"></a>
 
 除了上面所述的主要語法之外，還有一些特殊形式與其他雜項語法功能可用。
 
@@ -427,7 +536,7 @@ ARE 可以用*嵌入選項*開頭：序列 `(?`*`xyz`*`)`（其中 *`xyz`* 是�
 
 ### 表 9.24. ARE 嵌入選項字母 [#](#posix-embedded-options-table) <a href="#posix-embedded-options-table" id="posix-embedded-options-table"></a>
 
-<table border="1" class="table" summary="ARE Embedded-Option Letters"><colgroup><col/><col/></colgroup><thead><tr><th>選項</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">b</code> </td><td> RE 的其餘部分是 BRE </td></tr><tr><td> <code class="literal">c</code> </td><td> 區分大小寫的比對（覆寫運算子類型） </td></tr><tr><td> <code class="literal">e</code> </td><td> RE 的其餘部分是 ERE </td></tr><tr><td> <code class="literal">i</code> </td><td> 不區分大小寫的比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>）（覆寫運算子類型） </td></tr><tr><td> <code class="literal">m</code> </td><td> <code class="literal">n</code> 的歷史同義詞 </td></tr><tr><td> <code class="literal">n</code> </td><td> 換行敏感比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>） </td></tr><tr><td> <code class="literal">p</code> </td><td> 部分換行敏感比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>） </td></tr><tr><td> <code class="literal">q</code> </td><td> RE 的其餘部分是字面（<span class="quote">「<span class="quote">引用</span>」</span>）字串，全部都是一般字元 </td></tr><tr><td> <code class="literal">s</code> </td><td> 非換行敏感比對（預設） </td></tr><tr><td> <code class="literal">t</code> </td><td> 緊湊語法（預設；請參閱下文） </td></tr><tr><td> <code class="literal">w</code> </td><td> 反向部分換行敏感（<span class="quote">「<span class="quote">怪異</span>」</span>）比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.5 節</a>） </td></tr><tr><td> <code class="literal">x</code> </td><td> 擴充語法（請參閱下文） </td></tr></tbody></table>
+<table border="1" class="table" summary="ARE Embedded-Option Letters"><colgroup><col/><col/></colgroup><thead><tr><th>選項</th><th>說明</th></tr></thead><tbody><tr><td> <code class="literal">b</code> </td><td> RE 的其餘部分是 BRE </td></tr><tr><td> <code class="literal">c</code> </td><td> 區分大小寫的比對（覆寫運算子類型） </td></tr><tr><td> <code class="literal">e</code> </td><td> RE 的其餘部分是 ERE </td></tr><tr><td> <code class="literal">i</code> </td><td> 不區分大小寫的比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>）（覆寫運算子類型） </td></tr><tr><td> <code class="literal">m</code> </td><td> <code class="literal">n</code> 的歷史同義詞 </td></tr><tr><td> <code class="literal">n</code> </td><td> 換行敏感比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>） </td></tr><tr><td> <code class="literal">p</code> </td><td> 部分換行敏感比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>） </td></tr><tr><td> <code class="literal">q</code> </td><td> RE 的其餘部分是字面（<span class="quote">「<span class="quote">引用</span>」</span>）字串，全部都是一般字元 </td></tr><tr><td> <code class="literal">s</code> </td><td> 非換行敏感比對（預設） </td></tr><tr><td> <code class="literal">t</code> </td><td> 緊湊語法（預設；請參閱下文） </td></tr><tr><td> <code class="literal">w</code> </td><td> 反向部分換行敏感（<span class="quote">「<span class="quote">怪異</span>」</span>）比對（請參閱<a class="xref" href="#posix-matching-rules">第 9.7.3.6 節</a>） </td></tr><tr><td> <code class="literal">x</code> </td><td> 擴充語法（請參閱下文） </td></tr></tbody></table>
 
 <br>
 
@@ -447,7 +556,7 @@ ARE 可以用*嵌入選項*開頭：序列 `(?`*`xyz`*`)`（其中 *`xyz`* 是�
 
 <a id="POSIX-MATCHING-RULES"></a>
 
-### 9.7.3.5. 正規表示式比對規則 [#](#posix-matching-rules) <a href="#posix-matching-rules" id="posix-matching-rules"></a>
+### 9.7.3.6. 正規表示式比對規則 [#](#posix-matching-rules) <a href="#posix-matching-rules" id="posix-matching-rules"></a>
 
 如果一個 RE 可以符合給定字串中多於一個的子字串，RE 會符合字串中最早開始的那一個。如果 RE 可以符合從該位置開始的多於一個子字串，則會取最長可能的符合或最短可能的符合，取決於該 RE 是*貪婪*還是*非貪婪*的。
 
@@ -515,7 +624,7 @@ Result: {abc,01234,xyz}
 
 <a id="POSIX-LIMITS-COMPATIBILITY"></a>
 
-### 9.7.3.6. 限制與相容性 [#](#posix-limits-compatibility) <a href="#posix-limits-compatibility" id="posix-limits-compatibility"></a>
+### 9.7.3.7. 限制與相容性 [#](#posix-limits-compatibility) <a href="#posix-limits-compatibility" id="posix-limits-compatibility"></a>
 
 在這個實作中，RE 的長度沒有特別的限制。不過，希望具有高度可攜性的程式不應使用超過 256 位元組的 RE，因為符合 POSIX 的實作可能會拒絕接受這樣的 RE。
 
@@ -525,13 +634,13 @@ ARE 唯一真正與 POSIX ERE 不相容的功能，是 `\` 在方括號運算式
 
 <a id="POSIX-BASIC-REGEXES"></a>
 
-### 9.7.3.7. 基本正規表示式 [#](#posix-basic-regexes) <a href="#posix-basic-regexes" id="posix-basic-regexes"></a>
+### 9.7.3.8. 基本正規表示式 [#](#posix-basic-regexes) <a href="#posix-basic-regexes" id="posix-basic-regexes"></a>
 
 BRE 與 ERE 在幾個方面有所不同。在 BRE 中，`|`、`+` 與 `?` 是一般字元，而且沒有與其功能等效的替代寫法。界限的分隔符號是 `\{` 與 `\}`，而 `{` 與 `}` 本身是一般字元。巢狀子運算式的括號是 `\(` 與 `\)`，而 `(` 與 `)` 本身是一般字元。`^` 是一般字元，除非它位於 RE 的開頭或括號子運算式的開頭；`$` 是一般字元，除非它位於 RE 的結尾或括號子運算式的結尾；而如果 `*` 出現在 RE 的開頭或括號子運算式的開頭（在可能存在的開頭 `^` 之後），它就是一般字元。最後，BRE 可以使用單一位數的反向參照，而 `\<` 與 `\>` 分別是 `[[:<:]]` 與 `[[:>:]]` 的同義詞；BRE 中沒有其他可用的跳脫。
 
 <a id="POSIX-VS-XQUERY"></a>
 
-### 9.7.3.8. 與 SQL 標準及 XQuery 的差異 [#](#posix-vs-xquery) <a href="#posix-vs-xquery" id="posix-vs-xquery"></a>
+### 9.7.3.9. 與 SQL 標準及 XQuery 的差異 [#](#posix-vs-xquery) <a href="#posix-vs-xquery" id="posix-vs-xquery"></a>
 
 <a id="id-1.5.8.13.9.48.2"></a><a id="id-1.5.8.13.9.48.3"></a><a id="id-1.5.8.13.9.48.4"></a><a id="id-1.5.8.13.9.48.5"></a><a id="id-1.5.8.13.9.48.6"></a><a id="id-1.5.8.13.9.48.7"></a>
 
@@ -565,7 +674,7 @@ SQL 標準的運算子與函式使用 XQuery 正規表示式，它與上面所�
 * 在[表 9.20](#posix-character-entry-escapes-table) 所述的字元輸入跳脫中，XQuery 只支援 `\n`、`\r` 與 `\t`。
 * XQuery 不支援在方括號運算式中用於字元類別的 `[:name:]` 語法。
 * XQuery 沒有前瞻或後顧限制，也沒有[表 9.22](#posix-constraint-escapes-table) 所述的任何限制跳脫。
-* [第 9.7.3.4 節](#posix-metasyntax)所述的後設語法形式在 XQuery 中並不存在。
+* [第 9.7.3.5 節](#posix-metasyntax)所述的後設語法形式在 XQuery 中並不存在。
 * XQuery 所定義的正規表示式旗標字母，與 POSIX 的選項字母（[表 9.24](#posix-embedded-options-table)）相關但不相同。雖然 `i` 與 `q` 選項的行為相同，其他選項則不然：
 
   * XQuery 的 `s`（允許點號符合換行字元）與 `m`（允許 `^` 與 `$` 在換行處符合）旗標，提供了與 POSIX 的 `n`、`p` 與 `w` 旗標相同的行為，但它們與 POSIX 的 `s` 及 `m` 旗標的行為*並不*相符。特別要注意的是，點號符合換行字元在 POSIX 中是預設行為，但在 XQuery 中則不是。
@@ -575,4 +684,4 @@ SQL 標準的運算子與函式使用 XQuery 正規表示式，它與上面所�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-matching.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-matching.html)（原文版本：19.0；核對日期：2026-12-07）
