@@ -1,18 +1,18 @@
-# 9.28.5. 快照同步函式
+# 9.29.5. 快照同步函式
 
 <a id="FUNCTIONS-SNAPSHOT-SYNCHRONIZATION"></a>
 
-## 9.28.5. 快照同步函式 [#](#functions-snapshot-synchronization) <a href="#functions-snapshot-synchronization" id="functions-snapshot-synchronization"></a>
+## 9.29.5. 快照同步函式 [#](#functions-snapshot-synchronization) <a href="#functions-snapshot-synchronization" id="functions-snapshot-synchronization"></a>
 
 PostgreSQL 允許資料庫工作階段同步它們的快照。*快照*決定了哪些資料對正在使用該快照的交易是可見的。當兩個以上的工作階段需要看到資料庫中完全相同的內容時，就需要同步快照。如果兩個工作階段只是各自獨立地開始交易，那麼總是有可能在兩個 `START TRANSACTION` 指令執行之間，有第三個交易提交，使得其中一個工作階段看得到該交易的效果，而另一個則看不到。
 
 為了解決這個問題，PostgreSQL 允許交易*匯出*（export）它正在使用的快照。只要匯出快照的交易仍保持開啟，其他交易就可以*匯入*（import）它的快照，從而保證它們看到的資料庫狀態與第一個交易所看到的完全相同。但請注意，這些交易中任何一個所做的資料庫變更，對其他交易仍然是不可見的，這與未提交交易所做的變更一般情況相同。因此，這些交易對於既有的資料是同步的，但對於它們自己所做的變更則照常運作。
 
-快照是以 `pg_export_snapshot` 函式匯出（如[表 9.100](#functions-snapshot-synchronization-table) 所示），並以 [SET TRANSACTION](../../../reference/sql-commands/sql-set-transaction.md) 指令匯入。
+快照是以 `pg_export_snapshot` 函式匯出（如[表 9.101](#functions-snapshot-synchronization-table) 所示），並以 [SET TRANSACTION](../../../reference/sql-commands/sql-set-transaction.md) 指令匯入。
 
 <a id="FUNCTIONS-SNAPSHOT-SYNCHRONIZATION-TABLE"></a>
 
-### 表 9.100. 快照同步函式 [#](#functions-snapshot-synchronization-table) <a href="#functions-snapshot-synchronization-table" id="functions-snapshot-synchronization-table"></a>
+### 表 9.101. 快照同步函式 [#](#functions-snapshot-synchronization-table) <a href="#functions-snapshot-synchronization-table" id="functions-snapshot-synchronization-table"></a>
 
 <table border="1" class="table" summary="Snapshot Synchronization Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -44,4 +44,4 @@ PostgreSQL 允許資料庫工作階段同步它們的快照。*快照*決定了�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
