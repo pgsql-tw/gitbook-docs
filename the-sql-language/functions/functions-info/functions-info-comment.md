@@ -1,16 +1,16 @@
-# 9.27.6. 註解資訊函式
+# 9.28.6. 註解資訊函式
 
 <a id="FUNCTIONS-INFO-COMMENT"></a>
 
-## 9.27.6. 註解資訊函式 [#](#functions-info-comment) <a href="#functions-info-comment" id="functions-info-comment"></a>
+## 9.28.6. 註解資訊函式 [#](#functions-info-comment) <a href="#functions-info-comment" id="functions-info-comment"></a>
 
 <a id="id-1.5.8.33.8.2"></a>
 
-[表 9.82](#functions-info-comment-table) 所列的函式會擷取先前以 [COMMENT](../../../reference/sql-commands/sql-comment.md) 指令儲存的註解。如果找不到符合指定參數的註解，則回傳 NULL 值。
+[表 9.83](#functions-info-comment-table) 所列的函式會擷取先前以 [COMMENT](../../../reference/sql-commands/sql-comment.md) 指令儲存的註解。如果找不到符合指定參數的註解，則回傳 NULL 值。
 
 <a id="FUNCTIONS-INFO-COMMENT-TABLE"></a>
 
-### 表 9.82. 註解資訊函式 [#](#functions-info-comment-table) <a href="#functions-info-comment-table" id="functions-info-comment-table"></a>
+### 表 9.83. 註解資訊函式 [#](#functions-info-comment-table) <a href="#functions-info-comment-table" id="functions-info-comment-table"></a>
 
 <table border="1" class="table" summary="Comment Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -52,4 +52,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
