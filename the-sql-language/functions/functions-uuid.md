@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-UUID"></a>
 
-## 9.14. UUID 函式 [#](#functions-uuid) <a href="#functions-uuid" id="functions-uuid"></a>
+## 9.15. UUID 函式 [#](#functions-uuid) <a href="#functions-uuid" id="functions-uuid"></a>
 
 <a id="id-1.5.8.20.2"></a><a id="id-1.5.8.20.3"></a><a id="id-1.5.8.20.4"></a><a id="id-1.5.8.20.5"></a><a id="id-1.5.8.20.6"></a><a id="id-1.5.8.20.7"></a>
 
-[表 9.45](functions-uuid.md#functions-uuid-table) 列出了可用來產生 UUID 的 PostgreSQL 函式。
+[表 9.46](functions-uuid.md#functions-uuid-table) 列出了可用來產生 UUID 的 PostgreSQL 函式。
 
 <a id="FUNC_UUID_GEN_TABLE"></a>
 
-### 表 9.45. UUID 產生函式 [#](#functions-uuid-table) <a href="#functions-uuid-table" id="functions-uuid-table"></a>
+### 表 9.46. UUID 產生函式 [#](#functions-uuid-table) <a href="#functions-uuid-table" id="functions-uuid-table"></a>
 
 <table border="1" class="table" summary="UUID Generation Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -55,11 +55,11 @@
 
 [uuid-ossp](../../appendixes/contrib/uuid-ossp.md) 模組提供了額外的函式，實作其他產生 UUID 的標準演算法。
 
-[表 9.46](functions-uuid.md#func_uuid_extract_table) 列出了可用來從 UUID 擷取資訊的 PostgreSQL 函式。
+[表 9.47](functions-uuid.md#func_uuid_extract_table) 列出了可用來從 UUID 擷取資訊的 PostgreSQL 函式。
 
 <a id="FUNC_UUID_EXTRACT_TABLE"></a>
 
-### 表 9.46. UUID 擷取函式 [#](#func_uuid_extract_table) <a href="#func_uuid_extract_table" id="func_uuid_extract_table"></a>
+### 表 9.47. UUID 擷取函式 [#](#func_uuid_extract_table) <a href="#func_uuid_extract_table" id="func_uuid_extract_table"></a>
 
 <table border="1" class="table" summary="UUID Extraction Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -78,7 +78,7 @@
         從第 1 版或第 7 版的 UUID 中擷取 <code class="type">timestamp with time zone</code>。對於其他版本，這個函式會回傳 null。請注意，擷取出的時間戳記不一定與產生該 UUID 的時間完全相同；這取決於產生該 UUID 的實作。
        </p>
 <p>
-<code class="literal">uuid_extract_timestamp('019535d9-3df7-79fb-b466-​fa907fa17f9e'::uuid)</code>
+<code class="literal">uuid_extract_timestamp('019535d9-3df7-79fb-b466-fa907fa17f9e' :: uuid)</code>
          → <code class="returnvalue">2025-02-23 21:46:24.503-05</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="function">uuid_extract_version</code>
@@ -89,11 +89,11 @@
         從屬於 <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc9562" target="_top">RFC 9562</a> 所描述之變體的 UUID 中擷取版本。對於其他變體，這個函式會回傳 null。例如，對於由 <code class="function">gen_random_uuid()</code> 產生的 UUID，這個函式會回傳 4。
        </p>
 <p>
-<code class="literal">uuid_extract_version('41db1265-8bc1-4ab3-992f-​885799a4af1d'::uuid)</code>
+<code class="literal">uuid_extract_version('41db1265-8bc1-4ab3-992f-885799a4af1d' :: uuid)</code>
         → <code class="returnvalue">4</code>
 </p>
 <p>
-<code class="literal">uuid_extract_version('019535d9-3df7-79fb-b466-​fa907fa17f9e'::uuid)</code>
+<code class="literal">uuid_extract_version('019535d9-3df7-79fb-b466-fa907fa17f9e' :: uuid)</code>
         → <code class="returnvalue">7</code>
 </p></td></tr></tbody></table>
 
@@ -105,4 +105,4 @@ PostgreSQL 也為 UUID 提供了[表 9.1](functions-comparison.md#functions-comp
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-uuid.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-uuid.html)（原文版本：19.0；核對日期：2026-12-07）
