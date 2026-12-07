@@ -1,18 +1,18 @@
-# 9.28.2. 伺服器訊號函式
+# 9.29.2. 伺服器訊號函式
 
 <a id="FUNCTIONS-ADMIN-SIGNAL"></a>
 
-## 9.28.2. 伺服器訊號函式 [#](#functions-admin-signal) <a href="#functions-admin-signal" id="functions-admin-signal"></a>
+## 9.29.2. 伺服器訊號函式 [#](#functions-admin-signal) <a href="#functions-admin-signal" id="functions-admin-signal"></a>
 
 <a id="id-1.5.8.34.4.2"></a>
 
-[表 9.96](#functions-admin-signal-table) 所列的函式會向其他伺服器程序傳送控制訊號。這些函式預設只限超級使用者使用，但可以使用 `GRANT` 將存取權授予其他使用者，另有註明的例外情形除外。
+[表 9.97](#functions-admin-signal-table) 所列的函式會向其他伺服器程序傳送控制訊號。這些函式預設只限超級使用者使用，但可以使用 `GRANT` 將存取權授予其他使用者，另有註明的例外情形除外。
 
 這些函式在訊號傳送成功時都會回傳 `true`，傳送失敗時則回傳 `false`。
 
 <a id="FUNCTIONS-ADMIN-SIGNAL-TABLE"></a>
 
-### 表 9.96. 伺服器訊號函式 [#](#functions-admin-signal-table) <a href="#functions-admin-signal-table" id="functions-admin-signal-table"></a>
+### 表 9.97. 伺服器訊號函式 [#](#functions-admin-signal-table) <a href="#functions-admin-signal-table" id="functions-admin-signal-table"></a>
 
 <table border="1" class="table" summary="Server Signaling Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -99,4 +99,4 @@ LOG:  Grand total: 1651920 bytes in 201 blocks; 622360 free (88 chunks); 1029560
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
