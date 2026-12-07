@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：48 頁。
+待譯頁面：47 頁。
 
 
 ## 前言
@@ -15,7 +15,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `preface/history.md` — 2. PostgreSQL 簡史 #（待核對）
 - [ ] `preface/notation.md` — 3. 慣例（待核對）
 - [ ] `preface/resources.md` — 4. 更多資訊 #（待核對）
-- [ ] `preface/bug-reporting.md` — 5. 錯誤回報指引 #（待核對）
+- [x] `preface/bug-reporting.md` — 5. 錯誤回報指引
 
 ## 第一部分：教學
 
