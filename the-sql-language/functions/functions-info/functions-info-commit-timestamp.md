@@ -1,14 +1,14 @@
-# 9.27.9. 已提交交易資訊函式
+# 9.28.9. 已提交交易資訊函式
 
 <a id="FUNCTIONS-INFO-COMMIT-TIMESTAMP"></a>
 
-## 9.27.9. 已提交交易資訊函式 [#](#functions-info-commit-timestamp) <a href="#functions-info-commit-timestamp" id="functions-info-commit-timestamp"></a>
+## 9.28.9. 已提交交易資訊函式 [#](#functions-info-commit-timestamp) <a href="#functions-info-commit-timestamp" id="functions-info-commit-timestamp"></a>
 
-[表 9.87](#functions-commit-timestamp) 所列的函式提供過去的交易是在何時提交的資訊。只有在啟用了 [track_commit_timestamp](../../../server-administration/runtime-config/runtime-config-replication.md#GUC-TRACK-COMMIT-TIMESTAMP) 組態選項時，它們才會提供有用的資料，而且只適用於啟用該選項之後才提交的交易。提交時間戳記資訊會在 vacuum 期間例行性地移除。
+[表 9.88](#functions-commit-timestamp) 所列的函式提供過去的交易是在何時提交的資訊。只有在啟用了 [track_commit_timestamp](../../../server-administration/runtime-config/runtime-config-replication.md#GUC-TRACK-COMMIT-TIMESTAMP) 組態選項時，它們才會提供有用的資料，而且只適用於啟用該選項之後才提交的交易。提交時間戳記資訊會在 vacuum 期間例行性地移除。
 
 <a id="FUNCTIONS-COMMIT-TIMESTAMP"></a>
 
-### 表 9.87. 已提交交易資訊函式 [#](#functions-commit-timestamp) <a href="#functions-commit-timestamp" id="functions-commit-timestamp"></a>
+### 表 9.88. 已提交交易資訊函式 [#](#functions-commit-timestamp) <a href="#functions-commit-timestamp" id="functions-commit-timestamp"></a>
 
 <table border="1" class="table" summary="Committed Transaction Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -49,4 +49,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
