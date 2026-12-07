@@ -145,7 +145,7 @@ SELECT sum(salary) OVER w, avg(salary) OVER w
   WINDOW w AS (PARTITION BY depname ORDER BY salary DESC);
 ```
 
-關於 window 函式的更多細節，請參閱[第 4.2.8 節](../../the-sql-language/sql-syntax/sql-expressions.md#syntax-window-functions)、[第 9.22 節](../../the-sql-language/functions/functions-window.md)、[第 7.2.5 節](../../the-sql-language/queries/queries-table-expressions.md#queries-window)以及 [SELECT](../../reference/sql-commands/sql-select.md) 參考頁面。
+關於 window 函式的更多細節，請參閱[第 4.2.8 節](../../the-sql-language/sql-syntax/sql-expressions.md#syntax-window-functions)、[第 9.23 節](../../the-sql-language/functions/functions-window.md)、[第 7.2.5 節](../../the-sql-language/queries/queries-table-expressions.md#queries-window)以及 [SELECT](../../reference/sql-commands/sql-select.md) 參考頁面。
 
 <br>
 
@@ -158,4 +158,4 @@ SELECT sum(salary) OVER w, avg(salary) OVER w
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tutorial-window.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tutorial-window.html)（原文版本：19.0；核對日期：2026-12-07）
