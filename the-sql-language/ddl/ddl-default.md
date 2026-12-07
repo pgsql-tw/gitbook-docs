@@ -30,7 +30,7 @@ CREATE TABLE products (
 );
 ```
 
-其中 `nextval()` 函式會從*序列物件*提供接續的值（請參閱[第 9.17 節](../functions/functions-sequence.md)）。這種安排相當常見，因此有一個特別的簡寫方式：
+其中 `nextval()` 函式會從*序列物件*提供接續的值（請參閱[第 9.18 節](../functions/functions-sequence.md)）。這種安排相當常見，因此有一個特別的簡寫方式：
 
 ```
 
@@ -44,4 +44,4 @@ CREATE TABLE products (
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-default.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-default.html)（原文版本：19.0；核對日期：2026-12-07）
