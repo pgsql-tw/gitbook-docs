@@ -146,33 +146,35 @@
 
   - [9.13. 文字搜尋函式與運算子](functions/functions-textsearch.md)
 
-  - [9.14. UUID 函式](functions/functions-uuid.md)
+  - [9.14. TID 函式](functions/functions-tid.md)
 
-  - [9.15. XML 函式](functions/functions-xml.md)
+  - [9.15. UUID 函式](functions/functions-uuid.md)
 
-  - [9.16. JSON 函式與運算子](functions/functions-json.md)
+  - [9.16. XML 函式](functions/functions-xml.md)
 
-  - [9.17. 序列操作函式](functions/functions-sequence.md)
+  - [9.17. JSON 函式與運算子](functions/functions-json.md)
 
-  - [9.18. 條件運算式](functions/functions-conditional.md)
+  - [9.18. 序列操作函式](functions/functions-sequence.md)
 
-  - [9.19. 陣列函式與運算子](functions/functions-array.md)
+  - [9.19. 條件運算式](functions/functions-conditional.md)
 
-  - [9.20. 範圍／多重範圍函式與運算子](functions/functions-range.md)
+  - [9.20. 陣列函式與運算子](functions/functions-array.md)
 
-  - [9.21. 彙總函式](functions/functions-aggregate.md)
+  - [9.21. 範圍／多重範圍函式與運算子](functions/functions-range.md)
 
-  - [9.22. Window 函式](functions/functions-window.md)
+  - [9.22. 彙總函式](functions/functions-aggregate.md)
 
-  - [9.23. 合併支援函式](functions/functions-merge-support.md)
+  - [9.23. Window 函式](functions/functions-window.md)
 
-  - [9.24. 子查詢運算式](functions/functions-subquery.md)
+  - [9.24. 合併支援函式](functions/functions-merge-support.md)
 
-  - [9.25. 資料列與陣列比較](functions/functions-comparisons.md)
+  - [9.25. 子查詢運算式](functions/functions-subquery.md)
 
-  - [9.26. 集合回傳函式](functions/functions-srf.md)
+  - [9.26. 資料列與陣列比較](functions/functions-comparisons.md)
 
-  - [9.27. 系統資訊函式與運算子](functions/functions-info.md)
+  - [9.27. 集合回傳函式](functions/functions-srf.md)
+
+  - [9.28. 系統資訊函式與運算子](functions/functions-info.md)
 
   - [9.29. 系統管理函式](functions/functions-admin.md)
 

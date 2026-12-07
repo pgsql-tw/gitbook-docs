@@ -47,99 +47,101 @@
 
 - [9.13. 文字搜尋函式與運算子](functions-textsearch.md)
 
-- [9.14. UUID 函式](functions-uuid.md)
+- [9.14. TID 函式](functions-tid.md)
 
-- [9.15. XML 函式](functions-xml.md)
-  - [9.15.1. 產生 XML 內容](functions-xml.md#functions-producing-xml)
+- [9.15. UUID 函式](functions-uuid.md)
 
-  - [9.15.2. XML 述詞](functions-xml.md#functions-xml-predicates)
+- [9.16. XML 函式](functions-xml.md)
+  - [9.16.1. 產生 XML 內容](functions-xml.md#functions-producing-xml)
 
-  - [9.15.3. 處理 XML](functions-xml.md#functions-xml-processing)
+  - [9.16.2. XML 述詞](functions-xml.md#functions-xml-predicates)
 
-  - [9.15.4. 將資料表對應到 XML](functions-xml.md#functions-xml-mapping)
+  - [9.16.3. 處理 XML](functions-xml.md#functions-xml-processing)
 
-- [9.16. JSON 函式與運算子](functions-json.md)
-  - [9.16.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)
+  - [9.16.4. 將資料表對應到 XML](functions-xml.md#functions-xml-mapping)
 
-  - [9.16.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)
+- [9.17. JSON 函式與運算子](functions-json.md)
+  - [9.17.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)
 
-  - [9.16.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)
+  - [9.17.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)
 
-  - [9.16.4. JSON_TABLE](functions-json.md#functions-sqljson-table)
+  - [9.17.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)
 
-- [9.17. 序列操作函式](functions-sequence.md)
+  - [9.17.4. JSON_TABLE](functions-json.md#functions-sqljson-table)
 
-- [9.18. 條件運算式](functions-conditional.md)
-  - [9.18.1. `CASE`](functions-conditional.md#functions-case)
+- [9.18. 序列操作函式](functions-sequence.md)
 
-  - [9.18.2. `COALESCE`](functions-conditional.md#functions-coalesce-nvl-ifnull)
+- [9.19. 條件運算式](functions-conditional.md)
+  - [9.19.1. `CASE`](functions-conditional.md#functions-case)
 
-  - [9.18.3. `NULLIF`](functions-conditional.md#functions-nullif)
+  - [9.19.2. `COALESCE`](functions-conditional.md#functions-coalesce-nvl-ifnull)
 
-  - [9.18.4. `GREATEST` 與 `LEAST`](functions-conditional.md#functions-greatest-least)
+  - [9.19.3. `NULLIF`](functions-conditional.md#functions-nullif)
 
-- [9.19. 陣列函式與運算子](functions-array.md)
+  - [9.19.4. `GREATEST` 與 `LEAST`](functions-conditional.md#functions-greatest-least)
 
-- [9.20. 範圍／多重範圍函式與運算子](functions-range.md)
+- [9.20. 陣列函式與運算子](functions-array.md)
 
-- [9.21. 彙總函式](functions-aggregate.md)
+- [9.21. 範圍／多重範圍函式與運算子](functions-range.md)
 
-- [9.22. Window 函式](functions-window.md)
+- [9.22. 彙總函式](functions-aggregate.md)
 
-- [9.23. 合併支援函式](functions-merge-support.md)
+- [9.23. Window 函式](functions-window.md)
 
-- [9.24. 子查詢運算式](functions-subquery.md)
-  - [9.24.1. `EXISTS`](functions-subquery.md#functions-subquery-exists)
+- [9.24. 合併支援函式](functions-merge-support.md)
 
-  - [9.24.2. `IN`](functions-subquery.md#functions-subquery-in)
+- [9.25. 子查詢運算式](functions-subquery.md)
+  - [9.25.1. `EXISTS`](functions-subquery.md#functions-subquery-exists)
 
-  - [9.24.3. `NOT IN`](functions-subquery.md#functions-subquery-notin)
+  - [9.25.2. `IN`](functions-subquery.md#functions-subquery-in)
 
-  - [9.24.4. `ANY`/`SOME`](functions-subquery.md#functions-subquery-any-some)
+  - [9.25.3. `NOT IN`](functions-subquery.md#functions-subquery-notin)
 
-  - [9.24.5. `ALL`](functions-subquery.md#functions-subquery-all)
+  - [9.25.4. `ANY`/`SOME`](functions-subquery.md#functions-subquery-any-some)
 
-  - [9.24.6. 單列比較](functions-subquery.md#functions-subquery-single-row-comp)
+  - [9.25.5. `ALL`](functions-subquery.md#functions-subquery-all)
 
-- [9.25. 資料列與陣列比較](functions-comparisons.md)
-  - [9.25.1. `IN`](functions-comparisons.md#functions-comparisons-in-scalar)
+  - [9.25.6. 單列比較](functions-subquery.md#functions-subquery-single-row-comp)
 
-  - [9.25.2. `NOT IN`](functions-comparisons.md#functions-comparisons-not-in)
+- [9.26. 資料列與陣列比較](functions-comparisons.md)
+  - [9.26.1. `IN`](functions-comparisons.md#functions-comparisons-in-scalar)
 
-  - [9.25.3. `ANY`/`SOME`（陣列）](functions-comparisons.md#functions-comparisons-any-some)
+  - [9.26.2. `NOT IN`](functions-comparisons.md#functions-comparisons-not-in)
 
-  - [9.25.4. `ALL`（陣列）](functions-comparisons.md#functions-comparisons-all)
+  - [9.26.3. `ANY`/`SOME`（陣列）](functions-comparisons.md#functions-comparisons-any-some)
 
-  - [9.25.5. 資料列建構子比較](functions-comparisons.md#row-wise-comparison)
+  - [9.26.4. `ALL`（陣列）](functions-comparisons.md#functions-comparisons-all)
 
-  - [9.25.6. 複合型別比較](functions-comparisons.md#composite-type-comparison)
+  - [9.26.5. 資料列建構子比較](functions-comparisons.md#row-wise-comparison)
 
-- [9.26. 集合回傳函式](functions-srf.md)
+  - [9.26.6. 複合型別比較](functions-comparisons.md#composite-type-comparison)
 
-- [9.27. 系統資訊函式與運算子](functions-info.md)
-  - [9.27.1. 工作階段資訊函式](functions-info/functions-info-session.md#functions-info-session)
+- [9.27. 集合回傳函式](functions-srf.md)
 
-  - [9.27.2. 存取權限查詢函式](functions-info/functions-info-access.md#functions-info-access)
+- [9.28. 系統資訊函式與運算子](functions-info.md)
+  - [9.28.1. 工作階段資訊函式](functions-info/functions-info-session.md#functions-info-session)
 
-  - [9.27.3. 綱要可見性查詢函式](functions-info/functions-info-schema.md#functions-info-schema)
+  - [9.28.2. 存取權限查詢函式](functions-info/functions-info-access.md#functions-info-access)
 
-  - [9.27.4. 系統目錄資訊函式](functions-info/functions-info-catalog.md#functions-info-catalog)
+  - [9.28.3. 綱要可見性查詢函式](functions-info/functions-info-schema.md#functions-info-schema)
 
-  - [9.27.5. 物件資訊與定址函式](functions-info/functions-info-object.md#functions-info-object)
+  - [9.28.4. 系統目錄資訊函式](functions-info/functions-info-catalog.md#functions-info-catalog)
 
-  - [9.27.6. 註解資訊函式](functions-info/functions-info-comment.md#functions-info-comment)
+  - [9.28.5. 物件資訊與定址函式](functions-info/functions-info-object.md#functions-info-object)
 
-  - [9.27.7. 資料有效性檢查函式](functions-info/functions-info-validity.md#functions-info-validity)
+  - [9.28.6. 註解資訊函式](functions-info/functions-info-comment.md#functions-info-comment)
 
-  - [9.27.8. 交易 ID 與快照資訊函式](functions-info/functions-info-snapshot.md#functions-info-snapshot)
+  - [9.28.7. 資料有效性檢查函式](functions-info/functions-info-validity.md#functions-info-validity)
 
-  - [9.27.9. 已提交交易資訊函式](functions-info/functions-info-commit-timestamp.md#functions-info-commit-timestamp)
+  - [9.28.8. 交易 ID 與快照資訊函式](functions-info/functions-info-snapshot.md#functions-info-snapshot)
 
-  - [9.27.10. 控制資料函式](functions-info/functions-info-controldata.md#functions-info-controldata)
+  - [9.28.9. 已提交交易資訊函式](functions-info/functions-info-commit-timestamp.md#functions-info-commit-timestamp)
 
-  - [9.27.11. 版本資訊函式](functions-info/functions-info-version.md#functions-info-version)
+  - [9.28.10. 控制資料函式](functions-info/functions-info-controldata.md#functions-info-controldata)
 
-  - [9.27.12. WAL 摘要資訊函式](functions-info/functions-info-wal-summary.md#functions-info-wal-summary)
+  - [9.28.11. 版本資訊函式](functions-info/functions-info-version.md#functions-info-version)
+
+  - [9.28.12. WAL 摘要資訊函式](functions-info/functions-info-wal-summary.md#functions-info-wal-summary)
 
 - [9.29. 系統管理函式](functions-admin.md)
   - [9.29.1. 組態設定函式](functions-admin/functions-admin-set.md#functions-admin-set)
