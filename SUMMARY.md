@@ -96,7 +96,7 @@
     * [8.17. 範圍型別 #](the-sql-language/datatype/rangetypes.md)
     * [8.18. 網域型別 #](the-sql-language/datatype/domains.md)
     * [8.19. 物件識別碼型別 #](the-sql-language/datatype/datatype-oid.md)
-    * [8.20. pg\_lsn 型別 #](the-sql-language/datatype/datatype-pg-lsn.md)
+    * [8.20. `pg_lsn` 型別 #](the-sql-language/datatype/datatype-pg-lsn.md)
     * [8.21. 虛擬型別 #](the-sql-language/datatype/datatype-pseudo.md)
   * [第 9 章 函式與運算子](the-sql-language/functions/README.md)
     * [9.1. 邏輯運算子 #](the-sql-language/functions/functions-logical.md)
