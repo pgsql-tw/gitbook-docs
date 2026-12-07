@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-SEQUENCE"></a>
 
-## 9.17. 序列操作函式 [#](#functions-sequence) <a href="#functions-sequence" id="functions-sequence"></a>
+## 9.18. 序列操作函式 [#](#functions-sequence) <a href="#functions-sequence" id="functions-sequence"></a>
 
 <a id="id-1.5.8.23.2"></a>
 
-本節說明用於操作*序列物件*（sequence object）的函式；序列物件也稱為序列產生器，或簡稱序列。序列物件是以 [CREATE SEQUENCE](../../reference/sql-commands/sql-createsequence.md) 建立的特殊單列資料表。序列物件通常用來為資料表的資料列產生唯一識別碼。[表 9.55](functions-sequence.md#functions-sequence-table) 所列的序列函式，提供了從序列物件取得連續序列值的簡單、多使用者安全的方法。
+本節說明用於操作*序列物件*（sequence object）的函式；序列物件也稱為序列產生器，或簡稱序列。序列物件是以 [CREATE SEQUENCE](../../reference/sql-commands/sql-createsequence.md) 建立的特殊單列資料表。序列物件通常用來為資料表的資料列產生唯一識別碼。[表 9.56](functions-sequence.md#functions-sequence-table) 所列的序列函式，提供了從序列物件取得連續序列值的簡單、多使用者安全的方法。
 
 <a id="FUNCTIONS-SEQUENCE-TABLE"></a>
 
-### 表 9.55. 序列函式 [#](#functions-sequence-table) <a href="#functions-sequence-table" id="functions-sequence-table"></a>
+### 表 9.56. 序列函式 [#](#functions-sequence-table) <a href="#functions-sequence-table" id="functions-sequence-table"></a>
 
 <table border="1" class="table" summary="Sequence Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -61,6 +61,18 @@ SELECT setval('myseq', 42, false);    <em class="lineannotation"><span class="li
        </p>
 <p>
         這個函式需要最後使用之序列上的 <code class="literal">USAGE</code> 或 <code class="literal">SELECT</code> 權限。
+       </p></td></tr><tr><td class="func_table_entry" id="FUNC-PG-GET-SEQUENCE-DATA"><p class="func_signature">
+<code class="function">pg_get_sequence_data</code> ( <code class="type">regclass</code> )
+        → <code class="returnvalue">record</code>
+        ( <em class="parameter"><code>last_value</code></em> <code class="type">bigint</code>,
+        <em class="parameter"><code>is_called</code></em> <code class="type">bool</code>,
+        <em class="parameter"><code>page_lsn</code></em> <code class="type">pg_lsn</code> )
+       </p>
+<p>
+        回傳序列的資訊。<code class="structfield">last_value</code> 是最後一個寫入磁碟的序列值。如果使用了快取，這個值可能大於序列最後發出的值。<code class="structfield">is_called</code> 表示序列是否已被使用過。<code class="structfield">page_lsn</code> 是最近一筆修改此序列關聯之 WAL 紀錄所對應的 LSN。如果指定的關聯 OID 不存在、不是序列、目前使用者沒有該序列的 <code class="literal">SELECT</code> 權限、序列是其他工作階段的暫時序列，或是備用伺服器上的無日誌（unlogged）序列，這個函式會回傳一列 NULL 值。
+       </p>
+<p>
+        這個函式主要供 pg_dump 與邏輯複寫在同步序列時內部使用。
        </p></td></tr></tbody></table>
 
 <br>
@@ -77,4 +89,4 @@ SELECT setval('myseq', 42, false);    <em class="lineannotation"><span class="li
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-sequence.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-sequence.html)（原文版本：19.0；核對日期：2026-12-07）
