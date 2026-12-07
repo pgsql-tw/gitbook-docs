@@ -23,7 +23,7 @@ $ psql mydb
 
 ```
 
-psql (18.6)
+psql (19.0)
 Type "help" for help.
 
 mydb=>
@@ -49,7 +49,7 @@ mydb=#
 mydb=> SELECT version();
                                          version
 -------------------------------------------------------------------​-----------------------
- PostgreSQL 18.6 on x86_64-pc-linux-gnu, compiled by gcc (Debian 4.9.2-10) 4.9.2, 64-bit
+ PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Debian 4.9.2-10) 4.9.2, 64-bit
 (1 row)
 
 mydb=> SELECT current_date;
@@ -83,4 +83,4 @@ mydb=> \q
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tutorial-accessdb.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tutorial-accessdb.html)（原文版本：19.0；核對日期：2026-12-07）
