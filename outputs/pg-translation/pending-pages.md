@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：65 頁。
+待譯頁面：64 頁。
 
 
 ## 前言
@@ -66,7 +66,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/ddl/ddl-rowsecurity.md` — 5.10. 資料列安全政策 #（待核對）
 - [ ] `the-sql-language/ddl/ddl-schemas.md` — 5.11. 綱要 #（待核對）
 - [x] `the-sql-language/ddl/ddl-inherit.md` — 5.12. 繼承
-- [ ] `the-sql-language/ddl/ddl-partitioning.md` — 5.13. 資料表分割 #（待核對）
+- [x] `the-sql-language/ddl/ddl-partitioning.md` — 5.13. 資料表分割
 - [x] `the-sql-language/ddl/ddl-foreign-data.md` — 5.14. 外部資料
 - [x] `the-sql-language/ddl/ddl-others.md` — 5.15. 其他資料庫物件
 - [x] `the-sql-language/ddl/ddl-depend.md` — 5.16. 相依性追蹤

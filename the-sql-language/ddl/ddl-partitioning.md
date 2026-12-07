@@ -1,18 +1,18 @@
 <a id="DDL-PARTITIONING"></a>
 
-## 5.12. 資料表分割 [#](#ddl-partitioning) <a href="#ddl-partitioning" id="ddl-partitioning"></a>
+## 5.13. 資料表分割 [#](#ddl-partitioning) <a href="#ddl-partitioning" id="ddl-partitioning"></a>
 
-[5.12.1. 概觀](ddl-partitioning.md#ddl-partitioning-overview)
+[5.13.1. 概觀](ddl-partitioning.md#ddl-partitioning-overview)
 
-[5.12.2. 宣告式分割](ddl-partitioning.md#ddl-partitioning-declarative)
+[5.13.2. 宣告式分割](ddl-partitioning.md#ddl-partitioning-declarative)
 
-[5.12.3. 使用繼承進行分割](ddl-partitioning.md#ddl-partitioning-using-inheritance)
+[5.13.3. 使用繼承進行分割](ddl-partitioning.md#ddl-partitioning-using-inheritance)
 
-[5.12.4. 分割區修剪](ddl-partitioning.md#ddl-partition-pruning)
+[5.13.4. 分割區修剪](ddl-partitioning.md#ddl-partition-pruning)
 
-[5.12.5. 分割與限制條件排除](ddl-partitioning.md#ddl-partitioning-constraint-exclusion)
+[5.13.5. 分割與限制條件排除](ddl-partitioning.md#ddl-partitioning-constraint-exclusion)
 
-[5.12.6. 宣告式分割的最佳實務](ddl-partitioning.md#ddl-partitioning-declarative-best-practices)
+[5.13.6. 宣告式分割的最佳實務](ddl-partitioning.md#ddl-partitioning-declarative-best-practices)
 
 <a id="id-1.5.4.14.2"></a><a id="id-1.5.4.14.3"></a><a id="id-1.5.4.14.4"></a>
 
@@ -20,7 +20,7 @@ PostgreSQL 支援基本的資料表分割。本節說明為什麼以及如何在
 
 <a id="DDL-PARTITIONING-OVERVIEW"></a>
 
-### 5.12.1. 概觀 [#](#ddl-partitioning-overview) <a href="#ddl-partitioning-overview" id="ddl-partitioning-overview"></a>
+### 5.13.1. 概觀 [#](#ddl-partitioning-overview) <a href="#ddl-partitioning-overview" id="ddl-partitioning-overview"></a>
 
 分割（partitioning）是指將邏輯上的一個大型資料表拆分成較小的實體片段。分割可以帶來幾項好處：
 
@@ -50,7 +50,7 @@ PostgreSQL 為下列幾種分割形式提供內建支援：
 
 <a id="DDL-PARTITIONING-DECLARATIVE"></a>
 
-### 5.12.2. 宣告式分割 [#](#ddl-partitioning-declarative) <a href="#ddl-partitioning-declarative" id="ddl-partitioning-declarative"></a>
+### 5.13.2. 宣告式分割 [#](#ddl-partitioning-declarative) <a href="#ddl-partitioning-declarative" id="ddl-partitioning-declarative"></a>
 
 PostgreSQL 允許你宣告一個資料表被劃分為多個分割區。被劃分的資料表稱為*分割資料表*（partitioned table）。這項宣告包含如上所述的*分割方法*（partitioning method），再加上一份用作*分割鍵*（partition key）的欄位或運算式清單。
 
@@ -64,7 +64,7 @@ PostgreSQL 允許你宣告一個資料表被劃分為多個分割區。被劃分
 
 <a id="DDL-PARTITIONING-DECLARATIVE-EXAMPLE"></a>
 
-#### 5.12.2.1. 範例 [#](#DDL-PARTITIONING-DECLARATIVE-EXAMPLE)
+#### 5.13.2.1. 範例 [#](#DDL-PARTITIONING-DECLARATIVE-EXAMPLE)
 
 假設我們正在為一家大型冰淇淋公司建構資料庫。這家公司每天都會量測各地區的最高氣溫以及冰淇淋銷售量。概念上，我們想要一個像這樣的資料表：
 
@@ -149,7 +149,7 @@ CREATE TABLE measurement (
 
 <a id="DDL-PARTITIONING-DECLARATIVE-MAINTENANCE"></a>
 
-#### 5.12.2.2. 分割區維護 [#](#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE)
+#### 5.13.2.2. 分割區維護 [#](#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE)
 
 通常，在最初定義資料表時所建立的分割區集合，並不打算一直保持不變。移除保存舊資料的分割區，並定期為新資料加入新的分割區，是很常見的需求。分割最重要的優點之一，正是它讓這項原本很麻煩的工作，可以藉由操作分割結構而幾乎在瞬間完成，而不必實際搬移大量的資料。
 
@@ -230,7 +230,7 @@ ALTER INDEX measurement_city_id_logdate_key
 
 <a id="DDL-PARTITIONING-DECLARATIVE-LIMITATIONS"></a>
 
-#### 5.12.2.3. 限制 [#](#DDL-PARTITIONING-DECLARATIVE-LIMITATIONS)
+#### 5.13.2.3. 限制 [#](#DDL-PARTITIONING-DECLARATIVE-LIMITATIONS)
 
 分割資料表有下列限制：
 
@@ -241,7 +241,7 @@ ALTER INDEX measurement_city_id_logdate_key
 
 在幕後，個別的分割區是透過繼承與其分割資料表相連結的。不過，如下所述，並非所有繼承的一般功能都能用於宣告式分割資料表或其分割區。值得注意的是，分割區除了它所屬的分割資料表之外，不能有任何其他父資料表，而且一個資料表也不能同時繼承分割資料表與一般資料表。這表示分割資料表及其分割區永遠不會與一般資料表共用同一個繼承階層。
 
-由於由分割資料表及其分割區組成的分割階層仍然是一個繼承階層，因此 `tableoid` 以及繼承的所有一般規則都適用，如[第 5.11 節](ddl-inherit.md)所述，但有少數例外：
+由於由分割資料表及其分割區組成的分割階層仍然是一個繼承階層，因此 `tableoid` 以及繼承的所有一般規則都適用，如[第 5.12 節](ddl-inherit.md)所述，但有少數例外：
 
 * 分割區不能有父資料表中不存在的欄位。使用 `CREATE TABLE` 建立分割區時無法指定欄位，也無法在事後使用 `ALTER TABLE` 為分割區加入欄位。只有當資料表的欄位與父資料表完全相符時，才能以 `ALTER TABLE ... ATTACH PARTITION` 將它加入為分割區。
 * 分割資料表的 `CHECK` 與 `NOT NULL` 限制條件，一律會被其所有分割區繼承；不允許建立這些類型的 `NO INHERIT` 限制條件。如果父資料表中存在相同的限制條件，你就無法刪除這些類型的限制條件。
@@ -250,7 +250,7 @@ ALTER INDEX measurement_city_id_logdate_key
 
 <a id="DDL-PARTITIONING-USING-INHERITANCE"></a>
 
-### 5.12.3. 使用繼承進行分割 [#](#ddl-partitioning-using-inheritance) <a href="#ddl-partitioning-using-inheritance" id="ddl-partitioning-using-inheritance"></a>
+### 5.13.3. 使用繼承進行分割 [#](#ddl-partitioning-using-inheritance) <a href="#ddl-partitioning-using-inheritance" id="ddl-partitioning-using-inheritance"></a>
 
 雖然內建的宣告式分割適用於大多數常見的使用情境，但在某些情況下，更有彈性的做法可能會很有用。可以使用資料表繼承來實作分割，這可以支援一些宣告式分割不支援的功能，例如：
 
@@ -260,7 +260,7 @@ ALTER INDEX measurement_city_id_logdate_key
 
 <a id="DDL-PARTITIONING-INHERITANCE-EXAMPLE"></a>
 
-#### 5.12.3.1. 範例 [#](#DDL-PARTITIONING-INHERITANCE-EXAMPLE)
+#### 5.13.3.1. 範例 [#](#DDL-PARTITIONING-INHERITANCE-EXAMPLE)
 
 這個範例會建立一個與上面宣告式分割範例等價的分割結構。請依照下列步驟：
 
@@ -427,7 +427,7 @@ ALTER INDEX measurement_city_id_logdate_key
 
 <a id="DDL-PARTITIONING-INHERITANCE-MAINTENANCE"></a>
 
-#### 5.12.3.2. 繼承式分割的維護 [#](#DDL-PARTITIONING-INHERITANCE-MAINTENANCE)
+#### 5.13.3.2. 繼承式分割的維護 [#](#DDL-PARTITIONING-INHERITANCE-MAINTENANCE)
 
 要快速移除舊資料，只要刪除不再需要的子資料表即可：
 
@@ -467,7 +467,7 @@ ALTER TABLE measurement_y2008m02 INHERIT measurement;
 
 <a id="DDL-PARTITIONING-INHERITANCE-CAVEATS"></a>
 
-#### 5.12.3.3. 注意事項 [#](#DDL-PARTITIONING-INHERITANCE-CAVEATS)
+#### 5.13.3.3. 注意事項 [#](#DDL-PARTITIONING-INHERITANCE-CAVEATS)
 
 使用繼承實作的分割，有下列注意事項：
 
@@ -487,7 +487,7 @@ ALTER TABLE measurement_y2008m02 INHERIT measurement;
 
 <a id="DDL-PARTITION-PRUNING"></a>
 
-### 5.12.4. 分割區修剪 [#](#ddl-partition-pruning) <a href="#ddl-partition-pruning" id="ddl-partition-pruning"></a>
+### 5.13.4. 分割區修剪 [#](#ddl-partition-pruning) <a href="#ddl-partition-pruning" id="ddl-partition-pruning"></a>
 
 <a id="id-1.5.4.14.9.2"></a>
 
@@ -548,7 +548,7 @@ EXPLAIN SELECT count(*) FROM measurement WHERE logdate >= DATE '2008-01-01';
 
 <a id="DDL-PARTITIONING-CONSTRAINT-EXCLUSION"></a>
 
-### 5.12.5. 分割與限制條件排除 [#](#ddl-partitioning-constraint-exclusion) <a href="#ddl-partitioning-constraint-exclusion" id="ddl-partitioning-constraint-exclusion"></a>
+### 5.13.5. 分割與限制條件排除 [#](#ddl-partitioning-constraint-exclusion) <a href="#ddl-partitioning-constraint-exclusion" id="ddl-partitioning-constraint-exclusion"></a>
 
 <a id="id-1.5.4.14.10.2"></a>
 
@@ -569,7 +569,7 @@ EXPLAIN SELECT count(*) FROM measurement WHERE logdate >= DATE '2008-01-01';
 
 <a id="DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES"></a>
 
-### 5.12.6. 宣告式分割的最佳實務 [#](#ddl-partitioning-declarative-best-practices) <a href="#ddl-partitioning-declarative-best-practices" id="ddl-partitioning-declarative-best-practices"></a>
+### 5.13.6. 宣告式分割的最佳實務 [#](#ddl-partitioning-declarative-best-practices) <a href="#ddl-partitioning-declarative-best-practices" id="ddl-partitioning-declarative-best-practices"></a>
 
 如何分割資料表的選擇應該謹慎進行，因為不良的設計可能對查詢規劃與執行的效能產生負面影響。
 
@@ -585,4 +585,4 @@ EXPLAIN SELECT count(*) FROM measurement WHERE logdate >= DATE '2008-01-01';
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-partitioning.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-partitioning.html)（原文版本：19.0；核對日期：2026-12-07）
