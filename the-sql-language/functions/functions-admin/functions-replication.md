@@ -1,18 +1,18 @@
-# 9.28.6. 複寫管理函式
+# 9.29.6. 複寫管理函式
 
 <a id="FUNCTIONS-REPLICATION"></a>
 
-## 9.28.6. 複寫管理函式 [#](#functions-replication) <a href="#functions-replication" id="functions-replication"></a>
+## 9.29.6. 複寫管理函式 [#](#functions-replication) <a href="#functions-replication" id="functions-replication"></a>
 
-[表 9.101](#functions-replication-table) 所列的函式用於控制複寫功能並與之互動。關於底層功能的資訊，請參閱[第 26.2.5 節](../../../server-administration/high-availability/warm-standby.md#streaming-replication)、[第 26.2.6 節](../../../server-administration/high-availability/warm-standby.md#streaming-replication-slots)與[第 48 章](../../../server-programming/replication-origins/README.md)。複寫來源相關函式預設只允許超級使用者使用，但可以使用 `GRANT` 指令允許其他使用者使用。複寫槽相關函式則只限超級使用者與具有 `REPLICATION` 權限的使用者使用。
+[表 9.102](#functions-replication-table) 所列的函式用於控制複寫功能並與之互動。關於底層功能的資訊，請參閱[第 26.2.5 節](../../../server-administration/high-availability/warm-standby.md#streaming-replication)、[第 26.2.6 節](../../../server-administration/high-availability/warm-standby.md#streaming-replication-slots)與[第 48 章](../../../server-programming/replication-origins/README.md)。複寫來源相關函式預設只允許超級使用者使用，但可以使用 `GRANT` 指令允許其他使用者使用。複寫槽相關函式則只限超級使用者與具有 `REPLICATION` 權限的使用者使用。
 
 這些函式中有許多在複寫協定中都有對應的指令；請參閱[第 54.4 節](../../../internals/protocol/protocol-replication.md)。
 
-[第 9.28.3 節](functions-admin-backup.md#functions-admin-backup)、[第 9.28.4 節](functions-recovery-control.md#functions-recovery-control)與[第 9.28.5 節](functions-snapshot-synchronization.md#functions-snapshot-synchronization)所說明的函式也與複寫相關。
+[第 9.29.3 節](functions-admin-backup.md#functions-admin-backup)、[第 9.29.4 節](functions-recovery-control.md#functions-recovery-control)與[第 9.29.5 節](functions-snapshot-synchronization.md#functions-snapshot-synchronization)所說明的函式也與複寫相關。
 
 <a id="FUNCTIONS-REPLICATION-TABLE"></a>
 
-### 表 9.101. 複寫管理函式 [#](#functions-replication-table) <a href="#functions-replication-table" id="functions-replication-table"></a>
+### 表 9.102. 複寫管理函式 [#](#functions-replication-table) <a href="#functions-replication-table" id="functions-replication-table"></a>
 
 <table border="1" class="table" summary="Replication Management Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -27,7 +27,7 @@
         <em class="parameter"><code>lsn</code></em> <code class="type">pg_lsn</code> )
        </p>
 <p>
-        建立一個名為 <em class="parameter"><code>slot_name</code></em> 的新實體複寫槽。選用的第二個參數為 <code class="literal">true</code> 時，表示要立即為這個複寫槽保留 <acronym class="acronym">LSN</acronym>；否則會在串流複寫用戶端第一次連線時才保留 <acronym class="acronym">LSN</acronym>。只有透過串流複寫協定，才能從實體複寫槽串流傳送變更——請參閱<a class="xref" href="../../../internals/protocol/protocol-replication.md">第 54.4 節</a>。選用的第三個參數 <em class="parameter"><code>temporary</code></em> 設為 true 時，表示這個複寫槽不應永久儲存到磁碟，且只供目前的工作階段使用。暫時複寫槽在發生任何錯誤時也會被釋放。這個函式對應於複寫協定指令 <code class="literal">CREATE_REPLICATION_SLOT
+        建立一個名為 <em class="parameter"><code>slot_name</code></em> 的新實體複寫槽。名稱不能是 <code class="literal">pg_conflict_detection</code>，因為它保留給衝突偵測複寫槽使用。選用的第二個參數為 <code class="literal">true</code> 時，表示要立即為這個複寫槽保留 <acronym class="acronym">LSN</acronym>；否則會在串流複寫用戶端第一次連線時才保留 <acronym class="acronym">LSN</acronym>。只有透過串流複寫協定，才能從實體複寫槽串流傳送變更——請參閱<a class="xref" href="../../../internals/protocol/protocol-replication.md">第 54.4 節</a>。選用的第三個參數 <em class="parameter"><code>temporary</code></em> 設為 true 時，表示這個複寫槽不應永久儲存到磁碟，且只供目前的工作階段使用。暫時複寫槽在發生任何錯誤時也會被釋放。這個函式對應於複寫協定指令 <code class="literal">CREATE_REPLICATION_SLOT
         ... PHYSICAL</code>。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.2.1.1.1"></a>
@@ -44,7 +44,7 @@
         <em class="parameter"><code>lsn</code></em> <code class="type">pg_lsn</code> )
        </p>
 <p>
-        建立一個名為 <em class="parameter"><code>slot_name</code></em> 的新邏輯（解碼）複寫槽，並使用輸出外掛 <em class="parameter"><code>plugin</code></em>。選用的第三個參數 <em class="parameter"><code>temporary</code></em> 設為 true 時，表示這個複寫槽不應永久儲存到磁碟，且只供目前的工作階段使用。暫時複寫槽在發生任何錯誤時也會被釋放。選用的第四個參數 <em class="parameter"><code>twophase</code></em> 設為 true 時，表示這個複寫槽啟用已準備交易（prepared transaction）的解碼。選用的第五個參數 <em class="parameter"><code>failover</code></em> 設為 true 時，表示這個複寫槽啟用同步到備用伺服器的功能，讓邏輯複寫能在容錯移轉之後繼續進行。呼叫這個函式的效果與複寫協定指令 <code class="literal">CREATE_REPLICATION_SLOT ... LOGICAL</code> 相同。
+        建立一個名為 <em class="parameter"><code>slot_name</code></em> 的新邏輯（解碼）複寫槽，並使用輸出外掛 <em class="parameter"><code>plugin</code></em>。名稱不能是 <code class="literal">pg_conflict_detection</code>，因為它保留給衝突偵測複寫槽使用。選用的第三個參數 <em class="parameter"><code>temporary</code></em> 設為 true 時，表示這個複寫槽不應永久儲存到磁碟，且只供目前的工作階段使用。暫時複寫槽在發生任何錯誤時也會被釋放。選用的第四個參數 <em class="parameter"><code>twophase</code></em> 設為 true 時，表示這個複寫槽啟用已準備交易（prepared transaction）的解碼。選用的第五個參數 <em class="parameter"><code>failover</code></em> 設為 true 時，表示這個複寫槽啟用同步到備用伺服器的功能，讓邏輯複寫能在容錯移轉之後繼續進行。呼叫這個函式的效果與複寫協定指令 <code class="literal">CREATE_REPLICATION_SLOT ... LOGICAL</code> 相同。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.4.1.1.1"></a>
 <code class="function">pg_copy_physical_replication_slot</code> ( <em class="parameter"><code>src_slot_name</code></em> <code class="type">name</code>, <em class="parameter"><code>dst_slot_name</code></em> <code class="type">name</code> [<span class="optional">, <em class="parameter"><code>temporary</code></em> <code class="type">boolean</code> </span>] )
@@ -53,7 +53,7 @@
         <em class="parameter"><code>lsn</code></em> <code class="type">pg_lsn</code> )
        </p>
 <p>
-        將名為 <em class="parameter"><code>src_slot_name</code></em> 的既有實體複寫槽，複製到名為 <em class="parameter"><code>dst_slot_name</code></em> 的實體複寫槽。複製出來的實體複寫槽會從與來源複寫槽相同的 <acronym class="acronym">LSN</acronym> 開始保留 WAL。<em class="parameter"><code>temporary</code></em> 是選用的。如果省略 <em class="parameter"><code>temporary</code></em>，就會使用與來源複寫槽相同的值。不允許複製已失效的複寫槽。
+        將名為 <em class="parameter"><code>src_slot_name</code></em> 的既有實體複寫槽，複製到名為 <em class="parameter"><code>dst_slot_name</code></em> 的實體複寫槽。新複寫槽的名稱不能是 <code class="literal">pg_conflict_detection</code>，因為它保留給衝突偵測使用。複製出來的實體複寫槽會從與來源複寫槽相同的 <acronym class="acronym">LSN</acronym> 開始保留 WAL。<em class="parameter"><code>temporary</code></em> 是選用的。如果省略 <em class="parameter"><code>temporary</code></em>，就會使用與來源複寫槽相同的值。不允許複製已失效的複寫槽。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.5.1.1.1"></a>
 <code class="function">pg_copy_logical_replication_slot</code> ( <em class="parameter"><code>src_slot_name</code></em> <code class="type">name</code>, <em class="parameter"><code>dst_slot_name</code></em> <code class="type">name</code> [<span class="optional">, <em class="parameter"><code>temporary</code></em> <code class="type">boolean</code> [<span class="optional">, <em class="parameter"><code>plugin</code></em> <code class="type">name</code> </span>]</span>] )
@@ -62,7 +62,7 @@
         <em class="parameter"><code>lsn</code></em> <code class="type">pg_lsn</code> )
        </p>
 <p>
-        將名為 <em class="parameter"><code>src_slot_name</code></em> 的既有邏輯複寫槽，複製到名為 <em class="parameter"><code>dst_slot_name</code></em> 的邏輯複寫槽，並可選擇性地變更輸出外掛與持久性。複製出來的邏輯複寫槽會從與來源邏輯複寫槽相同的 <acronym class="acronym">LSN</acronym> 開始。<em class="parameter"><code>temporary</code></em> 與 <em class="parameter"><code>plugin</code></em> 都是選用的；如果省略，就會使用來源複寫槽的值。來源邏輯複寫槽的 <code class="literal">failover</code> 選項不會被複製，預設會設為 <code class="literal">false</code>。這是為了避免在容錯移轉到正在同步該複寫槽的備用伺服器之後，無法繼續進行邏輯複寫的風險。不允許複製已失效的複寫槽。
+        將名為 <em class="parameter"><code>src_slot_name</code></em> 的既有邏輯複寫槽，複製到名為 <em class="parameter"><code>dst_slot_name</code></em> 的邏輯複寫槽，並可選擇性地變更輸出外掛與持久性。新複寫槽的名稱不能是 <code class="literal">pg_conflict_detection</code>，因為它保留給衝突偵測使用。複製出來的邏輯複寫槽會從與來源邏輯複寫槽相同的 <acronym class="acronym">LSN</acronym> 開始。<em class="parameter"><code>temporary</code></em> 與 <em class="parameter"><code>plugin</code></em> 都是選用的；如果省略，就會使用來源複寫槽的值。來源邏輯複寫槽的 <code class="literal">failover</code> 選項不會被複製，預設會設為 <code class="literal">false</code>。這是為了避免在容錯移轉到正在同步該複寫槽的備用伺服器之後，無法繼續進行邏輯複寫的風險。不允許複製已失效的複寫槽。
        </p></td></tr><tr><td class="func_table_entry" id="PG-LOGICAL-SLOT-GET-CHANGES"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.6.1.1.1"></a>
 <code class="function">pg_logical_slot_get_changes</code> ( <em class="parameter"><code>slot_name</code></em> <code class="type">name</code>, <em class="parameter"><code>upto_lsn</code></em> <code class="type">pg_lsn</code>, <em class="parameter"><code>upto_nchanges</code></em> <code class="type">integer</code>, <code class="literal">VARIADIC</code> <em class="parameter"><code>options</code></em> <code class="type">text[]</code> )
@@ -93,7 +93,7 @@
        </p>
 <p>
         行為與 <code class="function">pg_logical_slot_get_changes()</code> 函式完全相同，差別在於變更會以 <code class="type">bytea</code> 回傳。
-       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       </p></td></tr><tr><td class="func_table_entry" id="PG-LOGICAL-SLOT-PEEK-BINARY-CHANGES"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.9.1.1.1"></a>
 <code class="function">pg_logical_slot_peek_binary_changes</code> ( <em class="parameter"><code>slot_name</code></em> <code class="type">name</code>, <em class="parameter"><code>upto_lsn</code></em> <code class="type">pg_lsn</code>, <em class="parameter"><code>upto_nchanges</code></em> <code class="type">integer</code>, <code class="literal">VARIADIC</code> <em class="parameter"><code>options</code></em> <code class="type">text[]</code> )
         → <code class="returnvalue">setof record</code>
@@ -135,12 +135,15 @@
         依名稱查詢複寫來源，並回傳其內部 ID。如果找不到這樣的複寫來源，就回傳 <code class="literal">NULL</code>。
        </p></td></tr><tr><td class="func_table_entry" id="PG-REPLICATION-ORIGIN-SESSION-SETUP"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.14.1.1.1"></a>
-<code class="function">pg_replication_origin_session_setup</code> ( <em class="parameter"><code>node_name</code></em> <code class="type">text</code> )
+<code class="function">pg_replication_origin_session_setup</code> ( <em class="parameter"><code>node_name</code></em> <code class="type">text</code> [<span class="optional">, <em class="parameter"><code>pid</code></em> <code class="type">integer</code> <code class="literal">DEFAULT</code> <code class="literal">0</code></span>] )
         → <code class="returnvalue">void</code>
 </p>
 <p>
-        將目前的工作階段標記為正在從指定的來源進行重播，以便追蹤重播進度。只有在目前未選取任何來源時才能使用。請使用 <code class="function">pg_replication_origin_session_reset</code> 來還原此設定。
-       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+        將目前的工作階段標記為正在從指定的來源進行重播，以便追蹤重播進度。只有在目前未選取任何來源時才能使用。請使用 <code class="function">pg_replication_origin_session_reset</code> 來還原此設定。如果多個程序可以安全地使用同一個複寫來源（例如平行套用程序），可以使用選用的 <em class="parameter"><code>pid</code></em> 參數指定第一個程序的程序 ID。第一個程序必須將 <em class="parameter"><code>pid</code></em> 設為 <code class="literal">0</code>，而共用同一個複寫來源的其他程序則應提供第一個程序的程序 ID。
+       </p>
+<div class="caution"><h3 class="title">注意</h3><p>
+          當多個程序共用同一個複寫來源時，維持提交順序以避免資料不一致是至關重要的。雖然各程序可以不依順序送出操作，但它們必須以正確的順序提交交易，才能確保複寫的一致性。每個工作程序建議的流程是：以第一個程序的 PID 設定複寫來源工作階段、在交易中套用變更、在提交前以 LSN 與提交時間戳記呼叫 <code class="function">pg_replication_origin_xact_setup</code>，然後只有在一切都成功時才提交交易。
+        </p></div></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.15.1.1.1"></a>
 <code class="function">pg_replication_origin_session_reset</code> ()
         → <code class="returnvalue">void</code>
@@ -191,25 +194,25 @@
         回傳指定複寫來源的重播位置。參數 <em class="parameter"><code>flush</code></em> 決定是否要保證對應的本地交易已排清到磁碟。
        </p></td></tr><tr><td class="func_table_entry" id="PG-LOGICAL-EMIT-MESSAGE"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.22.1.1.1"></a>
-<code class="function">pg_logical_emit_message</code> ( <em class="parameter"><code>transactional</code></em> <code class="type">boolean</code>, <em class="parameter"><code>prefix</code></em> <code class="type">text</code>, <em class="parameter"><code>content</code></em> <code class="type">text</code> [<span class="optional">, <em class="parameter"><code>flush</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">false</code></span>] )
+<code class="function">pg_logical_emit_message</code> ( <em class="parameter"><code>transactional</code></em> <code class="type">boolean</code>, <em class="parameter"><code>prefix</code></em> <code class="type">text</code>, <em class="parameter"><code>message</code></em> <code class="type">text</code> [<span class="optional">, <em class="parameter"><code>flush</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">false</code></span>] )
         → <code class="returnvalue">pg_lsn</code>
 </p>
 <p class="func_signature">
-<code class="function">pg_logical_emit_message</code> ( <em class="parameter"><code>transactional</code></em> <code class="type">boolean</code>, <em class="parameter"><code>prefix</code></em> <code class="type">text</code>, <em class="parameter"><code>content</code></em> <code class="type">bytea</code> [<span class="optional">, <em class="parameter"><code>flush</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">false</code></span>] )
+<code class="function">pg_logical_emit_message</code> ( <em class="parameter"><code>transactional</code></em> <code class="type">boolean</code>, <em class="parameter"><code>prefix</code></em> <code class="type">text</code>, <em class="parameter"><code>message</code></em> <code class="type">bytea</code> [<span class="optional">, <em class="parameter"><code>flush</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">false</code></span>] )
         → <code class="returnvalue">pg_lsn</code>
 </p>
 <p>
-        發出一則邏輯解碼訊息。這可以用來透過 WAL 將通用訊息傳遞給邏輯解碼外掛。<em class="parameter"><code>transactional</code></em> 參數指定該訊息應該是目前交易的一部分，還是應該立即寫入，並在邏輯解碼器讀取該紀錄時立即解碼。<em class="parameter"><code>prefix</code></em> 參數是一個文字前綴，邏輯解碼外掛可以用它來輕易辨識出它們感興趣的訊息。<em class="parameter"><code>content</code></em> 參數是訊息的內容，可以用文字或二進位形式提供。<em class="parameter"><code>flush</code></em> 參數（預設為 <code class="literal">false</code>）控制是否要立即將訊息排清到 WAL。<em class="parameter"><code>flush</code></em> 在搭配 <em class="parameter"><code>transactional</code></em> 時沒有作用，因為訊息的 WAL 紀錄會與其交易一起排清。
+        發出一則邏輯解碼訊息。這可以用來透過 WAL 將通用訊息傳遞給邏輯解碼外掛。<em class="parameter"><code>transactional</code></em> 參數指定該訊息應該是目前交易的一部分，還是應該立即寫入，並在邏輯解碼器讀取該紀錄時立即解碼。<em class="parameter"><code>prefix</code></em> 參數是一個文字前綴，邏輯解碼外掛可以用它來輕易辨識出它們感興趣的訊息。<em class="parameter"><code>message</code></em> 參數是訊息的內容，可以用文字或二進位形式提供。<em class="parameter"><code>flush</code></em> 參數（預設為 <code class="literal">false</code>）控制是否要立即將訊息排清到 WAL。<em class="parameter"><code>flush</code></em> 在搭配 <em class="parameter"><code>transactional</code></em> 時沒有作用，因為訊息的 WAL 紀錄會與其交易一起排清。
        </p></td></tr><tr><td class="func_table_entry" id="PG-SYNC-REPLICATION-SLOTS"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.34.8.5.2.2.23.1.1.1"></a>
 <code class="function">pg_sync_replication_slots</code> ()
         → <code class="returnvalue">void</code>
 </p>
 <p>
-        將邏輯容錯移轉複寫槽從主要伺服器同步到備用伺服器。這個函式只能在備用伺服器上執行。暫時的已同步複寫槽（如果有的話）不能用於邏輯解碼，且必須在提升之後刪除。詳情請參閱<a class="xref" href="../../../server-programming/logicaldecoding/logicaldecoding-explanation.md#logicaldecoding-replication-slots-synchronization">第 47.2.3 節</a>。請注意，這個函式主要是供測試與除錯之用，應謹慎使用。此外，如果已啟用 <a class="link" href="../../../server-administration/runtime-config/runtime-config-replication.md#GUC-SYNC-REPLICATION-SLOTS"><code class="varname">
+        將邏輯容錯移轉複寫槽從主要伺服器同步到備用伺服器。這個函式只能在備用伺服器上執行。暫時的已同步複寫槽（如果有的話）不能用於邏輯解碼，且必須在提升之後刪除。這個函式會循環重試，直到函式呼叫開始時主要伺服器上存在的所有容錯移轉複寫槽都完成同步為止。詳情請參閱<a class="xref" href="../../../server-programming/logicaldecoding/logicaldecoding-explanation.md#logicaldecoding-replication-slots-synchronization">第 47.2.3 節</a>。請注意，如果已啟用 <a class="link" href="../../../server-administration/runtime-config/runtime-config-replication.md#GUC-SYNC-REPLICATION-SLOTS"><code class="varname">
         sync_replication_slots</code></a>，且 slotsync 工作程序已在執行複寫槽的同步，就無法執行這個函式。
        </p>
-<div class="caution"><h3 class="title">Caution</h3><p>
+<div class="caution"><h3 class="title">注意</h3><p>
           如果在執行此函式之後，備用伺服器上的 <a class="link" href="../../../server-administration/runtime-config/runtime-config-replication.md#GUC-HOT-STANDBY-FEEDBACK"><code class="varname">hot_standby_feedback</code></a> 被停用，或是 <a class="link" href="../../../server-administration/runtime-config/runtime-config-replication.md#GUC-PRIMARY-SLOT-NAME"><code class="varname">primary_slot_name</code></a> 中設定的實體複寫槽被移除，那麼已同步複寫槽所需的資料列就有可能被主要伺服器上的 VACUUM 程序移除，導致已同步複寫槽失效。
         </p></div>
 </td></tr></tbody></table>
@@ -220,4 +223,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
