@@ -1,20 +1,20 @@
 <a id="DDL-SCHEMAS"></a>
 
-## 5.10. 綱要 [#](#ddl-schemas) <a href="#ddl-schemas" id="ddl-schemas"></a>
+## 5.11. 綱要 [#](#ddl-schemas) <a href="#ddl-schemas" id="ddl-schemas"></a>
 
-[5.10.1. 建立綱要](ddl-schemas.md#ddl-schemas-create)
+[5.11.1. 建立綱要](ddl-schemas.md#ddl-schemas-create)
 
-[5.10.2. public 綱要](ddl-schemas.md#ddl-schemas-public)
+[5.11.2. public 綱要](ddl-schemas.md#ddl-schemas-public)
 
-[5.10.3. 綱要搜尋路徑](ddl-schemas.md#ddl-schemas-path)
+[5.11.3. 綱要搜尋路徑](ddl-schemas.md#ddl-schemas-path)
 
-[5.10.4. 綱要與權限](ddl-schemas.md#ddl-schemas-priv)
+[5.11.4. 綱要與權限](ddl-schemas.md#ddl-schemas-priv)
 
-[5.10.5. 系統目錄綱要](ddl-schemas.md#ddl-schemas-catalog)
+[5.11.5. 系統目錄綱要](ddl-schemas.md#ddl-schemas-catalog)
 
-[5.10.6. 使用模式](ddl-schemas.md#ddl-schemas-patterns)
+[5.11.6. 使用模式](ddl-schemas.md#ddl-schemas-patterns)
 
-[5.10.7. 可攜性](ddl-schemas.md#ddl-schemas-portability)
+[5.11.7. 可攜性](ddl-schemas.md#ddl-schemas-portability)
 
 <a id="id-1.5.4.12.2"></a>
 
@@ -36,7 +36,7 @@
 
 <a id="DDL-SCHEMAS-CREATE"></a>
 
-### 5.10.1. 建立綱要 [#](#ddl-schemas-create) <a href="#ddl-schemas-create" id="ddl-schemas-create"></a>
+### 5.11.1. 建立綱要 [#](#ddl-schemas-create) <a href="#ddl-schemas-create" id="ddl-schemas-create"></a>
 
 <a id="id-1.5.4.12.7.2"></a>
 
@@ -92,7 +92,7 @@ DROP SCHEMA myschema;
 DROP SCHEMA myschema CASCADE;
 ```
 
-其背後的一般機制，請參閱[第 5.15 節](ddl-depend.md)的說明。
+其背後的一般機制，請參閱[第 5.16 節](ddl-depend.md)的說明。
 
 你常常會想建立一個由其他人擁有的綱要（因為這是將使用者的活動限制在明確定義之命名空間中的方法之一）。其語法為：
 
@@ -101,13 +101,13 @@ DROP SCHEMA myschema CASCADE;
 CREATE SCHEMA schema_name AUTHORIZATION user_name;
 ```
 
-你甚至可以省略綱要名稱，在這種情況下，綱要名稱會與使用者名稱相同。關於這樣做有什麼用處，請參閱[第 5.10.6 節](ddl-schemas.md#ddl-schemas-patterns)。
+你甚至可以省略綱要名稱，在這種情況下，綱要名稱會與使用者名稱相同。關於這樣做有什麼用處，請參閱[第 5.11.6 節](ddl-schemas.md#ddl-schemas-patterns)。
 
 以 `pg_` 開頭的綱要名稱保留給系統使用，使用者無法建立。
 
 <a id="DDL-SCHEMAS-PUBLIC"></a>
 
-### 5.10.2. public 綱要 [#](#ddl-schemas-public) <a href="#ddl-schemas-public" id="ddl-schemas-public"></a>
+### 5.11.2. public 綱要 [#](#ddl-schemas-public) <a href="#ddl-schemas-public" id="ddl-schemas-public"></a>
 
 <a id="id-1.5.4.12.8.2"></a>
 
@@ -127,7 +127,7 @@ CREATE TABLE public.products ( ... );
 
 <a id="DDL-SCHEMAS-PATH"></a>
 
-### 5.10.3. 綱要搜尋路徑 [#](#ddl-schemas-path) <a href="#ddl-schemas-path" id="ddl-schemas-path"></a>
+### 5.11.3. 綱要搜尋路徑 [#](#ddl-schemas-path) <a href="#ddl-schemas-path" id="ddl-schemas-path"></a>
 
 <a id="id-1.5.4.12.9.2"></a><a id="id-1.5.4.12.9.3"></a><a id="id-1.5.4.12.9.4"></a>
 
@@ -186,7 +186,7 @@ SET search_path TO myschema;
 
 這樣一來，如果沒有明確限定，我們就無法再存取 public 綱要了。public 綱要除了預設存在之外，並沒有什麼特別之處。它也可以被刪除。
 
-關於操作綱要搜尋路徑的其他方法，另請參閱[第 9.27 節](../functions/functions-info.md)。
+關於操作綱要搜尋路徑的其他方法，另請參閱[第 9.28 節](../functions/functions-info.md)。
 
 搜尋路徑對資料型別名稱、函式名稱與運算子名稱的作用方式，與對資料表名稱相同。資料型別與函式的名稱可以用與資料表名稱完全相同的方式限定。如果你需要在運算式中寫出限定的運算子名稱，有一項特別的規定：你必須寫成
 
@@ -206,7 +206,7 @@ SELECT 3 OPERATOR(pg_catalog.+) 4;
 
 <a id="DDL-SCHEMAS-PRIV"></a>
 
-### 5.10.4. 綱要與權限 [#](#ddl-schemas-priv) <a href="#ddl-schemas-priv" id="ddl-schemas-priv"></a>
+### 5.11.4. 綱要與權限 [#](#ddl-schemas-priv) <a href="#ddl-schemas-priv" id="ddl-schemas-priv"></a>
 
 <a id="id-1.5.4.12.10.2"></a>
 
@@ -223,7 +223,7 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 <a id="DDL-SCHEMAS-CATALOG"></a>
 
-### 5.10.5. 系統目錄綱要 [#](#ddl-schemas-catalog) <a href="#ddl-schemas-catalog" id="ddl-schemas-catalog"></a>
+### 5.11.5. 系統目錄綱要 [#](#ddl-schemas-catalog) <a href="#ddl-schemas-catalog" id="ddl-schemas-catalog"></a>
 
 <a id="id-1.5.4.12.11.2"></a>
 
@@ -233,7 +233,7 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 <a id="DDL-SCHEMAS-PATTERNS"></a>
 
-### 5.10.6. 使用模式 [#](#ddl-schemas-patterns) <a href="#ddl-schemas-patterns" id="ddl-schemas-patterns"></a>
+### 5.11.6. 使用模式 [#](#ddl-schemas-patterns) <a href="#ddl-schemas-patterns" id="ddl-schemas-patterns"></a>
 
 綱要可以用許多方式來組織你的資料。*安全的綱要使用模式*（secure schema usage pattern）可以防止不受信任的使用者改變其他使用者之查詢的行為。當資料庫沒有採用安全的綱要使用模式時，想要安全地查詢該資料庫的使用者，就必須在每個工作階段開始時採取保護措施。具體來說，他們會在每個工作階段一開始，將 `search_path` 設為空字串，或以其他方式將非超級使用者可寫入的綱要從 `search_path` 中移除。預設設定可以輕鬆支援幾種使用模式：
 
@@ -247,7 +247,7 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 <a id="DDL-SCHEMAS-PORTABILITY"></a>
 
-### 5.10.7. 可攜性 [#](#ddl-schemas-portability) <a href="#ddl-schemas-portability" id="ddl-schemas-portability"></a>
+### 5.11.7. 可攜性 [#](#ddl-schemas-portability) <a href="#ddl-schemas-portability" id="ddl-schemas-portability"></a>
 
 在 SQL 標準中，並不存在同一個綱要中的物件由不同使用者擁有的概念。此外，有些實作不允許你建立與其擁有者名稱不同的綱要。事實上，在只實作了標準所規定之基本綱要支援的資料庫系統中，綱要與使用者的概念幾乎是等價的。因此，許多使用者認為限定名稱實際上是由 `user_name.table_name` 組成的。如果你為每個使用者各建立一個專屬的綱要，PostgreSQL 實際上就會以這種方式運作。
 
@@ -257,4 +257,4 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-schemas.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-schemas.html)（原文版本：19.0；核對日期：2026-12-07）
