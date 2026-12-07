@@ -1,14 +1,14 @@
-# 9.16.1. 處理與建立 JSON 資料
+# 9.17.1. 處理與建立 JSON 資料
 
 <a id="FUNCTIONS-JSON-PROCESSING"></a>
 
-## 9.16.1. 處理與建立 JSON 資料 [#](#functions-json-processing) <a href="#functions-json-processing" id="functions-json-processing"></a>
+## 9.17.1. 處理與建立 JSON 資料 [#](#functions-json-processing) <a href="#functions-json-processing" id="functions-json-processing"></a>
 
-[表 9.47](#functions-json-op-table) 列出了可用於 JSON 資料型別的運算子（請參閱[第 8.14 節](../../datatype/datatype-json.md)）。此外，[表 9.1](../functions-comparison.md#functions-comparison-table) 所列的一般比較運算子也可用於 `jsonb`，但不能用於 `json`。這些比較運算子遵循[第 8.14.4 節](../../datatype/datatype-json.md#json-indexing)所述之 B-tree 操作的排序規則。另請參閱[第 9.21 節](../functions-aggregate.md)中的彙總函式 `json_agg`（將記錄值彙總為 JSON）、彙總函式 `json_object_agg`（將成對的值彙總為 JSON 物件），以及它們對應的 `jsonb` 版本 `jsonb_agg` 與 `jsonb_object_agg`。
+[表 9.48](#functions-json-op-table) 列出了可用於 JSON 資料型別的運算子（請參閱[第 8.14 節](../../datatype/datatype-json.md)）。此外，[表 9.1](../functions-comparison.md#functions-comparison-table) 所列的一般比較運算子也可用於 `jsonb`，但不能用於 `json`。這些比較運算子遵循[第 8.14.4 節](../../datatype/datatype-json.md#json-indexing)所述之 B-tree 操作的排序規則。另請參閱[第 9.22 節](../functions-aggregate.md)中的彙總函式 `json_agg`（將記錄值彙總為 JSON）、彙總函式 `json_object_agg`（將成對的值彙總為 JSON 物件），以及它們對應的 `jsonb` 版本 `jsonb_agg` 與 `jsonb_object_agg`。
 
 <a id="FUNCTIONS-JSON-OP-TABLE"></a>
 
-### 表 9.47. `json` 與 `jsonb` 運算子 [#](#functions-json-op-table) <a href="#functions-json-op-table" id="functions-json-op-table"></a>
+### 表 9.48. `json` 與 `jsonb` 運算子 [#](#functions-json-op-table) <a href="#functions-json-op-table" id="functions-json-op-table"></a>
 
 <table border="1" class="table" summary="json and jsonb Operators"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -114,11 +114,11 @@
 
 如果 JSON 輸入不具有符合請求的正確結構，例如不存在這樣的鍵或陣列元素，欄位／元素／路徑擷取運算子會回傳 NULL，而不會失敗。
 
-另外還有一些只適用於 `jsonb` 的運算子，如[表 9.48](#functions-jsonb-op-table) 所示。[第 8.14.4 節](../../datatype/datatype-json.md#json-indexing)說明了如何使用這些運算子來有效率地搜尋已建立索引的 `jsonb` 資料。
+另外還有一些只適用於 `jsonb` 的運算子，如[表 9.49](#functions-jsonb-op-table) 所示。[第 8.14.4 節](../../datatype/datatype-json.md#json-indexing)說明了如何使用這些運算子來有效率地搜尋已建立索引的 `jsonb` 資料。
 
 <a id="FUNCTIONS-JSONB-OP-TABLE"></a>
 
-### 表 9.48. 其他 `jsonb` 運算子 [#](#functions-jsonb-op-table) <a href="#functions-jsonb-op-table" id="functions-jsonb-op-table"></a>
+### 表 9.49. 其他 `jsonb` 運算子 [#](#functions-jsonb-op-table) <a href="#functions-jsonb-op-table" id="functions-jsonb-op-table"></a>
 
 <table border="1" class="table" summary="Additional jsonb Operators"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -283,11 +283,11 @@
 
 `jsonpath` 運算子 `@?` 與 `@@` 會抑制下列錯誤：缺少物件欄位或陣列元素、非預期的 JSON 項目型別，以及日期時間與數值錯誤。下面所述與 `jsonpath` 相關的函式，也可以指示它們抑制這些類型的錯誤。在搜尋結構不一的 JSON 文件集合時，這種行為可能很有幫助。
 
-[表 9.49](#functions-json-creation-table) 列出了可用於建構 `json` 與 `jsonb` 值的函式。這個表格中的某些函式具有 `RETURNING` 子句，用來指定回傳的資料型別。它必須是 `json`、`jsonb`、`bytea`、字元字串型別（`text`、`char` 或 `varchar`）之一，或是可以轉換為 `json` 的型別。預設會回傳 `json` 型別。
+[表 9.50](#functions-json-creation-table) 列出了可用於建構 `json` 與 `jsonb` 值的函式。這個表格中的某些函式具有 `RETURNING` 子句，用來指定回傳的資料型別。它必須是 `json`、`jsonb`、`bytea`、字元字串型別（`text`、`char` 或 `varchar`）之一，或是可以轉換為 `json` 的型別。預設會回傳 `json` 型別。
 
 <a id="FUNCTIONS-JSON-CREATION-TABLE"></a>
 
-### 表 9.49. JSON 建立函式 [#](#functions-json-creation-table) <a href="#functions-json-creation-table" id="functions-json-creation-table"></a>
+### 表 9.50. JSON 建立函式 [#](#functions-json-creation-table) <a href="#functions-json-creation-table" id="functions-json-creation-table"></a>
 
 <table border="1" class="table" summary="JSON Creation Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -341,7 +341,7 @@
          [<span class="optional"> <code class="literal">RETURNING</code> <em class="replaceable"><code>data_type</code></em> [<span class="optional"> <code class="literal">FORMAT JSON</code> [<span class="optional"> <code class="literal">ENCODING UTF8</code> </span>] </span>] </span>])
         </p>
 <p>
-         從一連串的 <em class="replaceable"><code>value_expression</code></em> 參數，或是從 <em class="replaceable"><code>query_expression</code></em> 的結果（必須是回傳單一欄位的 SELECT 查詢）建構 JSON 陣列。如果指定了 <code class="literal">ABSENT ON NULL</code>，NULL 值會被忽略。如果使用的是 <em class="replaceable"><code>query_expression</code></em>，則一律如此。
+         從一連串的 <em class="replaceable"><code>value_expression</code></em> 參數，或是從 <em class="replaceable"><code>query_expression</code></em> 的結果（必須是回傳單一欄位的 SELECT 查詢）建構 JSON 陣列。如果指定了 <code class="literal">ABSENT ON NULL</code>，NULL 值會被忽略。如果使用的是 <em class="replaceable"><code>query_expression</code></em>，則一律如此。如果查詢沒有回傳任何資料列，就會回傳空的 JSON 陣列。
         </p>
 <p>
 <code class="literal">json_array(1,true,json '{"a":null}')</code>
@@ -489,11 +489,11 @@
 
 <br>
 
-[表 9.50](#functions-sqljson-misc) 詳細列出了用於測試 JSON 的 SQL/JSON 功能。
+[表 9.51](#functions-sqljson-misc) 詳細列出了用於測試 JSON 的 SQL/JSON 功能。
 
 <a id="FUNCTIONS-SQLJSON-MISC"></a>
 
-### 表 9.50. SQL/JSON 測試函式 [#](#functions-sqljson-misc) <a href="#functions-sqljson-misc" id="functions-sqljson-misc"></a>
+### 表 9.51. SQL/JSON 測試函式 [#](#functions-sqljson-misc) <a href="#functions-sqljson-misc" id="functions-sqljson-misc"></a>
 
 <table border="1" class="table" summary="SQL/JSON Testing Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式簽章
@@ -551,11 +551,11 @@ array w/o UK? | t
 
 <br>
 
-[表 9.51](#functions-json-processing-table) 列出了可用於處理 `json` 與 `jsonb` 值的函式。
+[表 9.52](#functions-json-processing-table) 列出了可用於處理 `json` 與 `jsonb` 值的函式。
 
 <a id="FUNCTIONS-JSON-PROCESSING-TABLE"></a>
 
-### 表 9.51. JSON 處理函式 [#](#functions-json-processing-table) <a href="#functions-json-processing-table" id="functions-json-processing-table"></a>
+### 表 9.52. JSON 處理函式 [#](#functions-json-processing-table) <a href="#functions-json-processing-table" id="functions-json-processing-table"></a>
 
 <table border="1" class="table" summary="JSON Processing Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -579,7 +579,7 @@ array w/o UK? | t
         將最上層的 JSON 陣列展開為一組 JSON 值。
        </p>
 <p>
-<code class="literal">select * from json_array_elements('[1,true, [2,false]]')</code>
+<code class="literal">SELECT * FROM json_array_elements('[1,true, [2,false]]')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
    value
@@ -602,7 +602,7 @@ array w/o UK? | t
         將最上層的 JSON 陣列展開為一組 <code class="type">text</code> 值。
        </p>
 <p>
-<code class="literal">select * from json_array_elements_text('["foo", "bar"]')</code>
+<code class="literal">SELECT * FROM json_array_elements_text('["foo", "bar"]')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
    value
@@ -648,7 +648,7 @@ array w/o UK? | t
         將最上層的 JSON 物件展開為一組鍵／值對。
        </p>
 <p>
-<code class="literal">select * from json_each('{"a":"foo", "b":"bar"}')</code>
+<code class="literal">SELECT * FROM json_each('{"a":"foo", "b":"bar"}')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  key | value
@@ -674,7 +674,7 @@ array w/o UK? | t
         將最上層的 JSON 物件展開為一組鍵／值對。回傳的 <em class="parameter"><code>value</code></em> 會是 <code class="type">text</code> 型別。
        </p>
 <p>
-<code class="literal">select * from json_each_text('{"a":"foo", "b":"bar"}')</code>
+<code class="literal">SELECT * FROM json_each_text('{"a":"foo", "b":"bar"}')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  key | value
@@ -728,7 +728,7 @@ array w/o UK? | t
         回傳最上層 JSON 物件中的鍵的集合。
        </p>
 <p>
-<code class="literal">select * from json_object_keys('{"f1":"abc","f2":{"f3":"a", "f4":"b"}}')</code>
+<code class="literal">SELECT * FROM json_object_keys('{"f1":"abc","f2":{"f3":"a", "f4":"b"}}')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  json_object_keys
@@ -769,11 +769,11 @@ array w/o UK? | t
         雖然下面的範例使用常數 JSON 值，但一般用法是以 lateral 方式參照另一個資料表的 <code class="type">json</code> 或 <code class="type">jsonb</code> 欄位，而那個資料表位於查詢的 <code class="literal">FROM</code> 子句中。將 <code class="function">json_populate_record</code> 寫在 <code class="literal">FROM</code> 子句中是很好的做法，因為所有擷取出的欄位都可以直接使用，而不需要重複呼叫函式。
        </p>
 <p>
-<code class="literal">create type subrowtype as (d int, e text);</code>
-<code class="literal">create type myrowtype as (a int, b text[], c subrowtype);</code>
+<code class="literal">CREATE TYPE subrowtype AS (d int, e text);</code>
+<code class="literal">CREATE TYPE myrowtype AS (a int, b text[], c subrowtype);</code>
 </p>
 <p>
-<code class="literal">select * from json_populate_record(null::myrowtype,
+<code class="literal">SELECT * FROM json_populate_record(NULL::myrowtype,
          '{"a": 1, "b": ["2", "a b"], "c": {"d": 4, "e": "a  b c"}, "x": "foo"}')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
@@ -790,10 +790,10 @@ array w/o UK? | t
         用於測試 <code class="function">jsonb_populate_record</code> 的函式。回傳 <code class="literal">true</code> 表示對於指定的輸入 JSON 物件，輸入的 <code class="function">jsonb_populate_record</code> 能夠順利完成而不發生錯誤，也就是說它是有效的輸入；否則回傳 <code class="literal">false</code>。
        </p>
 <p>
-<code class="literal">create type jsb_char2 as (a char(2));</code>
+<code class="literal">CREATE TYPE jsb_char2 AS (a char(2));</code>
 </p>
 <p>
-<code class="literal">select jsonb_populate_record_valid(NULL::jsb_char2, '{"a": "aaa"}');</code>
+<code class="literal">SELECT jsonb_populate_record_valid(NULL::jsb_char2, '{"a": "aaa"}');</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  jsonb_populate_record_valid
@@ -801,12 +801,12 @@ array w/o UK? | t
  f
 (1 row)
 </pre><p>
-<code class="literal">select * from jsonb_populate_record(NULL::jsb_char2, '{"a": "aaa"}') q;</code>
+<code class="literal">SELECT * FROM jsonb_populate_record(NULL::jsb_char2, '{"a": "aaa"}') q;</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
 ERROR:  value too long for type character(2)
 </pre><p>
-<code class="literal">select jsonb_populate_record_valid(NULL::jsb_char2, '{"a": "aa"}');</code>
+<code class="literal">SELECT jsonb_populate_record_valid(NULL::jsb_char2, '{"a": "aa"}');</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  jsonb_populate_record_valid
@@ -814,7 +814,7 @@ ERROR:  value too long for type character(2)
  t
 (1 row)
 </pre><p>
-<code class="literal">select * from jsonb_populate_record(NULL::jsb_char2, '{"a": "aa"}') q;</code>
+<code class="literal">SELECT * FROM jsonb_populate_record(NULL::jsb_char2, '{"a": "aa"}') q;</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  a
@@ -836,10 +836,10 @@ ERROR:  value too long for type character(2)
         將最上層的物件 JSON 陣列展開為一組資料列，這些資料列具有 <em class="parameter"><code>base</code></em> 引數的複合型別。JSON 陣列的每個元素，都會依照上面針對 <code class="function">json[b]_populate_record</code> 所述的方式處理。
        </p>
 <p>
-<code class="literal">create type twoints as (a int, b int);</code>
+<code class="literal">CREATE TYPE twoints AS (a int, b int);</code>
 </p>
 <p>
-<code class="literal">select * from json_populate_recordset(null::twoints, '[{"a":1,"b":2}, {"a":3,"b":4}]')</code>
+<code class="literal">SELECT * FROM json_populate_recordset(NULL::twoints, '[{"a":1,"b":2}, {"a":3,"b":4}]')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  a | b
@@ -861,10 +861,10 @@ ERROR:  value too long for type character(2)
         將最上層的 JSON 物件展開為一個資料列，其具有由 <code class="literal">AS</code> 子句所定義的複合型別。（如同所有回傳 <code class="type">record</code> 的函式，呼叫的查詢必須以 <code class="literal">AS</code> 子句明確定義記錄的結構。）輸出記錄會從 JSON 物件的欄位填入，方式與上面針對 <code class="function">json[b]_populate_record</code> 所述的相同。由於沒有輸入的記錄值，不相符的欄位一律會填入 null。
        </p>
 <p>
-<code class="literal">create type myrowtype as (a int, b text);</code>
+<code class="literal">CREATE TYPE myrowtype AS (a int, b text);</code>
 </p>
 <p>
-<code class="literal">select * from json_to_record('{"a":1,"b":[1,2,3],"c":[1,2,3],"e":"bar","r": {"a": 123, "b": "a b c"}}') as x(a int, b text, c int[], d text, r myrowtype)</code>
+<code class="literal">SELECT * FROM json_to_record('{"a":1,"b":[1,2,3],"c":[1,2,3],"e":"bar","r": {"a": 123, "b": "a b c"}}') AS x(a int, b text, c int[], d text, r myrowtype)</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  a |    b    |    c    | d |       r
@@ -885,7 +885,7 @@ ERROR:  value too long for type character(2)
         將最上層的物件 JSON 陣列展開為一組資料列，這些資料列具有由 <code class="literal">AS</code> 子句所定義的複合型別。（如同所有回傳 <code class="type">record</code> 的函式，呼叫的查詢必須以 <code class="literal">AS</code> 子句明確定義記錄的結構。）JSON 陣列的每個元素，都會依照上面針對 <code class="function">json[b]_populate_record</code> 所述的方式處理。
        </p>
 <p>
-<code class="literal">select * from json_to_recordset('[{"a":1,"b":"foo"}, {"a":"2","c":"bar"}]') as x(a int, b text)</code>
+<code class="literal">SELECT * FROM json_to_recordset('[{"a":1,"b":"foo"}, {"a":"2","c":"bar"}]') AS x(a int, b text)</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  a |  b
@@ -895,11 +895,11 @@ ERROR:  value too long for type character(2)
 </pre><p>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.22.8.13.2.2.14.1.1.1"></a>
-<code class="function">jsonb_set</code> ( <em class="parameter"><code>target</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>new_value</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>create_if_missing</code></em> <code class="type">boolean</code> </span>] )
+<code class="function">jsonb_set</code> ( <em class="parameter"><code>jsonb_in</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>replacement</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>create_if_missing</code></em> <code class="type">boolean</code> </span>] )
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        回傳 <em class="parameter"><code>target</code></em>，其中由 <em class="parameter"><code>path</code></em> 指定的項目被替換為 <em class="parameter"><code>new_value</code></em>；或者在其中加入 <em class="parameter"><code>new_value</code></em>，前提是 <em class="parameter"><code>create_if_missing</code></em> 為 true（這是預設值），且由 <em class="parameter"><code>path</code></em> 指定的項目不存在。路徑中所有較前面的步驟都必須存在，否則會原封不動地回傳 <em class="parameter"><code>target</code></em>。與路徑導向的運算子一樣，出現在 <em class="parameter"><code>path</code></em> 中的負整數會從 JSON 陣列的結尾倒數。如果最後一個路徑步驟是超出範圍的陣列索引，且 <em class="parameter"><code>create_if_missing</code></em> 為 true，則當索引為負數時，新值會加在陣列的開頭；當索引為正數時，則加在陣列的結尾。
+        回傳 <em class="parameter"><code>jsonb_in</code></em>，其中由 <em class="parameter"><code>path</code></em> 指定的項目被替換為 <em class="parameter"><code>replacement</code></em>；或者在其中加入 <em class="parameter"><code>replacement</code></em>，前提是 <em class="parameter"><code>create_if_missing</code></em> 為 true（這是預設值），且由 <em class="parameter"><code>path</code></em> 指定的項目不存在。路徑中所有較前面的步驟都必須存在，否則會原封不動地回傳 <em class="parameter"><code>jsonb_in</code></em>。與路徑導向的運算子一樣，出現在 <em class="parameter"><code>path</code></em> 中的負整數會從 JSON 陣列的結尾倒數。如果最後一個路徑步驟是超出範圍的陣列索引，且 <em class="parameter"><code>create_if_missing</code></em> 為 true，則當索引為負數時，新值會加在陣列的開頭；當索引為正數時，則加在陣列的結尾。
        </p>
 <p>
 <code class="literal">jsonb_set('[{"f1":1,"f2":null},2,null,3]', '{0,f1}', '[2,3,4]', false)</code>
@@ -910,11 +910,11 @@ ERROR:  value too long for type character(2)
         → <code class="returnvalue">[{"f1": 1, "f2": null, "f3": [2, 3, 4]}, 2]</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.22.8.13.2.2.15.1.1.1"></a>
-<code class="function">jsonb_set_lax</code> ( <em class="parameter"><code>target</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>new_value</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>create_if_missing</code></em> <code class="type">boolean</code> [<span class="optional">, <em class="parameter"><code>null_value_treatment</code></em> <code class="type">text</code> </span>]</span>] )
+<code class="function">jsonb_set_lax</code> ( <em class="parameter"><code>jsonb_in</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>replacement</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>create_if_missing</code></em> <code class="type">boolean</code> [<span class="optional">, <em class="parameter"><code>null_value_treatment</code></em> <code class="type">text</code> </span>]</span>] )
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        如果 <em class="parameter"><code>new_value</code></em> 不是 <code class="literal">NULL</code>，其行為與 <code class="literal">jsonb_set</code> 完全相同。否則，其行為取決於 <em class="parameter"><code>null_value_treatment</code></em> 的值，該值必須是 <code class="literal">'raise_exception'</code>、<code class="literal">'use_json_null'</code>、<code class="literal">'delete_key'</code> 或 <code class="literal">'return_target'</code> 之一。預設值為 <code class="literal">'use_json_null'</code>。
+        如果 <em class="parameter"><code>replacement</code></em> 不是 <code class="literal">NULL</code>，其行為與 <code class="literal">jsonb_set</code> 完全相同。否則，其行為取決於 <em class="parameter"><code>null_value_treatment</code></em> 的值，該值必須是 <code class="literal">'raise_exception'</code>、<code class="literal">'use_json_null'</code>、<code class="literal">'delete_key'</code> 或 <code class="literal">'return_target'</code> 之一。預設值為 <code class="literal">'use_json_null'</code>。
        </p>
 <p>
 <code class="literal">jsonb_set_lax('[{"f1":1,"f2":null},2,null,3]', '{0,f1}', null)</code>
@@ -925,11 +925,11 @@ ERROR:  value too long for type character(2)
         → <code class="returnvalue">[{"f1": 99, "f2": null}, 2]</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.22.8.13.2.2.16.1.1.1"></a>
-<code class="function">jsonb_insert</code> ( <em class="parameter"><code>target</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>new_value</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>insert_after</code></em> <code class="type">boolean</code> </span>] )
+<code class="function">jsonb_insert</code> ( <em class="parameter"><code>jsonb_in</code></em> <code class="type">jsonb</code>, <em class="parameter"><code>path</code></em> <code class="type">text[]</code>, <em class="parameter"><code>replacement</code></em> <code class="type">jsonb</code> [<span class="optional">, <em class="parameter"><code>insert_after</code></em> <code class="type">boolean</code> </span>] )
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        回傳 <em class="parameter"><code>target</code></em>，其中已插入 <em class="parameter"><code>new_value</code></em>。如果由 <em class="parameter"><code>path</code></em> 指定的項目是陣列元素，<em class="parameter"><code>new_value</code></em> 會在 <em class="parameter"><code>insert_after</code></em> 為 false（這是預設值）時插入在該項目之前，在 <em class="parameter"><code>insert_after</code></em> 為 true 時則插入在該項目之後。如果由 <em class="parameter"><code>path</code></em> 指定的項目是物件欄位，<em class="parameter"><code>new_value</code></em> 只有在物件尚未包含該鍵時才會被插入。路徑中所有較前面的步驟都必須存在，否則會原封不動地回傳 <em class="parameter"><code>target</code></em>。與路徑導向的運算子一樣，出現在 <em class="parameter"><code>path</code></em> 中的負整數會從 JSON 陣列的結尾倒數。如果最後一個路徑步驟是超出範圍的陣列索引，則當索引為負數時，新值會加在陣列的開頭；當索引為正數時，則加在陣列的結尾。
+        回傳 <em class="parameter"><code>jsonb_in</code></em>，其中已插入 <em class="parameter"><code>replacement</code></em>。如果由 <em class="parameter"><code>path</code></em> 指定的項目是陣列元素，<em class="parameter"><code>replacement</code></em> 會在 <em class="parameter"><code>insert_after</code></em> 為 false（這是預設值）時插入在該項目之前，在 <em class="parameter"><code>insert_after</code></em> 為 true 時則插入在該項目之後。如果由 <em class="parameter"><code>path</code></em> 指定的項目是物件欄位，<em class="parameter"><code>replacement</code></em> 只有在物件尚未包含該鍵時才會被插入。路徑中所有較前面的步驟都必須存在，否則會原封不動地回傳 <em class="parameter"><code>jsonb_in</code></em>。與路徑導向的運算子一樣，出現在 <em class="parameter"><code>path</code></em> 中的負整數會從 JSON 陣列的結尾倒數。如果最後一個路徑步驟是超出範圍的陣列索引，則當索引為負數時，新值會加在陣列的開頭；當索引為正數時，則加在陣列的結尾。
        </p>
 <p>
 <code class="literal">jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '"new_value"')</code>
@@ -990,7 +990,7 @@ ERROR:  value too long for type character(2)
         回傳對於指定的 JSON 值，JSON 路徑所回傳的所有 JSON 項目。對於符合 SQL 標準的 JSON 路徑運算式，它會回傳從 <em class="parameter"><code>target</code></em> 中選取的 JSON 值。對於<a class="link" href="functions-sqljson-path.md#functions-sqljson-check-expressions">述詞檢查運算式</a>，它會回傳述詞檢查的結果：<code class="literal">true</code>、<code class="literal">false</code> 或 <code class="literal">null</code>。選用的 <em class="parameter"><code>vars</code></em> 與 <em class="parameter"><code>silent</code></em> 引數的作用與 <code class="function">jsonb_path_exists</code> 的相同。
        </p>
 <p>
-<code class="literal">select * from jsonb_path_query('{"a":[1,2,3,4,5]}', '$.a[*] ? (@ &gt;= $min &amp;&amp; @ &lt;= $max)', '{"min":2, "max":4}')</code>
+<code class="literal">SELECT * FROM jsonb_path_query('{"a":[1,2,3,4,5]}', '$.a[*] ? (@ &gt;= $min &amp;&amp; @ &lt;= $max)', '{"min":2, "max":4}')</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  jsonb_path_query
@@ -1104,4 +1104,4 @@ ERROR:  value too long for type character(2)
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-json.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-json.html)（原文版本：19.0；核對日期：2026-12-07）
