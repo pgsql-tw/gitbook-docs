@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-SRF"></a>
 
-## 9.26. 集合回傳函式 [#](#functions-srf) <a href="#functions-srf" id="functions-srf"></a>
+## 9.27. 集合回傳函式 [#](#functions-srf) <a href="#functions-srf" id="functions-srf"></a>
 
 <a id="id-1.5.8.32.2"></a>
 
-本節說明可能回傳不只一筆資料列的函式。這類函式中使用最廣泛的是序列產生函式，詳見[表 9.69](functions-srf.md#functions-srf-series) 與[表 9.70](functions-srf.md#functions-srf-subscripts)。其他更專門的集合回傳函式，則在本手冊的其他地方說明。關於組合多個集合回傳函式的方法，請參閱[第 7.2.1.4 節](../queries/queries-table-expressions.md#QUERIES-TABLEFUNCTIONS)。
+本節說明可能回傳不只一筆資料列的函式。這類函式中使用最廣泛的是序列產生函式，詳見[表 9.70](functions-srf.md#functions-srf-series) 與[表 9.71](functions-srf.md#functions-srf-subscripts)。其他更專門的集合回傳函式，則在本手冊的其他地方說明。關於組合多個集合回傳函式的方法，請參閱[第 7.2.1.4 節](../queries/queries-table-expressions.md#QUERIES-TABLEFUNCTIONS)。
 
 <a id="FUNCTIONS-SRF-SERIES"></a>
 
-### 表 9.69. 序列產生函式 [#](#functions-srf-series) <a href="#functions-srf-series" id="functions-srf-series"></a>
+### 表 9.70. 序列產生函式 [#](#functions-srf-series) <a href="#functions-srf-series" id="functions-srf-series"></a>
 
 <table border="1" class="table" summary="Series Generating Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -123,7 +123,7 @@ SELECT * FROM generate_series('2001-10-22 00:00 -04:00'::timestamptz,
 
 <a id="FUNCTIONS-SRF-SUBSCRIPTS"></a>
 
-### 表 9.70. 下標產生函式 [#](#functions-srf-subscripts) <a href="#functions-srf-subscripts" id="functions-srf-subscripts"></a>
+### 表 9.71. 下標產生函式 [#](#functions-srf-subscripts) <a href="#functions-srf-subscripts" id="functions-srf-subscripts"></a>
 
 <table border="1" class="table" summary="Subscript Generating Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -184,8 +184,8 @@ FROM (SELECT generate_subscripts(a, 1) AS s, a FROM arrays) foo;
 -- unnest a 2D array:
 CREATE OR REPLACE FUNCTION unnest2(anyarray)
 RETURNS SETOF anyelement AS $$
-select $1[i][j]
-   from generate_subscripts($1,1) g1(i),
+SELECT $1[i][j]
+   FROM generate_subscripts($1,1) g1(i),
         generate_subscripts($1,2) g2(j);
 $$ LANGUAGE sql IMMUTABLE;
 CREATE FUNCTION
@@ -233,4 +233,4 @@ SELECT * FROM pg_ls_dir('.') WITH ORDINALITY AS t(ls,n);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-srf.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-srf.html)（原文版本：19.0；核對日期：2026-12-07）
