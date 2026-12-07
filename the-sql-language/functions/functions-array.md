@@ -1,12 +1,12 @@
 <a id="FUNCTIONS-ARRAY"></a>
 
-## 9.19. 陣列函式與運算子 [#](#functions-array) <a href="#functions-array" id="functions-array"></a>
+## 9.20. 陣列函式與運算子 [#](#functions-array) <a href="#functions-array" id="functions-array"></a>
 
-[表 9.56](functions-array.md#array-operators-table) 列出了可用於陣列型別的特殊運算子。除此之外，陣列也可以使用[表 9.1](functions-comparison.md#functions-comparison-table) 所列的一般比較運算子。比較運算子會使用元素資料型別的預設 B-tree 比較函式逐一比較陣列的內容，並依據第一個差異進行排序。在多維陣列中，元素是依列主序（row-major order）走訪的（最後一個下標變化最快）。如果兩個陣列的內容相等但維度不同，則由維度資訊中的第一個差異決定排序順序。
+[表 9.57](functions-array.md#array-operators-table) 列出了可用於陣列型別的特殊運算子。除此之外，陣列也可以使用[表 9.1](functions-comparison.md#functions-comparison-table) 所列的一般比較運算子。比較運算子會使用元素資料型別的預設 B-tree 比較函式逐一比較陣列的內容，並依據第一個差異進行排序。在多維陣列中，元素是依列主序（row-major order）走訪的（最後一個下標變化最快）。如果兩個陣列的內容相等但維度不同，則由維度資訊中的第一個差異決定排序順序。
 
 <a id="ARRAY-OPERATORS-TABLE"></a>
 
-### 表 9.56. 陣列運算子 [#](#array-operators-table) <a href="#array-operators-table" id="array-operators-table"></a>
+### 表 9.57. 陣列運算子 [#](#array-operators-table) <a href="#array-operators-table" id="array-operators-table"></a>
 
 <table border="1" class="table" summary="Array Operators"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         運算子
@@ -86,11 +86,11 @@
 
 關於陣列運算子行為的更多細節，請參閱[第 8.15 節](../datatype/arrays.md)。關於哪些運算子支援索引操作的更多細節，請參閱[第 11.2 節](../indexes/indexes-types.md)。
 
-[表 9.57](functions-array.md#array-functions-table) 列出了可用於陣列型別的函式。關於這些函式的更多資訊與使用範例，請參閱[第 8.15 節](../datatype/arrays.md)。
+[表 9.58](functions-array.md#array-functions-table) 列出了可用於陣列型別的函式。關於這些函式的更多資訊與使用範例，請參閱[第 8.15 節](../datatype/arrays.md)。
 
 <a id="ARRAY-FUNCTIONS-TABLE"></a>
 
-### 表 9.57. 陣列函式 [#](#array-functions-table) <a href="#array-functions-table" id="array-functions-table"></a>
+### 表 9.58. 陣列函式 [#](#array-functions-table) <a href="#array-functions-table" id="array-functions-table"></a>
 
 <table border="1" class="table" summary="Array Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -377,7 +377,7 @@
         將多個陣列（可能是不同的資料型別）展開成一組資料列。如果這些陣列的長度不全相同，較短的陣列會以 <code class="literal">NULL</code> 填補。這種形式只允許出現在查詢的 FROM 子句中；請參閱<a class="xref" href="../queries/queries-table-expressions.md#QUERIES-TABLEFUNCTIONS">第 7.2.1.4 節</a>。
        </p>
 <p>
-<code class="literal">select * from unnest(ARRAY[1,2], ARRAY['foo','bar','baz']) as x(a,b)</code>
+<code class="literal">SELECT * FROM unnest(ARRAY[1, 2], ARRAY['foo', 'bar', 'baz']) AS x(a, b)</code>
         → <code class="returnvalue"></code>
 </p><pre class="programlisting">
  a |  b
@@ -390,8 +390,8 @@
 
 <br>
 
-另請參閱[第 9.21 節](functions-aggregate.md)中關於可搭配陣列使用之彙總函式 `array_agg` 的說明。
+另請參閱[第 9.22 節](functions-aggregate.md)中關於可搭配陣列使用之彙總函式 `array_agg` 的說明。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-array.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-array.html)（原文版本：19.0；核對日期：2026-12-07）
