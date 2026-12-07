@@ -1,14 +1,14 @@
-# 9.28.4. 復原控制函式
+# 9.29.4. 復原控制函式
 
 <a id="FUNCTIONS-RECOVERY-CONTROL"></a>
 
-## 9.28.4. 復原控制函式 [#](#functions-recovery-control) <a href="#functions-recovery-control" id="functions-recovery-control"></a>
+## 9.29.4. 復原控制函式 [#](#functions-recovery-control) <a href="#functions-recovery-control" id="functions-recovery-control"></a>
 
-[表 9.98](#functions-recovery-info-table) 所列的函式提供備用伺服器目前狀態的相關資訊。這些函式在復原期間與正常執行時都可以執行。
+[表 9.99](#functions-recovery-info-table) 所列的函式提供備用伺服器目前狀態的相關資訊。這些函式在復原期間與正常執行時都可以執行。
 
 <a id="FUNCTIONS-RECOVERY-INFO-TABLE"></a>
 
-### 表 9.98. 復原資訊函式 [#](#functions-recovery-info-table) <a href="#functions-recovery-info-table" id="functions-recovery-info-table"></a>
+### 表 9.99. 復原資訊函式 [#](#functions-recovery-info-table) <a href="#functions-recovery-info-table" id="functions-recovery-info-table"></a>
 
 <table border="1" class="table" summary="Recovery Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -57,11 +57,11 @@
 
 <br>
 
-[表 9.99](#functions-recovery-control-table) 所列的函式用於控制復原的進度。這些函式只能在復原期間執行。
+[表 9.100](#functions-recovery-control-table) 所列的函式用於控制復原的進度。這些函式只能在復原期間執行。
 
 <a id="FUNCTIONS-RECOVERY-CONTROL-TABLE"></a>
 
-### 表 9.99. 復原控制函式 [#](#functions-recovery-control-table) <a href="#functions-recovery-control-table" id="functions-recovery-control-table"></a>
+### 表 9.100. 復原控制函式 [#](#functions-recovery-control-table) <a href="#functions-recovery-control-table" id="functions-recovery-control-table"></a>
 
 <table border="1" class="table" summary="Recovery Control Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -126,4 +126,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
