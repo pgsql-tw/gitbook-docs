@@ -242,7 +242,19 @@ aggregate_name ( [ expression [ , ... ] ] ) WITHIN GROUP ( order_by_clause ) [ F
 
 大多數彙總函式會忽略 null 輸入，因此會捨棄一個或多個運算式產生 null 的資料列。除非另有說明，可以假設所有內建彙總函式都是如此。
 
-例如，`count(*)` 會產生輸入資料列的總數；`count(f1)` 會產生 `f1` 不為 null 的輸入資料列數量，因為 `count` 會忽略 null；而 `count(distinct f1)` 則會產生 `f1` 中不同的非 null 值的數量。
+例如，在這個查詢中：
+
+```
+
+WITH vals (f1) AS ( VALUES (1),(3),(4),(3),(2),(null) )
+SELECT count(*) AS total, count(f1) AS non_null, COUNT(DISTINCT f1) AS distinct
+FROM vals;
+ total | non_null | distinct
+-------+----------+----------
+     6 |        5 |        4
+```
+
+`total` 會產生輸入資料列的總數；`non_null` 會產生 `f1` 不為 null 的輸入資料列數量，因為 `count` 會忽略 null；而 `distinct` 則會產生 `f1` 中不同的非 null 值的數量。
 
 一般而言，輸入資料列會以未指定的順序傳給彙總函式。在許多情況下這並不重要；例如，無論以什麼順序接收輸入，`min` 都會產生相同的結果。不過，有些彙總函式（例如 `array_agg` 與 `string_agg`）產生的結果會取決於輸入資料列的順序。使用這類彙總函式時，可以用選用的 *`order_by_clause`* 指定想要的順序。*`order_by_clause`* 的語法與查詢層級的 `ORDER BY` 子句相同（說明見[第 7.5 節](../queries/queries-order.md)），只是其中的運算式永遠只能是運算式，不能是輸出欄位的名稱或編號。例如：
 
@@ -322,11 +334,11 @@ FROM generate_series(1,10) AS s(i);
 (1 row)
 ```
 
-預先定義的彙總函式說明請參閱[第 9.21 節](../functions/functions-aggregate.md)。使用者也可以加入其他彙總函式。
+預先定義的彙總函式說明請參閱[第 9.22 節](../functions/functions-aggregate.md)。使用者也可以加入其他彙總函式。
 
 彙總運算式只能出現在 `SELECT` 指令的結果清單或 `HAVING` 子句中。在其他子句（例如 `WHERE`）中則禁止使用，因為在邏輯上，這些子句會在形成彙總結果之前求值。
 
-當彙總運算式出現在子查詢中時（請參閱[第 4.2.11 節](sql-expressions.md#sql-syntax-scalar-subqueries)與[第 9.24 節](../functions/functions-subquery.md)），彙總函式通常會在子查詢的資料列上求值。但如果彙總函式的引數（以及 *`filter_clause`*，如果有的話）只包含外層的變數，就會出現例外：此時彙總函式屬於最近的那個外層，並在該查詢的資料列上求值。這時整個彙總運算式對它所在的子查詢而言，就是一個外部參照，並且在該子查詢的任何一次求值中都表現得像常數。只能出現在結果清單或 `HAVING` 子句中的限制，是就彙總函式所屬的查詢層級而言。
+當彙總運算式出現在子查詢中時（請參閱[第 4.2.11 節](sql-expressions.md#sql-syntax-scalar-subqueries)與[第 9.25 節](../functions/functions-subquery.md)），彙總函式通常會在子查詢的資料列上求值。但如果彙總函式的引數（以及 *`filter_clause`*，如果有的話）只包含外層的變數，就會出現例外：此時彙總函式屬於最近的那個外層，並在該查詢的資料列上求值。這時整個彙總運算式對它所在的子查詢而言，就是一個外部參照，並且在該子查詢的任何一次求值中都表現得像常數。只能出現在結果清單或 `HAVING` 子句中的限制，是就彙總函式所屬的查詢層級而言。
 
 <a id="SYNTAX-WINDOW-FUNCTIONS"></a>
 
@@ -338,8 +350,8 @@ FROM generate_series(1,10) AS s(i);
 
 ```
 
-function_name ([expression [, expression ... ]]) [ FILTER ( WHERE filter_clause ) ] OVER window_name
-function_name ([expression [, expression ... ]]) [ FILTER ( WHERE filter_clause ) ] OVER ( window_definition )
+function_name ([expression [, expression ... ]]) [null treatment] [ FILTER ( WHERE filter_clause ) ] OVER window_name
+function_name ([expression [, expression ... ]]) [null treatment] [ FILTER ( WHERE filter_clause ) ] OVER ( window_definition )
 function_name ( * ) [ FILTER ( WHERE filter_clause ) ] OVER window_name
 function_name ( * ) [ FILTER ( WHERE filter_clause ) ] OVER ( window_definition )
 ```
@@ -383,7 +395,7 @@ EXCLUDE TIES
 EXCLUDE NO OTHERS
 ```
 
-這裡的 *`expression`* 代表本身不包含 window 函式呼叫的任何值運算式。
+這裡的 *`expression`* 代表本身不包含 window 函式呼叫的任何值運算式。某些非彙總函式允許使用 `null treatment` 子句，說明請參閱[第 9.23 節](../functions/functions-window.md)。
 
 *`window_name`* 是對查詢的 `WINDOW` 子句中所定義之具名視窗規格的參照。另外，也可以在括號中提供完整的 *`window_definition`*，其語法與在 `WINDOW` 子句中定義具名視窗的語法相同；詳情請參閱 [SELECT](../../reference/sql-commands/sql-select.md) 參考頁面。值得指出的是，`OVER wname` 並不完全等同於 `OVER (wname ...)`；後者意味著複製並修改視窗定義，而如果所參照的視窗規格包含框架子句，後者就會被拒絕。
 
@@ -419,13 +431,13 @@ PRECEDING` 則是允許的，即使它永遠不會選取任何資料列。
 
 如果指定了 `FILTER`，那麼只有 *`filter_clause`* 求值為真的輸入資料列才會傳給 window 函式；其他資料列則會被捨棄。只有屬於彙總函式的 window 函式才接受 `FILTER` 子句。
 
-內建的 window 函式說明請參閱[表 9.67](../functions/functions-window.md#functions-window-table)。使用者也可以加入其他 window 函式。此外，任何內建或使用者自訂的通用或統計彙總函式，都可以作為 window 函式使用。（有序集合與假設集合彙總函式目前無法作為 window 函式使用。）
+內建的 window 函式說明請參閱[表 9.68](../functions/functions-window.md#functions-window-table)。使用者也可以加入其他 window 函式。此外，任何內建或使用者自訂的通用或統計彙總函式，都可以作為 window 函式使用。（有序集合與假設集合彙總函式目前無法作為 window 函式使用。）
 
 使用 `*` 的語法用於將無參數的彙總函式當作 window 函式呼叫，例如 `count(*) OVER (PARTITION BY x ORDER BY y)`。星號（`*`）通常不用於 window 專用函式。window 專用函式不允許在函式引數清單中使用 `DISTINCT` 或 `ORDER BY`。
 
 window 函式呼叫只能用在查詢的 `SELECT` 清單與 `ORDER BY` 子句中。
 
-關於 window 函式的更多資訊，請參閱[第 3.5 節](../../tutorial/tutorial-advanced/tutorial-window.md)、[第 9.22 節](../functions/functions-window.md)與[第 7.2.5 節](../queries/queries-table-expressions.md#queries-window)。
+關於 window 函式的更多資訊，請參閱[第 3.5 節](../../tutorial/tutorial-advanced/tutorial-window.md)、[第 9.23 節](../functions/functions-window.md)與[第 7.2.5 節](../queries/queries-table-expressions.md#queries-window)。
 
 <a id="SQL-SYNTAX-TYPE-CASTS"></a>
 
@@ -513,7 +525,7 @@ SELECT * FROM tbl WHERE (a > 'foo') COLLATE "C";
 
 <a id="id-1.5.3.6.19.2"></a>
 
-純量子查詢是以括號括住、恰好回傳一筆資料列且只有一個欄位的一般 `SELECT` 查詢。（關於撰寫查詢的資訊，請參閱[第 7 章](../queries/README.md)。）系統會執行該 `SELECT` 查詢，並將回傳的單一值用在外圍的值運算式中。將回傳多筆資料列或多個欄位的查詢當作純量子查詢使用是錯誤的。（但如果在某次特定的執行中，子查詢沒有回傳任何資料列，就不會發生錯誤；純量結果會被視為 null。）子查詢可以參照外圍查詢中的變數，這些變數在子查詢的任何一次求值中都會表現得像常數。其他涉及子查詢的運算式，另請參閱[第 9.24 節](../functions/functions-subquery.md)。
+純量子查詢是以括號括住、恰好回傳一筆資料列且只有一個欄位的一般 `SELECT` 查詢。（關於撰寫查詢的資訊，請參閱[第 7 章](../queries/README.md)。）系統會執行該 `SELECT` 查詢，並將回傳的單一值用在外圍的值運算式中。將回傳多筆資料列或多個欄位的查詢當作純量子查詢使用是錯誤的。（但如果在某次特定的執行中，子查詢沒有回傳任何資料列，就不會發生錯誤；純量結果會被視為 null。）子查詢可以參照外圍查詢中的變數，這些變數在子查詢的任何一次求值中都會表現得像常數。其他涉及子查詢的運算式，另請參閱[第 9.25 節](../functions/functions-subquery.md)。
 
 例如，下列查詢會找出每個州人口最多的城市人口數：
 
@@ -682,7 +694,7 @@ SELECT getf1(CAST(ROW(11,'this is a test',2.5) AS myrowtype));
 (1 row)
 ```
 
-資料列建構子可以用來建立要儲存在複合型別資料表欄位中的複合值，或是傳給接受複合參數的函式。此外，也可以使用[第 9.2 節](../functions/functions-comparison.md)所述的標準比較運算子來測試資料列，如[第 9.25 節](../functions/functions-comparisons.md)所述將一筆資料列與另一筆資料列比較，以及如[第 9.24 節](../functions/functions-subquery.md)所述搭配子查詢使用。
+資料列建構子可以用來建立要儲存在複合型別資料表欄位中的複合值，或是傳給接受複合參數的函式。此外，也可以使用[第 9.2 節](../functions/functions-comparison.md)所述的標準比較運算子來測試資料列，如[第 9.26 節](../functions/functions-comparisons.md)所述將一筆資料列與另一筆資料列比較，以及如[第 9.25 節](../functions/functions-subquery.md)所述搭配子查詢使用。
 
 <a id="SYNTAX-EXPRESS-EVAL"></a>
 
@@ -710,7 +722,7 @@ SELECT somefunc() OR true;
 
 因此，在複雜的運算式中使用具有副作用的函式是不明智的。在 `WHERE` 與 `HAVING` 子句中依賴副作用或求值順序特別危險，因為在制定執行計畫的過程中，這些子句會被大量地重新處理。這些子句中的布林運算式（`AND`/`OR`/`NOT` 組合）可能會以布林代數定律所允許的任何方式重新組織。
 
-當必須強制求值順序時，可以使用 `CASE` 結構（請參閱[第 9.18 節](../functions/functions-conditional.md)）。例如，下面這種試圖在 `WHERE` 子句中避免除以零的方式是不可靠的：
+當必須強制求值順序時，可以使用 `CASE` 結構（請參閱[第 9.19 節](../functions/functions-conditional.md)）。例如，下面這種試圖在 `WHERE` 子句中避免除以零的方式是不可靠的：
 
 ```
 
@@ -751,4 +763,4 @@ SELECT CASE WHEN min(employees) > 0
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-expressions.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-expressions.html)（原文版本：19.0；核對日期：2026-12-07）
