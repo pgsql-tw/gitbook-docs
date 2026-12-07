@@ -1,16 +1,16 @@
-# 9.28.1. 組態設定函式
+# 9.29.1. 組態設定函式
 
 <a id="FUNCTIONS-ADMIN-SET"></a>
 
-## 9.28.1. 組態設定函式 [#](#functions-admin-set) <a href="#functions-admin-set" id="functions-admin-set"></a>
+## 9.29.1. 組態設定函式 [#](#functions-admin-set) <a href="#functions-admin-set" id="functions-admin-set"></a>
 
 <a id="id-1.5.8.34.3.2"></a><a id="id-1.5.8.34.3.3"></a><a id="id-1.5.8.34.3.4"></a>
 
-[表 9.95](#functions-admin-set-table) 列出可用來查詢與修改執行時期組態參數的函式。
+[表 9.96](#functions-admin-set-table) 列出可用來查詢與修改執行時期組態參數的函式。
 
 <a id="FUNCTIONS-ADMIN-SET-TABLE"></a>
 
-### 表 9.95. 組態設定函式 [#](#functions-admin-set-table) <a href="#functions-admin-set-table" id="functions-admin-set-table"></a>
+### 表 9.96. 組態設定函式 [#](#functions-admin-set-table) <a href="#functions-admin-set-table" id="functions-admin-set-table"></a>
 
 <table border="1" class="table" summary="Configuration Settings Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -56,4 +56,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
