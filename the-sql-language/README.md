@@ -32,23 +32,25 @@
 
   - [5.6. 系統欄位](ddl/ddl-system-columns.md)
 
-  - [5.7. 修改資料表](ddl/ddl-alter.md)
+  - [5.7. 時態資料表](ddl/ddl-temporal-tables.md)
 
-  - [5.8. 權限](ddl/ddl-priv.md)
+  - [5.8. 修改資料表](ddl/ddl-alter.md)
 
-  - [5.9. 資料列安全政策](ddl/ddl-rowsecurity.md)
+  - [5.9. 權限](ddl/ddl-priv.md)
 
-  - [5.10. 綱要](ddl/ddl-schemas.md)
+  - [5.10. 資料列安全政策](ddl/ddl-rowsecurity.md)
 
-  - [5.11. 繼承](ddl/ddl-inherit.md)
+  - [5.11. 綱要](ddl/ddl-schemas.md)
 
-  - [5.12. 資料表分割](ddl/ddl-partitioning.md)
+  - [5.12. 繼承](ddl/ddl-inherit.md)
 
-  - [5.13. 外部資料](ddl/ddl-foreign-data.md)
+  - [5.13. 資料表分割](ddl/ddl-partitioning.md)
 
-  - [5.14. 其他資料庫物件](ddl/ddl-others.md)
+  - [5.14. 外部資料](ddl/ddl-foreign-data.md)
 
-  - [5.15. 相依性追蹤](ddl/ddl-depend.md)
+  - [5.15. 其他資料庫物件](ddl/ddl-others.md)
+
+  - [5.16. 相依性追蹤](ddl/ddl-depend.md)
 
 - [6. 資料操作](dml/README.md)
   - [6.1. 插入資料](dml/dml-insert.md)
