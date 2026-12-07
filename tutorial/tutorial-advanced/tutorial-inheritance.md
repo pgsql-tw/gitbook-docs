@@ -91,8 +91,8 @@ SELECT name, elevation
 
 ### 注意
 
-雖然繼承經常很有用，但它並未與唯一性限制條件或外部索引鍵整合，這限制了它的實用性。詳情請參閱[第 5.11 節](../../the-sql-language/ddl/ddl-inherit.md)。
+雖然繼承經常很有用，但它並未與唯一性限制條件或外部索引鍵整合，這限制了它的實用性。詳情請參閱[第 5.12 節](../../the-sql-language/ddl/ddl-inherit.md)。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tutorial-inheritance.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tutorial-inheritance.html)（原文版本：19.0；核對日期：2026-12-07）
