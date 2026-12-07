@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：22 頁。
+待譯頁面：21 頁。
 
 
 ## 前言
@@ -36,7 +36,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `tutorial/tutorial-sql/tutorial-update.md` — 2.8. 更新（待核對）
 - [ ] `tutorial/tutorial-sql/tutorial-delete.md` — 2.9. 刪除（待核對）
 - [x] `tutorial/tutorial-advanced/README.md` — 第 3 章 進階功能
-- [ ] `tutorial/tutorial-advanced/tutorial-advanced-intro.md` — 3.1. 簡介（待核對）
+- [x] `tutorial/tutorial-advanced/tutorial-advanced-intro.md` — 3.1. 簡介
 - [ ] `tutorial/tutorial-advanced/tutorial-views.md` — 3.2. 檢視表（待核對）
 - [ ] `tutorial/tutorial-advanced/tutorial-fk.md` — 3.3. 外部索引鍵 #（待核對）
 - [ ] `tutorial/tutorial-advanced/tutorial-transactions.md` — 3.4. 交易 #（待核對）
