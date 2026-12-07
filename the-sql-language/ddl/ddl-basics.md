@@ -55,10 +55,10 @@ DROP TABLE products;
 
 嘗試移除不存在的資料表會產生錯誤。儘管如此，在 SQL 腳本檔案中，常見的做法是在建立每個資料表之前先無條件地嘗試移除它，並忽略任何錯誤訊息，這樣不論資料表存在與否，腳本都能運作。（如果你想要的話，可以使用 `DROP TABLE IF EXISTS` 這個變化形式來避免錯誤訊息，但這不是標準的 SQL。）
 
-如果你需要修改已經存在的資料表，請參閱本章稍後的[第 5.7 節](ddl-alter.md)。
+如果你需要修改已經存在的資料表，請參閱本章稍後的[第 5.8 節](ddl-alter.md)。
 
 有了目前為止所討論的工具，你就可以建立功能完整的資料表了。本章其餘的部分則著重於在資料表定義中加入各種功能，以確保資料完整性、安全性或便利性。如果你現在就急著要把資料填入資料表，可以直接跳到[第 6 章](../dml/README.md)，之後再閱讀本章其餘的內容。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-basics.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-basics.html)（原文版本：19.0；核對日期：2026-12-07）
