@@ -1,10 +1,10 @@
 <a id="FUNCTIONS-AGGREGATE"></a>
 
-## 9.21. 彙總函式 [#](#functions-aggregate) <a href="#functions-aggregate" id="functions-aggregate"></a>
+## 9.22. 彙總函式 [#](#functions-aggregate) <a href="#functions-aggregate" id="functions-aggregate"></a>
 
 <a id="id-1.5.8.27.2"></a>
 
-*彙總函式*（aggregate function）會從一組輸入值計算出單一結果。內建的通用彙總函式列於[表 9.62](functions-aggregate.md#functions-aggregate-table)，統計用的彙總函式則列於[表 9.63](#functions-aggregate-statistics-table)。內建的組內有序集合彙總函式列於[表 9.64](#functions-orderedset-table)，而內建的組內假設集合彙總函式則列於[表 9.65](#functions-hypothetical-table)。與彙總函式密切相關的分組操作，列於[表 9.66](#functions-grouping-table)。彙總函式在語法上的特殊考量，說明於[第 4.2.7 節](../sql-syntax/sql-expressions.md#syntax-aggregates)。其他入門資訊請參閱[第 2.7 節](../../tutorial/tutorial-sql/tutorial-agg.md)。
+*彙總函式*（aggregate function）會從一組輸入值計算出單一結果。內建的通用彙總函式列於[表 9.63](functions-aggregate.md#functions-aggregate-table)，統計用的彙總函式則列於[表 9.64](#functions-aggregate-statistics-table)。內建的組內有序集合彙總函式列於[表 9.65](#functions-orderedset-table)，而內建的組內假設集合彙總函式則列於[表 9.66](#functions-hypothetical-table)。與彙總函式密切相關的分組操作，列於[表 9.67](#functions-grouping-table)。彙總函式在語法上的特殊考量，說明於[第 4.2.7 節](../sql-syntax/sql-expressions.md#syntax-aggregates)。其他入門資訊請參閱[第 2.7 節](../../tutorial/tutorial-sql/tutorial-agg.md)。
 
 支援*部分模式*（Partial Mode）的彙總函式，可以參與各種最佳化，例如平行彙總。
 
@@ -12,7 +12,7 @@
 
 <a id="FUNCTIONS-AGGREGATE-TABLE"></a>
 
-### 表 9.62. 通用彙總函式 [#](#functions-aggregate-table) <a href="#functions-aggregate-table" id="functions-aggregate-table"></a>
+### 表 9.63. 通用彙總函式 [#](#functions-aggregate-table) <a href="#functions-aggregate-table" id="functions-aggregate-table"></a>
 
 <table border="1" class="table" summary="General-Purpose Aggregate Functions"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -231,7 +231,7 @@
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。值可以是 null，但鍵不可以。
+        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。值可以是 null，但鍵不可以。如果同一個鍵出現不只一次，<code class="type">json</code> 結果會保留每一個配對，而 <code class="type">jsonb</code> 結果只會保留該鍵最後的值。
        </p></td><td>否</td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.27.6.2.4.18.1.1.1"></a>
 <code class="function">json_object_agg_strict</code> (
@@ -247,7 +247,7 @@
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。<em class="parameter"><code>key</code></em> 不能是 null。如果 <em class="parameter"><code>value</code></em> 為 null，該項目就會被略過，
+        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。<em class="parameter"><code>key</code></em> 不能是 null。如果 <em class="parameter"><code>value</code></em> 為 null，該配對就會被略過。重複的鍵會在移除所有值為 null 的配對之後，依照 <code class="function">json_object_agg</code> 與 <code class="function">jsonb_object_agg</code> 的方式處理。
        </p></td><td>否</td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.27.6.2.4.19.1.1.1"></a>
 <code class="function">json_object_agg_unique</code> (
@@ -279,21 +279,21 @@
         → <code class="returnvalue">jsonb</code>
 </p>
 <p>
-        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。<em class="parameter"><code>key</code></em> 不能是 null。如果 <em class="parameter"><code>value</code></em> 為 null，該項目就會被略過。如果有重複的鍵，就會引發錯誤。
+        將所有鍵／值配對收集成一個 JSON 物件。鍵引數會被強制轉換為文字；值引數會依照 <code class="function">to_json</code> 或 <code class="function">to_jsonb</code> 的方式轉換。<em class="parameter"><code>key</code></em> 不能是 null。如果 <em class="parameter"><code>value</code></em> 為 null，該配對就會被略過。如果有重複的鍵（包括值為 null 的配對），就會引發錯誤。
        </p></td><td>否</td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.27.6.2.4.21.1.1.1"></a>
 <code class="function">max</code> ( <em class="replaceable"><code>see text</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>same as input type</code></em></code>
 </p>
 <p>
-        計算非 null 輸入值中的最大值。適用於任何數值、字串、日期／時間或列舉型別，以及 <code class="type">bytea</code>、<code class="type">inet</code>、<code class="type">interval</code>、<code class="type">money</code>、<code class="type">oid</code>、<code class="type">pg_lsn</code>、<code class="type">tid</code>、<code class="type">xid8</code>，還有包含可排序資料型別的陣列與複合型別。
+        計算非 null 輸入值中的最大值。適用於任何數值、字串、日期／時間或列舉型別，以及 <code class="type">bytea</code>、<code class="type">inet</code>、<code class="type">interval</code>、<code class="type">money</code>、<code class="type">oid</code>、<code class="type">oid8</code>、<code class="type">pg_lsn</code>、<code class="type">tid</code>、<code class="type">xid8</code>，還有包含可排序資料型別的陣列與複合型別。
        </p></td><td>是</td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.27.6.2.4.22.1.1.1"></a>
 <code class="function">min</code> ( <em class="replaceable"><code>see text</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>same as input type</code></em></code>
 </p>
 <p>
-        計算非 null 輸入值中的最小值。適用於任何數值、字串、日期／時間或列舉型別，以及 <code class="type">bytea</code>、<code class="type">inet</code>、<code class="type">interval</code>、<code class="type">money</code>、<code class="type">oid</code>、<code class="type">pg_lsn</code>、<code class="type">tid</code>、<code class="type">xid8</code>，還有包含可排序資料型別的陣列與複合型別。
+        計算非 null 輸入值中的最小值。適用於任何數值、字串、日期／時間或列舉型別，以及 <code class="type">bytea</code>、<code class="type">inet</code>、<code class="type">interval</code>、<code class="type">money</code>、<code class="type">oid</code>、<code class="type">oid8</code>、<code class="type">pg_lsn</code>、<code class="type">tid</code>、<code class="type">xid8</code>，還有包含可排序資料型別的陣列與複合型別。
        </p></td><td>是</td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.27.6.2.4.23.1.1.1"></a>
 <code class="function">range_agg</code> ( <em class="parameter"><code>value</code></em>
@@ -375,7 +375,7 @@
         → <code class="returnvalue">xml</code>
 </p>
 <p>
-        串接非 null 的 XML 輸入值（請參閱<a class="xref" href="functions-xml.md#FUNCTIONS-XML-XMLAGG">第 9.15.1.8 節</a>）。
+        串接非 null 的 XML 輸入值（請參閱<a class="xref" href="functions-xml.md#FUNCTIONS-XML-XMLAGG">第 9.16.1.8 節</a>）。
        </p></td><td>否</td></tr></tbody></table>
 
 <br>
@@ -415,11 +415,11 @@ SELECT count(*) FROM sometable;
 
 所需的工作量會與資料表的大小成正比：PostgreSQL 必須掃描整個資料表，或掃描一個包含資料表所有資料列的索引的全部內容。
 
-[表 9.63](#functions-aggregate-statistics-table) 列出了通常用於統計分析的彙總函式。（將它們分開列出，只是為了避免讓較常用彙總函式的清單顯得雜亂。）顯示為接受 *`numeric_type`* 的函式，適用於 `smallint`、`integer`、`bigint`、`numeric`、`real` 與 `double precision` 等所有型別。說明中提到 *`N`* 時，指的是所有輸入運算式都不為 null 的輸入資料列數。在所有情況下，如果計算沒有意義（例如當 *`N`* 為零時），就會回傳 null。
+[表 9.64](#functions-aggregate-statistics-table) 列出了通常用於統計分析的彙總函式。（將它們分開列出，只是為了避免讓較常用彙總函式的清單顯得雜亂。）顯示為接受 *`numeric_type`* 的函式，適用於 `smallint`、`integer`、`bigint`、`numeric`、`real` 與 `double precision` 等所有型別。說明中提到 *`N`* 時，指的是所有輸入運算式都不為 null 的輸入資料列數。在所有情況下，如果計算沒有意義（例如當 *`N`* 為零時），就會回傳 null。
 
 <a id="id-1.5.8.27.12"></a><a id="id-1.5.8.27.13"></a><a id="FUNCTIONS-AGGREGATE-STATISTICS-TABLE"></a>
 
-### 表 9.63. 統計用彙總函式 [#](#functions-aggregate-statistics-table) <a href="#functions-aggregate-statistics-table" id="functions-aggregate-statistics-table"></a>
+### 表 9.64. 統計用彙總函式 [#](#functions-aggregate-statistics-table) <a href="#functions-aggregate-statistics-table" id="functions-aggregate-statistics-table"></a>
 
 <table border="1" class="table" summary="Aggregate Functions for Statistics"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -549,11 +549,11 @@ SELECT count(*) FROM sometable;
 
 <br>
 
-[表 9.64](#functions-orderedset-table) 列出了一些使用*有序集合彙總*（ordered-set aggregate）語法的彙總函式。這些函式有時稱為「逆分布」（inverse distribution）函式。它們的彙總輸入由 `ORDER BY` 引出，而且它們還可以接受一個不被彙總、只計算一次的*直接引數*（direct argument）。所有這些函式都會忽略彙總輸入中的 null 值。對於接受 *`fraction`* 參數的函式，比例值必須介於 0 與 1 之間；否則會引發錯誤。不過，null 的 *`fraction`* 值只會產生 null 結果。
+[表 9.65](#functions-orderedset-table) 列出了一些使用*有序集合彙總*（ordered-set aggregate）語法的彙總函式。這些函式有時稱為「逆分布」（inverse distribution）函式。它們的彙總輸入由 `ORDER BY` 引出，而且它們還可以接受一個不被彙總、只計算一次的*直接引數*（direct argument）。所有這些函式都會忽略彙總輸入中的 null 值。對於接受 *`fraction`* 參數的函式，比例值必須介於 0 與 1 之間；否則會引發錯誤。不過，null 的 *`fraction`* 值只會產生 null 結果。
 
 <a id="id-1.5.8.27.16"></a><a id="id-1.5.8.27.17"></a><a id="FUNCTIONS-ORDEREDSET-TABLE"></a>
 
-### 表 9.64. 有序集合彙總函式 [#](#functions-orderedset-table) <a href="#functions-orderedset-table" id="functions-orderedset-table"></a>
+### 表 9.65. 有序集合彙總函式 [#](#functions-orderedset-table) <a href="#functions-orderedset-table" id="functions-orderedset-table"></a>
 
 <table border="1" class="table" summary="Ordered-Set Aggregate Functions"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -605,11 +605,11 @@ SELECT count(*) FROM sometable;
 
 <br><a id="id-1.5.8.27.19"></a>
 
-[表 9.65](#functions-hypothetical-table) 所列的每一個「假設集合」（hypothetical-set）彙總函式，都與[第 9.22 節](functions-window.md)中定義的同名 window 函式相關聯。在每一種情況下，彙總函式的結果，就是假如將由 *`args`* 建構的「假設」資料列加入由 *`sorted_args`* 所代表的已排序資料列群組中，相關聯的 window 函式會回傳的值。對於這些函式中的每一個，*`args`* 中給定的直接引數清單，必須與 *`sorted_args`* 中給定之彙總引數的數量與型別相符。與大多數內建彙總函式不同，這些彙總函式不是嚴格的，也就是說，它們不會捨棄包含 null 的輸入資料列。null 值會依照 `ORDER BY` 子句所指定的規則排序。
+[表 9.66](#functions-hypothetical-table) 所列的每一個「假設集合」（hypothetical-set）彙總函式，都與[第 9.23 節](functions-window.md)中定義的同名 window 函式相關聯。在每一種情況下，彙總函式的結果，就是假如將由 *`args`* 建構的「假設」資料列加入由 *`sorted_args`* 所代表的已排序資料列群組中，相關聯的 window 函式會回傳的值。對於這些函式中的每一個，*`args`* 中給定的直接引數清單，必須與 *`sorted_args`* 中給定之彙總引數的數量與型別相符。與大多數內建彙總函式不同，這些彙總函式不是嚴格的，也就是說，它們不會捨棄包含 null 的輸入資料列。null 值會依照 `ORDER BY` 子句所指定的規則排序。
 
 <a id="FUNCTIONS-HYPOTHETICAL-TABLE"></a>
 
-### 表 9.65. 假設集合彙總函式 [#](#functions-hypothetical-table) <a href="#functions-hypothetical-table" id="functions-hypothetical-table"></a>
+### 表 9.66. 假設集合彙總函式 [#](#functions-hypothetical-table) <a href="#functions-hypothetical-table" id="functions-hypothetical-table"></a>
 
 <table border="1" class="table" summary="Hypothetical-Set Aggregate Functions"><colgroup><col class="col1"/><col class="col2"/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -648,7 +648,7 @@ SELECT count(*) FROM sometable;
 
 <br><a id="FUNCTIONS-GROUPING-TABLE"></a>
 
-### 表 9.66. 分組操作 [#](#functions-grouping-table) <a href="#functions-grouping-table" id="functions-grouping-table"></a>
+### 表 9.67. 分組操作 [#](#functions-grouping-table) <a href="#functions-grouping-table" id="functions-grouping-table"></a>
 
 <table border="1" class="table" summary="Grouping Operations"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -666,7 +666,7 @@ SELECT count(*) FROM sometable;
 
 <br>
 
-[表 9.66](#functions-grouping-table) 所列的分組操作，會與分組集合（請參閱[第 7.2.4 節](../queries/queries-table-expressions.md#queries-grouping-sets)）搭配使用，以區分結果資料列。`GROUPING` 函式的引數實際上不會被評估，但它們必須與相關聯查詢層級之 `GROUP BY` 子句中所給定的運算式完全相符。例如：
+[表 9.67](#functions-grouping-table) 所列的分組操作，會與分組集合（請參閱[第 7.2.4 節](../queries/queries-table-expressions.md#queries-grouping-sets)）搭配使用，以區分結果資料列。`GROUPING` 函式的引數實際上不會被評估，但它們必須與相關聯查詢層級之 `GROUP BY` 子句中所給定的運算式完全相符。例如：
 
 ```
 
@@ -696,4 +696,4 @@ SELECT count(*) FROM sometable;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-aggregate.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-aggregate.html)（原文版本：19.0；核對日期：2026-12-07）
