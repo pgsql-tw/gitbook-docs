@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：63 頁。
+待譯頁面：62 頁。
 
 
 ## 前言
@@ -71,7 +71,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/ddl/ddl-others.md` — 5.15. 其他資料庫物件
 - [x] `the-sql-language/ddl/ddl-depend.md` — 5.16. 相依性追蹤
 - [ ] `the-sql-language/dml/README.md` — 第 6 章：資料操作（待核對）
-- [ ] `the-sql-language/dml/dml-insert.md` — 6.1. 插入資料 #（待核對）
+- [x] `the-sql-language/dml/dml-insert.md` — 6.1. 插入資料
 - [ ] `the-sql-language/dml/dml-update.md` — 6.2. 更新資料 #（待核對）
 - [x] `the-sql-language/dml/dml-delete.md` — 6.3. 刪除資料
 - [ ] `the-sql-language/dml/dml-returning.md` — 6.4. 從修改的資料列回傳資料 #（待核對）
