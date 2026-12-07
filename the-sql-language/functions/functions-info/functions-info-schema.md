@@ -1,10 +1,10 @@
-# 9.27.3. 綱要可見性查詢函式
+# 9.28.3. 綱要可見性查詢函式
 
 <a id="FUNCTIONS-INFO-SCHEMA"></a>
 
-## 9.27.3. 綱要可見性查詢函式 [#](#functions-info-schema) <a href="#functions-info-schema" id="functions-info-schema"></a>
+## 9.28.3. 綱要可見性查詢函式 [#](#functions-info-schema) <a href="#functions-info-schema" id="functions-info-schema"></a>
 
-[表 9.75](#functions-info-schema-table) 列出了用來判斷某個物件在目前的綱要搜尋路徑中是否*可見*的函式。舉例來說，如果一個資料表所屬的綱要位於搜尋路徑中，並且搜尋路徑中較前面的位置沒有同名的資料表，就稱該資料表是可見的。這等同於說，該資料表可以只用名稱來引用，而不需明確的綱要限定。因此，要列出所有可見資料表的名稱：
+[表 9.76](#functions-info-schema-table) 列出了用來判斷某個物件在目前的綱要搜尋路徑中是否*可見*的函式。舉例來說，如果一個資料表所屬的綱要位於搜尋路徑中，並且搜尋路徑中較前面的位置沒有同名的資料表，就稱該資料表是可見的。這等同於說，該資料表可以只用名稱來引用，而不需明確的綱要限定。因此，要列出所有可見資料表的名稱：
 
 ```
 
@@ -15,7 +15,7 @@ SELECT relname FROM pg_class WHERE pg_table_is_visible(oid);
 
 <a id="id-1.5.8.33.5.3"></a><a id="FUNCTIONS-INFO-SCHEMA-TABLE"></a>
 
-### 表 9.75. 綱要可見性查詢函式 [#](#functions-info-schema-table) <a href="#functions-info-schema-table" id="functions-info-schema-table"></a>
+### 表 9.76. 綱要可見性查詢函式 [#](#functions-info-schema-table) <a href="#functions-info-schema-table" id="functions-info-schema-table"></a>
 
 <table border="1" class="table" summary="Schema Visibility Inquiry Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -130,4 +130,4 @@ SELECT pg_type_is_visible('myschema.widget'::regtype);
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
