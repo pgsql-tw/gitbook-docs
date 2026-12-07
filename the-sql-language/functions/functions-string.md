@@ -181,7 +181,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         將 <em class="parameter"><code>string</code></em> 中從第 <em class="parameter"><code>start</code></em> 個字元開始、延伸 <em class="parameter"><code>count</code></em> 個字元的子字串，替換為 <em class="parameter"><code>newsubstring</code></em>。如果省略 <em class="parameter"><code>count</code></em>，預設為 <em class="parameter"><code>newsubstring</code></em> 的長度。
        </p>
 <p>
-<code class="literal">overlay('Txxxxas' placing 'hom' from 2 for 4)</code>
+<code class="literal">overlay('Txxxxas' PLACING 'hom' FROM 2 FOR 4)</code>
         → <code class="returnvalue">Thomas</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.10.5.2.2.14.1.1.1"></a>
@@ -192,7 +192,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         回傳指定的 <em class="parameter"><code>substring</code></em> 在 <em class="parameter"><code>string</code></em> 中第一次出現的起始索引；如果不存在則回傳零。
        </p>
 <p>
-<code class="literal">position('om' in 'Thomas')</code>
+<code class="literal">position('om' IN 'Thomas')</code>
         → <code class="returnvalue">3</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.10.5.2.2.15.1.1.1"></a>
@@ -228,25 +228,25 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         擷取 <em class="parameter"><code>string</code></em> 的子字串：如果有指定，就從第 <em class="parameter"><code>start</code></em> 個字元開始；如果有指定，就在 <em class="parameter"><code>count</code></em> 個字元之後停止。<em class="parameter"><code>start</code></em> 與 <em class="parameter"><code>count</code></em> 至少要提供其中一個。
        </p>
 <p>
-<code class="literal">substring('Thomas' from 2 for 3)</code>
+<code class="literal">substring('Thomas' FROM 2 FOR 3)</code>
         → <code class="returnvalue">hom</code>
 </p>
 <p>
-<code class="literal">substring('Thomas' from 3)</code>
+<code class="literal">substring('Thomas' FROM 3)</code>
         → <code class="returnvalue">omas</code>
 </p>
 <p>
-<code class="literal">substring('Thomas' for 2)</code>
+<code class="literal">substring('Thomas' FOR 2)</code>
         → <code class="returnvalue">Th</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="function">substring</code> ( <em class="parameter"><code>string</code></em> <code class="type">text</code> <code class="literal">FROM</code> <em class="parameter"><code>pattern</code></em> <code class="type">text</code> )
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        擷取第一個符合 POSIX 正規表示式的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        擷取第一個符合 POSIX 正規表示式的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-substring">第 9.7.3.1.1 節</a>。
        </p>
 <p>
-<code class="literal">substring('Thomas' from '...$')</code>
+<code class="literal">substring('Thomas' FROM '...$')</code>
         → <code class="returnvalue">mas</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="function">substring</code> ( <em class="parameter"><code>string</code></em> <code class="type">text</code> <code class="literal">SIMILAR</code> <em class="parameter"><code>pattern</code></em> <code class="type">text</code> <code class="literal">ESCAPE</code> <em class="parameter"><code>escape</code></em> <code class="type">text</code> )
@@ -260,7 +260,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         擷取第一個符合 <acronym class="acronym">SQL</acronym> 正規表示式的子字串；請參閱<a class="xref" href="functions-matching.md#functions-similarto-regexp">第 9.7.2 節</a>。第一種形式自 SQL:2003 起即已規定；第二種形式只存在於 SQL:1999，應視為已過時。
        </p>
 <p>
-<code class="literal">substring('Thomas' similar '%#"o_a#"_' escape '#')</code>
+<code class="literal">substring('Thomas' SIMILAR '%#"o_a#"_' ESCAPE '#')</code>
         → <code class="returnvalue">oma</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.10.5.2.2.20.1.1.1"></a>
@@ -399,7 +399,10 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        將每個單字的第一個字母轉換為大寫，其餘轉換為小寫。單字是由非英數字元分隔的英數字元序列。
+        將每個單字的第一個字母轉換為大寫（若該字母是二合字母，且定序區域設定為 <code class="literal">ICU</code> 或 <code class="literal">builtin</code> <code class="literal">PG_UNICODE_FAST</code>，則轉換為首字大寫形式），其餘轉換為小寫。使用 <code class="literal">libc</code> 或 <code class="literal">builtin</code> 區域設定提供者時，單字是由非英數字元分隔的英數字元序列；使用 ICU 區域設定提供者時，單字則依 <a class="ulink" href="https://unicode-org.github.io/icu-docs/apidoc/dev/icu4c/ustring_8h.html#a47602e2c2012d77ee91908b9bbfdc063" target="_top">u_strToTitle ICU 函式</a>的規則分隔。
+       </p>
+<p>
+        這個函式主要用於方便顯示；由於不同區域設定提供者之間以及不同 ICU 版本之間的差異，不應依賴其特定結果。如果需要特定的單字邊界規則，建議撰寫自訂函式。
        </p>
 <p>
 <code class="literal">initcap('hi THOMAS')</code>
@@ -459,12 +462,12 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">900150983cd24fb0​d6963f7d28e17f72</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.10.7.2.2.12.1.1.1"></a>
-<code class="function">parse_ident</code> ( <em class="parameter"><code>qualified_identifier</code></em> <code class="type">text</code>
-        [<span class="optional">, <em class="parameter"><code>strict_mode</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">true</code> </span>] )
+<code class="function">parse_ident</code> ( <em class="parameter"><code>str</code></em> <code class="type">text</code>
+        [<span class="optional">, <em class="parameter"><code>strict</code></em> <code class="type">boolean</code> <code class="literal">DEFAULT</code> <code class="literal">true</code> </span>] )
         → <code class="returnvalue">text[]</code>
 </p>
 <p>
-        將 <em class="parameter"><code>qualified_identifier</code></em> 拆分成識別符號陣列，並移除個別識別符號的所有引號。預設情況下，最後一個識別符號之後的額外字元會被視為錯誤；但如果第二個參數為 <code class="literal">false</code>，這類額外字元就會被忽略。（這種行為對於剖析函式等物件的名稱很有用。）請注意，這個函式不會截斷過長的識別符號。如果你想要截斷，可以將結果轉換為 <code class="type">name[]</code>。
+        將限定識別符號 <em class="parameter"><code>str</code></em> 拆分成識別符號陣列，並移除個別識別符號的所有引號。預設情況下，最後一個識別符號之後的額外字元會被視為錯誤；但如果第二個參數為 <code class="literal">false</code>，這類額外字元就會被忽略。（這種行為對於剖析函式等物件的名稱很有用。）請注意，這個函式不會截斷過長的識別符號。如果你想要截斷，可以將結果轉換為 <code class="type">name[]</code>。
        </p>
 <p>
 <code class="literal">parse_ident('"SomeSchema".someTable')</code>
@@ -541,7 +544,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">integer</code>
 </p>
 <p>
-        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 在 <em class="parameter"><code>string</code></em> 中相符的次數；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 在 <em class="parameter"><code>string</code></em> 中相符的次數；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-count">第 9.7.3.1.2 節</a>。
        </p>
 <p>
 <code class="literal">regexp_count('123456789012', '\d\d\d', 2)</code>
@@ -557,7 +560,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">integer</code>
 </p>
 <p>
-        回傳在 <em class="parameter"><code>string</code></em> 中第 <em class="parameter"><code>N</code></em> 次與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符之處的位置；如果沒有這樣的相符則回傳零；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        回傳在 <em class="parameter"><code>string</code></em> 中第 <em class="parameter"><code>N</code></em> 次與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符之處的位置；如果沒有這樣的相符則回傳零；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-instr">第 9.7.3.1.3 節</a>。
        </p>
 <p>
 <code class="literal">regexp_instr('ABCDEF', 'c(.)(..)', 1, 1, 0, 'i')</code>
@@ -573,7 +576,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
-        檢查 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 是否在 <em class="parameter"><code>string</code></em> 中有相符的項目；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        檢查 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 是否在 <em class="parameter"><code>string</code></em> 中有相符的項目；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-like">第 9.7.3.1.4 節</a>。
        </p>
 <p>
 <code class="literal">regexp_like('Hello World', 'world$', 'i')</code>
@@ -584,7 +587,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text[]</code>
 </p>
 <p>
-        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 與 <em class="parameter"><code>string</code></em> 第一次相符之內的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 與 <em class="parameter"><code>string</code></em> 第一次相符之內的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-match">第 9.7.3.1.5 節</a>。
        </p>
 <p>
 <code class="literal">regexp_match('foobarbequebaz', '(bar)(beque)')</code>
@@ -595,7 +598,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">setof text[]</code>
 </p>
 <p>
-        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 與 <em class="parameter"><code>string</code></em> 第一次相符之內的子字串；如果使用了 <code class="literal">g</code> 旗標，則回傳所有這類相符之內的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        回傳 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 與 <em class="parameter"><code>string</code></em> 第一次相符之內的子字串；如果使用了 <code class="literal">g</code> 旗標，則回傳所有這類相符之內的子字串；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-matches">第 9.7.3.1.6 節</a>。
        </p>
 <p>
 <code class="literal">regexp_matches('foobarbequebaz', 'ba.', 'g')</code>
@@ -611,7 +614,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        替換與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 第一次相符的子字串；如果使用了 <code class="literal">g</code> 旗標，則替換所有這類相符；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        替換與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 第一次相符的子字串；如果使用了 <code class="literal">g</code> 旗標，則替換所有這類相符；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-replace">第 9.7.3.1.7 節</a>。
        </p>
 <p>
 <code class="literal">regexp_replace('Thomas', '.[mN]a.', 'M')</code>
@@ -624,7 +627,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        替換第 <em class="parameter"><code>N</code></em> 次與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符的子字串；如果 <em class="parameter"><code>N</code></em> 為零，則替換所有這類相符；並從第 <em class="parameter"><code>start</code></em> 個字元開始搜尋 <em class="parameter"><code>string</code></em>。如果省略 <em class="parameter"><code>N</code></em>，預設為 1。請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        替換第 <em class="parameter"><code>N</code></em> 次與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符的子字串；如果 <em class="parameter"><code>N</code></em> 為零，則替換所有這類相符；並從第 <em class="parameter"><code>start</code></em> 個字元開始搜尋 <em class="parameter"><code>string</code></em>。如果省略 <em class="parameter"><code>N</code></em>，預設為 1。請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-replace">第 9.7.3.1.7 節</a>。
        </p>
 <p>
 <code class="literal">regexp_replace('Thomas', '.', 'X', 3, 2)</code>
@@ -639,7 +642,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text[]</code>
 </p>
 <p>
-        使用 POSIX 正規表示式作為分隔符號來拆分 <em class="parameter"><code>string</code></em>，產生一個結果陣列；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        使用 POSIX 正規表示式作為分隔符號來拆分 <em class="parameter"><code>string</code></em>，產生一個結果陣列；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-split-to-array">第 9.7.3.1.9 節</a>。
        </p>
 <p>
 <code class="literal">regexp_split_to_array('hello world', '\s+')</code>
@@ -650,7 +653,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">setof text</code>
 </p>
 <p>
-        使用 POSIX 正規表示式作為分隔符號來拆分 <em class="parameter"><code>string</code></em>，產生一個結果集合；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        使用 POSIX 正規表示式作為分隔符號來拆分 <em class="parameter"><code>string</code></em>，產生一個結果集合；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-split-to-table">第 9.7.3.1.8 節</a>。
        </p>
 <p>
 <code class="literal">regexp_split_to_table('hello world', '\s+')</code>
@@ -669,7 +672,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        回傳 <em class="parameter"><code>string</code></em> 中第 <em class="parameter"><code>N</code></em> 個與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符的子字串；如果沒有這樣的相符，則回傳 <code class="literal">NULL</code>；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp">第 9.7.3 節</a>。
+        回傳 <em class="parameter"><code>string</code></em> 中第 <em class="parameter"><code>N</code></em> 個與 POSIX 正規表示式 <em class="parameter"><code>pattern</code></em> 相符的子字串；如果沒有這樣的相符，則回傳 <code class="literal">NULL</code>；請參閱<a class="xref" href="functions-matching/functions-posix-regexp.md#functions-posix-regexp-substr">第 9.7.3.1.10 節</a>。
        </p>
 <p>
 <code class="literal">regexp_substr('ABCDEF', 'c(.)(..)', 1, 1, 'i')</code>
@@ -924,7 +927,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
 
 `concat`、`concat_ws` 與 `format` 函式是可變參數（variadic）函式，因此可以將要串接或格式化的值，以標有 `VARIADIC` 關鍵字的陣列形式傳入（請參閱[第 36.5.6 節](../../server-programming/extend/xfunc-sql.md#xfunc-sql-variadic-functions)）。陣列的元素會被視為函式的個別一般引數。如果可變參數陣列引數為 NULL，`concat` 與 `concat_ws` 會回傳 NULL，但 `format` 會將 NULL 視為零個元素的陣列。
 
-另請參閱[第 9.21 節](functions-aggregate.md)中的彙總函式 `string_agg`，以及[表 9.13](functions-binarystring.md#functions-binarystring-conversions) 中用於在字串與 `bytea` 型別之間轉換的函式。
+另請參閱[第 9.22 節](functions-aggregate.md)中的彙總函式 `string_agg`，以及[表 9.13](functions-binarystring.md#functions-binarystring-conversions) 中用於在字串與 `bytea` 型別之間轉換的函式。
 
 <a id="FUNCTIONS-STRING-FORMAT"></a>
 
@@ -986,7 +989,7 @@ SELECT format('INSERT INTO %I VALUES(%L)', 'Foo bar', E'O\'Reilly');
 Result: INSERT INTO "Foo bar" VALUES('O''Reilly')
 
 SELECT format('INSERT INTO %I VALUES(%L)', 'locations', 'C:\Program Files');
-Result: INSERT INTO locations VALUES('C:\Program Files')
+Result: INSERT INTO locations VALUES(E'C:\\Program Files')
 ```
 
 以下是使用 *`width`* 欄位與 `-` 旗標的範例：
@@ -1038,4 +1041,4 @@ Result: Testing three, two, three
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-string.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-string.html)（原文版本：19.0；核對日期：2026-12-07）
