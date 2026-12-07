@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：53 頁。
+待譯頁面：52 頁。
 
 
 ## 前言
@@ -77,7 +77,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/dml/dml-returning.md` — 6.4. 從修改的資料列回傳資料
 - [ ] `the-sql-language/queries/README.md` — 第 7 章 查詢（待核對）
 - [x] `the-sql-language/queries/queries-overview.md` — 7.1. 概觀
-- [ ] `the-sql-language/queries/queries-table-expressions.md` — 7.2. 資料表運算式 #（待核對）
+- [x] `the-sql-language/queries/queries-table-expressions.md` — 7.2. 資料表運算式
 - [x] `the-sql-language/queries/queries-select-lists.md` — 7.3. 選取清單
 - [ ] `the-sql-language/queries/queries-union.md` — 7.4. 組合查詢（UNION、INTERSECT、EXCEPT） #（待核對）
 - [x] `the-sql-language/queries/queries-order.md` — 7.5. 排序資料列（`ORDER BY`）

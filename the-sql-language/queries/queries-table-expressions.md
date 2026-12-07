@@ -35,7 +35,7 @@ FROM table_reference [, table_reference [, ...]]
 
 當資料表參照所指名的資料表是某個資料表繼承階層的父資料表時，除非資料表名稱前面有關鍵字 `ONLY`，否則該資料表參照不只會產生該資料表的資料列，還會產生其所有後代資料表的資料列。不過，該參照只會產生出現在所指名資料表中的欄位；在子資料表中新增的任何欄位都會被忽略。
 
-除了在資料表名稱前面寫 `ONLY` 之外，你也可以在資料表名稱後面寫 `*`，明確指定要包含後代資料表。現在已經沒有真正的理由再使用這種語法，因為搜尋後代資料表現在一律是預設行為。不過，為了與舊版相容，仍然支援這種語法。
+你可以在資料表名稱後面寫 `*`，明確指定要包含後代資料表，這與 `ONLY` 的作用相反。現在已經沒有真正的理由再寫 `*`，因為自 PostgreSQL 10 版起，搜尋後代資料表就一直是預設行為。不過，為了與舊版相容，仍然支援這種寫法。
 
 <a id="QUERIES-JOIN"></a>
 
@@ -358,7 +358,7 @@ ROWS FROM( function_call [, ... ] ) [WITH ORDINALITY] [[AS] table_alias [(column
 
 如果指定了 `WITH ORDINALITY` 子句，函式結果欄位中會額外加入一個 `bigint` 型別的欄位。這個欄位會為函式結果集合的資料列編號，從 1 開始。（這是 SQL 標準 `UNNEST ... WITH ORDINALITY` 語法的一般化。）預設情況下，序號欄位的名稱是 `ordinality`，但可以使用 `AS` 子句為它指定其他的欄位名稱。
 
-特殊的資料表函式 `UNNEST` 可以用任意數量的陣列參數呼叫，它會回傳對應數量的欄位，就如同對每個參數分別呼叫 `UNNEST`（[第 9.19 節](../functions/functions-array.md)），再使用 `ROWS FROM` 結構組合起來一樣。
+特殊的資料表函式 `UNNEST` 可以用任意數量的陣列參數呼叫，它會回傳對應數量的欄位，就如同對每個參數分別呼叫 `UNNEST`（[第 9.20 節](../functions/functions-array.md)），再使用 `ROWS FROM` 結構組合起來一樣。
 
 ```
 
@@ -612,7 +612,7 @@ SELECT select_list
 (3 rows)
 ```
 
-這裡的 `sum` 是一個彙總函式，會對整個群組計算出單一值。關於可用彙總函式的更多資訊，請參閱[第 9.21 節](../functions/functions-aggregate.md)。
+這裡的 `sum` 是一個彙總函式，會對整個群組計算出單一值。關於可用彙總函式的更多資訊，請參閱[第 9.22 節](../functions/functions-aggregate.md)。
 
 ### 提示
 
@@ -633,7 +633,7 @@ SELECT product_id, p.name, (sum(s.units) * p.price) AS sales
 
 如果 products 資料表被設定為例如以 `product_id` 作為主鍵，那麼在上面的範例中只要依 `product_id` 分組就夠了，因為名稱與價格會*函數相依*（functionally dependent）於產品 ID，因此對於每個產品 ID 群組要回傳哪個名稱與價格值，並不會有歧義。
 
-在嚴格的 SQL 中，`GROUP BY` 只能依來源資料表的欄位分組，但 PostgreSQL 將其擴充為也允許 `GROUP BY` 依選取清單中的欄位分組。也允許依值運算式而非單純的欄位名稱分組。
+在嚴格的 SQL 中，`GROUP BY` 只能依來源資料表的欄位分組，但 PostgreSQL 將其擴充為也允許 `GROUP BY` 依選取清單中的欄位分組。也允許依值運算式而非單純的欄位名稱分組（但 `GROUP BY` 運算式不能包含彙總函式或視窗函式）。
 
 <a id="id-1.5.6.6.7.14"></a>
 
@@ -712,7 +712,7 @@ SELECT product_id, p.name, (sum(s.units) * (p.price - p.cost)) AS profit
 
 `GROUPING SETS` 的每個子清單可以指定零個或多個欄位或運算式，其解讀方式就如同它們直接寫在 `GROUP BY` 子句中一樣。空的分組集合表示所有資料列都會彙總為單一群組（即使沒有任何輸入資料列也會輸出），如同前面所述沒有 `GROUP BY` 子句之彙總函式的情況。
 
-在未出現某些分組欄位或運算式的分組集合所產生的結果資料列中，對這些欄位或運算式的參照會被 null 值取代。要區分某筆輸出資料列是由哪一種分組產生的，請參閱[表 9.66](../functions/functions-aggregate.md#functions-grouping-table)。
+在未出現某些分組欄位或運算式的分組集合所產生的結果資料列中，對這些欄位或運算式的參照會被 null 值取代。要區分某筆輸出資料列是由哪一種分組產生的，請參閱[表 9.67](../functions/functions-aggregate.md#functions-grouping-table)。
 
 系統提供了簡寫表示法，用來指定兩種常見的分組集合類型。下列形式的子句
 
@@ -883,7 +883,7 @@ GROUP BY GROUPING SETS (
 
 <a id="id-1.5.6.6.9.2"></a>
 
-如果查詢包含任何 window 函式（請參閱[第 3.5 節](../../tutorial/tutorial-advanced/tutorial-window.md)、[第 9.22 節](../functions/functions-window.md)與[第 4.2.8 節](../sql-syntax/sql-expressions.md#syntax-window-functions)），這些函式會在所有分組、彙總與 `HAVING` 過濾完成之後才求值。也就是說，如果查詢使用了任何彙總函式、`GROUP BY` 或 `HAVING`，那麼 window 函式所看到的資料列是群組資料列，而不是來自 `FROM`/`WHERE` 的原始資料表資料列。
+如果查詢包含任何 window 函式（請參閱[第 3.5 節](../../tutorial/tutorial-advanced/tutorial-window.md)、[第 9.23 節](../functions/functions-window.md)與[第 4.2.8 節](../sql-syntax/sql-expressions.md#syntax-window-functions)），這些函式會在所有分組、彙總與 `HAVING` 過濾完成之後才求值。也就是說，如果查詢使用了任何彙總函式、`GROUP BY` 或 `HAVING`，那麼 window 函式所看到的資料列是群組資料列，而不是來自 `FROM`/`WHERE` 的原始資料表資料列。
 
 使用多個 window 函式時，所有在其視窗定義中具有等價 `PARTITION BY` 與 `ORDER BY` 子句的 window 函式，都保證會看到相同的輸入資料列順序，即使 `ORDER BY` 並未唯一決定該順序也一樣。不過，對於具有不同 `PARTITION BY` 或 `ORDER BY` 規格的函式，其求值則沒有任何保證。（在這種情況下，window 函式求值的各個階段之間通常需要一個排序步驟，而該排序並不保證會保留其 `ORDER BY` 視為等價之資料列的順序。）
 
@@ -891,4 +891,4 @@ GROUP BY GROUPING SETS (
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/queries-table-expressions.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/queries-table-expressions.html)（原文版本：19.0；核對日期：2026-12-07）
