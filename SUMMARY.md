@@ -65,7 +65,7 @@
     * [7.2. 資料表運算式 #](the-sql-language/queries/queries-table-expressions.md)
     * [7.3. 選取清單 #](the-sql-language/queries/queries-select-lists.md)
     * [7.4. 組合查詢（UNION、INTERSECT、EXCEPT） #](the-sql-language/queries/queries-union.md)
-    * [7.5. 排序資料列（ORDER BY） #](the-sql-language/queries/queries-order.md)
+    * [7.5. 排序資料列（`ORDER BY`） #](the-sql-language/queries/queries-order.md)
     * [7.6. `LIMIT` 與 `OFFSET` #](the-sql-language/queries/queries-limit.md)
     * [7.7. VALUES 清單 #](the-sql-language/queries/queries-values.md)
     * [7.8. WITH 查詢（通用資料表運算式） #](the-sql-language/queries/queries-with.md)
