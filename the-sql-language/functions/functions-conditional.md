@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-CONDITIONAL"></a>
 
-## 9.18. 條件運算式 [#](#functions-conditional) <a href="#functions-conditional" id="functions-conditional"></a>
+## 9.19. 條件運算式 [#](#functions-conditional) <a href="#functions-conditional" id="functions-conditional"></a>
 
-[9.18.1. `CASE`](functions-conditional.md#functions-case)
+[9.19.1. `CASE`](functions-conditional.md#functions-case)
 
-[9.18.2. `COALESCE`](functions-conditional.md#functions-coalesce-nvl-ifnull)
+[9.19.2. `COALESCE`](functions-conditional.md#functions-coalesce-nvl-ifnull)
 
-[9.18.3. `NULLIF`](functions-conditional.md#functions-nullif)
+[9.19.3. `NULLIF`](functions-conditional.md#functions-nullif)
 
-[9.18.4. `GREATEST` 與 `LEAST`](functions-conditional.md#functions-greatest-least)
+[9.19.4. `GREATEST` 與 `LEAST`](functions-conditional.md#functions-greatest-least)
 
 <a id="id-1.5.8.24.2"></a><a id="id-1.5.8.24.3"></a>
 
@@ -24,7 +24,7 @@
 
 <a id="FUNCTIONS-CASE"></a>
 
-### 9.18.1. `CASE` [#](#functions-case) <a href="#functions-case" id="functions-case"></a>
+### 9.19.1. `CASE` [#](#functions-case) <a href="#functions-case" id="functions-case"></a>
 
 SQL 的 `CASE` 運算式是一種通用的條件運算式，類似於其他程式語言中的 if/else 陳述式：
 
@@ -111,7 +111,7 @@ SELECT ... WHERE CASE WHEN x <> 0 THEN y/x > 1.5 ELSE false END;
 
 <a id="FUNCTIONS-COALESCE-NVL-IFNULL"></a>
 
-### 9.18.2. `COALESCE` [#](#functions-coalesce-nvl-ifnull) <a href="#functions-coalesce-nvl-ifnull" id="functions-coalesce-nvl-ifnull"></a>
+### 9.19.2. `COALESCE` [#](#functions-coalesce-nvl-ifnull) <a href="#functions-coalesce-nvl-ifnull" id="functions-coalesce-nvl-ifnull"></a>
 
 <a id="id-1.5.8.24.8.2"></a><a id="id-1.5.8.24.8.3"></a><a id="id-1.5.8.24.8.4"></a>
 
@@ -135,7 +135,7 @@ SELECT COALESCE(description, short_description, '(none)') ...
 
 <a id="FUNCTIONS-NULLIF"></a>
 
-### 9.18.3. `NULLIF` [#](#functions-nullif) <a href="#functions-nullif" id="functions-nullif"></a>
+### 9.19.3. `NULLIF` [#](#functions-nullif) <a href="#functions-nullif" id="functions-nullif"></a>
 
 <a id="id-1.5.8.24.9.2"></a>
 
@@ -159,7 +159,7 @@ SELECT NULLIF(value, '(none)') ...
 
 <a id="FUNCTIONS-GREATEST-LEAST"></a>
 
-### 9.18.4. `GREATEST` 與 `LEAST` [#](#functions-greatest-least) <a href="#functions-greatest-least" id="functions-greatest-least"></a>
+### 9.19.4. `GREATEST` 與 `LEAST` [#](#functions-greatest-least) <a href="#functions-greatest-least" id="functions-greatest-least"></a>
 
 <a id="id-1.5.8.24.10.2"></a><a id="id-1.5.8.24.10.3"></a>
 
@@ -179,4 +179,4 @@ LEAST(value [, ...])
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-conditional.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-conditional.html)（原文版本：19.0；核對日期：2026-12-07）
