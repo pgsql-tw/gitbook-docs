@@ -86,7 +86,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         將 <em class="parameter"><code>bytes</code></em> 中從第 <em class="parameter"><code>start</code></em> 個位元組開始、延伸 <em class="parameter"><code>count</code></em> 個位元組的子字串，替換為 <em class="parameter"><code>newsubstring</code></em>。如果省略 <em class="parameter"><code>count</code></em>，預設為 <em class="parameter"><code>newsubstring</code></em> 的長度。
        </p>
 <p>
-<code class="literal">overlay('\x1234567890'::bytea placing '\002\003'::bytea from 2 for 3)</code>
+<code class="literal">overlay('\x1234567890'::bytea PLACING '\002\003'::bytea FROM 2 FOR 3)</code>
         → <code class="returnvalue">\x12020390</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.11.5.2.2.7.1.1.1"></a>
@@ -97,7 +97,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         回傳指定的 <em class="parameter"><code>substring</code></em> 在 <em class="parameter"><code>bytes</code></em> 中第一次出現的起始索引；如果不存在則回傳零。
        </p>
 <p>
-<code class="literal">position('\x5678'::bytea in '\x1234567890'::bytea)</code>
+<code class="literal">position('\x5678'::bytea IN '\x1234567890'::bytea)</code>
         → <code class="returnvalue">3</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.11.5.2.2.8.1.1.1"></a>
@@ -120,7 +120,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
         擷取 <em class="parameter"><code>bytes</code></em> 的子字串：如果有指定，就從第 <em class="parameter"><code>start</code></em> 個位元組開始；如果有指定，就在 <em class="parameter"><code>count</code></em> 個位元組之後停止。<em class="parameter"><code>start</code></em> 與 <em class="parameter"><code>count</code></em> 至少要提供其中一個。
        </p>
 <p>
-<code class="literal">substring('\x1234567890'::bytea from 3 for 2)</code>
+<code class="literal">substring('\x1234567890'::bytea FROM 3 FOR 2)</code>
         → <code class="returnvalue">\x5678</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.11.5.2.2.10.1.1.1"></a>
@@ -420,7 +420,7 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
        → <code class="returnvalue">text</code>
 </p>
 <p>
-       將二進位資料編碼為文字表示；支援的 <em class="parameter"><code>format</code></em> 值為：<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-BASE64"><code class="literal">base64</code></a>、<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-ESCAPE"><code class="literal">escape</code></a>、<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-HEX"><code class="literal">hex</code></a>。
+       將二進位資料編碼為文字表示；支援的 <em class="parameter"><code>format</code></em> 值為：<a class="link" href="functions-binarystring.md#encode-format-base32hex"><code class="literal">base32hex</code></a>、<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-BASE64"><code class="literal">base64</code></a>、<a class="link" href="functions-binarystring.md#encode-format-base64url"><code class="literal">base64url</code></a>、<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-ESCAPE"><code class="literal">escape</code></a>、<a class="link" href="functions-binarystring.md#ENCODE-FORMAT-HEX"><code class="literal">hex</code></a>。
       </p>
 <p>
 <code class="literal">encode('123\000\001', 'base64')</code>
@@ -443,34 +443,23 @@ SQL 定義了一些使用關鍵字而非逗號來分隔引數的字串函式。�
 
 `encode` 與 `decode` 函式支援下列文字格式：
 
-<a id="ENCODE-FORMAT-BASE64"></a>
-
-base64 <a id="id-1.5.8.11.12.3.1.1.1"></a> [#](#ENCODE-FORMAT-BASE64)
-:   `base64` 格式即 [RFC 2045 第 6.8 節](https://datatracker.ietf.org/doc/html/rfc2045#section-6.8)所定義的格式。依照該 RFC，編碼後的行會在 76 個字元處斷行。不過，行尾只使用換行字元，而不是 MIME 的 CRLF 行尾標記。`decode` 函式會忽略歸位字元、換行字元、空白與 tab 字元。除此之外，當提供給 `decode` 的 base64 資料無效時——包括尾端填補不正確的情況——就會引發錯誤。
-<a id="ENCODE-FORMAT-ESCAPE"></a>
-
-escape <a id="id-1.5.8.11.12.3.2.1.1"></a> [#](#ENCODE-FORMAT-ESCAPE)
-:   `escape` 格式會將零位元組以及最高位元已設定的位元組轉換為八進位跳脫序列（`\`*`nnn`*），並將反斜線重複。其他的位元組值則按字面表示。如果反斜線後面接的既不是第二個反斜線，也不是三個八進位數字，`decode` 函式就會引發錯誤；其他的位元組值則原樣接受。
-<a id="ENCODE-FORMAT-HEX"></a>
-
-hex <a id="id-1.5.8.11.12.3.3.1.1"></a> [#](#ENCODE-FORMAT-HEX)
-:   `hex` 格式將每 4 個位元的資料表示為一個十六進位數字（`0` 到 `f`），並先寫出每個位元組的高位數字。`encode` 函式會以小寫輸出 `a`-`f` 的十六進位數字。由於最小的資料單位是 8 個位元，`encode` 回傳的字元數一定是偶數。`decode` 函式接受大寫或小寫的 `a`-`f` 字元。當提供給 `decode` 的十六進位資料無效時——包括提供了奇數個字元的情況——就會引發錯誤。
+<div class="variablelist"><dl class="variablelist"><dt><a id="ENCODE-FORMAT-BASE32HEX"></a><a href="#encode-format-base32hex" id="encode-format-base32hex"></a><span class="term">base32hex</span></dt><dd><p><code class="literal">base32hex</code> 格式即 <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc4648#section-7" target="_top">RFC 4648 第 7 節</a>所定義的格式。它使用延伸十六進位字母表（<code class="literal">0</code>-<code class="literal">9</code> 與 <code class="literal">A</code>-<code class="literal">V</code>），在逐位元組比較時能保持編碼後資料的排序順序。<code class="literal">encode</code> 函式產生的輸出會以 <code class="literal">'='</code> 填補，而 <code class="literal">decode</code> 則同時接受有填補與無填補的輸入。解碼時不區分大小寫，並會忽略空白字元。</p><p>這種格式適合用來以精簡、可逐位元組排序的格式編碼 UUID：<code class="literal">rtrim(encode(uuid_value::bytea, 'base32hex'), '=')</code> 會產生 26 個字元的字串，相較之下標準的 UUID 表示法為 36 個字元。</p><div class="note"><h3 class="title">注意</h3><p>若要維持編碼後資料的字典排序順序，請確保文字是以 C 定序排序（例如使用 <code class="literal">COLLATE "C"</code>）。自然語言的定序可能會以不同的方式排序字元，而破壞排序順序。</p></div></dd><dt><a id="ENCODE-FORMAT-BASE64"></a><a id="id-1.5.8.11.12.3.1.1.1"></a><span class="term">base64</span></dt><dd><p><code class="literal">base64</code> 格式即 <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc2045#section-6.8" target="_top">RFC 2045 第 6.8 節</a>所定義的格式。依照該 RFC，編碼後的行會在 76 個字元處斷行。不過，行尾只使用換行字元，而不是 MIME 的 CRLF 行尾標記。<code class="literal">decode</code> 函式會忽略歸位字元、換行字元、空白與 tab 字元。除此之外，當提供給 <code class="literal">decode</code> 的 base64 資料無效時——包括尾端填補不正確的情況——就會引發錯誤。</p></dd><dt><a id="ENCODE-FORMAT-BASE64URL"></a><a href="#encode-format-base64url" id="encode-format-base64url"></a><span class="term">base64url</span></dt><dd><p><code class="literal">base64url</code> 格式即 <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc4648#section-5" target="_top">RFC 4648 第 5 節</a>所定義的格式，是一種可安全用於檔案名稱與 URL 的 <code class="literal">base64</code> 變體。<code class="literal">base64url</code> 字母表以 <code class="literal">'-'</code> 取代 <code class="literal">'+'</code>、以 <code class="literal">'_'</code> 取代 <code class="literal">'/'</code>，並且省略 <code class="literal">'='</code> 填補字元。</p></dd><dt><a id="ENCODE-FORMAT-ESCAPE"></a><a id="id-1.5.8.11.12.3.2.1.1"></a><span class="term">escape</span></dt><dd><p><code class="literal">escape</code> 格式會將零位元組以及最高位元已設定的位元組轉換為八進位跳脫序列（<code class="literal">\</code><em class="replaceable"><code>nnn</code></em>），並將反斜線重複。其他的位元組值則按字面表示。如果反斜線後面接的既不是第二個反斜線，也不是三個八進位數字，<code class="literal">decode</code> 函式就會引發錯誤；其他的位元組值則原樣接受。</p></dd><dt><a id="ENCODE-FORMAT-HEX"></a><a id="id-1.5.8.11.12.3.3.1.1"></a><span class="term">hex</span></dt><dd><p><code class="literal">hex</code> 格式將每 4 個位元的資料表示為一個十六進位數字（<code class="literal">0</code> 到 <code class="literal">f</code>），並先寫出每個位元組的高位數字。<code class="literal">encode</code> 函式會以小寫輸出 <code class="literal">a</code>-<code class="literal">f</code> 的十六進位數字。由於最小的資料單位是 8 個位元，<code class="literal">encode</code> 回傳的字元數一定是偶數。<code class="literal">decode</code> 函式接受大寫或小寫的 <code class="literal">a</code>-<code class="literal">f</code> 字元。當提供給 <code class="literal">decode</code> 的十六進位資料無效時——包括提供了奇數個字元的情況——就會引發錯誤。</p></dd></dl></div>
 
 此外，整數值可以與 `bytea` 型別互相轉換。將整數轉換為 `bytea` 會產生 2、4 或 8 個位元組，取決於整數型別的寬度。結果是該整數的二補數表示，最高有效位元組在前。一些範例：
 
 ```
 
 1234::smallint::bytea          \x04d2
-cast(1234 as bytea)            \x000004d2
-cast(-1234 as bytea)           \xfffffb2e
+cast(1234 AS bytea)            \x000004d2
+cast(-1234 AS bytea)           \xfffffb2e
 '\x8000'::bytea::smallint      -32768
 '\x8000'::bytea::integer       32768
 ```
 
 如果 `bytea` 的長度超過整數型別的寬度，將 `bytea` 轉換為整數就會引發錯誤。
 
-另請參閱[第 9.21 節](functions-aggregate.md)中的彙總函式 `string_agg`，以及[第 33.4 節](../../client-interfaces/largeobjects/lo-funcs.md)中的大型物件函式。
+另請參閱[第 9.22 節](functions-aggregate.md)中的彙總函式 `string_agg`，以及[第 33.4 節](../../client-interfaces/largeobjects/lo-funcs.md)中的大型物件函式。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-binarystring.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-binarystring.html)（原文版本：19.0；核對日期：2026-12-07）
