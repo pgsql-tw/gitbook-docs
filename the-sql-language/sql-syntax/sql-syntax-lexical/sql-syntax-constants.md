@@ -111,8 +111,6 @@ U&'d!0061t!+000061' UESCAPE '!'
 
 如果伺服器編碼不是 UTF-8，這些跳脫序列所識別的 Unicode 碼位會轉換為實際的伺服器編碼；如果無法轉換，就會回報錯誤。
 
-此外，字串常數的 Unicode 跳脫語法只有在設定參數 [standard_conforming_strings](../../../server-administration/runtime-config/runtime-config-compatible.md#GUC-STANDARD-CONFORMING-STRINGS) 開啟時才有作用。這是因為否則這種語法可能會混淆剖析 SQL 陳述式的用戶端，進而可能導致 SQL 注入（SQL injection）等類似的安全問題。如果這個參數設為 off，這種語法會被拒絕並產生錯誤訊息。
-
 <a id="SQL-SYNTAX-DOLLAR-QUOTING"></a>
 
 ### 4.1.2.4. 錢號引用的字串常數 [#](#sql-syntax-dollar-quoting) <a href="#sql-syntax-dollar-quoting" id="sql-syntax-dollar-quoting"></a>
@@ -271,4 +269,4 @@ typename ( 'string' )
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/sql-syntax-lexical.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/sql-syntax-lexical.html)（原文版本：19.0；核對日期：2026-12-07）
