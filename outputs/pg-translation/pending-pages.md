@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：115 頁。
+待譯頁面：114 頁。
 
 
 ## 前言
@@ -120,7 +120,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/functions/functions-string.md` — 9.4. 字串函式與運算子 #（待核對）
 - [ ] `the-sql-language/functions/functions-binarystring.md` — 9.5. 二進位字串函式與運算子 #（待核對）
 - [x] `the-sql-language/functions/functions-bitstring.md` — 9.6. 位元字串函式與運算子
-- [ ] `the-sql-language/functions/functions-matching.md` — 9.7. 模式比對 #（待核對）
+- [x] `the-sql-language/functions/functions-matching.md` — 9.7. 模式比對
 - [ ] `the-sql-language/functions/functions-matching/functions-posix-regexp.md` — 9.7.3. POSIX 正規表示式（待核對）
 - [x] `the-sql-language/functions/functions-formatting.md` — 9.8. 資料型別格式化函式
 - [x] `the-sql-language/functions/functions-datetime.md` — 9.9. 日期／時間函式與運算子

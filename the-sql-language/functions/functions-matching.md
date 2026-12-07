@@ -75,10 +75,6 @@ string NOT LIKE pattern [ESCAPE escape-character]
 
 若要比對字面上的底線或百分比符號，而不比對其他字元，*`pattern`* 中對應的字元前面必須加上跳脫字元。預設的跳脫字元是反斜線，但可以使用 `ESCAPE` 子句選擇其他字元。若要比對跳脫字元本身，請寫兩個跳脫字元。
 
-### 注意
-
-如果你關閉了 [standard_conforming_strings](../../server-administration/runtime-config/runtime-config-compatible.md#GUC-STANDARD-CONFORMING-STRINGS)，你在字面字串常數中寫的所有反斜線都需要重複寫兩次。詳情請參閱[第 4.1.2.1 節](../sql-syntax/sql-syntax-lexical/sql-syntax-constants.md#sql-syntax-strings)。
-
 也可以寫成 `ESCAPE ''` 來不選擇任何跳脫字元。這實際上會停用跳脫機制，使得無法關閉模式中底線與百分比符號的特殊意義。
 
 根據 SQL 標準，省略 `ESCAPE` 表示沒有跳脫字元（而不是預設為反斜線），而且不允許長度為零的 `ESCAPE` 值。因此，PostgreSQL 在這方面的行為略微不符合標準。
@@ -143,14 +139,14 @@ string NOT SIMILAR TO pattern [ESCAPE escape-character]
 
 ```
 
-substring(string similar pattern escape escape-character)
+substring(string SIMILAR pattern ESCAPE escape-character)
 ```
 
 或是使用現已過時的 SQL:1999 語法：
 
 ```
 
-substring(string from pattern for escape-character)
+substring(string FROM pattern FOR escape-character)
 ```
 
 或是寫成一般的三引數函式：
@@ -170,8 +166,8 @@ substring(string, pattern, escape-character)
 
 ```
 
-substring('foobar' similar '%#"o_b#"%' escape '#')   oob
-substring('foobar' similar '#"o_b#"%' escape '#')    NULL
+substring('foobar' SIMILAR '%#"o_b#"%' ESCAPE '#')   oob
+substring('foobar' SIMILAR '#"o_b#"%' ESCAPE '#')    NULL
 ```
 
 ### 9.7.3. POSIX 正規表示式 [#](#functions-posix-regexp) <a href="#functions-posix-regexp" id="functions-posix-regexp"></a>
@@ -180,4 +176,4 @@ substring('foobar' similar '#"o_b#"%' escape '#')    NULL
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-matching.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-matching.html)（原文版本：19.0；核對日期：2026-12-07）
