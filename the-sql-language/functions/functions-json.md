@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-JSON"></a>
 
-## 9.16. JSON 函式與運算子 [#](#functions-json) <a href="#functions-json" id="functions-json"></a>
+## 9.17. JSON 函式與運算子 [#](#functions-json) <a href="#functions-json" id="functions-json"></a>
 
-[9.16.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)
+[9.17.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)
 
-[9.16.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)
+[9.17.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)
 
-[9.16.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)
+[9.17.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)
 
-[9.16.4. JSON_TABLE](functions-json.md#functions-sqljson-table)
+[9.17.4. JSON_TABLE](functions-json.md#functions-sqljson-table)
 
 <a id="id-1.5.8.22.2"></a><a id="id-1.5.8.22.3"></a>
 
@@ -28,21 +28,21 @@ SQL/JSON 讓你能夠在交易支援之下，將 JSON 資料與一般的 SQL 資
 
 若要進一步了解 SQL/JSON 標準，請參閱 [[sqltr-19075-6]](../../bibliography.md#SQLTR-19075-6)。關於 PostgreSQL 所支援之 JSON 型別的詳細資訊，請參閱[第 8.14 節](../datatype/datatype-json.md)。
 
-### 9.16.1. 處理與建立 JSON 資料 [#](#functions-json-processing) <a href="#functions-json-processing" id="functions-json-processing"></a>
+### 9.17.1. 處理與建立 JSON 資料 [#](#functions-json-processing) <a href="#functions-json-processing" id="functions-json-processing"></a>
 
-完整內容請見 [9.16.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)。
+完整內容請見 [9.17.1. 處理與建立 JSON 資料](functions-json/functions-json-processing.md#functions-json-processing)。
 
-### 9.16.2. SQL/JSON 路徑語言 [#](#functions-sqljson-path) <a href="#functions-sqljson-path" id="functions-sqljson-path"></a>
+### 9.17.2. SQL/JSON 路徑語言 [#](#functions-sqljson-path) <a href="#functions-sqljson-path" id="functions-sqljson-path"></a>
 
-完整內容請見 [9.16.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)。
+完整內容請見 [9.17.2. SQL/JSON 路徑語言](functions-json/functions-sqljson-path.md#functions-sqljson-path)。
 
-### 9.16.3. SQL/JSON 查詢函式 [#](#sqljson-query-functions) <a href="#sqljson-query-functions" id="sqljson-query-functions"></a>
+### 9.17.3. SQL/JSON 查詢函式 [#](#sqljson-query-functions) <a href="#sqljson-query-functions" id="sqljson-query-functions"></a>
 
-完整內容請見 [9.16.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)。
+完整內容請見 [9.17.3. SQL/JSON 查詢函式](functions-json/sqljson-query-functions.md#sqljson-query-functions)。
 
 <a id="FUNCTIONS-SQLJSON-TABLE"></a>
 
-### 9.16.4. JSON_TABLE [#](#functions-sqljson-table) <a href="#functions-sqljson-table" id="functions-sqljson-table"></a>
+### 9.17.4. JSON_TABLE [#](#functions-sqljson-table) <a href="#functions-sqljson-table" id="functions-sqljson-table"></a>
 
 <a id="id-1.5.8.22.11.2"></a>
 
@@ -310,4 +310,4 @@ COLUMNS (
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-json.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-json.html)（原文版本：19.0；核對日期：2026-12-07）
