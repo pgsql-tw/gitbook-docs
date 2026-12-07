@@ -1,14 +1,14 @@
-# 9.27.4. 系統目錄資訊函式
+# 9.28.4. 系統目錄資訊函式
 
 <a id="FUNCTIONS-INFO-CATALOG"></a>
 
-## 9.27.4. 系統目錄資訊函式 [#](#functions-info-catalog) <a href="#functions-info-catalog" id="functions-info-catalog"></a>
+## 9.28.4. 系統目錄資訊函式 [#](#functions-info-catalog) <a href="#functions-info-catalog" id="functions-info-catalog"></a>
 
-[表 9.76](#functions-info-catalog-table) 列出了從系統目錄擷取資訊的函式。
+[表 9.77](#functions-info-catalog-table) 列出了從系統目錄擷取資訊的函式。
 
 <a id="FUNCTIONS-INFO-CATALOG-TABLE"></a>
 
-### 表 9.76. 系統目錄資訊函式 [#](#functions-info-catalog-table) <a href="#functions-info-catalog-table" id="functions-info-catalog-table"></a>
+### 表 9.77. 系統目錄資訊函式 [#](#functions-info-catalog-table) <a href="#functions-info-catalog-table" id="functions-info-catalog-table"></a>
 
 <table border="1" class="table" summary="System Catalog Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -153,7 +153,7 @@
         → <code class="returnvalue">text</code>
 </p>
 <p>
-        回傳與某個欄位相關聯之序列的名稱；如果沒有序列與該欄位相關聯，則回傳 NULL。如果該欄位是識別欄位（identity column），相關聯的序列就是在內部為該欄位建立的序列。對於使用 serial 型別之一（<code class="type">serial</code>、<code class="type">smallserial</code>、<code class="type">bigserial</code>）建立的欄位，則是為該 serial 欄位定義所建立的序列。在後者的情況下，可以使用 <code class="command">ALTER SEQUENCE OWNED BY</code> 修改或移除這個關聯。（這個函式或許應該命名為 <code class="function">pg_get_owned_sequence</code>；它目前的名稱反映了它在歷史上一直用於 serial 型別欄位這個事實。）第一個參數是資料表名稱，可選擇性地加上綱要；第二個參數是欄位名稱。由於第一個參數可能同時包含綱要名稱與資料表名稱，它會依照一般的 SQL 規則進行剖析，也就是預設會轉換為小寫。第二個參數只是欄位名稱，會照字面處理，因此會保留其大小寫。結果的格式適合傳給序列函式使用（請參閱<a class="xref" href="../functions-sequence.md">第 9.17 節</a>）。
+        回傳與某個欄位相關聯之序列的名稱；如果沒有序列與該欄位相關聯，則回傳 NULL。如果該欄位是識別欄位（identity column），相關聯的序列就是在內部為該欄位建立的序列。對於使用 serial 型別之一（<code class="type">serial</code>、<code class="type">smallserial</code>、<code class="type">bigserial</code>）建立的欄位，則是為該 serial 欄位定義所建立的序列。在後者的情況下，可以使用 <code class="command">ALTER SEQUENCE OWNED BY</code> 修改或移除這個關聯。（這個函式或許應該命名為 <code class="function">pg_get_owned_sequence</code>；它目前的名稱反映了它在歷史上一直用於 serial 型別欄位這個事實。）第一個參數是資料表名稱，可選擇性地加上綱要；第二個參數是欄位名稱。由於第一個參數可能同時包含綱要名稱與資料表名稱，它會依照一般的 SQL 規則進行剖析，也就是預設會轉換為小寫。第二個參數只是欄位名稱，會照字面處理，因此會保留其大小寫。結果的格式適合傳給序列函式使用（請參閱<a class="xref" href="../functions-sequence.md">第 9.18 節</a>）。
        </p>
 <p>
         典型的用法是讀取識別欄位或 serial 欄位之序列的目前值，例如：
@@ -206,21 +206,21 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
-        測試索引欄位是否具有指定名稱的屬性。常見的索引欄位屬性列於<a class="xref" href="#functions-info-index-column-props">表 9.77</a>。（請注意，擴充的存取方法可以為其索引定義額外的屬性名稱。）如果屬性名稱未知或不適用於該特定物件，或者 OID 或欄位編號無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
+        測試索引欄位是否具有指定名稱的屬性。常見的索引欄位屬性列於<a class="xref" href="#functions-info-index-column-props">表 9.78</a>。（請注意，擴充的存取方法可以為其索引定義額外的屬性名稱。）如果屬性名稱未知或不適用於該特定物件，或者 OID 或欄位編號無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.25.1.1.1"></a>
 <code class="function">pg_index_has_property</code> ( <em class="parameter"><code>index</code></em> <code class="type">regclass</code>, <em class="parameter"><code>property</code></em> <code class="type">text</code> )
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
-        測試索引是否具有指定名稱的屬性。常見的索引屬性列於<a class="xref" href="#functions-info-index-props">表 9.78</a>。（請注意，擴充的存取方法可以為其索引定義額外的屬性名稱。）如果屬性名稱未知或不適用於該特定物件，或者 OID 無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
+        測試索引是否具有指定名稱的屬性。常見的索引屬性列於<a class="xref" href="#functions-info-index-props">表 9.79</a>。（請注意，擴充的存取方法可以為其索引定義額外的屬性名稱。）如果屬性名稱未知或不適用於該特定物件，或者 OID 無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.26.1.1.1"></a>
 <code class="function">pg_indexam_has_property</code> ( <em class="parameter"><code>am</code></em> <code class="type">oid</code>, <em class="parameter"><code>property</code></em> <code class="type">text</code> )
         → <code class="returnvalue">boolean</code>
 </p>
 <p>
-        測試索引存取方法是否具有指定名稱的屬性。存取方法的屬性列於<a class="xref" href="#functions-info-indexam-props">表 9.79</a>。如果屬性名稱未知或不適用於該特定物件，或者 OID 無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
+        測試索引存取方法是否具有指定名稱的屬性。存取方法的屬性列於<a class="xref" href="#functions-info-indexam-props">表 9.80</a>。如果屬性名稱未知或不適用於該特定物件，或者 OID 無法識別出有效的物件，則回傳 <code class="literal">NULL</code>。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.27.1.1.1"></a>
 <code class="function">pg_options_to_table</code> ( <em class="parameter"><code>options_array</code></em> <code class="type">text[]</code> )
@@ -236,7 +236,7 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
         → <code class="returnvalue">text[]</code>
 </p>
 <p>
-        回傳與給定 GUC 相關聯之旗標所組成的陣列；如果該 GUC 不存在，則回傳 <code class="literal">NULL</code>。如果該 GUC 存在但沒有要顯示的旗標，結果為空陣列。只有<a class="xref" href="#functions-pg-settings-flags">表 9.80</a> 所列最有用的旗標才會被顯示出來。
+        回傳與給定 GUC 相關聯之旗標所組成的陣列；如果該 GUC 不存在，則回傳 <code class="literal">NULL</code>。如果該 GUC 存在但沒有要顯示的旗標，結果為空陣列。只有<a class="xref" href="#functions-pg-settings-flags">表 9.81</a> 所列最有用的旗標才會被顯示出來。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.29.1.1.1"></a>
 <code class="function">pg_tablespace_databases</code> ( <em class="parameter"><code>tablespace</code></em> <code class="type">oid</code> )
@@ -271,11 +271,11 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
         回傳傳入值之定序的名稱。必要時，該值會加上引號並加上綱要限定。如果引數運算式沒有推導出任何定序，則回傳 <code class="literal">NULL</code>。如果引數不是可定序的資料型別，則會引發錯誤。
        </p>
 <p>
-<code class="literal">collation for ('foo'::text)</code>
+<code class="literal">COLLATION FOR ('foo'::text)</code>
         → <code class="returnvalue">"default"</code>
 </p>
 <p>
-<code class="literal">collation for ('foo' COLLATE "de_DE")</code>
+<code class="literal">COLLATION FOR ('foo' COLLATE "de_DE")</code>
         → <code class="returnvalue">"de_DE"</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.33.1.1.1"></a>
@@ -284,6 +284,12 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 </p>
 <p>
         將文字形式的關聯名稱轉換為其 OID。將字串轉型為 <code class="type">regclass</code> 型別也可以得到類似的結果（請參閱<a class="xref" href="../../datatype/datatype-oid.md">第 8.19 節</a>）；不過，如果找不到該名稱，這個函式會回傳 <code class="literal">NULL</code>，而不是拋出錯誤。
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">to_regdatabase</code> ( <code class="type">text</code> )
+        → <code class="returnvalue">regdatabase</code>
+</p>
+<p>
+        將文字形式的資料庫名稱轉換為其 OID。將字串轉型為 <code class="type">regdatabase</code> 型別也可以得到類似的結果（請參閱<a class="xref" href="../../datatype/datatype-oid.md">第 8.19 節</a>）；不過，如果找不到該名稱，這個函式會回傳 <code class="literal">NULL</code>，而不是拋出錯誤。
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <a class="indexterm" id="id-1.5.8.33.6.3.2.2.34.1.1.1"></a>
 <code class="function">to_regcollation</code> ( <code class="type">text</code> )
@@ -362,7 +368,7 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 
 <a id="FUNCTIONS-INFO-INDEX-COLUMN-PROPS"></a>
 
-### 表 9.77. 索引欄位屬性 [#](#functions-info-index-column-props) <a href="#functions-info-index-column-props" id="functions-info-index-column-props"></a>
+### 表 9.78. 索引欄位屬性 [#](#functions-info-index-column-props) <a href="#functions-info-index-column-props" id="functions-info-index-column-props"></a>
 
 <table border="1" class="table" summary="Index Column Properties"><colgroup><col/><col/></colgroup><thead><tr><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">asc</code></td><td>在正向掃描時，該欄位是否以遞增順序排序？
       </td></tr><tr><td><code class="literal">desc</code></td><td>在正向掃描時，該欄位是否以遞減順序排序？
@@ -377,7 +383,7 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 
 <br><a id="FUNCTIONS-INFO-INDEX-PROPS"></a>
 
-### 表 9.78. 索引屬性 [#](#functions-info-index-props) <a href="#functions-info-index-props" id="functions-info-index-props"></a>
+### 表 9.79. 索引屬性 [#](#functions-info-index-props) <a href="#functions-info-index-props" id="functions-info-index-props"></a>
 
 <table border="1" class="table" summary="Index Properties"><colgroup><col/><col/></colgroup><thead><tr><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">clusterable</code></td><td>該索引是否可以用於 <code class="literal">CLUSTER</code> 指令？
       </td></tr><tr><td><code class="literal">index_scan</code></td><td>該索引是否支援一般（非點陣圖）掃描？
@@ -387,7 +393,7 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 
 <br><a id="FUNCTIONS-INFO-INDEXAM-PROPS"></a>
 
-### 表 9.79. 索引存取方法屬性 [#](#functions-info-indexam-props) <a href="#functions-info-indexam-props" id="functions-info-indexam-props"></a>
+### 表 9.80. 索引存取方法屬性 [#](#functions-info-indexam-props) <a href="#functions-info-indexam-props" id="functions-info-indexam-props"></a>
 
 <table border="1" class="table" summary="Index Access Method Properties"><colgroup><col/><col/></colgroup><thead><tr><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">can_order</code></td><td>該存取方法是否支援將 <code class="literal">ASC</code>、<code class="literal">DESC</code> 及相關的關鍵字用於 <code class="literal">CREATE INDEX</code> 中？
       </td></tr><tr><td><code class="literal">can_unique</code></td><td>該存取方法是否支援唯一索引？
@@ -398,7 +404,7 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 
 <br><a id="FUNCTIONS-PG-SETTINGS-FLAGS"></a>
 
-### 表 9.80. GUC 旗標 [#](#functions-pg-settings-flags) <a href="#functions-pg-settings-flags" id="functions-pg-settings-flags"></a>
+### 表 9.81. GUC 旗標 [#](#functions-pg-settings-flags) <a href="#functions-pg-settings-flags" id="functions-pg-settings-flags"></a>
 
 <table border="1" class="table" summary="GUC Flags"><colgroup><col/><col/></colgroup><thead><tr><th>旗標</th><th>說明</th></tr></thead><tbody><tr><td><code class="literal">EXPLAIN</code></td><td>帶有此旗標的參數會包含在 <code class="command">EXPLAIN (SETTINGS)</code> 指令的輸出中。
       </td></tr><tr><td><code class="literal">NO_SHOW_ALL</code></td><td>帶有此旗標的參數會被排除在 <code class="command">SHOW ALL</code> 指令的輸出之外。
@@ -414,4 +420,4 @@ SELECT currval(pg_get_serial_sequence('sometable', 'id'));
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
