@@ -1,6 +1,6 @@
 <a id="DDL-PRIV"></a>
 
-## 5.8. 權限 [#](#ddl-priv) <a href="#ddl-priv" id="ddl-priv"></a>
+## 5.9. 權限 [#](#ddl-priv) <a href="#ddl-priv" id="ddl-priv"></a>
 
 <a id="id-1.5.4.10.2"></a><a id="id-1.5.4.10.3"></a><a id="id-1.5.4.10.4"></a><a id="id-1.5.4.10.5"></a><a id="id-1.5.4.10.6"></a><a id="id-1.5.4.10.7"></a><a id="id-1.5.4.10.8"></a>
 
@@ -120,7 +120,7 @@ REVOKE ALL ON accounts FROM PUBLIC;
 <a id="DDL-PRIV-MAINTAIN"></a>
 
 `MAINTAIN` [#](#DDL-PRIV-MAINTAIN)
-:   允許對關聯執行 `VACUUM`、`ANALYZE`、`CLUSTER`、`REFRESH MATERIALIZED VIEW`、`REINDEX`、`LOCK TABLE`，以及資料庫物件統計資訊操作函式（請參閱[表 9.105](../functions/functions-admin/functions-admin-dbobject.md#functions-admin-statsmod)）。
+:   允許對關聯執行 `VACUUM`、`ANALYZE`、`CLUSTER`、`REPACK`、`REFRESH MATERIALIZED VIEW`、`REINDEX`、`LOCK TABLE`，以及資料庫物件統計資訊操作函式（請參閱[表 9.106](../functions/functions-admin/functions-admin-dbobject.md#functions-admin-statsmod)）。
 
 其他命令所需的權限，列在各命令的參考頁面中。
 
@@ -211,4 +211,4 @@ GRANT SELECT (col1), UPDATE (col1) ON mytable TO miriam_rw;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-priv.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-priv.html)（原文版本：19.0；核對日期：2026-12-07）
