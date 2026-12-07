@@ -64,13 +64,13 @@ SQL/JSON 路徑運算式通常會以 SQL 字元字串字面量的形式
   Unicode 文字、數字、true、false 或 null。
 * [表 8.24](#type-jsonpath-variables)中所列的路徑變數。
 * [表 8.25](#type-jsonpath-accessors)中所列的存取器運算子。
-* [9.16.2.3 節](../../functions/functions-json/functions-sqljson-path.md#functions-sqljson-path-operators)中所列的
+* [9.17.2.3 節](../../functions/functions-json/functions-sqljson-path.md#functions-sqljson-path-operators)中所列的
   `jsonpath` 運算子與方法。
 * 括號，可用於提供篩選運算式
   或定義路徑求值的順序。
 
 關於在 SQL/JSON 查詢函式中使用 `jsonpath` 運算式的
-詳情，請參閱[9.16.2 節](../../functions/functions-json/functions-sqljson-path.md#functions-sqljson-path)。
+詳情，請參閱[9.17.2 節](../../functions/functions-json/functions-sqljson-path.md#functions-sqljson-path)。
 
 <a id="TYPE-JSONPATH-VARIABLES"></a>
 
@@ -80,8 +80,8 @@ SQL/JSON 路徑運算式通常會以 SQL 字元字串字面量的形式
       （即<em class="firstterm">上下文項目</em>）。
       </td></tr><tr><td><code class="literal">$varname</code></td><td>
         具名變數。其值可透過多個 JSON 處理函式的
-        <em class="parameter"><code>vars</code></em> 參數設定；
-        詳情請參閱<a class="xref" href="../../functions/functions-json/functions-json-processing.md#functions-json-processing-table">表 9.51</a>。
+        <em class="parameter"><code>vars</code></em> 參數設定（請參閱<a class="xref" href="../../functions/functions-json/functions-json-processing.md#functions-json-processing-table">表 9.52</a>），
+        或使用<a class="xref" href="../../functions/functions-json/sqljson-query-functions.md#sqljson-query-functions">第 9.17.3 節</a>所述的 SQL/JSON <code class="literal">PASSING</code> 子句設定。
       </td></tr><tr><td><code class="literal">@</code></td><td>代表篩選運算式中路徑求值結果的
       變數。
       </td></tr></tbody></table>
@@ -183,4 +183,4 @@ SQL/JSON 路徑運算式通常會以 SQL 字元字串字面量的形式
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-json.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-json.html)（原文版本：19.0；核對日期：2026-12-07）
