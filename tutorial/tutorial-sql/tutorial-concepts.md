@@ -19,4 +19,4 @@ PostgreSQL 是*關聯式資料庫管理系統*（RDBMS）。這表示它是管�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/tutorial-concepts.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/tutorial-concepts.html)（原文版本：19.0；核對日期：2026-12-07）
