@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：42 頁。
+待譯頁面：41 頁。
 
 
 ## 前言
@@ -61,7 +61,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/ddl/ddl-constraints.md` — 5.5. 限制條件 #（待核對）
 - [ ] `the-sql-language/ddl/ddl-system-columns.md` — 5.6. 系統欄位 #（待核對）
 - [x] `the-sql-language/ddl/ddl-temporal-tables.md` — 5.7. 時態資料表
-- [ ] `the-sql-language/ddl/ddl-alter.md` — 5.8. 修改資料表 #（待核對）
+- [x] `the-sql-language/ddl/ddl-alter.md` — 5.8. 修改資料表
 - [ ] `the-sql-language/ddl/ddl-priv.md` — 5.9. 權限 #（待核對）
 - [ ] `the-sql-language/ddl/ddl-rowsecurity.md` — 5.10. 資料列安全政策 #（待核對）
 - [ ] `the-sql-language/ddl/ddl-schemas.md` — 5.11. 綱要 #（待核對）

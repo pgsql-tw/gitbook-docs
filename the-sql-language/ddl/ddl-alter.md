@@ -1,22 +1,22 @@
 <a id="DDL-ALTER"></a>
 
-## 5.7. 修改資料表 [#](#ddl-alter) <a href="#ddl-alter" id="ddl-alter"></a>
+## 5.8. 修改資料表 [#](#ddl-alter) <a href="#ddl-alter" id="ddl-alter"></a>
 
-[5.7.1. 新增欄位](ddl-alter.md#ddl-alter-adding-a-column)
+[5.8.1. 新增欄位](ddl-alter.md#ddl-alter-adding-a-column)
 
-[5.7.2. 移除欄位](ddl-alter.md#ddl-alter-removing-a-column)
+[5.8.2. 移除欄位](ddl-alter.md#ddl-alter-removing-a-column)
 
-[5.7.3. 新增限制條件](ddl-alter.md#ddl-alter-adding-a-constraint)
+[5.8.3. 新增限制條件](ddl-alter.md#ddl-alter-adding-a-constraint)
 
-[5.7.4. 移除限制條件](ddl-alter.md#ddl-alter-removing-a-constraint)
+[5.8.4. 移除限制條件](ddl-alter.md#ddl-alter-removing-a-constraint)
 
-[5.7.5. 變更欄位的預設值](ddl-alter.md#ddl-alter-column-default)
+[5.8.5. 變更欄位的預設值](ddl-alter.md#ddl-alter-column-default)
 
-[5.7.6. 變更欄位的資料型別](ddl-alter.md#ddl-alter-column-type)
+[5.8.6. 變更欄位的資料型別](ddl-alter.md#ddl-alter-column-type)
 
-[5.7.7. 重新命名欄位](ddl-alter.md#ddl-alter-renaming-column)
+[5.8.7. 重新命名欄位](ddl-alter.md#ddl-alter-renaming-column)
 
-[5.7.8. 重新命名資料表](ddl-alter.md#ddl-alter-renaming-table)
+[5.8.8. 重新命名資料表](ddl-alter.md#ddl-alter-renaming-table)
 
 <a id="id-1.5.4.9.2"></a>
 
@@ -37,7 +37,7 @@
 
 <a id="DDL-ALTER-ADDING-A-COLUMN"></a>
 
-### 5.7.1. 新增欄位 [#](#ddl-alter-adding-a-column) <a href="#ddl-alter-adding-a-column" id="ddl-alter-adding-a-column"></a>
+### 5.8.1. 新增欄位 [#](#ddl-alter-adding-a-column) <a href="#ddl-alter-adding-a-column" id="ddl-alter-adding-a-column"></a>
 
 <a id="id-1.5.4.9.5.2"></a>
 
@@ -67,7 +67,7 @@ ALTER TABLE products ADD COLUMN description text CHECK (description <> '');
 
 <a id="DDL-ALTER-REMOVING-A-COLUMN"></a>
 
-### 5.7.2. 移除欄位 [#](#ddl-alter-removing-a-column) <a href="#ddl-alter-removing-a-column" id="ddl-alter-removing-a-column"></a>
+### 5.8.2. 移除欄位 [#](#ddl-alter-removing-a-column) <a href="#ddl-alter-removing-a-column" id="ddl-alter-removing-a-column"></a>
 
 <a id="id-1.5.4.9.6.2"></a>
 
@@ -85,11 +85,11 @@ ALTER TABLE products DROP COLUMN description;
 ALTER TABLE products DROP COLUMN description CASCADE;
 ```
 
-這背後的一般性機制說明，請參閱[第 5.15 節](ddl-depend.md)。
+這背後的一般性機制說明，請參閱[第 5.16 節](ddl-depend.md)。
 
 <a id="DDL-ALTER-ADDING-A-CONSTRAINT"></a>
 
-### 5.7.3. 新增限制條件 [#](#ddl-alter-adding-a-constraint) <a href="#ddl-alter-adding-a-constraint" id="ddl-alter-adding-a-constraint"></a>
+### 5.8.3. 新增限制條件 [#](#ddl-alter-adding-a-constraint) <a href="#ddl-alter-adding-a-constraint" id="ddl-alter-adding-a-constraint"></a>
 
 <a id="id-1.5.4.9.7.2"></a>
 
@@ -115,7 +115,7 @@ ALTER TABLE products ALTER COLUMN product_no SET NOT NULL;
 
 <a id="DDL-ALTER-REMOVING-A-CONSTRAINT"></a>
 
-### 5.7.4. 移除限制條件 [#](#ddl-alter-removing-a-constraint) <a href="#ddl-alter-removing-a-constraint" id="ddl-alter-removing-a-constraint"></a>
+### 5.8.4. 移除限制條件 [#](#ddl-alter-removing-a-constraint) <a href="#ddl-alter-removing-a-constraint" id="ddl-alter-removing-a-constraint"></a>
 
 <a id="id-1.5.4.9.8.2"></a>
 
@@ -139,7 +139,7 @@ ALTER TABLE products ALTER COLUMN product_no DROP NOT NULL;
 
 <a id="DDL-ALTER-COLUMN-DEFAULT"></a>
 
-### 5.7.5. 變更欄位的預設值 [#](#ddl-alter-column-default) <a href="#ddl-alter-column-default" id="ddl-alter-column-default"></a>
+### 5.8.5. 變更欄位的預設值 [#](#ddl-alter-column-default) <a href="#ddl-alter-column-default" id="ddl-alter-column-default"></a>
 
 <a id="id-1.5.4.9.9.2"></a>
 
@@ -163,7 +163,7 @@ ALTER TABLE products ALTER COLUMN price DROP DEFAULT;
 
 <a id="DDL-ALTER-COLUMN-TYPE"></a>
 
-### 5.7.6. 變更欄位的資料型別 [#](#ddl-alter-column-type) <a href="#ddl-alter-column-type" id="ddl-alter-column-type"></a>
+### 5.8.6. 變更欄位的資料型別 [#](#ddl-alter-column-type) <a href="#ddl-alter-column-type" id="ddl-alter-column-type"></a>
 
 <a id="id-1.5.4.9.10.2"></a>
 
@@ -180,7 +180,7 @@ PostgreSQL 會嘗試把該欄位的預設值（如果有的話）以及所有牽
 
 <a id="DDL-ALTER-RENAMING-COLUMN"></a>
 
-### 5.7.7. 重新命名欄位 [#](#ddl-alter-renaming-column) <a href="#ddl-alter-renaming-column" id="ddl-alter-renaming-column"></a>
+### 5.8.7. 重新命名欄位 [#](#ddl-alter-renaming-column) <a href="#ddl-alter-renaming-column" id="ddl-alter-renaming-column"></a>
 
 <a id="id-1.5.4.9.11.2"></a>
 
@@ -193,7 +193,7 @@ ALTER TABLE products RENAME COLUMN product_no TO product_number;
 
 <a id="DDL-ALTER-RENAMING-TABLE"></a>
 
-### 5.7.8. 重新命名資料表 [#](#ddl-alter-renaming-table) <a href="#ddl-alter-renaming-table" id="ddl-alter-renaming-table"></a>
+### 5.8.8. 重新命名資料表 [#](#ddl-alter-renaming-table) <a href="#ddl-alter-renaming-table" id="ddl-alter-renaming-table"></a>
 
 <a id="id-1.5.4.9.12.2"></a>
 
@@ -206,4 +206,4 @@ ALTER TABLE products RENAME TO items;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-alter.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-alter.html)（原文版本：19.0；核對日期：2026-12-07）
