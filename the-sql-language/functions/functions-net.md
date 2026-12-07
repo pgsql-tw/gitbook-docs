@@ -380,4 +380,4 @@ MAC 位址型別 `macaddr` 與 `macaddr8`，支援[表 9.1](functions-comparison
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-net.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-net.html)（原文版本：19.0；核對日期：2026-12-07）
