@@ -610,7 +610,7 @@ SELECT * FROM sal_emp WHERE pay_by_quarter[1] = 10000 OR
 
 不過，對於大型陣列而言，這很快就會變得繁瑣，
 而且若陣列大小未知，這種做法也沒有幫助。
-[9.25 節](../functions/functions-comparisons.md)中，
+[9.26 節](../functions/functions-comparisons.md)中，
 說明了另一種做法。上面的
 查詢，可以改寫成：
 
@@ -639,7 +639,7 @@ SELECT * FROM
  WHERE pay_by_quarter[s] = 10000;
 ```
 
-這個函式，說明於[表 9.70](../functions/functions-srf.md#functions-srf-subscripts)中。
+這個函式，說明於[表 9.71](../functions/functions-srf.md#functions-srf-subscripts)中。
 
 您也可以使用 `&&` 運算子來搜尋陣列，
 該運算子會檢查左運算元，
@@ -651,7 +651,7 @@ SELECT * FROM sal_emp WHERE pay_by_quarter && ARRAY[10000];
 ```
 
 關於這個運算子及其他陣列運算子的更多說明，
-請見[9.19 節](../functions/functions-array.md)。可以透過適當的
+請見[9.20 節](../functions/functions-array.md)。可以透過適當的
 索引來加速這類搜尋，說明請見[11.2 節](../indexes/indexes-types.md)。
 
 您也可以使用 `array_position`
@@ -788,4 +788,4 @@ PostgreSQL 版本保持向後相容，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/arrays.html)（原文版本：18.6；核對日期：2026-09-22）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/arrays.html)（原文版本：19.0；核對日期：2026-12-07）
