@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：74 頁。
+待譯頁面：73 頁。
 
 
 ## 前言
@@ -103,7 +103,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/datatype/datatype-bit.md` — 8.10. 位元字串型別
 - [x] `the-sql-language/datatype/datatype-textsearch.md` — 8.11. 全文檢索型別
 - [x] `the-sql-language/datatype/datatype-uuid.md` — 8.12. UUID 型別
-- [ ] `the-sql-language/datatype/datatype-xml.md` — 8.13. XML 型別 #（待核對）
+- [x] `the-sql-language/datatype/datatype-xml.md` — 8.13. XML 型別
 - [x] `the-sql-language/datatype/datatype-json.md` — 8.14. JSON 型別
 - [x] `the-sql-language/datatype/datatype-json/datatype-jsonpath.md` — 8.14.7. jsonpath 型別
 - [x] `the-sql-language/datatype/arrays.md` — 8.15. 陣列

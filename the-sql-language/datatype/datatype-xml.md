@@ -10,7 +10,7 @@
 
 <a id="id-1.5.7.21.2"></a>
 
-`xml` 資料型別可以用來儲存 XML 資料。相較於把 XML 資料存放在 `text` 欄位中，它的優點是會檢查輸入值是否格式正確，而且有支援函式可以對它執行型別安全的操作；請參閱[第 9.15 節](../functions/functions-xml.md)。要使用這個資料型別，安裝環境必須是以 `configure --with-libxml` 建置的。
+`xml` 資料型別可以用來儲存 XML 資料。相較於把 XML 資料存放在 `text` 欄位中，它的優點是會檢查輸入值是否格式正確，而且有支援函式可以對它執行型別安全的操作；請參閱[第 9.16 節](../functions/functions-xml.md)。要使用這個資料型別，安裝環境必須是以 `configure --with-libxml` 建置的。
 
 `xml` 型別可以儲存 XML 標準所定義之格式正確的「文件」，也可以儲存「內容」片段；後者是參照 XQuery 與 XPath 資料模型中較為寬鬆的[「文件節點」](https://www.w3.org/TR/2010/REC-xpath-datamodel-20101214/#DocumentNode)所定義的。大致上，這表示內容片段可以有一個以上的頂層元素或字元節點。運算式 `xmlvalue IS DOCUMENT` 可以用來判斷某個 `xml` 值是完整的文件，還是只是一個內容片段。
 
@@ -100,4 +100,4 @@ PostgreSQL 中的全文檢索功能也可以用來加速對 XML 資料的整份�
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-xml.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-xml.html)（原文版本：19.0；核對日期：2026-12-07）
