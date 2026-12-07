@@ -6,6 +6,8 @@
 
 [表 9.4](functions-math.md#functions-math-op-table) 列出了可用於標準數值型別的數學運算子。除非另有註明，顯示為接受 *`numeric_type`* 的運算子，適用於 `smallint`、`integer`、`bigint`、`numeric`、`real` 與 `double precision` 等所有型別。顯示為接受 *`integral_type`* 的運算子，適用於 `smallint`、`integer` 與 `bigint` 型別。除非另有註明，運算子的每種形式都回傳與其引數相同的資料型別。涉及多種引數資料型別的呼叫，例如 `integer` `+` `numeric`，會使用在這些清單中排在較後面的型別來解析。
 
+位元位移（無論向左或向右）的行為與平台相關，包括向左位移造成有號溢位的情況，以及位移的位元數超過型別所具有的位元數、或以負值進行位移所產生的結果。
+
 <a id="FUNCTIONS-MATH-OP-TABLE"></a>
 
 ### 表 9.4. 數學運算子 [#](#functions-math-op-table) <a href="#functions-math-op-table" id="functions-math-op-table"></a>
@@ -746,7 +748,7 @@
 <code class="literal">random_normal(0.0, 1.0)</code>
         → <code class="returnvalue">0.051285419</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-<a class="indexterm" id="id-1.5.8.9.8.2.2.4.1.1.1"></a>
+<a class="indexterm" id="id-1.5.8.9.8.2.2.4.1.1.1"></a><a id="FUNCTION-SETSEED"></a>
 <code class="function">setseed</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">void</code>
 </p>
@@ -759,7 +761,7 @@
 
 <br>
 
-[表 9.6](functions-math.md#functions-math-random-table) 所列的 `random()` 與 `random_normal()` 函式，使用的是確定性的虛擬隨機數產生器。它的速度很快，但不適合用於密碼學應用；更安全的替代方案請參閱 [pgcrypto](../../appendixes/contrib/pgcrypto.md) 模組。如果呼叫了 `setseed()`，那麼只要以相同的引數再次執行 `setseed()`，就可以重現目前工作階段中後續呼叫這些函式所得到的結果序列。如果在同一個工作階段中事先沒有呼叫過 `setseed()`，第一次呼叫這些函式中的任何一個時，會從與平台相關的隨機位元來源取得種子。
+[表 9.6](functions-math.md#functions-math-random-table) 與[表 9.33](functions-datetime.md#functions-datetime-table) 所列的 `random()` 與 `random_normal()` 函式，使用的是確定性的虛擬隨機數產生器。它的速度很快，但不適合用於密碼學應用；更安全的替代方案請參閱 [pgcrypto](../../appendixes/contrib/pgcrypto.md) 模組。如果呼叫了 `setseed()`，那麼只要以相同的引數再次執行 `setseed()`，就可以重現目前工作階段中後續呼叫這些函式所得到的結果序列。如果在同一個工作階段中事先沒有呼叫過 `setseed()`，第一次呼叫這些函式中的任何一個時，會從與平台相關的隨機位元來源取得種子。
 
 [表 9.7](functions-math.md#functions-math-trig-table) 列出了可用的三角函數。每個函式都有兩種變化形式，一種以弧度量測角度，另一種以度數量測角度。
 
@@ -1047,4 +1049,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-math.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-math.html)（原文版本：19.0；核對日期：2026-12-07）
