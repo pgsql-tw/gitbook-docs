@@ -1,14 +1,14 @@
-# 9.27.5. 物件資訊與定址函式
+# 9.28.5. 物件資訊與定址函式
 
 <a id="FUNCTIONS-INFO-OBJECT"></a>
 
-## 9.27.5. 物件資訊與定址函式 [#](#functions-info-object) <a href="#functions-info-object" id="functions-info-object"></a>
+## 9.28.5. 物件資訊與定址函式 [#](#functions-info-object) <a href="#functions-info-object" id="functions-info-object"></a>
 
-[表 9.81](#functions-info-object-table) 列出了與資料庫物件識別及定址相關的函式。
+[表 9.82](#functions-info-object-table) 列出了與資料庫物件識別及定址相關的函式。
 
 <a id="FUNCTIONS-INFO-OBJECT-TABLE"></a>
 
-### 表 9.81. 物件資訊與定址函式 [#](#functions-info-object-table) <a href="#functions-info-object-table" id="functions-info-object-table"></a>
+### 表 9.82. 物件資訊與定址函式 [#](#functions-info-object-table) <a href="#functions-info-object-table" id="functions-info-object-table"></a>
 
 <table border="1" class="table" summary="Object Information and Addressing Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -91,4 +91,4 @@ acl      | {postgres=arwdDxtm/postgres,foo=r/postgres}
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）
