@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：10 頁。
+待譯頁面：9 頁。
 
 
 ## 前言
@@ -29,7 +29,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `tutorial/tutorial-sql/tutorial-sql-intro.md` — 2.1. 簡介 #（待核對）
 - [x] `tutorial/tutorial-sql/tutorial-concepts.md` — 2.2. 概念
 - [ ] `tutorial/tutorial-sql/tutorial-table.md` — 2.3. 建立新資料表 #（待核對）
-- [ ] `tutorial/tutorial-sql/tutorial-populate.md` — 2.4. 將資料列加入資料表 #（待核對）
+- [x] `tutorial/tutorial-sql/tutorial-populate.md` — 2.4. 將資料列加入資料表
 - [ ] `tutorial/tutorial-sql/tutorial-select.md` — 2.5. 查詢資料表 #（待核對）
 - [x] `tutorial/tutorial-sql/tutorial-join.md` — 2.6. 資料表之間的聯結（JOIN）
 - [x] `tutorial/tutorial-sql/tutorial-agg.md` — 2.7. 彙總函式
