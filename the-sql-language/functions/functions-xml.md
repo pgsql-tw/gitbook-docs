@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-XML"></a>
 
-## 9.15. XML 函式 [#](#functions-xml) <a href="#functions-xml" id="functions-xml"></a>
+## 9.16. XML 函式 [#](#functions-xml) <a href="#functions-xml" id="functions-xml"></a>
 
-[9.15.1. 產生 XML 內容](functions-xml.md#functions-producing-xml)
+[9.16.1. 產生 XML 內容](functions-xml.md#functions-producing-xml)
 
-[9.15.2. XML 述詞](functions-xml.md#functions-xml-predicates)
+[9.16.2. XML 述詞](functions-xml.md#functions-xml-predicates)
 
-[9.15.3. 處理 XML](functions-xml.md#functions-xml-processing)
+[9.16.3. 處理 XML](functions-xml.md#functions-xml-processing)
 
-[9.15.4. 將資料表對應到 XML](functions-xml.md#functions-xml-mapping)
+[9.16.4. 將資料表對應到 XML](functions-xml.md#functions-xml-mapping)
 
 <a id="id-1.5.8.21.2"></a>
 
@@ -18,13 +18,13 @@
 
 <a id="FUNCTIONS-PRODUCING-XML"></a>
 
-### 9.15.1. 產生 XML 內容 [#](#functions-producing-xml) <a href="#functions-producing-xml" id="functions-producing-xml"></a>
+### 9.16.1. 產生 XML 內容 [#](#functions-producing-xml) <a href="#functions-producing-xml" id="functions-producing-xml"></a>
 
 有一組函式與類函式運算式，可用於從 SQL 資料產生 XML 內容。因此，它們特別適合用來將查詢結果格式化為 XML 文件，以便在用戶端應用程式中處理。
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLTEXT"></a>
 
-#### 9.15.1.1. `xmltext` [#](#FUNCTIONS-PRODUCING-XML-XMLTEXT)
+#### 9.16.1.1. `xmltext` [#](#FUNCTIONS-PRODUCING-XML-XMLTEXT)
 
 <a id="id-1.5.8.21.5.3.2"></a>
 
@@ -47,7 +47,7 @@ SELECT xmltext('< foo & bar >');
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLCOMMENT"></a>
 
-#### 9.15.1.2. `xmlcomment` [#](#FUNCTIONS-PRODUCING-XML-XMLCOMMENT)
+#### 9.16.1.2. `xmlcomment` [#](#FUNCTIONS-PRODUCING-XML-XMLCOMMENT)
 
 <a id="id-1.5.8.21.5.4.2"></a>
 
@@ -71,7 +71,7 @@ SELECT xmlcomment('hello');
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLCONCAT"></a>
 
-#### 9.15.1.3. `xmlconcat` [#](#FUNCTIONS-PRODUCING-XML-XMLCONCAT)
+#### 9.16.1.3. `xmlconcat` [#](#FUNCTIONS-PRODUCING-XML-XMLCONCAT)
 
 <a id="id-1.5.8.21.5.5.2"></a>
 
@@ -108,7 +108,7 @@ SELECT xmlconcat('<?xml version="1.1"?><foo/>', '<?xml version="1.1" standalone=
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLELEMENT"></a>
 
-#### 9.15.1.4. `xmlelement` [#](#FUNCTIONS-PRODUCING-XML-XMLELEMENT)
+#### 9.16.1.4. `xmlelement` [#](#FUNCTIONS-PRODUCING-XML-XMLELEMENT)
 
 <a id="id-1.5.8.21.5.6.2"></a>
 
@@ -123,19 +123,19 @@ xmlelement ( NAME name [, XMLATTRIBUTES ( attvalue [ AS attname ] [, ...] ) ] [,
 
 ```
 
-SELECT xmlelement(name foo);
+SELECT xmlelement(NAME foo);
 
  xmlelement
 ------------
  <foo/>
 
-SELECT xmlelement(name foo, xmlattributes('xyz' as bar));
+SELECT xmlelement(NAME foo, xmlattributes('xyz' AS bar));
 
     xmlelement
 ------------------
  <foo bar="xyz"/>
 
-SELECT xmlelement(name foo, xmlattributes(current_date as bar), 'cont', 'ent');
+SELECT xmlelement(NAME foo, xmlattributes(current_date AS bar), 'cont', 'ent');
 
              xmlelement
 -------------------------------------
@@ -146,7 +146,7 @@ SELECT xmlelement(name foo, xmlattributes(current_date as bar), 'cont', 'ent');
 
 ```
 
-SELECT xmlelement(name "foo$bar", xmlattributes('xyz' as "a&b"));
+SELECT xmlelement(NAME "foo$bar", xmlattributes('xyz' AS "a&b"));
 
             xmlelement
 ----------------------------------
@@ -158,25 +158,25 @@ SELECT xmlelement(name "foo$bar", xmlattributes('xyz' as "a&b"));
 ```
 
 CREATE TABLE test (a xml, b xml);
-SELECT xmlelement(name test, xmlattributes(a, b)) FROM test;
+SELECT xmlelement(NAME test, xmlattributes(a, b)) FROM test;
 ```
 
 但下面這些則無效：
 
 ```
 
-SELECT xmlelement(name test, xmlattributes('constant'), a, b) FROM test;
-SELECT xmlelement(name test, xmlattributes(func(a, b))) FROM test;
+SELECT xmlelement(NAME test, xmlattributes('constant'), a, b) FROM test;
+SELECT xmlelement(NAME test, xmlattributes(func(a, b))) FROM test;
 ```
 
 元素內容（如果有指定的話）會依照其資料型別進行格式化。如果內容本身是 `xml` 型別，就可以建構複雜的 XML 文件。例如：
 
 ```
 
-SELECT xmlelement(name foo, xmlattributes('xyz' as bar),
-                            xmlelement(name abc),
+SELECT xmlelement(NAME foo, xmlattributes('xyz' AS bar),
+                            xmlelement(NAME abc),
                             xmlcomment('test'),
-                            xmlelement(name xyz));
+                            xmlelement(NAME xyz));
 
                   xmlelement
 ----------------------------------------------
@@ -187,7 +187,7 @@ SELECT xmlelement(name foo, xmlattributes('xyz' as bar),
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLFOREST"></a>
 
-#### 9.15.1.5. `xmlforest` [#](#FUNCTIONS-PRODUCING-XML-XMLFOREST)
+#### 9.16.1.5. `xmlforest` [#](#FUNCTIONS-PRODUCING-XML-XMLFOREST)
 
 <a id="id-1.5.8.21.5.7.2"></a>
 
@@ -228,7 +228,7 @@ WHERE table_schema = 'pg_catalog';
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLPI"></a>
 
-#### 9.15.1.6. `xmlpi` [#](#FUNCTIONS-PRODUCING-XML-XMLPI)
+#### 9.16.1.6. `xmlpi` [#](#FUNCTIONS-PRODUCING-XML-XMLPI)
 
 <a id="id-1.5.8.21.5.8.2"></a>
 
@@ -252,7 +252,7 @@ SELECT xmlpi(name php, 'echo "hello world";');
 
 <a id="FUNCTIONS-PRODUCING-XML-XMLROOT"></a>
 
-#### 9.15.1.7. `xmlroot` [#](#FUNCTIONS-PRODUCING-XML-XMLROOT)
+#### 9.16.1.7. `xmlroot` [#](#FUNCTIONS-PRODUCING-XML-XMLROOT)
 
 <a id="id-1.5.8.21.5.9.2"></a>
 
@@ -276,7 +276,7 @@ SELECT xmlroot(xmlparse(document '<?xml version="1.1"?><content>abc</content>'),
 
 <a id="FUNCTIONS-XML-XMLAGG"></a>
 
-#### 9.15.1.8. `xmlagg` [#](#FUNCTIONS-XML-XMLAGG)
+#### 9.16.1.8. `xmlagg` [#](#FUNCTIONS-XML-XMLAGG)
 
 <a id="id-1.5.8.21.5.10.2"></a>
 
@@ -285,7 +285,7 @@ SELECT xmlroot(xmlparse(document '<?xml version="1.1"?><content>abc</content>'),
 xmlagg ( xml ) → xml
 ```
 
-與這裡所說明的其他函式不同，函式 `xmlagg` 是一個彙總函式。它會串接彙總函式呼叫的輸入值，很像 `xmlconcat` 所做的，只是串接是跨資料列進行，而不是跨單一資料列中的運算式進行。關於彙總函式的更多資訊，請參閱[第 9.21 節](functions-aggregate.md)。
+與這裡所說明的其他函式不同，函式 `xmlagg` 是一個彙總函式。它會串接彙總函式呼叫的輸入值，很像 `xmlconcat` 所做的，只是串接是跨資料列進行，而不是跨單一資料列中的運算式進行。關於彙總函式的更多資訊，請參閱[第 9.22 節](functions-aggregate.md)。
 
 範例：
 
@@ -322,13 +322,13 @@ SELECT xmlagg(x) FROM (SELECT * FROM test ORDER BY y DESC) AS tab;
 
 <a id="FUNCTIONS-XML-PREDICATES"></a>
 
-### 9.15.2. XML 述詞 [#](#functions-xml-predicates) <a href="#functions-xml-predicates" id="functions-xml-predicates"></a>
+### 9.16.2. XML 述詞 [#](#functions-xml-predicates) <a href="#functions-xml-predicates" id="functions-xml-predicates"></a>
 
 本節所說明的運算式會檢查 `xml` 值的特性。
 
 <a id="FUNCTIONS-PRODUCING-XML-IS-DOCUMENT"></a>
 
-#### 9.15.2.1. `IS DOCUMENT` [#](#FUNCTIONS-PRODUCING-XML-IS-DOCUMENT)
+#### 9.16.2.1. `IS DOCUMENT` [#](#FUNCTIONS-PRODUCING-XML-IS-DOCUMENT)
 
 <a id="id-1.5.8.21.6.3.2"></a>
 
@@ -341,7 +341,7 @@ xml IS DOCUMENT → boolean
 
 <a id="FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT"></a>
 
-#### 9.15.2.2. `IS NOT DOCUMENT` [#](#FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT)
+#### 9.16.2.2. `IS NOT DOCUMENT` [#](#FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT)
 
 <a id="id-1.5.8.21.6.4.2"></a>
 
@@ -354,7 +354,7 @@ xml IS NOT DOCUMENT → boolean
 
 <a id="XML-EXISTS"></a>
 
-#### 9.15.2.3. `XMLEXISTS` [#](#XML-EXISTS)
+#### 9.16.2.3. `XMLEXISTS` [#](#XML-EXISTS)
 
 <a id="id-1.5.8.21.6.5.2"></a>
 
@@ -383,7 +383,7 @@ PostgreSQL 接受 `BY REF` 與 `BY VALUE` 子句，但會忽略它們，如[第 
 
 <a id="XML-IS-WELL-FORMED"></a>
 
-#### 9.15.2.4. `xml_is_well_formed` [#](#XML-IS-WELL-FORMED)
+#### 9.16.2.4. `xml_is_well_formed` [#](#XML-IS-WELL-FORMED)
 
 <a id="id-1.5.8.21.6.6.2"></a><a id="id-1.5.8.21.6.6.3"></a><a id="id-1.5.8.21.6.6.4"></a>
 
@@ -437,13 +437,13 @@ SELECT xml_is_well_formed_document('<pg:foo xmlns:pg="http://postgresql.org/stuf
 
 <a id="FUNCTIONS-XML-PROCESSING"></a>
 
-### 9.15.3. 處理 XML [#](#functions-xml-processing) <a href="#functions-xml-processing" id="functions-xml-processing"></a>
+### 9.16.3. 處理 XML [#](#functions-xml-processing) <a href="#functions-xml-processing" id="functions-xml-processing"></a>
 
 為了處理 `xml` 資料型別的值，PostgreSQL 提供了評估 XPath 1.0 運算式的函式 `xpath` 與 `xpath_exists`，以及 `XMLTABLE` 資料表函式。
 
 <a id="FUNCTIONS-XML-PROCESSING-XPATH"></a>
 
-#### 9.15.3.1. `xpath` [#](#FUNCTIONS-XML-PROCESSING-XPATH)
+#### 9.16.3.1. `xpath` [#](#FUNCTIONS-XML-PROCESSING-XPATH)
 
 <a id="id-1.5.8.21.7.3.2"></a>
 
@@ -486,7 +486,7 @@ SELECT xpath('//mydefns:b/text()', '<a xmlns="http://example.com"><b>test</b></a
 
 <a id="FUNCTIONS-XML-PROCESSING-XPATH-EXISTS"></a>
 
-#### 9.15.3.2. `xpath_exists` [#](#FUNCTIONS-XML-PROCESSING-XPATH-EXISTS)
+#### 9.16.3.2. `xpath_exists` [#](#FUNCTIONS-XML-PROCESSING-XPATH-EXISTS)
 
 <a id="id-1.5.8.21.7.4.2"></a>
 
@@ -512,7 +512,7 @@ SELECT xpath_exists('/my:a/text()', '<my:a xmlns:my="http://example.com">test</m
 
 <a id="FUNCTIONS-XML-PROCESSING-XMLTABLE"></a>
 
-#### 9.15.3.3. `xmltable` [#](#FUNCTIONS-XML-PROCESSING-XMLTABLE)
+#### 9.16.3.3. `xmltable` [#](#FUNCTIONS-XML-PROCESSING-XMLTABLE)
 
 <a id="id-1.5.8.21.7.5.2"></a><a id="id-1.5.8.21.7.5.3"></a>
 
@@ -654,7 +654,7 @@ SELECT xmltable.*
 
 <a id="FUNCTIONS-XML-MAPPING"></a>
 
-### 9.15.4. 將資料表對應到 XML [#](#functions-xml-mapping) <a href="#functions-xml-mapping" id="functions-xml-mapping"></a>
+### 9.16.4. 將資料表對應到 XML [#](#functions-xml-mapping) <a href="#functions-xml-mapping" id="functions-xml-mapping"></a>
 
 <a id="id-1.5.8.21.8.2"></a>
 
@@ -662,7 +662,7 @@ SELECT xmltable.*
 
 ```
 
-table_to_xml ( table regclass, nulls boolean,
+table_to_xml ( tbl regclass, nulls boolean,
                tableforest boolean, targetns text ) → xml
 query_to_xml ( query text, nulls boolean,
                tableforest boolean, targetns text ) → xml
@@ -670,7 +670,7 @@ cursor_to_xml ( cursor refcursor, count integer, nulls boolean,
                 tableforest boolean, targetns text ) → xml
 ```
 
-`table_to_xml` 會對應以參數 *`table`* 傳入之具名資料表的內容。`regclass` 型別接受以一般表示法識別資料表的字串，包括選用的綱要限定與雙引號（詳情請參閱[第 8.19 節](../datatype/datatype-oid.md)）。`query_to_xml` 會執行以參數 *`query`* 傳入其文字的查詢，並對應其結果集合。`cursor_to_xml` 會從參數 *`cursor`* 所指定的游標擷取指定數量的資料列。如果必須對應大型資料表，建議使用這個變化形式，因為每個函式都會在記憶體中建立結果值。
+`table_to_xml` 會對應以參數 *`tbl`* 傳入之具名資料表的內容。`regclass` 型別接受以一般表示法識別資料表的字串，包括選用的綱要限定與雙引號（詳情請參閱[第 8.19 節](../datatype/datatype-oid.md)）。`query_to_xml` 會執行以參數 *`query`* 傳入其文字的查詢，並對應其結果集合。`cursor_to_xml` 會從參數 *`cursor`* 所指定的游標擷取指定數量的資料列。如果必須對應大型資料表，建議使用這個變化形式，因為每個函式都會在記憶體中建立結果值。
 
 如果 *`tableforest`* 為 false，產生的 XML 文件會像這樣：
 
@@ -727,7 +727,7 @@ cursor_to_xml ( cursor refcursor, count integer, nulls boolean,
 
 ```
 
-table_to_xmlschema ( table regclass, nulls boolean,
+table_to_xmlschema ( tbl regclass, nulls boolean,
                      tableforest boolean, targetns text ) → xml
 query_to_xmlschema ( query text, nulls boolean,
                      tableforest boolean, targetns text ) → xml
@@ -741,7 +741,7 @@ cursor_to_xmlschema ( cursor refcursor, nulls boolean,
 
 ```
 
-table_to_xml_and_xmlschema ( table regclass, nulls boolean,
+table_to_xml_and_xmlschema ( tbl regclass, nulls boolean,
                              tableforest boolean, targetns text ) → xml
 query_to_xml_and_xmlschema ( query text, nulls boolean,
                              tableforest boolean, targetns text ) → xml
@@ -875,4 +875,4 @@ table2-mapping
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-xml.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-xml.html)（原文版本：19.0；核對日期：2026-12-07）
