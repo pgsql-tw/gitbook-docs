@@ -28,7 +28,7 @@
          將給定的<span class="emphasis"><em>不帶</em></span>時區的時間戳記，轉換為<span class="emphasis"><em>帶</em></span>時區的時間戳記，並假設給定的值位於指定名稱的時區中。
         </p>
 <p>
-<code class="literal">timestamp '2001-02-16 20:38:40' at time zone 'America/Denver'</code>
+<code class="literal">timestamp '2001-02-16 20:38:40' AT TIME ZONE 'America/Denver'</code>
          → <code class="returnvalue">2001-02-17 03:38:40+00</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="type">timestamp without time zone</code> <code class="literal">AT LOCAL</code>
@@ -48,7 +48,7 @@
          將給定的<span class="emphasis"><em>帶</em></span>時區的時間戳記，轉換為<span class="emphasis"><em>不帶</em></span>時區的時間戳記，其時間為在該時區中所呈現的時間。
         </p>
 <p>
-<code class="literal">timestamp with time zone '2001-02-16 20:38:40-05' at time zone 'America/Denver'</code>
+<code class="literal">timestamp with time zone '2001-02-16 20:38:40-05' AT TIME ZONE 'America/Denver'</code>
          → <code class="returnvalue">2001-02-16 18:38:40</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="type">timestamp with time zone</code> <code class="literal">AT LOCAL</code>
@@ -68,7 +68,7 @@
          將給定的<span class="emphasis"><em>帶</em></span>時區的時間轉換到新的時區。由於沒有提供日期，這會使用指定名稱之目的時區目前生效的 UTC 位移。
         </p>
 <p>
-<code class="literal">time with time zone '05:34:17-05' at time zone 'UTC'</code>
+<code class="literal">time with time zone '05:34:17-05' AT TIME ZONE 'UTC'</code>
          → <code class="returnvalue">10:34:17+00</code>
 </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
 <code class="type">time with time zone</code> <code class="literal">AT LOCAL</code>
@@ -125,4 +125,4 @@ Result: 17:38:40
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-datetime.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-datetime.html)（原文版本：19.0；核對日期：2026-12-07）
