@@ -10,3 +10,8 @@ Use `python scripts/pg_project.py` before interpreting project paths. It reports
 - The maintained skill lives in `.agents/skills/postgresql-tw-translation` inside the project. Do not depend on a collaborator's absolute home-directory skill path.
 
 The naming change does not authorize moving or rewriting archived submissions, nested Git repositories, other agents' status files, public manual routes, or historical audit scripts. Those artifacts remain in their recorded locations and keep their original source and version. New reusable code and newly generated state use the neutral naming convention.
+
+## Close out a major version
+
+- When the checklist reaches zero, reconcile its page paths with the manual entries in `SUMMARY.md`. Account for intentional exceptions such as a separate project introduction. Report unexpected missing files or list entries and duplicate checklist paths. Check the official source links against the configured major and verify that the active review inbox is empty.
+- Treat checklist completion and public acceptance as distinct milestones. Reconcile the recorded batch verdicts and unresolved cases with the final published revision. Verify the last batch and any updated introduction on the publishing target, and report the actual scope of earlier rendering samples. Update the introduction to reflect the verified translation status when it describes project progress.
