@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：5 頁。
+待譯頁面：4 頁。
 
 
 ## 前言
@@ -20,7 +20,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 ## 第一部分：教學
 
 - [x] `tutorial/README.md` — 第一部分：教學
-- [ ] `tutorial/tutorial-start/README.md` — 第 1 章 入門（待核對）
+- [x] `tutorial/tutorial-start/README.md` — 第 1 章 入門
 - [ ] `tutorial/tutorial-start/tutorial-install.md` — 1.1. 安裝 #（待核對）
 - [ ] `tutorial/tutorial-start/tutorial-arch.md` — 1.2. 架構基礎 #（待核對）
 - [ ] `tutorial/tutorial-start/tutorial-createdb.md` — 1.3. 建立資料庫 #（待核對）
