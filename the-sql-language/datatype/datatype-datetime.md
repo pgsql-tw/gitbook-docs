@@ -26,7 +26,7 @@ SQL 日期與時間型別。這些資料型別上可用的運算，
 
 ### 表 8.9. 日期／時間型別 [#](#datatype-datetime-table) <a href="#datatype-datetime-table" id="datatype-datetime-table"></a>
 
-<table border="1" class="table" summary="日期/時間型別"><colgroup><col/><col/><col/><col/><col/><col/></colgroup><thead><tr><th>名稱</th><th>儲存大小</th><th>說明</th><th>最小值</th><th>最大值</th><th>解析度</th></tr></thead><tbody><tr><td><code class="type">timestamp [ (<em class="replaceable"><code>p</code></em>) ] [ without time zone ]</code></td><td>8 位元組</td><td>日期與時間（無時區）</td><td>4713 BC</td><td>294276 AD</td><td>1 微秒</td></tr><tr><td><code class="type">timestamp [ (<em class="replaceable"><code>p</code></em>) ] with time zone</code></td><td>8 位元組</td><td>日期與時間，含時區</td><td>4713 BC</td><td>294276 AD</td><td>1 微秒</td></tr><tr><td><code class="type">date</code></td><td>4 位元組</td><td>日期（無時刻）</td><td>4713 BC</td><td>5874897 AD</td><td>1 天</td></tr><tr><td><code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] [ without time zone ]</code></td><td>8 位元組</td><td>時刻（無日期）</td><td>00:00:00</td><td>24:00:00</td><td>1 微秒</td></tr><tr><td><code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] with time zone</code></td><td>12 位元組</td><td>時刻（無日期），含時區</td><td>00:00:00+1559</td><td>24:00:00-1559</td><td>1 微秒</td></tr><tr><td><code class="type">interval [ <em class="replaceable"><code>fields</code></em> ] [ (<em class="replaceable"><code>p</code></em>) ]</code></td><td>16 位元組</td><td>時間區間</td><td>-178000000 年</td><td>178000000 年</td><td>1 微秒</td></tr></tbody></table>
+<table border="1" class="table" summary="日期/時間型別"><colgroup><col/><col/><col/><col/><col/><col/></colgroup><thead><tr><th>名稱</th><th>儲存大小</th><th>說明</th><th>最小值</th><th>最大值</th><th>解析度</th></tr></thead><tbody><tr><td><code class="type">timestamp [ (<em class="replaceable"><code>p</code></em>) ] [ without time zone ]</code></td><td>8 位元組</td><td>日期與時間（不做時區轉換）</td><td>4713 BC</td><td>294276 AD</td><td>1 微秒</td></tr><tr><td><code class="type">timestamp [ (<em class="replaceable"><code>p</code></em>) ] with time zone</code></td><td>8 位元組</td><td>日期與時間，做時區轉換</td><td>4713 BC</td><td>294276 AD</td><td>1 微秒</td></tr><tr><td><code class="type">date</code></td><td>4 位元組</td><td>日期（無時刻）</td><td>4713 BC</td><td>5874897 AD</td><td>1 天</td></tr><tr><td><code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] [ without time zone ]</code></td><td>8 位元組</td><td>時刻（無日期）</td><td>00:00:00</td><td>24:00:00</td><td>1 微秒</td></tr><tr><td><code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] with time zone</code></td><td>12 位元組</td><td>時刻（無日期），含時區</td><td>00:00:00+1559</td><td>24:00:00-1559</td><td>1 微秒</td></tr><tr><td><code class="type">interval [ <em class="replaceable"><code>fields</code></em> ] [ (<em class="replaceable"><code>p</code></em>) ]</code></td><td>16 位元組</td><td>時間區間</td><td>-178000000 年</td><td>178000000 年</td><td>1 微秒</td></tr></tbody></table>
 
 <br>
 
@@ -143,7 +143,7 @@ PostgreSQL 讓您能以三種
 * 完整的時區名稱，例如 `America/New_York`。
   可識別的時區名稱，列於
   `pg_timezone_names` 檢視表中
-  （請參閱[53.34 節](../../internals/views/view-pg-timezone-names.md)）。
+  （請參閱[53.36 節](../../internals/views/view-pg-timezone-names.md)）。
   PostgreSQL 為此目的，使用廣為使用的
   IANA 時區資料，因此，其他軟體，
   也同樣能識別相同的時區
@@ -154,7 +154,7 @@ PostgreSQL 讓您能以三種
   也可能隱含一組日光節約
   轉換規則。可識別的縮寫，
   列於 `pg_timezone_abbrevs` 檢視表中
-  （請參閱[53.33 節](../../internals/views/view-pg-timezone-abbrevs.md)）。您無法將
+  （請參閱[53.35 節](../../internals/views/view-pg-timezone-abbrevs.md)）。您無法將
   組態參數 [TimeZone](../../server-administration/runtime-config/runtime-config-client.md#GUC-TIMEZONE) 或
   [log_timezone](../../server-administration/runtime-config/runtime-config-logging.md#GUC-LOG-TIMEZONE) 設定為
   時區縮寫，但您可以在
@@ -241,4 +241,4 @@ POSIX 風格時區規格中的正負號，
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-datetime.html)（原文版本：18.6；核對日期：2026-09-26）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-datetime.html)（原文版本：19.0；核對日期：2026-12-07）
