@@ -1,14 +1,14 @@
 <a id="FUNCTIONS-MERGE-SUPPORT"></a>
 
-## 9.23. 合併支援函式 [#](#functions-merge-support) <a href="#functions-merge-support" id="functions-merge-support"></a>
+## 9.24. 合併支援函式 [#](#functions-merge-support) <a href="#functions-merge-support" id="functions-merge-support"></a>
 
 <a id="id-1.5.8.29.2"></a>
 
-PostgreSQL 包含一個合併支援函式，可以在 [MERGE](../../reference/sql-commands/sql-merge.md) 命令的 `RETURNING` 清單中使用，用來識別對每一筆資料列所採取的動作；請參閱[表 9.68](functions-merge-support.md#functions-merge-support-table)。
+PostgreSQL 包含一個合併支援函式，可以在 [MERGE](../../reference/sql-commands/sql-merge.md) 命令的 `RETURNING` 清單中使用，用來識別對每一筆資料列所採取的動作；請參閱[表 9.69](functions-merge-support.md#functions-merge-support-table)。
 
 <a id="FUNCTIONS-MERGE-SUPPORT-TABLE"></a>
 
-### 表 9.68. 合併支援函式 [#](#functions-merge-support-table) <a href="#functions-merge-support-table" id="functions-merge-support-table"></a>
+### 表 9.69. 合併支援函式 [#](#functions-merge-support-table) <a href="#functions-merge-support-table" id="functions-merge-support-table"></a>
 
 <table border="1" class="table" summary="Merge Support Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
        函式
@@ -52,4 +52,4 @@ MERGE INTO products p
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-merge-support.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-merge-support.html)（原文版本：19.0；核對日期：2026-12-07）
