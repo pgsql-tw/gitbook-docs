@@ -21,7 +21,7 @@ JSON 資料型別用於儲存 JSON（JavaScript Object
 Notation）資料，其規範見於 [RFC
 7159](https://datatracker.ietf.org/doc/html/rfc7159)。這類資料也可以儲存為
 `text`，但 JSON 資料型別的優點在於可以強制檢查每個儲存值是否符合
-JSON 規則而有效。此外，還有多種針對這些資料型別的 JSON 專用函式與運算子可供使用；請參閱[9.16 節](../functions/functions-json.md)。
+JSON 規則而有效。此外，還有多種針對這些資料型別的 JSON 專用函式與運算子可供使用；請參閱[9.17 節](../functions/functions-json.md)。
 
 PostgreSQL 提供了兩種儲存 JSON
 資料的型別：`json` 與 `jsonb`。為了對這些資料型別實作高效率的查詢
@@ -71,7 +71,7 @@ pair）都必須正確無誤。有效的 Unicode 逸出序列會被轉換為
 
 ### 注意
 
-[9.16 節](../functions/functions-json.md)中所述的許多 JSON 處理函式
+[9.17 節](../functions/functions-json.md)中所述的許多 JSON 處理函式
 會將 Unicode 逸出序列轉換為一般字元，因此即使其輸入的型別是
 `json` 而非 `jsonb`，也一樣會拋出前面所述的同類型錯誤。
 `json` 輸入函式不進行這些檢查的這項事實，
@@ -174,7 +174,7 @@ SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
 即使就相等性檢查等用途而言，這些尾端小數零在語意上並不重要。
 
 關於用來建構與處理 JSON 值的內建函式與運算子清單，
-請參閱[9.16 節](../functions/functions-json.md)。
+請參閱[9.17 節](../functions/functions-json.md)。
 
 <a id="JSON-DOC-DESIGN"></a>
 
@@ -321,7 +321,7 @@ SELECT doc->'site_name' FROM websites
 
 各種包含性與存在性運算子，連同所有其他
 JSON 運算子與函式，都記載
-於[9.16 節](../functions/functions-json.md)。
+於[9.17 節](../functions/functions-json.md)。
 
 <a id="JSON-INDEXING"></a>
 
@@ -341,7 +341,7 @@ GIN 索引可以用來有效率地搜尋大量
 `@>`，以及 `jsonpath` 比對
 運算子 `@?` 與 `@@` 的查詢。
 （關於這些運算子所實作語意的細節，
-請參閱[表 9.48](../functions/functions-json/functions-json-processing.md#functions-jsonb-op-table)。）
+請參閱[表 9.49](../functions/functions-json/functions-json-processing.md#functions-jsonb-op-table)。）
 以此運算子類別建立索引的範例如下：
 
 ```
@@ -678,4 +678,4 @@ Python 的字典（dictionary）、串列（list）與純量。
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-json.html)（原文版本：18.6；核對日期：2026-09-25）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-json.html)（原文版本：19.0；核對日期：2026-12-07）
