@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：93 頁。
+待譯頁面：92 頁。
 
 
 ## 前言
@@ -87,7 +87,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [ ] `the-sql-language/datatype/README.md` — 第 8 章 資料型別（待核對）
 - [ ] `the-sql-language/datatype/datatype-numeric.md` — 8.1. 數值型別 #（待核對）
 - [ ] `the-sql-language/datatype/datatype-money.md` — 8.2. 貨幣型別 #（待核對）
-- [ ] `the-sql-language/datatype/datatype-character.md` — 8.3. 字元型別 #（待核對）
+- [x] `the-sql-language/datatype/datatype-character.md` — 8.3. 字元型別
 - [x] `the-sql-language/datatype/datatype-binary.md` — 8.4. 二進位資料型別
 - [x] `the-sql-language/datatype/datatype-binary/datatype-binary-bytea-escape-format.md` — 8.4.2. bytea 跳脫格式
 - [ ] `the-sql-language/datatype/datatype-datetime.md` — 8.5. 日期／時間型別 #（待核對）

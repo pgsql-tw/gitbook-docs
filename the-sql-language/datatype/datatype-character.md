@@ -47,7 +47,7 @@ varying`（或 `varchar`）在使用時未指定長度，該型別可接受任�
 會以空白填補至指定的寬度 *`n`*。不過，尾端空白在語意上並不重要，
 在比較兩個 `character` 型別的值時會被忽略。在空白具有意義的定序
 （collation）中，這種行為可能會產生非預期的結果；
-舉例來說 `SELECT 'a '::CHAR(2) collate "C" <
+舉例來說 `SELECT 'a '::CHAR(2) COLLATE "C" <
 E'a\n'::CHAR(2)` 會傳回 true，即使在 `C`
 語系（locale）中，空白會被視為大於換行符。
 將 `character` 值轉換為其他字串型別之一時，尾端空白會被移除。請注意，在
@@ -149,4 +149,4 @@ ASCII 字元。它在系統
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/datatype-character.html)（原文版本：18.6；核對日期：2026-09-15）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/datatype-character.html)（原文版本：19.0；核對日期：2026-12-07）
