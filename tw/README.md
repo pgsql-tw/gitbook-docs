@@ -8,6 +8,7 @@ description: 本使用手冊由台灣 PostgreSQL 社群提供，翻譯自 Postgr
 
 目前本站所提供的手冊版本為：
 
+* [19](https://docs.postgresql.tw/19/)
 * [18](https://app.gitbook.com/o/-L9QNzUOznP9g0-Jt7pf/s/O0nI78FIIp52bwIiUPaa/)
 * [17](https://app.gitbook.com/o/-L9QNzUOznP9g0-Jt7pf/s/izt5GEOI22Cr6Qf79dZA/)
 * [16](https://app.gitbook.com/o/-L9QNzUOznP9g0-Jt7pf/s/WiHby7mwMGXvwtBoXMT1/)
