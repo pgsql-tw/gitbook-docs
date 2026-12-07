@@ -1,14 +1,14 @@
-# 9.27.8. 交易 ID 與快照資訊函式
+# 9.28.8. 交易 ID 與快照資訊函式
 
 <a id="FUNCTIONS-INFO-SNAPSHOT"></a>
 
-## 9.27.8. 交易 ID 與快照資訊函式 [#](#functions-info-snapshot) <a href="#functions-info-snapshot" id="functions-info-snapshot"></a>
+## 9.28.8. 交易 ID 與快照資訊函式 [#](#functions-info-snapshot) <a href="#functions-info-snapshot" id="functions-info-snapshot"></a>
 
-[表 9.84](#functions-pg-snapshot) 所列的函式以可匯出的形式提供伺服器的交易資訊。這些函式的主要用途是判斷在兩個快照之間有哪些交易已經提交。
+[表 9.85](#functions-pg-snapshot) 所列的函式以可匯出的形式提供伺服器的交易資訊。這些函式的主要用途是判斷在兩個快照之間有哪些交易已經提交。
 
 <a id="FUNCTIONS-PG-SNAPSHOT"></a>
 
-### 表 9.84. 交易 ID 與快照資訊函式 [#](#functions-pg-snapshot) <a href="#functions-pg-snapshot" id="functions-pg-snapshot"></a>
+### 表 9.85. 交易 ID 與快照資訊函式 [#](#functions-pg-snapshot) <a href="#functions-pg-snapshot" id="functions-pg-snapshot"></a>
 
 <table border="1" class="table" summary="Transaction ID and Snapshot Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -95,15 +95,31 @@
        </p>
 <p>
         回傳指定 multixact ID 之每個成員的交易 ID 與鎖模式。鎖模式 <code class="literal">forupd</code>、<code class="literal">fornokeyupd</code>、<code class="literal">sh</code> 與 <code class="literal">keysh</code> 分別對應於資料列層級鎖 <code class="literal">FOR UPDATE</code>、<code class="literal">FOR NO KEY UPDATE</code>、<code class="literal">FOR SHARE</code> 與 <code class="literal">FOR KEY SHARE</code>，如<a class="xref" href="../../mvcc/explicit-locking/locking-rows.md#locking-rows">第 13.3.2 節</a>所述。另外還有兩種 multixact 專用的模式：<code class="literal">nokeyupd</code>，用於未修改鍵欄位的更新；以及 <code class="literal">upd</code>，用於會修改鍵欄位的更新或刪除。
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+<code class="function">pg_get_multixact_stats</code> ()
+        → <code class="returnvalue">record</code>
+        ( <em class="parameter"><code>num_mxids</code></em> <code class="type">bigint</code>,
+        <em class="parameter"><code>num_members</code></em> <code class="type">bigint</code>,
+        <em class="parameter"><code>members_size</code></em> <code class="type">bigint</code>,
+        <em class="parameter"><code>oldest_multixact</code></em> <code class="type">xid</code> )
+       </p>
+<p>
+        回傳目前 multixact 使用情形的統計資訊：<code class="literal">num_mxids</code> 是系統中目前存在的 multixact ID 總數，<code class="literal">num_members</code> 是系統中目前存在的 multixact 成員項目總數，<code class="literal">members_size</code> 是 <code class="literal">num_members</code> 在 <code class="literal">pg_multixact/members</code> 目錄中所占用的儲存空間，<code class="literal">oldest_multixact</code> 則是仍在使用中的最舊 multixact ID。
+       </p>
+<p>
+        這個函式回報的是呼叫當下的統計資訊。即使在同一個交易中，每次呼叫的值也可能不同。
+       </p>
+<p>
+        依預設，除非使用者具有 <code class="literal">pg_read_all_stats</code> 角色的權限，否則所有欄位都會顯示為 <code class="literal">NULL</code>。
        </p></td></tr></tbody></table>
 
 <br>
 
-內部的交易 ID 型別 `xid` 為 32 位元寬，每經過 40 億個交易就會迴繞（wrap around）。不過，[表 9.84](#functions-pg-snapshot) 所列的函式，除了 `age`、`mxid_age` 與 `pg_get_multixact_members` 之外，都使用 64 位元的型別 `xid8`，它在安裝環境的整個生命週期內都不會迴繞，並且在需要時可以透過型別轉換轉為 `xid`；詳情請參閱[第 67.1 節](../../../internals/transactions/transaction-id.md)。資料型別 `pg_snapshot` 儲存在某個特定時間點的交易 ID 可見性資訊。其組成部分說明於[表 9.85](#functions-pg-snapshot-parts)。`pg_snapshot` 的文字表示形式為 `xmin:xmax:xip_list`。例如 `10:20:10,14,15` 表示 `xmin=10, xmax=20, xip_list=10, 14, 15`。
+內部的交易 ID 型別 `xid` 為 32 位元寬，每經過 40 億個交易就會迴繞（wrap around）。不過，[表 9.85](#functions-pg-snapshot) 所列的函式，除了 `age`、`mxid_age`、`pg_get_multixact_members` 與 `pg_get_multixact_stats` 之外，都使用 64 位元的型別 `xid8`，它在安裝環境的整個生命週期內都不會迴繞，並且在需要時可以透過型別轉換轉為 `xid`；詳情請參閱[第 67.1 節](../../../internals/transactions/transaction-id.md)。資料型別 `pg_snapshot` 儲存在某個特定時間點的交易 ID 可見性資訊。其組成部分說明於[表 9.86](#functions-pg-snapshot-parts)。`pg_snapshot` 的文字表示形式為 `xmin:xmax:xip_list`。例如 `10:20:10,14,15` 表示 `xmin=10, xmax=20, xip_list=10, 14, 15`。
 
 <a id="FUNCTIONS-PG-SNAPSHOT-PARTS"></a>
 
-### 表 9.85. 快照組成部分 [#](#functions-pg-snapshot-parts) <a href="#functions-pg-snapshot-parts" id="functions-pg-snapshot-parts"></a>
+### 表 9.86. 快照組成部分 [#](#functions-pg-snapshot-parts) <a href="#functions-pg-snapshot-parts" id="functions-pg-snapshot-parts"></a>
 
 <table border="1" class="table" summary="Snapshot Components"><colgroup><col/><col/></colgroup><thead><tr><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td><code class="structfield">xmin</code></td><td>
          仍在進行中的最小交易 ID。所有小於 <code class="structfield">xmin</code> 的交易 ID，不是已提交且可見，就是已回滾且無效。
@@ -115,11 +131,11 @@
 
 <br>
 
-在 PostgreSQL 13 之前的版本中沒有 `xid8` 型別，因此提供了這些函式的變體，它們使用 `bigint` 來表示 64 位元的 XID，並相對應地使用另一個獨立的快照資料型別 `txid_snapshot`。這些較舊的函式名稱中帶有 `txid`。為了向下相容，它們仍然受到支援，但可能會在未來的版本中移除。請參閱[表 9.86](#functions-txid-snapshot)。
+在 PostgreSQL 13 之前的版本中沒有 `xid8` 型別，因此提供了這些函式的變體，它們使用 `bigint` 來表示 64 位元的 XID，並相對應地使用另一個獨立的快照資料型別 `txid_snapshot`。這些較舊的函式名稱中帶有 `txid`。為了向下相容，它們仍然受到支援，但可能會在未來的版本中移除。請參閱[表 9.87](#functions-txid-snapshot)。
 
 <a id="FUNCTIONS-TXID-SNAPSHOT"></a>
 
-### 表 9.86. 已棄用的交易 ID 與快照資訊函式 [#](#functions-txid-snapshot) <a href="#functions-txid-snapshot" id="functions-txid-snapshot"></a>
+### 表 9.87. 已棄用的交易 ID 與快照資訊函式 [#](#functions-txid-snapshot) <a href="#functions-txid-snapshot" id="functions-txid-snapshot"></a>
 
 <table border="1" class="table" summary="Deprecated Transaction ID and Snapshot Information Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -190,4 +206,4 @@
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-info.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-info.html)（原文版本：19.0；核對日期：2026-12-07）

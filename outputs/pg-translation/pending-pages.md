@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：122 頁。
+待譯頁面：121 頁。
 
 
 ## 前言
@@ -154,7 +154,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-info/functions-info-object.md` — 9.28.5. 物件資訊與定址函式
 - [x] `the-sql-language/functions/functions-info/functions-info-comment.md` — 9.28.6. 註解資訊函式
 - [ ] `the-sql-language/functions/functions-info/functions-info-validity.md` — 9.28.7. 資料有效性檢查函式（待核對）
-- [ ] `the-sql-language/functions/functions-info/functions-info-snapshot.md` — 9.28.8. 交易 ID 與快照資訊函式（待核對）
+- [x] `the-sql-language/functions/functions-info/functions-info-snapshot.md` — 9.28.8. 交易 ID 與快照資訊函式
 - [x] `the-sql-language/functions/functions-info/functions-info-commit-timestamp.md` — 9.28.9. 已提交交易資訊函式
 - [x] `the-sql-language/functions/functions-info/functions-info-controldata.md` — 9.28.10. 控制資料函式
 - [ ] `the-sql-language/functions/functions-info/functions-info-version.md` — 9.28.11. 版本資訊函式（待核對）
