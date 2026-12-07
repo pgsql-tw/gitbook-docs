@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：147 頁。
+待譯頁面：146 頁。
 
 
 ## 前言
@@ -162,7 +162,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/functions/functions-admin.md` — 9.29. 系統管理函式
 - [ ] `the-sql-language/functions/functions-admin/functions-admin-set.md` — 9.29.1. 組態設定函式（待核對）
 - [ ] `the-sql-language/functions/functions-admin/functions-admin-signal.md` — 9.29.2. 伺服器訊號函式（待核對）
-- [ ] `the-sql-language/functions/functions-admin/functions-admin-backup.md` — 9.29.3. 備份控制函式（待核對）
+- [x] `the-sql-language/functions/functions-admin/functions-admin-backup.md` — 9.29.3. 備份控制函式
 - [ ] `the-sql-language/functions/functions-admin/functions-recovery-control.md` — 9.29.4. 復原控制函式（待核對）
 - [ ] `the-sql-language/functions/functions-admin/functions-snapshot-synchronization.md` — 9.29.5. 快照同步函式（待核對）
 - [ ] `the-sql-language/functions/functions-admin/functions-replication.md` — 9.29.6. 複寫管理函式（待核對）

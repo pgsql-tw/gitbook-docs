@@ -1,18 +1,18 @@
-# 9.28.3. 備份控制函式
+# 9.29.3. 備份控制函式
 
 <a id="FUNCTIONS-ADMIN-BACKUP"></a>
 
-## 9.28.3. 備份控制函式 [#](#functions-admin-backup) <a href="#functions-admin-backup" id="functions-admin-backup"></a>
+## 9.29.3. 備份控制函式 [#](#functions-admin-backup) <a href="#functions-admin-backup" id="functions-admin-backup"></a>
 
 <a id="id-1.5.8.34.5.2"></a>
 
-[表 9.97](#functions-admin-backup-table) 所列的函式可協助進行線上備份。這些函式不能在復原期間執行（`pg_backup_start`、`pg_backup_stop` 與 `pg_wal_lsn_diff` 除外）。
+[表 9.98](#functions-admin-backup-table) 所列的函式可協助進行線上備份。這些函式不能在復原期間執行（`pg_backup_start`、`pg_backup_stop` 與 `pg_wal_lsn_diff` 除外）。
 
 關於這些函式的正確用法，詳情請參閱[第 25.3 節](../../../server-administration/backup/continuous-archiving.md)。
 
 <a id="FUNCTIONS-ADMIN-BACKUP-TABLE"></a>
 
-### 表 9.97. 備份控制函式 [#](#functions-admin-backup-table) <a href="#functions-admin-backup-table" id="functions-admin-backup-table"></a>
+### 表 9.98. 備份控制函式 [#](#functions-admin-backup-table) <a href="#functions-admin-backup-table" id="functions-admin-backup-table"></a>
 
 <table border="1" class="table" summary="Backup Control Functions"><colgroup><col/></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         函式
@@ -59,7 +59,7 @@
         → <code class="returnvalue">pg_lsn</code>
 </p>
 <p>
-        讓伺服器準備開始進行線上備份。唯一必要的參數是使用者自訂的任意備份標籤。（通常這會是備份傾印檔案存放時所用的名稱。）如果選用的第二個參數指定為 <code class="literal">true</code>，就表示要盡快執行 <code class="function">pg_backup_start</code>。這會強制立即進行檢查點，因而造成 I/O 操作的尖峰，拖慢任何同時執行中的查詢。
+        讓伺服器準備開始進行線上備份。唯一必要的參數是使用者自訂的任意備份標籤。（通常這會是備份傾印檔案存放時所用的名稱。）如果選用的第二個參數指定為 <code class="literal">true</code>，就表示要盡快執行 <code class="function">pg_backup_start</code>。這會強制進行快速檢查點，因而造成 I/O 操作的尖峰，拖慢任何同時執行中的查詢。
        </p>
 <p>
         這個函式預設只限超級使用者使用，但可以將 EXECUTE 權限授予其他使用者來執行此函式。
@@ -128,7 +128,7 @@
         → <code class="returnvalue">numeric</code>
 </p>
 <p>
-        計算兩個預寫式日誌位置之間以位元組為單位的差值（<em class="parameter"><code>lsn1</code></em> - <em class="parameter"><code>lsn2</code></em>）。這可以與 <code class="structname">pg_stat_replication</code> 或<a class="xref" href="#functions-admin-backup-table">表 9.97</a> 中所列的部分函式搭配使用，以取得複寫延遲。
+        計算兩個預寫式日誌位置之間以位元組為單位的差值（<em class="parameter"><code>lsn1</code></em> - <em class="parameter"><code>lsn2</code></em>）。這可以與 <code class="structname">pg_stat_replication</code> 或<a class="xref" href="#functions-admin-backup-table">表 9.98</a> 中所列的部分函式搭配使用，以取得複寫延遲。
        </p></td></tr></tbody></table>
 
 <br>
@@ -168,4 +168,4 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/functions-admin.html)（原文版本：18.6；核對日期：2026-09-11）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/functions-admin.html)（原文版本：19.0；核對日期：2026-12-07）
