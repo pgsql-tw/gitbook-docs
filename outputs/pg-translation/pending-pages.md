@@ -5,7 +5,7 @@
 
 Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](agents/PROTOCOL.md)。
 
-待譯頁面：59 頁。
+待譯頁面：58 頁。
 
 
 ## 前言
@@ -114,7 +114,7 @@ Claude 取稿、交件及 Codex 審稿流程見 [PostgreSQL 19 翻譯交接](age
 - [x] `the-sql-language/datatype/datatype-pg-lsn.md` — 8.20. `pg_lsn` 型別
 - [x] `the-sql-language/datatype/datatype-pseudo.md` — 8.21. 虛擬型別
 - [ ] `the-sql-language/functions/README.md` — 第 9 章 函式與運算子（待核對）
-- [ ] `the-sql-language/functions/functions-logical.md` — 9.1. 邏輯運算子 #（待核對）
+- [x] `the-sql-language/functions/functions-logical.md` — 9.1. 邏輯運算子
 - [x] `the-sql-language/functions/functions-comparison.md` — 9.2. 比較函式與運算子
 - [x] `the-sql-language/functions/functions-math.md` — 9.3. 數學函式與運算子
 - [x] `the-sql-language/functions/functions-string.md` — 9.4. 字串函式與運算子
