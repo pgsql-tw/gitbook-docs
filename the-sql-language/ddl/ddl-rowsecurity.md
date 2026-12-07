@@ -1,6 +1,6 @@
 <a id="DDL-ROWSECURITY"></a>
 
-## 5.9. 資料列安全政策 [#](#ddl-rowsecurity) <a href="#ddl-rowsecurity" id="ddl-rowsecurity"></a>
+## 5.10. 資料列安全政策 [#](#ddl-rowsecurity) <a href="#ddl-rowsecurity" id="ddl-rowsecurity"></a>
 
 <a id="id-1.5.4.11.2"></a><a id="id-1.5.4.11.3"></a>
 
@@ -124,9 +124,9 @@ GRANT UPDATE
 ```
 
 -- admin can view all rows and fields
-postgres=> set role admin;
+postgres=> SET ROLE admin;
 SET
-postgres=> table passwd;
+postgres=> TABLE passwd;
  user_name | pwhash | uid | gid | real_name |  home_phone  | extra_info | home_dir    |   shell
 -----------+--------+-----+-----+-----------+--------------+------------+-------------+-----------
  admin     | xxx    |   0 |   0 | Admin     | 111-222-3333 |            | /root       | /bin/dash
@@ -135,11 +135,11 @@ postgres=> table passwd;
 (3 rows)
 
 -- Test what Alice is able to do
-postgres=> set role alice;
+postgres=> SET ROLE alice;
 SET
-postgres=> table passwd;
+postgres=> TABLE passwd;
 ERROR:  permission denied for table passwd
-postgres=> select user_name,real_name,home_phone,extra_info,home_dir,shell from passwd;
+postgres=> SELECT user_name, real_name, home_phone, extra_info, home_dir, shell FROM passwd;
  user_name | real_name |  home_phone  | extra_info | home_dir    |   shell
 -----------+-----------+--------------+------------+-------------+-----------
  admin     | Admin     | 111-222-3333 |            | /root       | /bin/dash
@@ -147,21 +147,21 @@ postgres=> select user_name,real_name,home_phone,extra_info,home_dir,shell from 
  alice     | Alice     | 098-765-4321 |            | /home/alice | /bin/zsh
 (3 rows)
 
-postgres=> update passwd set user_name = 'joe';
+postgres=> UPDATE passwd SET user_name = 'joe';
 ERROR:  permission denied for table passwd
 -- Alice is allowed to change her own real_name, but no others
-postgres=> update passwd set real_name = 'Alice Doe';
+postgres=> UPDATE passwd SET real_name = 'Alice Doe';
 UPDATE 1
-postgres=> update passwd set real_name = 'John Doe' where user_name = 'admin';
+postgres=> UPDATE passwd SET real_name = 'John Doe' WHERE user_name = 'admin';
 UPDATE 0
-postgres=> update passwd set shell = '/bin/xx';
+postgres=> UPDATE passwd SET shell = '/bin/xx';
 ERROR:  new row violates WITH CHECK OPTION for "passwd"
-postgres=> delete from passwd;
+postgres=> DELETE FROM passwd;
 ERROR:  permission denied for table passwd
-postgres=> insert into passwd (user_name) values ('xxx');
+postgres=> INSERT INTO passwd (user_name) VALUES ('xxx');
 ERROR:  permission denied for table passwd
 -- Alice can change her own password; RLS silently prevents updating other rows
-postgres=> update passwd set pwhash = 'abc';
+postgres=> UPDATE passwd SET pwhash = 'abc';
 UPDATE 1
 ```
 
@@ -183,7 +183,7 @@ CREATE POLICY admin_local_only ON passwd AS RESTRICTIVE TO admin
  admin
 (1 row)
 
-=> select inet_client_addr();
+=> SELECT inet_client_addr();
  inet_client_addr
 ------------------
  127.0.0.1
@@ -194,7 +194,7 @@ CREATE POLICY admin_local_only ON passwd AS RESTRICTIVE TO admin
 -----------+--------+-----+-----+-----------+------------+------------+----------+-------
 (0 rows)
 
-=> UPDATE passwd set pwhash = NULL;
+=> UPDATE passwd SET pwhash = NULL;
 UPDATE 0
 ```
 
@@ -277,4 +277,4 @@ SELECT * FROM information WHERE group_id = 2 FOR UPDATE;
 
 ---
 
-原文：[PostgreSQL 18.6 Documentation](https://www.postgresql.org/docs/18/ddl-rowsecurity.html)（原文版本：18.6；核對日期：2026-09-13）
+原文：[PostgreSQL 19.0 Documentation](https://www.postgresql.org/docs/19/ddl-rowsecurity.html)（原文版本：19.0；核對日期：2026-12-07）
