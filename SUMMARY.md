@@ -1313,3 +1313,4 @@
     * [O.5. `pg_receivexlog` 已改名為 `pg_receivewal` #](appendixes/appendix-obsolete/app-pgreceivexlog.md)
     * [O.6. RADIUS 驗證已移除 #](server-administration/client-authentication/auth-radius.md)
 * [參考書目](bibliography.md)
+* [後記](pg19-translation-retrospective.md)
